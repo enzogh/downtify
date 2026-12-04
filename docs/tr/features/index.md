@@ -23,12 +23,15 @@ Castify, Spotify’dan yerel bir müzik kitaplığı oluşturmak ve sürdürmek 
 | [Yerleşik oynatıcı](player.md) | Kitaplığınızı tarayıcıda çalın: kuyruk yönetimi, eşzamanlı sözler, uyku zamanlayıcısı, klavye ve medya tuşları |
 | [Ses seviyesi normalleştirme](playback-normalization.md) | Bir yöneticinin başlattığı ölçümlerle tüm şarkıları benzer ses seviyesinde çalın; ses dosyaları asla değiştirilmez |
 | [Beğenilen şarkılar](liked-songs.md) | Bir şarkıyı kalple beğenin; beğendiğiniz her şeyin çalma listesi kendiliğinden belirir |
+| [Kaydedilen bağlantılar](saved-links.md) | Bir çalma listesi ya da albüm bağlantısını kaydet, Kitaplık → Çalma listeleri altından geri dönüp akışla dinle; hiçbir şey indirilmez |
 | [Kullanıcılar ve oturum açma](users.md) | Kullanıcı adı ve parolayla oturum açma (yeni sunucuda `admin` / `downtify`), yönetici ve normal kullanıcı hesapları, kullanıcı başına tercihler ve oturum açmaların ve herkesin ne dinlediğinin etkinlik günlüğü |
 | [Müstehcen içerik işareti](explicit-marker.md) | Açık sözlü şarkıların yanındaki “E” — aramada, Kitaplıkta ve oynatıcıda — ve dosyanın etiketlerinde |
 | [Sesi değiştir](replace-audio.md) | Yanlış şarkı ya da sürüm mü? Doğrusunu YouTube Music veya YouTube’da seçin; dosya adını, etiketlerini ve çalma listelerini korur |
+| [Düşük bit hızı raporu](low-bitrate-report.md) | 256 kbps altındaki dosyaları listele ve her birini, onayından sonra, Soulseek’ten daha iyi bir kopyayla değiştir; eski dosya müzik çöp kutusuna gider |
 | [Sunucu ayarları](server.md) | Castify’ın dinlediği bağlantı noktası, Ayarlar’dan (yöneticiler) değiştirilir; isterseniz hemen yeniden başlatma ile |
 | [Mobil uygulamalar](mobile-apps.md) | Telefon uygulamalarını QR koduyla eşleştirin ve kitaplığı onlara akıtın (özgün ya da dönüştürülmüş) |
 | [Keşfet](discover.md) | Henüz sahip olmadığınız sanatçılar, albümler ve çalma listeleri; kitaplığınız, beğenileriniz ve dinlediklerinizden önerilir; istemediklerinizi gizleyin |
+| [İstatistikler](stats.md) | En çok dinlediğiniz sanatçılar, albümler, şarkılar ve türler, dinleme süreniz ve indirdikleriniz; haftalık, aylık ya da yıllık |
 | [slskd ve Navidrome](slskd-navidrome.md) | slskd ile Soulseek’ten indirin, çalma listelerini Navidrome’a yansıtın ve çalma listesi indirmelerini izleyin |
 | [Kitaplık kataloğu ve yol eşitleme](library-catalog.md) | Castify’ın kitaplık dosyalarını ve çalma listelerini nasıl izlediği, Kitaplıkta oluşturduğunuz çalma listeleri ve dosyaları taşıdıktan sonra yolların düzeltilmesi |
 | [Mevcut müzik klasörleri](external-library.md) | Castify’ı zaten sahip olduğunuz ses klasörlerine yöneltin; eşitleme etiketleri okur, sanatçıları eşleştirir ve kitaplıkta zaten olan şarkıları atlar |

@@ -8,15 +8,16 @@ import pytest
 from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
 
-from downtify import api, jam_routes
-from downtify.auth import Principal
-from downtify.jam import (
+from downtify.auth.core import Principal
+from downtify.player.jam import (
     CODE_LENGTH,
     IDLE_SECONDS,
     JamError,
     JamStore,
     normalize_code,
 )
+from downtify.services import state as app_state
+from downtify.web.routes import jam as jam_routes
 
 HOST, GUEST, OTHER = 1, 2, 3
 
@@ -316,8 +317,8 @@ class Sent:
 def client(monkeypatch, clock):
     sent = Sent()
     monkeypatch.setattr(jam_routes, 'store', JamStore(clock=clock))
-    monkeypatch.setattr(api.state, 'connections', sent)
-    monkeypatch.setattr(api, 'library_context', lambda: None)
+    monkeypatch.setattr(app_state.state, 'connections', sent)
+    monkeypatch.setattr(app_state, 'library_context', lambda: None)
     monkeypatch.setattr(
         jam_routes,
         'resolve_library_file',

@@ -86,6 +86,11 @@
                       label: t('settings.themeDark'),
                     },
                     {
+                      value: 'grey',
+                      icon: 'contrast',
+                      label: t('settings.themeGrey'),
+                    },
+                    {
                       value: 'light',
                       icon: 'sun',
                       label: t('settings.themeLight'),
@@ -124,6 +129,15 @@
                 <UiSwitch
                   v-model="showLyrics"
                   :aria-label="t('settings.showLyrics')"
+                />
+              </SettingRow>
+              <SettingRow
+                :label="t('settings.playVideos')"
+                :description="t('settings.playVideosHint')"
+              >
+                <UiSwitch
+                  v-model="playVideos"
+                  :aria-label="t('settings.playVideos')"
                 />
               </SettingRow>
             </SettingGroup>
@@ -411,6 +425,16 @@
                     />
                   </div>
                 </div>
+                <div class="grid gap-4 px-5 py-4 sm:grid-cols-2">
+                  <UiInput
+                    v-model="s.slskd.outage_pause_after"
+                    :label="t('settings.slskdOutagePause')"
+                    :hint="t('settings.slskdOutagePauseHint')"
+                    type="number"
+                    min="0"
+                    max="1000"
+                  />
+                </div>
                 <div class="px-5 py-4">
                   <ConnectionTest
                     kind="slskd"
@@ -495,6 +519,7 @@
             </SettingGroup>
 
             <SettingGroup :title="t('settings.youtubeTitle')">
+              <YtdlpCard />
               <CookiesCard />
             </SettingGroup>
           </template>
@@ -502,6 +527,18 @@
           <!-- Downloads & files -->
           <template v-else-if="section === 'files'">
             <GlobalQueueControl />
+            <SettingGroup :title="t('settings.diskSpaceGroup')">
+              <div class="grid gap-4 px-5 py-4 sm:grid-cols-2">
+                <UiInput
+                  v-model="s.min_free_space_gb"
+                  :label="t('settings.minFreeSpace')"
+                  :hint="t('settings.minFreeSpaceHint')"
+                  type="number"
+                  min="0"
+                  max="10000"
+                />
+              </div>
+            </SettingGroup>
             <SettingGroup :title="t('settings.audioGroup')">
               <SettingRow
                 :label="t('settings.format')"
@@ -561,6 +598,15 @@
                   :locked="lockedAvoidFormats"
                   :locked-hint="t('settings.avoidFormatsLocked')"
                   :label="t('settings.avoidFormats')"
+                />
+              </SettingRow>
+              <SettingRow
+                :label="t('settings.verifyAudio')"
+                :description="t('settings.verifyAudioHint')"
+              >
+                <UiSwitch
+                  v-model="s.verify_downloaded_audio"
+                  :aria-label="t('settings.verifyAudio')"
                 />
               </SettingRow>
             </SettingGroup>
@@ -624,12 +670,31 @@
                 />
               </SettingRow>
               <SettingRow
+                :label="t('settings.matchFolderCase')"
+                :description="t('settings.matchFolderCaseHint')"
+              >
+                <UiSwitch
+                  v-model="s.match_folder_case"
+                  :aria-label="t('settings.matchFolderCase')"
+                />
+              </SettingRow>
+              <SettingRow
                 :label="t('settings.overwrite')"
                 :description="t('settings.overwriteHint')"
               >
                 <UiSwitch
                   v-model="s.overwrite_existing_files"
                   :aria-label="t('settings.overwrite')"
+                />
+              </SettingRow>
+              <SettingRow
+                v-if="s.overwrite_existing_files"
+                :label="t('settings.overwriteKeepBetter')"
+                :description="t('settings.overwriteKeepBetterHint')"
+              >
+                <UiSwitch
+                  v-model="s.overwrite_keep_better"
+                  :aria-label="t('settings.overwriteKeepBetter')"
                 />
               </SettingRow>
               <SettingRow
@@ -732,6 +797,51 @@
                 <UiSwitch
                   v-model="s.download_cover_art_artist_banner"
                   :aria-label="t('settings.artistCoverBanner')"
+                />
+              </SettingRow>
+            </SettingGroup>
+
+            <!-- Music videos (issue #680, downtify/downloads/music_video.py) -->
+            <SettingGroup :title="t('settings.musicVideosGroup')">
+              <SettingRow
+                :label="t('settings.musicVideos')"
+                :description="t('settings.musicVideosHint')"
+              >
+                <UiSwitch
+                  v-model="s.download_music_videos"
+                  :aria-label="t('settings.musicVideos')"
+                />
+              </SettingRow>
+              <SettingRow
+                v-if="s.download_music_videos"
+                :label="t('settings.musicVideoName')"
+                :description="
+                  t('settings.musicVideoNameHint', {
+                    variables: MUSIC_VIDEO_VARIABLES,
+                  })
+                "
+                stacked
+              >
+                <UiInput
+                  v-model="s.music_video_name"
+                  class="w-full"
+                  mono
+                  :aria-label="t('settings.musicVideoName')"
+                  placeholder="{filename}-video"
+                />
+              </SettingRow>
+              <SettingRow
+                v-if="s.download_music_videos"
+                :label="t('settings.musicVideoFormat')"
+                :description="t('settings.musicVideoFormatHint')"
+              >
+                <UiSegmented
+                  v-model="s.music_video_format"
+                  show-labels
+                  :options="[
+                    { value: 'mp4', label: 'MP4' },
+                    { value: 'mkv', label: 'MKV' },
+                  ]"
                 />
               </SettingRow>
             </SettingGroup>
@@ -1007,6 +1117,17 @@
                 />
               </SettingRow>
               <AcoustidSettings v-if="s.acoustid_enabled" />
+            </SettingGroup>
+            <SettingGroup :title="t('settings.loudnessGroup')">
+              <SettingRow
+                :label="t('settings.replaygain')"
+                :description="t('settings.replaygainHint')"
+              >
+                <UiSwitch
+                  v-model="s.write_replaygain"
+                  :aria-label="t('settings.replaygain')"
+                />
+              </SettingRow>
             </SettingGroup>
           </template>
 
@@ -1375,6 +1496,7 @@ import UiSwitch from '/src/components/ui/UiSwitch.vue'
 import ExperimentalBadge from '/src/components/ui/ExperimentalBadge.vue'
 import PageHeader from '/src/components/library/PageHeader.vue'
 import CookiesCard from '/src/components/settings/CookiesCard.vue'
+import YtdlpCard from '/src/components/settings/YtdlpCard.vue'
 import AcoustidSettings from '/src/components/settings/AcoustidSettings.vue'
 import FormatPicker from '/src/components/settings/FormatPicker.vue'
 import { downloadsFormat } from '/src/lib/audioFormats'
@@ -1462,7 +1584,17 @@ const sm = useSettingsManager()
 const auth = useAuth()
 const account = useAccount()
 const theme = useTheme()
-const { showLyrics } = usePlayerPrefs()
+const { showLyrics, playVideos } = usePlayerPrefs()
+// What a music video's file name may use (downtify/downloads/music_video.py).
+const MUSIC_VIDEO_VARIABLES = [
+  'filename',
+  'title',
+  'artist',
+  'album',
+  'track_number',
+]
+  .map((name) => `{${name}}`)
+  .join(' ')
 const ui = useUi()
 const player = usePlayer()
 const update = useUpdateCheck().status

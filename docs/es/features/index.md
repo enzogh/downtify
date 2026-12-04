@@ -23,12 +23,15 @@ Castify cubre todo lo que necesitas para crear y mantener una biblioteca de mús
 | [Reproductor integrado](player.md) | Reproduce tu biblioteca en el navegador: gestión de la cola, letras sincronizadas, temporizador de apagado, teclado y teclas multimedia |
 | [Normalización del volumen](playback-normalization.md) | Reproduce todas las canciones con un volumen parecido, según mediciones que inicia un administrador; los archivos de audio nunca cambian |
 | [Canciones que me gustan](liked-songs.md) | Dale un corazón a una canción para marcarla; una playlist con todo lo que te gusta aparece sola |
+| [Enlaces guardados](saved-links.md) | Guarda el enlace de una playlist o un álbum para volver a escucharlo desde Biblioteca → Playlists; no se descarga nada |
 | [Usuarios e inicio de sesión](users.md) | Inicio de sesión con usuario y contraseña (`admin` / `downtify` en un servidor nuevo), cuentas de administrador y de usuario normal, preferencias por usuario y un registro de actividad con inicios de sesión y lo que escucha cada uno |
 | [Marca de contenido explícito](explicit-marker.md) | La «E» junto a las canciones con letra explícita — en la búsqueda, la Biblioteca y el reproductor — y en las etiquetas del archivo |
 | [Reemplazar audio](replace-audio.md) | ¿Canción o versión equivocada? Elige la correcta en YouTube Music o YouTube; el archivo conserva su nombre, etiquetas y playlists |
+| [Informe de bitrate bajo](low-bitrate-report.md) | Lista los archivos por debajo de 256 kbps y reemplaza cada uno, tras tu aprobación, por una copia mejor de Soulseek; el archivo antiguo va a la papelera de música |
 | [Ajustes del servidor](server.md) | El puerto en el que escucha Castify, cambiado desde Ajustes (administradores), con reinicio inmediato si quieres |
 | [Apps móviles](mobile-apps.md) | Vincula apps de móvil por código QR y emite la biblioteca hacia ellas (original o transcodificada) |
 | [Descubrir](discover.md) | Artistas, álbumes y playlists que aún no tienes, sugeridos a partir de tu biblioteca, tus «me gusta» y lo que escuchas; oculta los que no quieras |
+| [Estadísticas](stats.md) | Tus artistas, álbumes, canciones y géneros más escuchados, tu tiempo de escucha y lo que descargaste, por semana, mes o año |
 | [slskd y Navidrome](slskd-navidrome.md) | Descarga de Soulseek mediante slskd, refleja playlists en Navidrome y haz seguimiento de las descargas de playlists |
 | [Catálogo de la biblioteca y sincronización de rutas](library-catalog.md) | Cómo Castify sigue los archivos y playlists de la biblioteca, las playlists que creas en la Biblioteca y la corrección de rutas tras mover archivos |
 | [Carpetas de música existentes](external-library.md) | Apunta Castify a carpetas de audio que ya tienes; la sincronización lee las etiquetas, empareja artistas y omite las canciones que ya están en la biblioteca |

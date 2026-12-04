@@ -49,3 +49,20 @@ export function prefetchLyrics(tracks) {
     if (hasLyricsSource(track)) loadLyrics(track.file)
   }
 }
+
+/**
+ * Save a timing fix: the song's synced lyrics move `offsetMs` later
+ * (sooner when negative). Resolves the new `{ lines, plain }`, which
+ * also replace the cached ones; rejects with the request's error.
+ */
+export async function shiftLyrics(file, offsetMs) {
+  const res = await API.shiftLyrics(file, Math.round(offsetMs))
+  const previous = await (cache.get(file) || Promise.resolve(null))
+  const result = {
+    lines: parseLrc(res.data?.synced),
+    plain: previous?.plain || '',
+  }
+  cache.set(file, Promise.resolve(result))
+  ready.set(file, result)
+  return result
+}

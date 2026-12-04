@@ -10,6 +10,7 @@ const fixture = vi.hoisted(() => ({
     onMessage: vi.fn(),
     download: vi.fn(),
     downloadBatch: vi.fn(),
+    open: vi.fn(),
     removeQueueItem: vi.fn(),
     clearQueue: vi.fn(),
     clearCompletedQueue: vi.fn(),
@@ -381,6 +382,30 @@ describe('queue index lifecycle', () => {
     )
   })
 
+  it('queues a Deezer playlist link as a playlist (folder and M3U)', async () => {
+    // A Charts tile hands fromURL the playlist's own deezer.com link (#775).
+    fixture.api.open.mockResolvedValue({
+      data: [job('deezer-1').song, job('deezer-2').song],
+    })
+    for (const url of [
+      'https://www.deezer.com/playlist/1728093421',
+      'https://www.deezer.com/fr/playlist/1728093421',
+    ]) {
+      await manager.fromURL(url)
+      expect(fixture.api.downloadBatch).toHaveBeenLastCalledWith(
+        expect.objectContaining({ playlist_url: url })
+      )
+    }
+  })
+
+  it('keeps a Deezer album link a loose batch', async () => {
+    fixture.api.open.mockResolvedValue({ data: [job('deezer-1').song] })
+    await manager.fromURL('https://www.deezer.com/album/302127')
+    expect(fixture.api.downloadBatch).toHaveBeenLastCalledWith(
+      expect.objectContaining({ playlist_url: '' })
+    )
+  })
+
   it('keeps a failed retry visible when the search queue rejects it', async () => {
     const item = tracker.appendSong(job('csv:import:0').song)
     item.setError()
@@ -401,6 +426,25 @@ describe('queue index lifecycle', () => {
     await manager.retry(song)
     expect(fixture.api.download).toHaveBeenCalledWith(song)
     expect(fixture.api.downloadBatch).not.toHaveBeenCalled()
+    expect(item.state).toBe('done')
+  })
+
+  it('waits a retried failed track in the queue until the server starts it', async () => {
+    let finish
+    fixture.api.download.mockReturnValue(
+      new Promise((resolve) => {
+        finish = resolve
+      })
+    )
+    const song = { song_id: 'waiting', url: 'https://youtu.be/waiting' }
+    const item = tracker.appendSong(song)
+    item.setError()
+    const retrying = manager.retry(song)
+    expect(item.state).toBe('queued')
+    send({ song, status: 'downloading', progress: 5, message: '' })
+    expect(item.state).toBe('active')
+    finish({ data: 'waiting.mp3' })
+    await retrying
     expect(item.state).toBe('done')
   })
 

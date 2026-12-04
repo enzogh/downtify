@@ -119,6 +119,29 @@
         </UiButton>
       </div>
     </UiPanel>
+    <UiPanel
+      v-if="canScan"
+      :title="t('upgrade.replaygainQuickTitle')"
+      :description="t('upgrade.replaygainQuickHint')"
+    >
+      <UiButton
+        variant="secondary"
+        icon="tag"
+        :loading="loading"
+        @click="scanForReplayGain"
+      >
+        {{ t('upgrade.replaygainAddButton') }}
+      </UiButton>
+    </UiPanel>
+    <UiPanel
+      v-if="auth.isAdmin.value"
+      :title="t('lowBitrate.panelTitle')"
+      :description="t('lowBitrate.panelHint')"
+    >
+      <UiButton variant="secondary" icon="gauge" :to="{ name: 'LowBitrate' }">
+        {{ t('lowBitrate.open') }}
+      </UiButton>
+    </UiPanel>
     <p v-if="status.finalizationError" role="alert" class="text-sm text-danger">
       {{ status.finalizationError }}
     </p>
@@ -445,10 +468,12 @@ import { formatBytes } from '/src/lib/format'
 import { ARTWORK_SIZES } from '/src/lib/upgrade'
 import { acoustidBlocker, normalizeAcoustid } from '/src/lib/acoustid'
 import API from '/src/model/api'
+import { useAuth } from '/src/model/auth'
 import { useUpgrade } from '/src/model/upgrade'
 import { useI18n } from '/src/i18n'
 
 const { t } = useI18n()
+const auth = useAuth()
 const {
   status,
   state,
@@ -542,6 +567,15 @@ const scanBySound = (lookupOnly) =>
   startScan({
     recheck_days: recheckDays.value,
     categories: lookupOnly ? ['acoustid', 'acoustid_lookup'] : ['acoustid'],
+    start_after_scan: true,
+  })
+
+// ReplayGain tags for older files: a scan of those tags alone, then at
+// once the measuring.
+const scanForReplayGain = () =>
+  startScan({
+    recheck_days: recheckDays.value,
+    categories: ['replaygain'],
     start_after_scan: true,
   })
 
@@ -655,6 +689,7 @@ const STAGE_KEYS = {
   lyrics: 'upgrade.stageLyrics',
   writing: 'upgrade.stageWriting',
   fingerprint: 'upgrade.stageFingerprint',
+  measuring: 'upgrade.stageMeasuring',
 }
 
 const toneFor = (job) => JOB_TONES[job.status] || 'neutral'

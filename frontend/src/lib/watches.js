@@ -33,11 +33,17 @@ export function watchKind(item) {
  */
 export function watchKindOfUrl(raw) {
   if (spotifyUserOf(raw)) return null
+  if (MUSICBRAINZ_ARTIST.test(String(raw || '').trim())) return 'artist'
   const result = classifyInput(raw)
   if (result.kind === 'playlist') return 'playlist'
   if (result.kind === 'artist') return 'artist'
   return null
 }
+
+// musicbrainz.org/artist/<id>: an artist YouTube Music doesn't have,
+// watched through MusicBrainz alone.
+const MUSICBRAINZ_ARTIST =
+  /^(?:https?:\/\/)?(?:[a-z]+\.)?musicbrainz\.org\/artist\/[0-9a-f-]{36}(?:[/?#]|$)/i
 
 // open.spotify.com/user/<id> (any locale prefix) or spotify:user:<id>.
 const SPOTIFY_USER =
@@ -92,11 +98,16 @@ export function countWatches(items) {
  * Watches of one kind, optionally only paused ones, matching every word
  * of `query` in the name or the link.
  */
-export function filterWatches(items, { kind, query = '', paused = false }) {
+export function filterWatches(
+  items,
+  { kind, query = '', paused = false, failing = false }
+) {
   const words = fold(query).split(/\s+/).filter(Boolean)
   return items.filter((item) => {
     if (kind && watchKind(item) !== kind) return false
     if (paused && item.enabled) return false
+    // Watches whose playlist/artist can't be read (downtify/monitor/watch_reads.py).
+    if (failing && !item.read_failure) return false
     if (!words.length) return true
     const haystack = fold(`${item.name} ${item.url}`)
     return words.every((word) => haystack.includes(word))

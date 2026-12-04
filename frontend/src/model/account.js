@@ -39,11 +39,12 @@ let frenchDefaultPending = takeFrenchDefault()
 
 function current() {
   const theme = useTheme()
-  const { showLyrics, normalizeVolume } = usePlayerPrefs()
+  const { showLyrics, normalizeVolume, playVideos } = usePlayerPrefs()
   return {
     theme: theme.mode.value,
     locale: currentLocale.value,
     show_lyrics: showLyrics.value,
+    play_videos: playVideos.value,
     normalize_volume: normalizeVolume.value,
     search_albums: searchAlbums.value,
     show_public_playlists: showPublicPlaylists.value,
@@ -53,7 +54,7 @@ function current() {
 
 function apply(prefs) {
   const theme = useTheme()
-  const { showLyrics, normalizeVolume } = usePlayerPrefs()
+  const { showLyrics, normalizeVolume, playVideos } = usePlayerPrefs()
   if (prefs.theme) theme.setMode(prefs.theme)
   if (prefs.locale) {
     // French is the default: the English an account saved back when it
@@ -63,6 +64,8 @@ function apply(prefs) {
   }
   if (typeof prefs.show_lyrics === 'boolean')
     showLyrics.value = prefs.show_lyrics
+  if (typeof prefs.play_videos === 'boolean')
+    playVideos.value = prefs.play_videos
   if (typeof prefs.normalize_volume === 'boolean')
     normalizeVolume.value = prefs.normalize_volume
   if (typeof prefs.search_albums === 'boolean')
@@ -102,12 +105,13 @@ async function start() {
   frenchDefaultPending = false
   if (Object.keys(prefs).length < 4 || switched) save()
   const theme = useTheme()
-  const { showLyrics, normalizeVolume } = usePlayerPrefs()
+  const { showLyrics, normalizeVolume, playVideos } = usePlayerPrefs()
   watch(
     [
       theme.mode,
       currentLocale,
       showLyrics,
+      playVideos,
       normalizeVolume,
       searchAlbums,
       showPublicPlaylists,

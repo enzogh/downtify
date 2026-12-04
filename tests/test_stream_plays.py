@@ -4,8 +4,10 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from downtify import api, stream_plays
-from downtify.stream_plays import StreamPlays
+from downtify.player import stream_plays
+from downtify.player.stream_plays import StreamPlays
+from downtify.services import state as app_state
+from downtify.web.routes import stream as stream_routes
 
 VID = 'dQw4w9WgXcQ'
 
@@ -46,15 +48,15 @@ def test_status_reports_plays_and_queueing(tmp_path, monkeypatch):
 @pytest.fixture
 def plays_client(tmp_path, monkeypatch):
     store = StreamPlays(tmp_path / 'lib.db')
-    monkeypatch.setattr(api.state, 'stream_plays', store)
-    monkeypatch.setattr(api.state, 'downloader', object())
+    monkeypatch.setattr(app_state.state, 'stream_plays', store)
+    monkeypatch.setattr(app_state.state, 'downloader', object())
     monkeypatch.setattr(
-        api.state,
+        app_state.state,
         'settings',
-        {**api.state.settings, 'auto_download_after_plays': 3},
+        {**app_state.state.settings, 'auto_download_after_plays': 3},
     )
     app = FastAPI()
-    app.include_router(api.router)
+    app.include_router(stream_routes.router)
     return TestClient(app), store
 
 
@@ -72,7 +74,7 @@ def test_plays_endpoint_says_off_without_a_downloader(
     plays_client, monkeypatch
 ):
     client, _ = plays_client
-    monkeypatch.setattr(api.state, 'downloader', None)
+    monkeypatch.setattr(app_state.state, 'downloader', None)
 
     body = client.get(f'/api/stream/live/plays?video_id={VID}').json()
 

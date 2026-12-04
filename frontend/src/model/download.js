@@ -1,7 +1,11 @@
 // Download queue: mirrors the backend's jobs (`GET /api/queue`) and the
 // progress events it pushes over the WebSocket.
 import { reactive, ref } from 'vue'
-import { isYouTubePlaylistURL, normalizeSpotifyURL } from '/src/model/url'
+import {
+  isDeezerPlaylistURL,
+  isYouTubePlaylistURL,
+  normalizeSpotifyURL,
+} from '/src/model/url'
 
 import API from '/src/model/api'
 import { useSettingsManager } from '/src/model/settings'
@@ -83,6 +87,10 @@ class DownloadItem {
     this.finishedAt = 0
     // The Monitor watch downloading this song (see lib/queueWatches.js).
     this.watch = null
+    // A failure's error text, and what each audio source did
+    // (see lib/sourceAttempts.js).
+    this.detail = ''
+    this.sources = []
     this.updatedAt = Date.now()
   }
   get key() {
@@ -127,6 +135,8 @@ class DownloadItem {
       filename: null,
       position: null,
       finishedAt: 0,
+      detail: '',
+      sources: [],
       updatedAt: Date.now(),
     })
   }
@@ -166,6 +176,10 @@ class DownloadItem {
     if (message.provider) values.provider = message.provider
     if (message.reused) values.provider = ''
     if (message.watch) values.watch = message.watch
+    if (message.status === 'error') {
+      values.detail = message.detail || ''
+      values.sources = Array.isArray(message.sources) ? message.sources : []
+    }
     this.patch(values)
   }
 }
@@ -179,6 +193,11 @@ function applyServerJob(item, job) {
   item.seenAt = Date.now()
   item.patch({
     ...(job.provider ? { provider: job.provider } : {}),
+    // Only a changed list: the poll re-reads every failed job.
+    ...(job.status === 'error' &&
+    JSON.stringify(job.sources || []) !== JSON.stringify(item.sources)
+      ? { sources: Array.isArray(job.sources) ? job.sources : [] }
+      : {}),
     message: job.message || '',
     progress: job.status === 'done' ? 100 : job.progress || 0,
     position: job.position ?? null,
@@ -367,7 +386,8 @@ syncQueueFromServer().catch(() => {})
 function isPlaylistLink(url) {
   return (
     normalizeSpotifyURL(url).includes('://open.spotify.com/playlist/') ||
-    isYouTubePlaylistURL(url)
+    isYouTubePlaylistURL(url) ||
+    isDeezerPlaylistURL(url)
   )
 }
 
@@ -467,7 +487,10 @@ export function useDownloadManager() {
   async function download(song) {
     dismissed.delete(jobSongKey(song))
     const item = findItem(song) || appendSong(song)
-    item.setDownloading()
+    // Waiting until the server gives it a download slot: its WebSocket
+    // `downloading` frame moves it to In progress (issue #678).
+    if (!item.isDownloading()) item.setStatus(STATUS.QUEUED)
+    ensureQueuePoll()
     try {
       const res = await API.download(song)
       item.setFile(res.data)
@@ -507,11 +530,32 @@ export function useDownloadManager() {
     }
   }
 
+  // A job that replaced a low-bitrate file (song.low_bitrate) is retried
+  // with the same Soulseek copy - never by downloading a new track.
+  async function replaceLowBitrateAgain(song) {
+    const item = findItem(song)
+    if (item) item.resetForRetry()
+    try {
+      const { data } = await API.lowBitrateReplace([song.low_bitrate])
+      const refused = data?.refused?.[0]
+      if (refused && item) {
+        item.message = refused.code
+        item.setError()
+      }
+    } catch (err) {
+      if (item) {
+        item.message = err?.response?.data?.detail?.code || item.message
+        item.setError()
+      }
+    }
+  }
+
   // `audio` is a YouTube video id, or a SoundCloud track URL when `source`
   // is 'soundcloud'. Setting one clears the other, so a link pasted on an
   // earlier retry can't win over this one.
   function retryWithAudio(song, audio, source = 'youtube') {
     if (song.replace) return replaceAgain(song, audio)
+    if (song.low_bitrate) return replaceLowBitrateAgain(song)
     const audioOverride =
       source === 'soundcloud'
         ? { soundcloud_url: audio, youtube_id: undefined }
@@ -558,6 +602,7 @@ export function useDownloadManager() {
 
   async function retry(song) {
     if (song.replace) return replaceAgain(song, song.replace.video_id)
+    if (song.low_bitrate) return replaceLowBitrateAgain(song)
     const item = findItem(song)
     if (song.url?.trim()) {
       if (item) item.resetForRetry()

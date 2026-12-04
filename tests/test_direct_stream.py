@@ -1,5 +1,5 @@
 """Audio redirected to a hostname that skips the CDN
-(downtify/direct_stream.py), signed for the session or device that asked."""
+(downtify/player/direct_stream.py), signed for the session or device that asked."""
 
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 from starlette.testclient import TestClient
 
-from downtify.auth import SESSION_COOKIE, AuthMiddleware, AuthStore
-from downtify.direct_stream import (
+from downtify.auth.core import SESSION_COOKIE, AuthMiddleware, AuthStore
+from downtify.player.direct_stream import (
     DirectStreamConfig,
     DirectStreamMiddleware,
 )

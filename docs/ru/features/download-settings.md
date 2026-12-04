@@ -38,6 +38,12 @@ icon: lucide/sliders-horizontal
 
 Загрузки никогда не добавляют в библиотеку файлы в этих форматах, из какого бы источника они ни шли. slskd не выбирает такие файлы, что бы ни говорили его список форматов и **Разрешать только перечисленные форматы**, а если источник всё же отдаёт такой файл (Deemix или файл, который уже был у slskd), это считается как «ничего не найдено», и пробуется следующий источник. Загрузки с YouTube и SoundCloud конвертируются в **Формат** выше, поэтому такими не бывают. Сам формат загрузок исключить нельзя. Файлы, уже лежащие в библиотеке, конвертирует раздел Доктора **Форматы для конвертации**.
 
+## Проверять скачанное аудио
+
+**Настройки → Загрузки и файлы → Проверять скачанное аудио** (включено по умолчанию): каждая песня, скачанная с YouTube или SoundCloud, один раз декодируется сразу после загрузки — ещё до конвертации в **Формат** выше, поэтому проверка работает с любым форматом. Длительность, которая реально декодируется, сравнивается с длительностью в заголовке файла и с длительностью видео, которую сообщает YouTube (или SoundCloud). Время от времени YouTube отдаёт повреждённый поток — чаще всего свой формат Premium Opus (774, его выбирает yt-dlp, когда cookies принадлежат аккаунту YouTube Premium): заголовок говорит 59 минут, а декодируются лишь две с половиной, или декодирование натыкается на тысячи ошибок. Если такой поток сконвертировать как есть, получится файл, который выглядит исправным, но обрезан или заикается. Поэтому он удаляется, а вместо него скачивается следующий лучший формат того же видео, ещё до трёх раз; тем временем очередь показывает *Checking audio*. Если каждый формат приходит повреждённым, загрузка завершается ошибкой с сообщением об этом, и ничего не сохраняется.
+
+Загрузка считается повреждённой, если она декодируется короче, чем указывают её заголовок или длительность видео, более чем на 3 секунды или на 10 % (что больше), или если декодирование сообщает о 50 ошибках и более; чистая загрузка не сообщает ни об одной. Проверка добавляет немного времени на каждую песню. Если ffmpeg не может её выполнить, файл сохраняется, а причина записывается в журнал. **Заменить аудио** проходит ту же проверку; файлы из slskd и Deemix не декодируются. Выключите настройку, чтобы оставлять каждую загрузку такой, какой она пришла.
+
 ## Шаблон имени файла
 
 Шаблон имени файла по умолчанию:
@@ -75,22 +81,26 @@ icon: lucide/sliders-horizontal
 Шаблон применяется к треку из сборника различных артистов так же, как к любому другому: `{artist}` — это собственный первый артист трека, а не «Various Artists». См. [Несколько артистов и сборники](file-organization.md#several-artists-and-compilations).
 :::
 
-## Параллельные загрузки
+## Parallel downloads
 
-Определяет, сколько песен скачивается одновременно. Выберите набор значений (1, 2, 3, 5, 8) или введите любое своё значение от **1 до 30** в числовое поле рядом с ними.
+Controls how many songs are downloaded simultaneously. Pick a preset (1, 2, 3, 5, 8) or type any custom value from **1 to 30** into the number field next to the presets.
 
-| Значение | Поведение |
+| Value | Behaviour |
 |-------|-----------|
-| **1** | Поочерёдно — по одной песне за раз (безопаснее всего, наименьшее потребление ресурсов) |
-| **3** | По умолчанию. Хороший баланс скорости и стабильности. |
-| **8** | Быстрее для больших плейлистов |
-| **до 30** | Лучше всего для очень быстрых соединений; больше нагрузка на процессор и канал, и выше шанс, что YouTube ограничит вас по частоте запросов. |
+| **1** | Sequential — one song at a time (safest, lowest resource use) |
+| **3** | Default. Good balance of speed and stability. |
+| **8** | Faster for large playlists |
+| **up to 30** | Best for very fast connections; uses more CPU and bandwidth, and increases the chance of YouTube rate-limiting you. |
 
-Ограничение действует на любую пакетную загрузку — плейлисты/альбомы, конечную точку пакетной очереди и CSV [импорты библиотеки](library-import.md) — и на поиски синхронизации **[Существующих папок с музыкой](external-library.md)** (тексты, обложки, жанр). Оно действует и на проверки [Монитора плейлистов](playlist-monitor.md): загрузки отслеживания ждут свободного слота, как и любые другие, и показываются в очереди как ожидающие, так что добавление многих отслеживаний сразу, **Проверить сейчас** или **Скачать всё недостающее** никогда не запускают больше загрузок, чем это значение. Изменение этого значения в Настройках действует сразу, без перезапуска; сервер ограничивает любое значение вне `1–30`.
+The limit applies to every batch download — playlist/album downloads, the batch queue endpoint, and CSV [library imports](library-import.md) — and to **[Existing music folders](external-library.md)** Sync lookups (lyrics, covers, genre). It does **not** apply to Playlist Monitor sweeps, which download new tracks one at a time. Changing this value in Settings takes effect immediately without a restart; the server clamps any value outside `1–30`.
+
+The slots are shared fairly between accounts. Each free slot goes to the account with the fewest songs downloading at that moment, so a long playlist queued by one person doesn't hold up a single song someone else asks for afterwards: it starts at the next free slot. Each account's own songs keep their order. On a server with one account (or with sign-in turned off), the queue simply runs in order. Lowering the value lets the downloads already running finish; nothing is cut off.
+
+In a playlist or an album, while songs download, Castify already looks up the next couple of songs (their full details and their YouTube Music match), so each song can start downloading as soon as it gets a slot. This only happens when YouTube Music (or YouTube) is the first [audio source](#audio-provider); Soulseek, Deezer and SoundCloud still search when the song's turn comes. It never searches more than *Parallel downloads* + 2 songs ahead, and changing the audio sources meanwhile makes a song search again.
 
 ## Пауза между загрузками
 
-Заставляет Downtify ждать настраиваемое число секунд после завершения одной песни перед началом следующей, вместо того чтобы отправлять запросы подряд.
+Заставляет Castify ждать настраиваемое число секунд после завершения одной песни перед началом следующей, вместо того чтобы отправлять запросы подряд.
 
 | Значение | Поведение |
 |-------|-----------|
@@ -107,38 +117,41 @@ icon: lucide/sliders-horizontal
 
 ## Скачивание обложек
 
-Определяет, встраивает ли Downtify обложку альбома вообще. Включено по умолчанию. Отключите, чтобы вовсе не получать обложки — все остальные теги (название, артист, альбом, год, тексты) по-прежнему встраиваются как обычно, но файлы получаются меньше и скачиваются чуть быстрее, так как изображение обложки не запрашивается и не записывается.
+Определяет, встраивает ли Castify обложку альбома вообще. Включено по умолчанию. Отключите, чтобы вовсе не получать обложки — все остальные теги (название, артист, альбом, год, тексты) по-прежнему встраиваются как обычно, но файлы получаются меньше и скачиваются чуть быстрее, так как изображение обложки не запрашивается и не записывается.
 
 Отключение этой настройки также пропускает запись отдельного `cover.jpg`, который создаёт опция *Сортировать по альбомам* (см. [Организацию файлов](file-organization.md)), и [плеер](player.md)/библиотека не покажут обложку для скачанных так треков (вместо неё — запасная иконка с музыкальной нотой).
 
 Этот `cover.jpg` общий для всех треков в папке альбома. Удаление трека со страницы Библиотеки удаляет и его, но только когда в этой папке остался **последний** трек — пока от того же альбома остался другой трек, обложка сохраняется.
 
-## Разрешение обложек
+## Cover art resolution
 
-Актуально, только если включено **Скачивание обложек** (выше). **Размер обложек** — размер в пикселях (ширина и высота), к которому стремится встроенная обложка каждой загрузки. Выберите готовое значение (600, 1000, 1200, 1400, 2000) или введите любое от **300 до 3000**. По умолчанию 1200.
+Only relevant when **Download cover art** (above) is on. Sets the target size (width and height, in pixels) Castify requests for embedded cover art sourced from **YouTube Music** or **Deezer**. Pick a preset (300, 600, 800, 1000, 1200) or drag the slider anywhere from **300 to 1200**; the current value in pixels is shown next to it. Default is 600.
 
-Когда обложка, которую предлагает собственный источник трека, меньше — у Spotify самая большая 640 px, у Deezer 1000 px, — Downtify одновременно запрашивает обложку той же песни у Spotify, iTunes, YouTube Music и Deezer, каждую в размере обложек, и встраивает самую большую. Обложка учитывается, только если её артист и название совпадают с треком, так что обложка другой песни никогда не используется.
+This is useful when feeding your library into a media server like Plex that displays cover art at higher resolution than Castify embedded by default.
 
-Обложки никогда не увеличиваются. iTunes и YouTube Music уменьшают исходную обложку до запрошенного размера и отдают сам оригинал, если он меньше, — у большинства релизов там 1400 px или больше. Deezer предлагает только четыре фиксированных размера (56, 250, 500 и 1000 px); используется наименьший, который достигает размера обложек. Если ни один источник не достигает размера обложек, встраивается самая большая найденная обложка, и об этом пишется в журнал.
+The two sources apply the setting differently, since only one of them can actually be resized on demand:
 
-**Минимальный размер обложки** (по умолчанию выключен) поднимает эту цель: обложка должна достичь большего из двух значений, а кнопки **Размера обложек** ниже минимума недоступны.
+- **YouTube Music** thumbnails can be resized by editing their URL — verified against the live CDN, the higher presets return genuinely more detail (not just upscaling) for most album art, up to the source image's own resolution.
+- **Deezer** only ever offers four fixed sizes for any track, album, artist or playlist cover (56, 250, 500 and 1000px) — there's no in-between size to request. Castify picks the smallest of those four that's still at least as big as the configured value (asking for 300px gets the 500px one, since there's no exact 300px size); asking for more than 1000px still gets the 1000px one, Deezer's largest.
 
-Чтобы довести до этого размера обложки, уже лежащие в библиотеке, запустите **Обновление библиотеки** с категорией обложек; по умолчанию оно обновляет обложки меньше 1200 px.
+::: info Spotify-sourced covers aren't affected
+Castify already embeds the **largest** cover Spotify's public embed API offers for Spotify-resolved tracks/albums/playlists — there's no larger size to request. This setting only raises the ceiling for tracks resolved through YouTube Music (free-text search, YouTube URLs, and any Spotify track re-matched to YouTube Music for the actual audio) or Deezer (a pasted Deezer link, or a track from [Charts](charts.md)).
+:::
 
-Изменение этого значения в Настройках действует сразу — ничего из уже лежащего на диске перекачивать не требуется.
+Changing this value in Settings takes effect immediately, including for the currently-open search page — it does not require re-downloading anything already on disk.
 
 ## Перезапись существующих файлов
 
-Включено по умолчанию, в соответствии с историческим поведением Downtify: каждая загрузка проходит весь конвейер (получение аудио, теги, обложка, тексты) и перезаписывает любой файл, уже лежащий по вычисленному выходному пути.
+Включено по умолчанию, в соответствии с историческим поведением Castify: каждая загрузка проходит весь конвейер (получение аудио, теги, обложка, тексты) и перезаписывает любой файл, уже лежащий по вычисленному выходному пути.
 
 ### Что на самом деле значит «заново»
 
-Включённая, повторная загрузка — это **полностью свежий прогон**, а не починка существующего файла. Downtify не смотрит, что у вас уже есть: он ищет по [источникам аудио](#audio-provider) в заданном порядке — так что если slskd первый, сначала пробуется slskd, а не только как запасной вариант — получает аудио от ответившего источника и записывает на него сегодняшние теги, обложку и тексты.
+Включённая, повторная загрузка — это **полностью свежий прогон**, а не починка существующего файла. Castify не смотрит, что у вас уже есть: он ищет по [источникам аудио](#audio-provider) в заданном порядке — так что если slskd первый, сначала пробуется slskd, а не только как запасной вариант — получает аудио от ответившего источника и записывает на него сегодняшние теги, обложку и тексты.
 
 У этого есть одно следствие, о котором стоит знать перед перекачкой большой библиотеки:
 
 ::: warning Другой формат оставляет старый файл позади
-Новый файл записывается по пути, который создаёт [шаблон имени файла](#output-filename-template), с расширением **нового** аудио. Downtify перезаписывает старый файл, только если оба в итоге получают одно и то же расширение.
+Новый файл записывается по пути, который создаёт [шаблон имени файла](#output-filename-template), с расширением **нового** аудио. Castify перезаписывает старый файл, только если оба в итоге получают одно и то же расширение.
 
 Так что повторная загрузка `Artist - Song.mp3`, когда slskd отвечает FLAC-файлом, оставит вам **оба** файла: `Artist - Song.mp3` (старый, нетронутый) и `Artist - Song.flac`. С включённой опцией [Оставлять файлы slskd на месте](slskd-navidrome.md#leave-files-in-place) — она включена по умолчанию — файл slskd даже не копируется в вашу папку загрузок, так что старый файл остаётся ровно там же, а новый живёт под `slskd/`.
 
@@ -149,13 +162,13 @@ icon: lucide/sliders-horizontal
 
 ### Обложка берётся из Spotify или YouTube Music, а не из файла
 
-Какая бы обложка ни была в скачанном аудио — в том числе обложка высокого разрешения, встроенная в файл из slskd, — она **отбрасывается и заменяется** во время записи тегов. Downtify всегда встраивает обложку, которую получает для трека из Spotify или YouTube Music (или обложку SoundCloud для ссылки SoundCloud), в [разрешении обложек](#cover-art-resolution), которое вы задали (по умолчанию 600 px). То же относится к названию, артистам, альбому и остальным тегам: собственные теги источника не сохраняются. Единственное исключение — **Сохранять обложку файла, если она больше** (Настройки → Источники аудио → slskd, по умолчанию выключено): когда оно включено, файл из slskd сохраняет свою обложку, если она больше полученной. В раздаваемых файлах часто есть полноразмерная обложка альбома, так что так получается лучшее из обоих вариантов.
+Какая бы обложка ни была в скачанном аудио — в том числе обложка высокого разрешения, встроенная в файл из slskd, — она **отбрасывается и заменяется** во время записи тегов. Castify всегда встраивает обложку, которую получает для трека из Spotify или YouTube Music (или обложку SoundCloud для ссылки SoundCloud), в [разрешении обложек](#cover-art-resolution), которое вы задали (по умолчанию 600 px). То же относится к названию, артистам, альбому и остальным тегам: собственные теги источника не сохраняются. Единственное исключение — **Сохранять обложку файла, если она больше** (Настройки → Источники аудио → slskd, по умолчанию выключено): когда оно включено, файл из slskd сохраняет свою обложку, если она больше полученной. В раздаваемых файлах часто есть полноразмерная обложка альбома, так что так получается лучшее из обоих вариантов.
 
 Если вам хочется более крупную обложку на уже имеющихся файлах, повторная загрузка — окольный путь. [Обновление библиотеки](library-upgrade.md) делает ровно это — сравнивает встроенную обложку каждого файла с Spotify, iTunes и YouTube Music, записывает самую крупную, заполняет недостающие тексты и теги и никогда не трогает аудио.
 
 Отключите эту настройку, чтобы никогда не скачивать песню, уже лежащую на диске. Больше всего это важно при скачивании плейлиста, импорте [CSV-библиотеки](library-import.md) или когда [Монитор плейлистов](playlist-monitor.md) синхронизирует плейлисты, делящие треки друг с другом или с песнями, уже лежащими в вашей библиотеке — с включённой опцией каждый такой дубликат скачивается заново.
 
-В выключенном состоянии Downtify ищет песню **где угодно в папке загрузок**, а не только там, куда пойдёт новая загрузка:
+В выключенном состоянии Castify ищет песню **где угодно в папке загрузок**, а не только там, куда пойдёт новая загрузка:
 
 - в корне библиотеки (одиночные загрузки треков);
 - в папке любого плейлиста (загрузки плейлистов, CSV-импорты, Монитор плейлистов);
@@ -172,6 +185,10 @@ icon: lucide/sliders-horizontal
 ## Длинные треки
 
 **Настройки → Загрузки → Максимальная длина трека** ограничивает длительность и для загрузок, и для потоков (по умолчанию **10 минут**, `0` берёт всё). Более длинные песни отклоняются до того, как что-либо будет запрошено, с ошибкой очереди *«треки длиннее … не скачиваются»* — часовые миксы и загрузки не то, чем должен быть трек библиотеки. Тот же предел охраняет и стриминг: более длинный трек отклоняется с кодом `400` (вызывающие, знающие его длину, передают `duration`, а кешированный файл проверяется в любом случае), так что длинные загрузки не скапливаются и в кеше потоков. Уже скачанные файлы и эпизоды подкастов (обычно более длинные) не затрагиваются.
+
+## Download after live plays
+
+**Admin → Downloads & files → Download after live plays** downloads a song on its own once it has been streamed enough: a song that isn't in the library plays live from YouTube, and after the chosen number of plays (**3**, **5**, **10** or a custom value up to 100; **Off** by default) it is queued like any other download and lands in the library with its tags, cover and lyrics. Plays are counted per song across every account, since the library is shared. A play is a start from the beginning — seeking, skipping back within a minute or opening the same song twice in a row counts once — and a song is only ever queued once by this setting. The metadata comes from YouTube Music for the video that played. Nothing is counted in library-only mode. While such a song streams, Now playing tells every account how many more plays it needs (*Saved automatically after 2 more plays*) — see [Built-in player](player.md).
 
 ## Источник аудио
 
@@ -201,7 +218,7 @@ Downtify перекачает трек с того самого видео (ил
 
 ## Встроенные метаданные
 
-Downtify встраивает следующие теги в каждый скачанный файл независимо от формата:
+Castify встраивает следующие теги в каждый скачанный файл независимо от формата:
 
 | Тег | Источник |
 |-----|--------|

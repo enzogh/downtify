@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import sqlite3
-
 from pathlib import Path
 
-from downtify.db.core import Database
-from downtify.library_catalog import LibraryContext, list_library_entries
-from downtify.library_metadata_cache import LibraryMetadataCache
-from downtify.library_reconcile import prune_stale_and_backfill
-from downtify.playlist_catalog import PlaylistCatalog
+from downtify.core.db.core import Database
+from downtify.library.catalog import LibraryContext, list_library_entries
+from downtify.library.metadata_cache import LibraryMetadataCache
+from downtify.library.reconcile import prune_stale_and_backfill
+from downtify.playlists.catalog import PlaylistCatalog
 from tests.db.helpers import execute
 
 
@@ -138,11 +137,11 @@ def test_backfill_again_leaves_linked_tracks_alone(tmp_path: Path) -> None:
             );
             CREATE TABLE downloaded_tracks (
                 id INTEGER PRIMARY KEY, playlist_id INTEGER,
-                track_spotify_id TEXT, filename TEXT
+                track_spotify_id TEXT, filename TEXT, downloaded_at TEXT
             );
             INSERT INTO monitored_playlists VALUES (1, 'pl1', 'Old Mix');
             INSERT INTO downloaded_tracks VALUES
-                (1, 1, '4uLU6hMCjMI75M1A2tKUQC', 'Artist - Song.mp3');
+                (1, 1, '4uLU6hMCjMI75M1A2tKUQC', 'Artist - Song.mp3', 'now');
         """)
 
     db = tmp_path / 'library.db'
@@ -155,7 +154,8 @@ def test_backfill_again_leaves_linked_tracks_alone(tmp_path: Path) -> None:
     count = catalog.backfill_from_monitor_db(
         monitor_db, download_dir=download_dir
     )
-    assert count == 1
+    # Nothing added or changed: the linked track is left alone.
+    assert count == 0
     assert catalog.list_tracks('Old Mix')[0]['track_order'] == 7
 
     # A file the history now places elsewhere is still followed.

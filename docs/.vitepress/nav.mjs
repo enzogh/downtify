@@ -50,8 +50,11 @@ export const NAV = [
         page: 'features/playback-normalization.md',
       },
       { title: 'Liked Songs', page: 'features/liked-songs.md' },
+      { title: 'Saved links', page: 'features/saved-links.md' },
       { title: 'Discover', page: 'features/discover.md' },
+      { title: 'Stats', page: 'features/stats.md' },
       { title: 'Users & Sign-in', page: 'features/users.md' },
+      { title: 'Storage Quotas', page: 'features/storage-quotas.md' },
       { title: 'Admin panel', page: 'features/admin-panel.md' },
       { title: 'Mobile Apps', page: 'features/mobile-apps.md' },
       { title: 'Server Settings', page: 'features/server.md' },
@@ -60,6 +63,10 @@ export const NAV = [
       { title: 'slskd & Navidrome', page: 'features/slskd-navidrome.md' },
       { title: 'Deemix', page: 'features/deemix.md' },
       { title: 'SoundCloud', page: 'features/soundcloud.md' },
+      {
+        title: 'Spotify companion',
+        page: 'features/spotify-companion.md',
+      },
       { title: 'Library Catalog', page: 'features/library-catalog.md' },
       {
         title: 'Existing music folders',
@@ -69,6 +76,7 @@ export const NAV = [
       { title: 'Storage & Usage', page: 'features/storage-usage.md' },
       { title: 'Music Trash', page: 'features/music-trash.md' },
       { title: 'Replace Audio', page: 'features/replace-audio.md' },
+      { title: 'Low-bitrate Report', page: 'features/low-bitrate-report.md' },
       { title: 'Edit Track Info', page: 'features/edit-track-info.md' },
       { title: 'M3U Export', page: 'features/m3u-export.md' },
       {
@@ -83,6 +91,7 @@ export const NAV = [
       { title: 'Support the Artist', page: 'features/support-artists.md' },
       { title: 'File Organization', page: 'features/file-organization.md' },
       { title: 'Lyrics', page: 'features/lyrics.md' },
+      { title: 'Music Videos', page: 'features/music-videos.md' },
       { title: 'Explicit Marker', page: 'features/explicit-marker.md' },
       { title: 'YouTube Cookies', page: 'features/youtube-cookies.md' },
       {

@@ -23,12 +23,15 @@ Castify deckt alles ab, was du brauchst, um aus Spotify eine lokale Musikbibliot
 | [Integrierter Player](player.md) | Die Bibliothek im Browser abspielen: Warteschlangenverwaltung, synchrone Songtexte, Schlaf-Timer, Tastatur und Mediatasten |
 | [Lautstärkenormalisierung](playback-normalization.md) | Alle Songs in ähnlicher Lautstärke abspielen, nach Messungen, die ein Admin startet; Audiodateien werden nie verändert |
 | [Lieblingssongs](liked-songs.md) | Mit einem Herz einen Song liken; eine Playlist aller gelikten Songs entsteht von selbst |
+| [Gespeicherte Links](saved-links.md) | Den Link einer Playlist oder eines Albums speichern und ihn unter Bibliothek → Playlists wieder öffnen und streamen; nichts wird heruntergeladen |
 | [Benutzer und Anmeldung](users.md) | Anmeldung mit Benutzername und Passwort (`admin` / `downtify` auf einem neuen Server), Admin- und normale Benutzerkonten, Einstellungen pro Benutzer und ein Aktivitätsprotokoll von Anmeldungen und dem, was jeder hört |
 | [Explicit-Kennzeichnung](explicit-marker.md) | Das „E“ neben Songs mit expliziten Texten — in der Suche, der Bibliothek und im Player — und in den Tags der Datei |
 | [Audio ersetzen](replace-audio.md) | Falscher Song oder falsche Version? Wähle die richtige auf YouTube Music oder YouTube; die Datei behält Namen, Tags und Playlists |
+| [Bericht zu niedriger Bitrate](low-bitrate-report.md) | Dateien unter 256 kbps auflisten und jede nach deiner Freigabe durch eine bessere Kopie aus Soulseek ersetzen; die alte Datei kommt in den Musik-Papierkorb |
 | [Servereinstellungen](server.md) | Der Port, auf dem Castify lauscht, in den Einstellungen änderbar (Admins), auf Wunsch mit sofortigem Neustart |
 | [Mobile Apps](mobile-apps.md) | Handy-Apps per QR-Code koppeln und die Bibliothek an sie streamen (original oder transkodiert) |
 | [Entdecken](discover.md) | Künstler, Alben und Playlists, die du noch nicht hast, vorgeschlagen anhand von Bibliothek, Likes und Hörverhalten; ausblenden, was du nicht willst |
+| [Statistik](stats.md) | Deine meistgehörten Künstler, Alben, Titel und Genres, deine Hörzeit und was du heruntergeladen hast – pro Woche, Monat oder Jahr |
 | [slskd und Navidrome](slskd-navidrome.md) | Über slskd von Soulseek herunterladen, Playlists in Navidrome spiegeln und Playlist-Downloads verfolgen |
 | [Bibliothekskatalog und Pfadabgleich](library-catalog.md) | Wie Castify Bibliotheksdateien und Playlists verfolgt, in der Bibliothek angelegte Playlists und das Reparieren von Pfaden nach dem Verschieben von Dateien |
 | [Vorhandene Musikordner](external-library.md) | Castify auf Ordner mit vorhandenem Audio richten; die Synchronisierung liest Tags, ordnet Künstler zu und überspringt Songs, die schon in der Bibliothek sind |

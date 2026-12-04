@@ -7,10 +7,15 @@ from pathlib import Path
 
 import pytest
 
-from downtify import api, manual_playlists
-from downtify.library_catalog import LibraryContext
-from downtify.manual_playlists import create_manual_playlist
-from downtify.playlist_pending import PlaylistPendingSongs, pending_key
+from downtify.library import paths_cache
+from downtify.library.catalog import LibraryContext
+from downtify.playlists import manual as manual_playlists
+from downtify.playlists.manual import create_manual_playlist
+from downtify.playlists.pending import PlaylistPendingSongs, pending_key
+from downtify.services import downloads as download_service
+from downtify.services import playlist_sync
+from downtify.services import state as app_state
+from downtify.web.routes import playlists as playlists_routes
 
 SONG = {
     'song_id': 'sp1',
@@ -80,7 +85,7 @@ def library(tmp_path: Path, monkeypatch) -> LibraryContext:
         manual_playlists, 'refresh_manual_playlist_cover', lambda *args: None
     )
     ctx = LibraryContext(download_dir=root)
-    monkeypatch.setattr(api, 'library_context', lambda: ctx)
+    monkeypatch.setattr(app_state, 'library_context', lambda: ctx)
     return ctx
 
 
@@ -93,13 +98,13 @@ def _playlist_files(library: LibraryContext, name: str) -> list[str]:
 def test_a_downloaded_song_moves_into_its_playlists(
     library, store, monkeypatch
 ):
-    monkeypatch.setattr(api.state, 'playlist_pending', store)
+    monkeypatch.setattr(app_state.state, 'playlist_pending', store)
     create_manual_playlist(library, 'Road trip')
     create_manual_playlist(library, 'Gym')
     store.add('Road trip', [SONG])
     store.add('Gym', [SONG])
 
-    assert api.claim_pending_playlist_songs(SONG, 'Halo.mp3') is True
+    assert playlist_sync.claim_pending_playlist_songs(SONG, 'Halo.mp3') is True
 
     assert _playlist_files(library, 'Road trip') == ['Halo.mp3']
     assert _playlist_files(library, 'Gym') == ['Halo.mp3']
@@ -109,22 +114,27 @@ def test_a_downloaded_song_moves_into_its_playlists(
 def test_a_job_resolved_again_is_matched_by_its_url(
     library, store, monkeypatch
 ):
-    monkeypatch.setattr(api.state, 'playlist_pending', store)
+    monkeypatch.setattr(app_state.state, 'playlist_pending', store)
     create_manual_playlist(library, 'Road trip')
     store.add('Road trip', [{**SONG, 'song_id': ''}])
 
     job_song = {'song_id': 'other-id', 'url': SONG['url']}
-    assert api.claim_pending_playlist_songs(job_song, 'Halo.mp3') is True
+    assert (
+        playlist_sync.claim_pending_playlist_songs(job_song, 'Halo.mp3')
+        is True
+    )
     assert _playlist_files(library, 'Road trip') == ['Halo.mp3']
 
 
 def test_a_deleted_playlist_does_not_break_the_download(
     library, store, monkeypatch
 ):
-    monkeypatch.setattr(api.state, 'playlist_pending', store)
+    monkeypatch.setattr(app_state.state, 'playlist_pending', store)
     store.add('Gone', [SONG])
 
-    assert api.claim_pending_playlist_songs(SONG, 'Halo.mp3') is False
+    assert (
+        playlist_sync.claim_pending_playlist_songs(SONG, 'Halo.mp3') is False
+    )
     assert store.songs('Gone') == []
 
 
@@ -134,18 +144,18 @@ def test_the_claim_waits_for_the_library_registration(
     """The download thread's outcome hook no longer claims: the playlist
     listing would drop a file the library listing doesn't know yet."""
 
-    monkeypatch.setattr(api.state, 'playlist_pending', store)
-    monkeypatch.setattr(api.state, 'download_log', None)
+    monkeypatch.setattr(app_state.state, 'playlist_pending', store)
+    monkeypatch.setattr(app_state.state, 'download_log', None)
     create_manual_playlist(library, 'Road trip')
     store.add('Road trip', [SONG])
 
-    api.record_download_outcome(SONG, 'completed', 'Halo.mp3')
+    download_service.record_download_outcome(SONG, 'completed', 'Halo.mp3')
 
     assert len(store.songs('Road trip')) == 1
 
 
 def test_the_async_claim_announces_the_change(library, store, monkeypatch):
-    monkeypatch.setattr(api.state, 'playlist_pending', store)
+    monkeypatch.setattr(app_state.state, 'playlist_pending', store)
     create_manual_playlist(library, 'Road trip')
     store.add('Road trip', [SONG])
     sent: list[str] = []
@@ -153,12 +163,16 @@ def test_the_async_claim_announces_the_change(library, store, monkeypatch):
     async def announce() -> None:
         sent.append('playlists_changed')
 
-    monkeypatch.setattr(api, 'announce_playlists_changed', announce)
     monkeypatch.setattr(
-        api, 'invalidate_library_paths_cache', lambda **_: None
+        playlists_routes, 'announce_playlists_changed', announce
+    )
+    monkeypatch.setattr(
+        paths_cache, 'invalidate_library_paths_cache', lambda **_: None
     )
 
-    asyncio.run(api._claim_pending_playlist_songs(SONG, 'Halo.mp3'))
+    asyncio.run(
+        download_service._claim_pending_playlist_songs(SONG, 'Halo.mp3')
+    )
 
     assert sent == ['playlists_changed']
     assert _playlist_files(library, 'Road trip') == ['Halo.mp3']

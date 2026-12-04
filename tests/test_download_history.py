@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import asyncio
 
-from downtify import api
-from downtify.download_history import DownloadHistory, keep_ids
+from downtify.downloads.history import DownloadHistory, keep_ids
+from downtify.services import downloads as download_service
+from downtify.services import state as app_state
 
 
 def _job(status: str = 'done', users=(5,), at: float = 1.0) -> dict:
@@ -51,31 +52,31 @@ def test_history_round_trips_and_prunes(tmp_path):
 
 def test_finished_jobs_come_back_after_a_restart(tmp_path, monkeypatch):
     store = DownloadHistory(tmp_path / 'lib.db')
-    monkeypatch.setattr(api.state, 'download_history', store)
-    monkeypatch.setattr(api.state, 'download_jobs', {})
+    monkeypatch.setattr(app_state.state, 'download_history', store)
+    monkeypatch.setattr(app_state.state, 'download_jobs', {})
     job = {**_job(), 'finished_at': None}
-    api.state.download_jobs['song-1'] = job
+    app_state.state.download_jobs['song-1'] = job
 
-    asyncio.run(api._remember_finished('song-1', job))
+    asyncio.run(download_service._remember_finished('song-1', job))
     assert job['finished_at']
 
     # A restart: memory is empty, the saved rows come back.
-    api.state.download_jobs.clear()
-    api.state.download_jobs['queued'] = {'status': 'queued'}
-    assert api.restore_finished_jobs() == 1
-    assert api.state.download_jobs['song-1']['status'] == 'done'
-    assert 'queued' in api.state.download_jobs
+    app_state.state.download_jobs.clear()
+    app_state.state.download_jobs['queued'] = {'status': 'queued'}
+    assert download_service.restore_finished_jobs() == 1
+    assert app_state.state.download_jobs['song-1']['status'] == 'done'
+    assert 'queued' in app_state.state.download_jobs
 
     # Removing it from the queue removes it from the history.
-    api._forget_history(['song-1'])
+    download_service._forget_history(['song-1'])
     assert store.jobs() == []
 
 
 def test_a_job_taken_off_the_queue_is_not_kept(tmp_path, monkeypatch):
     store = DownloadHistory(tmp_path / 'lib.db')
-    monkeypatch.setattr(api.state, 'download_history', store)
-    monkeypatch.setattr(api.state, 'download_jobs', {})
+    monkeypatch.setattr(app_state.state, 'download_history', store)
+    monkeypatch.setattr(app_state.state, 'download_jobs', {})
 
-    asyncio.run(api._remember_finished('gone', _job()))
+    asyncio.run(download_service._remember_finished('gone', _job()))
 
     assert store.jobs() == []

@@ -7,8 +7,9 @@ from typing import Any
 
 import pytest
 
-from downtify import api
-from downtify.fair_slots import FairSlots
+from downtify.downloads.fair_slots import FairSlots
+from downtify.services import downloads as download_service
+from downtify.services import state as app_state
 
 
 async def _settle() -> None:
@@ -172,12 +173,46 @@ def test_cancelled_right_after_its_grant_releases_the_slot():
     asyncio.run(scenario())
 
 
-def test_run_download_takes_the_slot_of_its_account(monkeypatch):
-    slots = FairSlots(2)
-    monkeypatch.setattr(api.state, 'download_semaphore', slots)
+def test_works_as_a_plain_semaphore():
+    """Aurral, Playlist Monitor and low-bitrate replacement use the slots
+    as an ``asyncio.Semaphore``: ``locked()`` and ``async with``."""
 
     async def scenario() -> None:
-        async with api._download_slot(7), api._download_slot(8):
+        slots = FairSlots(1)
+        assert not slots.locked()
+        got_in = asyncio.Event()
+        leave = asyncio.Event()
+
+        async def other_account() -> None:
+            async with slots.slot(5):
+                got_in.set()
+                await leave.wait()
+
+        async with slots:
+            assert slots.locked()
+            assert slots.running == 1
+            waiter = asyncio.create_task(other_account())
+            await asyncio.sleep(0)
+            assert not got_in.is_set()
+        await got_in.wait()
+        assert slots.running == 1
+        assert slots.locked()
+        leave.set()
+        await waiter
+        assert not slots.locked()
+
+    asyncio.run(scenario())
+
+
+def test_run_download_takes_the_slot_of_its_account(monkeypatch):
+    slots = FairSlots(2)
+    monkeypatch.setattr(app_state.state, 'download_semaphore', slots)
+
+    async def scenario() -> None:
+        async with (
+            download_service._download_slot(7),
+            download_service._download_slot(8),
+        ):
             assert slots.running == 2
         assert slots.running == 0
 
@@ -185,10 +220,10 @@ def test_run_download_takes_the_slot_of_its_account(monkeypatch):
 
 
 def test_no_slots_configured_runs_unbounded(monkeypatch):
-    monkeypatch.setattr(api.state, 'download_semaphore', None)
+    monkeypatch.setattr(app_state.state, 'download_semaphore', None)
 
     async def scenario() -> None:
-        async with api._download_slot(1):
+        async with download_service._download_slot(1):
             pass
 
     asyncio.run(scenario())

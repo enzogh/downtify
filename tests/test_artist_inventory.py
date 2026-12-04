@@ -13,8 +13,13 @@ import asyncio
 import pytest
 from fastapi import HTTPException
 
-from downtify import api, artist_catalogue, monitor
-from downtify.library_songs import LibrarySongs
+from downtify.library.songs import LibrarySongs
+from downtify.monitor import artist_catalogue
+from downtify.monitor import core as monitor
+from downtify.services import batches as batch_jobs
+from downtify.services import state as app_state
+from downtify.services import watches as watch_service
+from downtify.web.routes import monitor as monitor_routes
 from tests.test_artist_catalogue import _by_name, _catalogues, _view
 from tests.test_artist_watch_deezer import _release, _sweep, _watch
 from tests.test_artist_watch_duplicates import _FakeDownloader
@@ -229,6 +234,87 @@ def test_the_tracks_of_a_release_say_which_the_library_has():
     ]
 
 
+def _recorded(db, watch):
+    """``{album_id: {position: filename}}`` the watch recorded."""
+
+    return {
+        album_id: {
+            position: filename
+            for (position, _track), filename in db.releases.tracks(
+                watch.id, album_id
+            ).items()
+        }
+        for album_id in db.catalogue.tracks(watch.id)
+    }
+
+
+def test_a_file_the_watch_downloaded_counts_as_had(monkeypatch, tmp_path):
+    """Wanted counts what "Download missing" counts: a track the watch
+    downloaded is had while its file is in the library, even when the
+    library's tags don't match the catalogue's by artist, title and
+    length (no length listed, a YouTube rip some seconds longer)."""
+
+    _catalogues(monkeypatch)
+    db, watch = _watch(tmp_path)
+    db.update_playlist(watch.id, release_types='album')
+    _sweep(db, watch, _FakeDownloader(tmp_path), ON)
+    monkeypatch.setattr(app_state.state, 'settings', dict(ON))
+    recorded = _recorded(db, watch)
+    kept = db.catalogue.tracks(watch.id)
+    rows = [
+        {
+            'file': filename,
+            'artist': 'Drake',
+            'title': next(
+                t['name'] for t in kept[album_id] if t['position'] == position
+            ),
+            # Eight seconds off the catalogue's length: not "the same
+            # song" by length alone.
+            'duration': 8
+            + next(
+                float(t['duration'] or 0)
+                for t in kept[album_id]
+                if t['position'] == position
+            ),
+        }
+        for album_id, files in recorded.items()
+        for position, filename in files.items()
+    ]
+    assert rows, 'the sweep recorded no files'
+
+    view = monitor_routes.artist_releases(db, watch, songs=LibrarySongs(rows))
+
+    downloaded = [
+        r
+        for r in view['releases']
+        if any(recorded.get(a) for a in r['album_ids'])
+    ]
+    assert downloaded
+    for release in downloaded:
+        assert (release['state'], release['have']) == (
+            'complete',
+            release['total'],
+        ), release['name']
+
+    # A recorded file that left the library is missing again.
+    gone = rows[0]['file']
+    view = monitor_routes.artist_releases(
+        db, watch, songs=LibrarySongs([r for r in rows if r['file'] != gone])
+    )
+    states = {
+        r['name']: (r['state'], r['have'], r['total'])
+        for r in view['releases']
+        if any(
+            gone in (recorded.get(a) or {}).values() for a in r['album_ids']
+        )
+    }
+    assert states
+    assert all(
+        state == 'partly' or have < total
+        for state, have, total in states.values()
+    )
+
+
 # ── Over the API ────────────────────────────────────────────────────────
 
 
@@ -236,16 +322,16 @@ def _api(monkeypatch, tmp_path, library=()):
     _catalogues(monkeypatch)
     db, watch = _watch(tmp_path, new_only=True)
     _sweep(db, watch, _FakeDownloader(tmp_path), ON)
-    monkeypatch.setattr(api.state, 'monitor_db', db)
-    monkeypatch.setattr(api.state, 'downloader', None)
-    monkeypatch.setattr(api.state, 'settings', dict(ON))
-    monkeypatch.setattr(api, '_inventories', {})
+    monkeypatch.setattr(app_state.state, 'monitor_db', db)
+    monkeypatch.setattr(app_state.state, 'downloader', None)
+    monkeypatch.setattr(app_state.state, 'settings', dict(ON))
+    monkeypatch.setattr(monitor_routes, 'inventories', {})
     monkeypatch.setattr(
-        api, '_library_songs', lambda: LibrarySongs(_library(*library))
+        batch_jobs, 'library_songs', lambda: LibrarySongs(_library(*library))
     )
     spawned = []
     monkeypatch.setattr(
-        api, 'spawn_task', lambda coro, name=None: spawned.append(coro)
+        app_state, 'spawn_task', lambda coro, name=None: spawned.append(coro)
     )
     return db, watch, spawned
 
@@ -257,15 +343,21 @@ def test_checking_over_the_api(monkeypatch, tmp_path):
         [('Drake', 'TSU', 308), ('Drake', 'Way 2 Sexy', 257)],
     )
 
-    started = asyncio.run(api.check_artist_watch_inventory(watch.id, _Req({})))
+    started = asyncio.run(
+        monitor_routes.check_artist_watch_inventory(watch.id, _Req({}))
+    )
     assert started['inventory']['running'] is True
     # While it runs, asking again returns the running check.
-    again = asyncio.run(api.check_artist_watch_inventory(watch.id, _Req({})))
+    again = asyncio.run(
+        monitor_routes.check_artist_watch_inventory(watch.id, _Req({}))
+    )
     assert again['inventory']['running'] is True
     assert len(spawned) == 1
     asyncio.run(spawned[0])
 
-    body = asyncio.run(api.artist_watch_releases(watch.id, _Req({})))
+    body = asyncio.run(
+        monitor_routes.artist_watch_releases(watch.id, _Req({}))
+    )
     assert body['inventory']['running'] is False
     assert body['inventory']['checked'] == 5
     assert body['inventory']['finished_at']
@@ -273,7 +365,7 @@ def test_checking_over_the_api(monkeypatch, tmp_path):
     assert (clb['state'], clb['have'], clb['total']) == ('complete', 2, 2)
 
     tracks = asyncio.run(
-        api.artist_watch_release_tracks(
+        monitor_routes.artist_watch_release_tracks(
             watch.id, _Req({}), album_id=clb['album_ids']
         )
     )
@@ -287,7 +379,7 @@ def test_checking_over_the_api(monkeypatch, tmp_path):
 def test_a_release_not_read_yet_has_no_tracks(monkeypatch, tmp_path):
     _db, watch, _spawned = _api(monkeypatch, tmp_path)
     tracks = asyncio.run(
-        api.artist_watch_release_tracks(
+        monitor_routes.artist_watch_release_tracks(
             watch.id, _Req({}), album_id=['CLB', 'deezer:10']
         )
     )
@@ -360,6 +452,70 @@ def test_download_missing_leaves_releases_out_before_the_watch(
     assert dl.calls == []
 
 
+def _new_release_notices(monkeypatch):
+    """The ``new_releases`` notifications a check sends, as (title, text)."""
+
+    sent = []
+
+    def emit(event, title, text=''):
+        if event == 'new_releases':
+            sent.append((title, text))
+
+    monkeypatch.setattr(monitor.notifications, 'emit', emit)
+    return sent
+
+
+def _fill_missing(db, watch, dl):
+    async def scenario():
+        async def broadcast(_message):
+            return None
+
+        return await monitor.check_artist(
+            db.get_playlist(watch.id),
+            db,
+            dl,
+            broadcast,
+            asyncio.get_running_loop(),
+            settings=ON,
+            library=monitor.LibraryStores(listing=lambda: []),
+            fill_missing=True,
+        )
+
+    return asyncio.run(scenario())
+
+
+def test_download_missing_announces_no_known_release_as_new(
+    monkeypatch, tmp_path
+):
+    _catalogues(monkeypatch)
+    db, watch = _watch(tmp_path)
+    db.update_playlist(watch.id, release_types='album')
+    dl = _FakeDownloader(tmp_path)
+    _sweep(db, watch, dl, ON)
+    sent = _new_release_notices(monkeypatch)
+
+    _fill_missing(db, watch, dl)
+
+    assert sent == []
+
+
+def test_a_sweep_announces_only_releases_it_had_not_seen(
+    monkeypatch, tmp_path
+):
+    _catalogues(monkeypatch)
+    db, watch = _watch(tmp_path)
+    dl = _FakeDownloader(tmp_path)
+    sent = _new_release_notices(monkeypatch)
+    _sweep(db, watch, dl, ON)
+    assert [title for title, _text in sent] == ['Drake']
+
+    # The next sweep goes through one release it processed before again
+    # (the oldest attempt): that is no news.
+    sent.clear()
+    _sweep(db, watch, dl, ON)
+    assert sent == []
+
+
 def test_what_download_missing_would_fetch():
     def release(state, have, total, wanted=True):
         return {'state': state, 'have': have, 'total': total, 'wanted': wanted}
@@ -375,28 +531,36 @@ def test_what_download_missing_would_fetch():
 
 def test_download_missing_over_the_api(monkeypatch, tmp_path):
     db, watch, spawned = _api(monkeypatch, tmp_path)
-    monkeypatch.setattr(api.state, 'downloader', object())
+    monkeypatch.setattr(app_state.state, 'downloader', object())
     started = []
 
     async def fake_check(*args, fill_missing=False, **kwargs):
         started.append(fill_missing)
         return 0
 
-    monkeypatch.setattr(api, 'check_watch', fake_check)
+    for module in (
+        watch_service,
+        monitor_routes,
+    ):
+        monkeypatch.setattr(module, 'check_watch', fake_check)
     db.catalogue.set_choice(watch.id, ['mb:rfi'], 'on')
 
     body = asyncio.run(
-        api.download_missing_artist_releases(watch.id, _Req({}))
+        monitor_routes.download_missing_artist_releases(watch.id, _Req({}))
     )
     assert body['started'] is True
     assert body['missing'] == {'tracks': 0, 'releases': 0, 'unread': 1}
     asyncio.run(spawned[0])
     assert started == [True]
 
-    monkeypatch.setattr(api, 'check_running', lambda _id: True)
+    monkeypatch.setattr(monitor_routes, 'check_running', lambda _id: True)
     with pytest.raises(HTTPException) as busy:
-        asyncio.run(api.download_missing_artist_releases(watch.id, _Req({})))
+        asyncio.run(
+            monitor_routes.download_missing_artist_releases(watch.id, _Req({}))
+        )
     assert busy.value.status_code == 409
-    listed = asyncio.run(api.artist_watch_releases(watch.id, _Req({})))
+    listed = asyncio.run(
+        monitor_routes.artist_watch_releases(watch.id, _Req({}))
+    )
     assert listed['checking'] is True
     assert listed['missing']['unread'] == 1

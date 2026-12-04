@@ -435,11 +435,20 @@
                     >
                     <span
                       v-if="
+                        item.read_failure ||
                         releaseFilterSummary(item).types.length ||
                         releaseFilterSummary(item).newOnly
                       "
                       class="mt-1 flex flex-wrap gap-1"
                     >
+                      <UiBadge
+                        v-if="item.read_failure"
+                        tone="danger"
+                        icon="alert"
+                        :title="readFailureTitle(item.read_failure)"
+                      >
+                        {{ t('monitor.cantRead') }}
+                      </UiBadge>
                       <UiBadge v-if="releaseFilterSummary(item).types.length">
                         {{
                           releaseFilterSummary(item)
@@ -716,6 +725,7 @@ import monitorAPI from '/src/model/monitor'
 import { useUi } from '/src/model/ui'
 import { artistPhotoSource } from '/src/lib/artistPhotoProxy'
 import { confirmWatchMix } from '/src/lib/spotifyMix'
+import { checkToastKey } from '/src/lib/spotifyCompanion'
 import { formatBytes, timeAgo } from '/src/lib/format'
 import {
   STAT_PERIODS,
@@ -1103,11 +1113,23 @@ function closeForm() {
 watch(tab, () => (formOpen.value = false))
 const enabledInTab = computed(() => inTab.value.filter((i) => i.enabled))
 
+// Hover text of the "Can't read" badge: why, since when, the error.
+function readFailureTitle(failure) {
+  return t('monitor.cantReadTitle', {
+    reason: failure.reason || '',
+    count: failure.failures || 0,
+    when: failure.since ? timeAgo(failure.since, locale.value) : '?',
+    error: failure.error || '',
+  })
+}
+
 const showFilters = computed(() => {
   const paused = inTab.value.filter((i) => !i.enabled).length
+  const failing = inTab.value.filter((i) => i.read_failure).length
   return [
     { id: 'all', label: t('monitor.filterAll'), count: inTab.value.length },
     { id: 'paused', label: t('monitor.filterPaused'), count: paused },
+    { id: 'failing', label: t('monitor.filterCantRead'), count: failing },
   ].filter((item) => item.id === 'all' || item.count || show.value === item.id)
 })
 
@@ -1117,6 +1139,7 @@ const visible = computed(() =>
       kind: tab.value,
       query: query.value,
       paused: show.value === 'paused',
+      failing: show.value === 'failing',
     }),
     sortKey.value,
     sortDir.value,
@@ -1446,8 +1469,8 @@ function onSaved(updated) {
 async function check(item) {
   checking.value = new Set([...checking.value, item.id])
   try {
-    await monitorAPI.checkMonitoredPlaylist(item.id)
-    ui.toast(t('monitor.checking', { name: item.name }))
+    const res = await monitorAPI.checkMonitoredPlaylist(item.id)
+    ui.toast(t(checkToastKey(res), { name: item.name }))
     setTimeout(load, 4000)
   } catch {
     ui.toast(t('toast.actionFailed'), { kind: 'error' })

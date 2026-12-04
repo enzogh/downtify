@@ -34,6 +34,16 @@ El audio descargado se codifica al bitrate que elijas, en todos los formatos con
 El audio de YouTube llega como mucho a **128–160 kbps** (AAC u Opus), y Castify siempre descarga el mejor flujo disponible. Codificarlo a 256 o 320 kbps da archivos más grandes que conservan fielmente esa fuente, pero no pueden recuperar detalle que la fuente nunca tuvo. Elige un bitrate más bajo si el tamaño de los archivos te importa más.
 :::
 
+## Formatos a evitar
+
+Las descargas nunca traen a tu biblioteca un archivo en estos formatos, sea cual sea la fuente. slskd deja fuera esos archivos al elegir uno, digan lo que digan su propia lista de formatos y **Permitir solo los formatos de la lista**, y una fuente que entregue uno igualmente (Deemix, o un archivo que slskd ya tenía) cuenta como si no hubiera encontrado nada, y se prueba la siguiente. Las descargas de YouTube y SoundCloud se convierten al **Formato** de arriba, así que nunca producen uno. El formato de descarga no se puede evitar. Los archivos que ya están en la biblioteca se convierten con **Formatos a convertir** del Doctor.
+
+## Comprobar el audio descargado
+
+**Ajustes → Descargas y archivos → Comprobar el audio descargado** (activado por defecto) decodifica una vez cada canción descargada de YouTube o SoundCloud, justo después de la descarga y antes de convertirla al **Formato** de arriba, así que la comprobación funciona con cualquier formato. Compara la duración que de verdad se decodifica con la que indica la cabecera del archivo y con la que YouTube (o SoundCloud) da para el vídeo. De vez en cuando YouTube sirve un flujo dañado — sobre todo su formato Opus Premium (774, que yt-dlp elige cuando tus cookies pertenecen a una cuenta de YouTube Premium): la cabecera dice 59 minutos mientras solo se decodifican dos minutos y medio, o la decodificación tropieza con miles de errores. Convertido tal cual, ese flujo daría un archivo de aspecto limpio pero cortado o con fallos. En su lugar se borra y se descarga el siguiente mejor formato del mismo vídeo, hasta tres más; mientras tanto, la cola muestra *Checking audio*. Si todos los formatos llegan dañados, la descarga falla con un mensaje que lo dice y no se guarda nada.
+
+Una descarga cuenta como dañada cuando se decodifica más de 3 segundos o un 10 % (lo que sea mayor) más corta de lo que dicen su cabecera o la duración del vídeo, o cuando la decodificación informa de 50 errores o más; una descarga limpia no informa de ninguno. La comprobación añade un momento por canción. Si ffmpeg no puede hacerla, el archivo se conserva y el motivo queda en el registro. **Reemplazar audio** pasa por la misma comprobación; los archivos de slskd y Deemix no se decodifican. Desactiva el ajuste para conservar cada descarga tal como llega.
+
 ## Plantilla del nombre de archivo
 
 La plantilla de nombre de archivo por defecto es:
@@ -216,3 +226,6 @@ Castify incrusta las siguientes etiquetas en cada archivo descargado, sea cual s
 | Año | Embed de Spotify (consulta a nivel de canción) |
 | Portada | Embed de Spotify (portada a nivel de canción) para canciones resueltas por Spotify; miniatura de YouTube Music o portada de Deezer en los demás casos. Opcional — consulta [Descargar portadas](#download-cover-art) y [Resolución de la portada](#cover-art-resolution) |
 | Letra | lrclib (si está activado) |
+| ISRC | Deezer, solo cuando es seguro. Opcional — **Escribir códigos ISRC** (ver abajo) |
+
+El **ISRC** es el código que un sello da a una grabación, como `USCM51600061`. Con **Ajustes → Etiquetas y letras → Escribir códigos ISRC** activado (por defecto), cada nueva descarga se busca en Deezer: una descarga de Deezer toma el código de su propia canción; cualquier otra se busca por artista, título y duración, y el código solo se escribe cuando todas las coincidencias están de acuerdo. Una canción que Deezer no identifica con seguridad se queda sin código en lugar de recibir uno erróneo. La Vigilancia de artistas y la comprobación de duplicados comparan primero por este código, así que la misma grabación se reconoce aunque dos catálogos la llamen de forma distinta. Los archivos que ya están en tu biblioteca no cambian, y Navidrome no identifica canciones por el ISRC, así que escribirlo no cambia nada allí.

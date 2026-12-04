@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from downtify import track_metadata
-from downtify.artist_routes import relevant_art_results
-from downtify.cover_art import extract_embedded_cover
-from downtify.downloader import embed_metadata
-from downtify.library_metadata import read_audio_metadata
+from downtify.downloads.downloader import embed_metadata
+from downtify.library.metadata import read_audio_metadata
+from downtify.tagging import track_metadata
+from downtify.tagging.cover_art import extract_embedded_cover
+from downtify.web.routes.artists import relevant_art_results
 
 
 def test_suggestions_merge_sources_and_skip_failures(monkeypatch):

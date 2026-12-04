@@ -34,6 +34,16 @@ L’audio téléchargé est encodé au débit choisi, pour tous les formats avec
 L’audio de YouTube plafonne à environ **128–160 kbps** (AAC ou Opus), et Castify télécharge toujours le meilleur flux disponible. L’encoder à 256 ou 320 kbps donne des fichiers plus gros qui préservent fidèlement cette source, mais ne peut pas restituer des détails que la source n’a jamais eus. Choisissez un débit plus bas si la taille des fichiers compte davantage pour vous.
 :::
 
+## Formats à éviter
+
+Les téléchargements n’ajoutent jamais à ta bibliothèque un fichier dans ces formats, quelle que soit la source. slskd écarte ces fichiers quand il en choisit un, quoi que disent sa liste de formats et **N’autoriser que les formats listés**, et une source qui en fournit un quand même (Deemix, ou un fichier que slskd avait déjà) compte comme n’ayant rien trouvé, et la source suivante est essayée. Les téléchargements YouTube et SoundCloud sont convertis au **Format** ci-dessus, ils n’en produisent donc jamais. Le format de téléchargement lui-même ne peut pas être évité. Les fichiers déjà dans la bibliothèque se convertissent avec **Formats à convertir** du Docteur.
+
+## Vérifier l’audio téléchargé
+
+**Paramètres → Téléchargements et fichiers → Vérifier l’audio téléchargé** (activé par défaut) décode une fois chaque titre téléchargé depuis YouTube ou SoundCloud, juste après le téléchargement et avant sa conversion au **Format** ci-dessus : la vérification marche donc quel que soit le format gardé. Elle compare la durée réellement décodée à celle qu’annonce l’en-tête du fichier et à celle que YouTube (ou SoundCloud) donne pour la vidéo. De temps en temps, YouTube sert un flux endommagé — surtout son format Opus Premium (774, que yt-dlp choisit quand tes cookies appartiennent à un compte YouTube Premium) : l’en-tête annonce 59 minutes alors que seules deux minutes et demie se décodent, ou le décodage se heurte à des milliers d’erreurs. Converti tel quel, un tel flux donnerait un fichier d’apparence saine mais tronqué ou plein de défauts. Il est donc supprimé et le meilleur format suivant de la même vidéo est téléchargé à la place, jusqu’à trois de plus ; la file de téléchargement affiche *Checking audio* pendant ce temps. Si tous les formats arrivent endommagés, le téléchargement échoue avec un message qui le dit, et rien n’est gardé.
+
+Un téléchargement est considéré comme endommagé quand il se décode plus de 3 secondes ou 10 % (le plus grand des deux) plus court que ce qu’annoncent son en-tête ou la durée de la vidéo, ou quand le décodage signale 50 erreurs ou plus ; un téléchargement sain n’en signale aucune. La vérification ajoute un instant par titre. Si ffmpeg ne peut pas la faire, le fichier est gardé et la raison est journalisée. **Remplacer l’audio** passe par la même vérification ; les fichiers de slskd et de Deemix ne sont pas décodés. Désactive le réglage pour garder chaque téléchargement tel qu’il arrive.
+
 ## Modèle de nom de fichier
 
 Le modèle de nom de fichier par défaut est :
@@ -216,3 +226,6 @@ Castify intègre les tags suivants dans chaque fichier téléchargé, quel que s
 | Année | Embed Spotify (récupération au niveau du morceau) |
 | Pochette | Embed Spotify (pochette au niveau du morceau) pour les morceaux résolus par Spotify ; miniature YouTube Music ou pochette Deezer sinon. Facultatif — voir [Télécharger les pochettes](#download-cover-art) et [Résolution des pochettes](#cover-art-resolution) |
 | Paroles | lrclib (si activé) |
+| ISRC | Deezer, seulement quand il est certain. Facultatif — **Écrire les codes ISRC** (voir ci-dessous) |
+
+L’**ISRC** est le code qu’un label attribue à un enregistrement, par exemple `USCM51600061`. Avec **Paramètres → Tags et paroles → Écrire les codes ISRC** activé (par défaut), chaque nouveau téléchargement est recherché sur Deezer : un téléchargement Deezer reprend le code de son propre morceau ; tout autre est cherché par artiste, titre et durée, et le code n’est écrit que si tous les résultats concordent. Un morceau que Deezer ne peut identifier avec certitude n’en reçoit aucun plutôt qu’un mauvais. Le Suivi d’artistes et la détection des doublons comparent d’abord ce code, si bien que le même enregistrement est reconnu même quand deux catalogues le nomment différemment. Les fichiers déjà dans votre bibliothèque ne sont pas modifiés, et Navidrome n’identifie pas les morceaux par l’ISRC : l’écrire n’y change rien.

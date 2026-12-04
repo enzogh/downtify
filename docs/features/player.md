@@ -8,7 +8,7 @@ Castify ships with a web player so you can listen to your downloaded music witho
 
 ## Player bar
 
-While a track is loaded, a player bar floats at the bottom of every page: cover art, title and artist, shuffle, previous, play/pause, next, repeat, elapsed/total time, and shortcuts to the lyrics and up-next panels (the lyrics one can be [hidden](#hiding-the-lyrics)). On wide screens it also has a volume slider and a seek bar along its top edge; on phones it shrinks to the essentials and shows a thin progress line.
+While a track is loaded, a player bar floats at the bottom of every page: cover art, title and artist, shuffle, previous, play/pause, next, repeat, elapsed/total time, and shortcuts to the lyrics and up-next panels (the lyrics one can be [hidden](#hiding-the-lyrics)). On wide screens it also has a volume slider and a seek bar along its top edge; on phones it shows a thin progress line instead. Previous, play/pause, next and the volume always stay on the bar (phones use the device's volume buttons). When the bar is too narrow for the rest, they move into its **More controls** (⋯) menu one at a time, least used first: the close button, then finding similar songs, the in-library mark, lyrics, up next and Now playing, the like button, shuffle, repeat and lastly the time. In a very narrow bar the volume slider becomes a button that opens it.
 
 Next to the title there is a heart to [like the song](liked-songs.md); phones leave it out of the bar to keep room for the title, and have it in **Now playing** and in the track lists instead.
 
@@ -50,6 +50,8 @@ Four panels sit next to the cover on wide screens, or replace it on phones — t
 - **Equalizer** — shape the sound with ten frequency bands; see [Equalizer](#equalizer).
 
 When the song changes, Now playing doesn't jump: the new cover fades in over the old one, the blurred background follows, and the title and lyrics slide out and back in. While Now playing is open, the lyrics of the next three library songs in **Up next** load ahead of time, so a song's lyrics are on screen as soon as it starts. Streamed songs have no saved lyrics and are skipped. With the system's *reduce motion* setting on, the change is instant.
+
+On very wide screens an **Up next** column also stays beside the Lyrics, Details and Equalizer panels. The **Hide up next** button just left of the panel tabs folds it away for a cleaner view, the cover and the lyrics taking the whole width. **Show up next** brings it back. The choice is remembered in this browser.
 
 Now playing is part of the page address (`?np=1`, plus `&panel=lyrics|queue|details|equalizer`), so the browser's Back button closes it and a reload keeps it open.
 

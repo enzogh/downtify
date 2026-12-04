@@ -23,12 +23,15 @@ Castify couvre tout ce qu’il faut pour construire et entretenir une bibliothè
 | [Lecteur intégré](player.md) | Écoutez votre bibliothèque dans le navigateur : gestion de la file, paroles synchronisées, minuterie de mise en veille, clavier et touches multimédias |
 | [Normalisation du volume](playback-normalization.md) | Lire tous les morceaux à un volume semblable, d’après des mesures lancées par un administrateur ; les fichiers audio ne sont jamais modifiés |
 | [Titres likés](liked-songs.md) | Mettez un cœur à un titre pour le liker ; une playlist de tout ce que vous avez liké apparaît toute seule |
+| [Liens enregistrés](saved-links.md) | Enregistrer le lien d’une playlist ou d’un album pour y revenir et l’écouter depuis Bibliothèque → Playlists ; rien n’est téléchargé |
 | [Utilisateurs et connexion](users.md) | Connexion par nom d’utilisateur et mot de passe (`admin` / `downtify` sur un nouveau serveur), comptes administrateur et utilisateur, préférences par utilisateur et journal d’activité des connexions et de ce que chacun écoute |
 | [Marque de contenu explicite](explicit-marker.md) | Le « E » à côté des morceaux aux paroles explicites — dans la recherche, la Bibliothèque et le lecteur — et dans les tags du fichier |
 | [Remplacer l’audio](replace-audio.md) | Mauvais morceau ou mauvaise version ? Choisissez la bonne sur YouTube Music ou YouTube ; le fichier garde son nom, ses tags et ses playlists |
+| [Rapport de faible débit](low-bitrate-report.md) | Listez les fichiers sous 256 kbps et remplacez chacun, après votre approbation, par une meilleure copie sur Soulseek ; l’ancien fichier va dans la corbeille musicale |
 | [Réglages du serveur](server.md) | Le port sur lequel Castify écoute, modifié depuis les Paramètres (administrateurs), avec redémarrage immédiat si vous le souhaitez |
 | [Applications mobiles](mobile-apps.md) | Associez des applications de téléphone par QR code et diffusez-leur la bibliothèque (d’origine ou transcodée) |
 | [Découvrir](discover.md) | Artistes, albums et playlists que vous n’avez pas encore, suggérés d’après votre bibliothèque, vos likes et vos écoutes ; masquez ceux dont vous ne voulez pas |
+| [Statistiques](stats.md) | Vos artistes, albums, titres et genres les plus écoutés, votre temps d'écoute et ce que vous avez téléchargé, par semaine, mois ou année |
 | [slskd et Navidrome](slskd-navidrome.md) | Téléchargez depuis Soulseek via slskd, reflétez les playlists dans Navidrome et suivez les téléchargements de playlists |
 | [Catalogue de la bibliothèque et synchro des chemins](library-catalog.md) | Comment Castify suit les fichiers et playlists de la bibliothèque, les playlists que vous créez dans la Bibliothèque, et la correction des chemins après un déplacement de fichiers |
 | [Dossiers de musique existants](external-library.md) | Pointez Castify vers des dossiers d’audio que vous avez déjà ; la synchronisation lit les tags, associe les artistes et ignore les morceaux déjà dans la bibliothèque |

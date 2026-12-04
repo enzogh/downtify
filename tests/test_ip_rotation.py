@@ -1,4 +1,4 @@
-"""New exit IP when YouTube blocks the current one (downtify.ip_rotation).
+"""New exit IP when YouTube blocks the current one (downtify.sources.ytdlp.ip_rotation).
 
 The control endpoint is never called: ``_post_rotation`` is faked."""
 
@@ -6,8 +6,8 @@ from __future__ import annotations
 
 import pytest
 
-from downtify import ip_rotation
-from downtify.ip_rotation import (
+from downtify.sources.ytdlp import ip_rotation
+from downtify.sources.ytdlp.ip_rotation import (
     MAX_ROTATIONS_PER_ATTEMPT,
     MAX_ROTATIONS_PER_HOUR,
     current_generation,

@@ -44,7 +44,7 @@ const routes = [
     component: () => import('/src/views/TopSongsView.vue'),
   },
   {
-    path: '/queue/:tab(active|queued|done|failed|all)?',
+    path: '/queue/:tab(active|queued|done|failed|missing|all)?',
     name: 'Queue',
     // Switching tabs keeps the page (and the mounted queue list).
     meta: { viewKey: 'queue' },
@@ -60,6 +60,13 @@ const routes = [
     path: '/library/upgrade',
     name: 'Upgrade',
     component: () => import('/src/views/UpgradeView.vue'),
+  },
+  {
+    // Library files under a bitrate (admins), and better copies from
+    // Soulseek to replace them with, one approval at a time.
+    path: '/library/low-bitrate',
+    name: 'LowBitrate',
+    component: () => import('/src/views/LowBitrateView.vue'),
   },
   {
     // Library storage and usage (admins): size, growth, downloads and
@@ -126,6 +133,12 @@ const routes = [
     path: '/discover/finder/browse',
     name: 'FinderBrowse',
     component: () => import('/src/views/FinderBrowseView.vue'),
+  },
+  {
+    // The signed-in account's own listening and download stats.
+    path: '/stats',
+    name: 'Stats',
+    component: () => import('/src/views/StatsView.vue'),
   },
   {
     // Deezer's own "what's trending" chart: tracks, albums, artists and

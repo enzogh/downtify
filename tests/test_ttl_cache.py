@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from downtify.ttl_cache import TTLCache
+from downtify.core.ttl_cache import TTLCache
 
 
 class Clock:

@@ -24,7 +24,7 @@ Em **Configurações → Tags e letras → Provedores** você pode arrastar os p
 
 ### Só letras sincronizadas
 
-**Configurações → Tags e letras → Só letras sincronizadas** (desligado por padrão) mantém só letras com marcação de tempo: um provedor que só tem letra simples para uma música conta como sem nada, e o próximo é consultado. [Melhorar biblioteca](library-upgrade.md) passa a contar como sem letra uma faixa que só tem letra simples. Letras sincronizadas que um arquivo já tem contam sempre: um arquivo `.lrc` ao lado, letras com marcação de tempo nas tags ou um quadro ID3 `SYLT` (como às vezes têm arquivos de outros apps). Com a opção ligada, a letra sincronizada que o Downtify encontra substitui a simples: no arquivo `.lrc` e na tag de letra do próprio arquivo, assim players que só leem as tags também a mostram sincronizada. A varredura também diz quantas das faixas sem letra só tinham letra simples.
+**Configurações → Tags e letras → Só letras sincronizadas** (desligado por padrão) mantém só letras com marcação de tempo: um provedor que só tem letra simples para uma música conta como sem nada, e o próximo é consultado. [Melhorar biblioteca](library-upgrade.md) passa a contar como sem letra uma faixa que só tem letra simples. Letras sincronizadas que um arquivo já tem contam sempre: um arquivo `.lrc` ao lado, letras com marcação de tempo nas tags ou um quadro ID3 `SYLT` (como às vezes têm arquivos de outros apps). Com a opção ligada, a letra sincronizada que o Castify encontra substitui a simples: no arquivo `.lrc` e na tag de letra do próprio arquivo, assim players que só leem as tags também a mostram sincronizada. A varredura também diz quantas das faixas sem letra só tinham letra simples.
 
 ### Buscar letras para faixas sem letra
 
@@ -60,6 +60,17 @@ Um provedor que não tinha nada para uma música não é consultado sobre ela de
 Quando há letras sincronizadas, o Castify também salva um arquivo `.lrc`. Por padrão ele fica **ao lado do áudio** com o mesmo nome base. Em **Configurações → Tags e letras** você pode desativar isso e escolher uma **pasta de letras** (padrão `/data/lyrics`). Essa pasta precisa ficar **fora** de `/downloads`, da árvore do slskd e de quaisquer pastas de música extras — o caminho relativo do áudio é recriado dentro dela (`Artista/Álbum/faixa.lrc`). Players que leem letras externas (e o [player integrado](player.md#now-playing)) ainda encontram o arquivo auxiliar. Mudar essa configuração e executar **Sincronizar** em uma pasta extra copia os `.lrc` existentes para o novo local; o arquivo de origem é removido quando essa árvore é gravável, e mantido em uma montagem somente leitura. Um arquivo auxiliar é gravado mesmo que as letras já estejam incorporadas nas tags.
 
 Excluir a faixa pela página da Biblioteca remove o `.lrc` (ao lado do arquivo e na pasta dedicada) junto com o áudio, então as letras nunca ficam como um arquivo órfão.
+
+## Ajustando a sincronia
+
+Letras encontradas na internet às vezes ficam um pouco adiantadas ou atrasadas em relação ao áudio baixado: outra edição da música, uma introdução mais longa. Para corrigir uma música, toque-a, abra **Tocando agora → Letra** e aperte o botão de cronômetro no canto superior direito da letra, **Ajustar sincronia da letra**:
+
+- **−** mostra a letra antes e **+** depois, um décimo de segundo por toque, até um minuto para cada lado. A letra segue o novo tempo na hora, então dá para testar com a música tocando.
+- **Salvar** grava o ajuste nos arquivos da música; **Redefinir** volta ao tempo salvo.
+
+Salvar reescreve os próprios tempos, no `.lrc` ao lado e, quando as tags do arquivo têm letra sincronizada, nelas também (inclusive quadros `SYLT` de MP3). Assim a correção aparece também em outros players que leem o `.lrc` ou as tags, e nos apps. Um arquivo somente leitura mantém as tags; só o `.lrc` muda. Uma linha `[offset:N]` num `.lrc` é incorporada aos tempos ao salvar, e o player do Castify já a respeita antes disso.
+
+O botão só aparece em músicas da biblioteca com letra sincronizada. Qualquer usuário conectado pode ajustá-la; a mudança aparece no [registro de atividade](users.md#activity) como **Sincronia de letras ajustada**. O endpoint é [`POST /api/library/lyrics/offset`](../api-reference.md#post-apilibrarylyricsoffset).
 
 ## Quando nada é encontrado
 

@@ -8,10 +8,15 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from downtify import api
-from downtify import downloader as downloader_mod
-from downtify.downloader import Downloader
-from downtify.search_ahead import PreparedSong, SearchAhead, search_key
+from downtify.downloads import downloader as downloader_mod
+from downtify.downloads.downloader import Downloader
+from downtify.downloads.search_ahead import (
+    PreparedSong,
+    SearchAhead,
+    search_key,
+)
+from downtify.services import batches as batch_jobs
+from downtify.services import state as app_state
 
 _SONG = {
     'song_id': 'sp1',
@@ -185,12 +190,12 @@ def test_batch_searches_only_a_few_songs_ahead(monkeypatch):
             started.append(song['song_id'])
             return True
 
-    monkeypatch.setattr(api.state, 'downloader', _Downloader())
-    monkeypatch.setitem(api.state.settings, 'max_parallel_downloads', 1)
+    monkeypatch.setattr(app_state.state, 'downloader', _Downloader())
+    monkeypatch.setitem(app_state.state.settings, 'max_parallel_downloads', 1)
     songs = [{'song_id': str(i), 'name': f'S{i}'} for i in range(10)]
 
     async def scenario() -> None:
-        async with api._searching_ahead(songs, None) as progress:
+        async with batch_jobs._searching_ahead(songs, None) as progress:
             await asyncio.sleep(0.01)
             # 1 parallel download + 2 songs ahead.
             assert started == ['0', '1', '2']

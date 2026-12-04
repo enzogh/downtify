@@ -13,7 +13,7 @@ Both are off by default and configured in **Settings**.
 
 ## Audio sources and fallback order
 
-**Settings → Audio source** is an ordered list. Tap a source to add or remove it; with more than one selected, use the arrows to reorder them. Each track tries the sources in that order and stops at the first one that yields audio:
+**Admin → Audio sources** is an ordered list. Tap a source to add or remove it; with more than one selected, use the arrows to reorder them. Each track tries the sources in that order and stops at the first one that yields audio:
 
 | Source | What it does |
 |--------|-------------|
@@ -59,7 +59,7 @@ Editing any field clears the last result, since it no longer describes what is i
 
 Castify searches slskd with the track's title and artist and ranks the results by how well the file name and duration match the track. By default, match score comes first; the configured format order only breaks ties. The default order is MP3, then FLAC, and results reporting a bitrate below 256 kbps are skipped. It tries up to five candidates total, one after another. When a transfer finishes, Castify checks the file's tags and duration against the track before keeping it.
 
-In **Settings → Audio source → slskd**, set **Format priority** to a comma-separated list such as `flac, mp3`. Turn on **Strict format priority** to try each format as a separate tier in that order; matches are still ranked by score within a tier. **Candidate attempts** then applies per format, so `5` tries up to five FLAC files before moving on to up to five MP3 files. In strict mode, **Minimum lossy bitrate** rejects lossy files below the threshold and files that don't report a bitrate; FLAC is exempt.
+In **Admin → Audio sources → slskd**, set **Format priority** to a comma-separated list such as `flac, mp3`. Turn on **Strict format priority** to try each format as a separate tier in that order; matches are still ranked by score within a tier. **Candidate attempts** then applies per format, so `5` tries up to five FLAC files before moving on to up to five MP3 files. In strict mode, **Minimum lossy bitrate** rejects lossy files below the threshold and files that don't report a bitrate; FLAC is exempt.
 
 By default, formats not in the list remain eligible as a final catch-all tier. Turn on **Only allow listed formats** to reject those results instead. This whitelist also works with strict priority disabled, where the normal score-first selection remains unchanged. If all acceptable slskd candidates fail or are exhausted, Castify continues to the next configured audio source.
 
@@ -79,6 +79,16 @@ Castify polls every 5 seconds while the requested transfer exists, and every 60 
 Predictable file locations are probed every tick; throttling affects only recursive fallback searches, including renamed files. The final fallback scan, tag matching, rejected/failed transfer handling and provider fallback remain in place. Backoff does not multiply the existing attempt/time budget. Invalid environment values use the defaults and out-of-range values are bounded.
 
 `httpx` and `httpcore` request logs are restricted to WARNING. `uvicorn.access` is WARNING too, except with `--log-level DEBUG`. Castify's own progress and failure logs remain available. Counting request log lines is not a reliable measure of HTTP traffic once INFO logs are suppressed: use the slskd-side access log or a counting test client when comparing request rates.
+
+### When slskd is off the Soulseek network
+
+slskd's own web page can be up while slskd is cut off from the Soulseek network: the Soulseek server is down, or slskd was disconnected and can't log back in. slskd then refuses every search, and each song would be fetched from the next source (YouTube Music, YouTube…) instead — for a long queue or a batch of new [artist watches](playlist-monitor.md), thousands of songs.
+
+Before searching, Downtify asks slskd whether it is logged in to Soulseek. If it isn't, the song goes straight to the next source, and the [Why slskd wasn't used](download-queue.md#why-slskd-wasnt-used) panel counts it as **slskd was off the Soulseek network**.
+
+**Pause downloads when slskd is down** (Admin → Audio sources → slskd, `25` by default) stops that run. After that many songs in a row that slskd could not search for (off the network, unreachable, or refusing searches), Downtify [pauses the download queue](download-queue.md#pausing-and-resuming) and tells the [notification](notifications.md) channels. Songs slskd searched for but didn't find don't count, and any song slskd searches for starts the count over.
+
+While the queue is paused this way, Downtify asks slskd every minute and resumes the queue once slskd is logged in again, with a second message. Pressing **Resume downloads** (or **Pause downloads**) yourself takes over: Downtify stops waiting for slskd. After a restart the queue stays paused until you resume it. `0` turns this off.
 
 ### Leave files in place
 

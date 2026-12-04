@@ -1,4 +1,4 @@
-"""Tests for live streaming (downtify.live_stream) and
+"""Tests for live streaming (downtify.player.live_stream) and
 ``GET /api/stream/live``. YouTube is never reached: the resolver and
 the upstream opener are fakes serving bytes from memory."""
 
@@ -11,8 +11,8 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from downtify import api, live_stream
-from downtify.live_stream import (
+from downtify.player import live_stream
+from downtify.player.live_stream import (
     LiveSource,
     LiveStreams,
     RangeNotSatisfiable,
@@ -21,6 +21,8 @@ from downtify.live_stream import (
     parse_range,
     url_expiry,
 )
+from downtify.services import state as app_state
+from downtify.web.routes import stream as stream_routes
 
 VID = 'dQw4w9WgXcQ'
 AUDIO = bytes(range(256)) * 40  # 10240 bytes
@@ -476,7 +478,9 @@ def test_resolver_reads_the_direct_url_without_downloading():
     client = MagicMock()
     client.__enter__.return_value.extract_info.return_value = info
     client.__exit__.return_value = False
-    with patch('downtify.live_stream.yt_dlp.YoutubeDL', return_value=client):
+    with patch(
+        'downtify.player.live_stream.yt_dlp.YoutubeDL', return_value=client
+    ):
         source = live_stream.resolve_live_source(VID, cookies_file='/c.txt')
     kwargs = client.__enter__.return_value.extract_info.call_args.kwargs
     assert kwargs == {'download': False}
@@ -490,11 +494,11 @@ def test_resolver_reads_the_direct_url_without_downloading():
 
 @pytest.fixture
 def client(monkeypatch):
-    monkeypatch.setattr(api.state, 'live_streams', _streams())
-    monkeypatch.setattr(api.state, 'cookies_store', None)
-    monkeypatch.setattr(api, '_max_track_duration_seconds', lambda: 600)
+    monkeypatch.setattr(app_state.state, 'live_streams', _streams())
+    monkeypatch.setattr(app_state.state, 'cookies_store', None)
+    monkeypatch.setattr(app_state, 'max_track_duration_seconds', lambda: 600)
     app = FastAPI()
-    app.include_router(api.router)
+    app.include_router(stream_routes.router)
     return TestClient(app)
 
 
@@ -533,7 +537,9 @@ def test_endpoint_refuses_a_known_long_duration(client):
 
 def test_endpoint_refuses_a_resolved_long_track(client, monkeypatch):
     monkeypatch.setattr(
-        api.state, 'live_streams', _streams(resolver=_resolver(duration=900))
+        app_state.state,
+        'live_streams',
+        _streams(resolver=_resolver(duration=900)),
     )
     assert client.get(f'/api/stream/live?video_id={VID}').status_code == 400
 
@@ -561,9 +567,9 @@ def test_endpoint_downloads_a_track_offered_only_as_fragments(
             return audio
 
     monkeypatch.setattr(
-        api.state, 'live_streams', _streams(resolver=no_direct)
+        app_state.state, 'live_streams', _streams(resolver=no_direct)
     )
-    monkeypatch.setattr(api.state, 'stream_cache', FakeCache())
+    monkeypatch.setattr(app_state.state, 'stream_cache', FakeCache())
     response = client.get(f'/api/stream/live?video_id={VID}')
     assert response.status_code == 200
     assert response.content == AUDIO
@@ -590,13 +596,14 @@ def test_live_resolve_asks_only_for_plain_files(monkeypatch):
     monkeypatch.setattr(live_stream.yt_dlp, 'YoutubeDL', FakeYdl)
     with pytest.raises(live_stream.NoDirectAudioError):
         live_stream.resolve_live_source(VID)
-    assert formats and all('protocol=https' in f for f in formats)
+    assert formats
+    assert all('protocol=https' in f for f in formats)
     assert not any('m3u8' in f for f in formats)
 
 
 def test_endpoint_maps_range_past_end_to_416(client, monkeypatch):
     monkeypatch.setattr(
-        api.state,
+        app_state.state,
         'live_streams',
         _streams(resolver=_resolver(filesize=len(AUDIO))),
     )
@@ -611,7 +618,9 @@ def test_endpoint_maps_youtube_failures_to_503(client, monkeypatch):
     def refuse(video_id, *, cookies_file=''):
         raise ValueError('YouTube did not answer: Boom')
 
-    monkeypatch.setattr(api.state, 'live_streams', _streams(resolver=refuse))
+    monkeypatch.setattr(
+        app_state.state, 'live_streams', _streams(resolver=refuse)
+    )
     response = client.get(f'/api/stream/live?video_id={VID}')
     assert response.status_code == 503
     assert 'YouTube' in response.json()['detail']
@@ -624,7 +633,7 @@ def test_prefetch_resolves_in_the_background(client, monkeypatch):
         spawned.append(name)
         coro.close()
 
-    monkeypatch.setattr(api, 'spawn_task', spawn)
+    monkeypatch.setattr(app_state, 'spawn_task', spawn)
     response = client.post('/api/stream/live/prefetch', json={'video_id': VID})
     assert response.json() == {'queued': True}
     assert spawned == [f'stream-live-prefetch-{VID}']

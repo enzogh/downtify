@@ -219,6 +219,19 @@ export default {
     gaplessFading:
       '페이드가 설정되어 있으면 사용하지 않아요: 페이드가 이미 곡을 이어 줘요.',
   },
+  savedLinks: {
+    title: '저장한 링크',
+    hint: '링크에서 저장한 재생목록과 앨범입니다. 항상 최신 상태로 열립니다. 라이브러리에 있는 곡은 라이브러리에서 재생되고 나머지는 스트리밍됩니다. 아무것도 다운로드하지 않습니다.',
+    save: '저장',
+    saved: '저장됨',
+    saveHint:
+      '나중에 스트리밍할 수 있도록 이 페이지를 라이브러리 → 재생목록에 보관합니다. 아무것도 다운로드하지 않습니다.',
+    unsaveHint: '저장한 링크에서 제거',
+    added: '“{name}”을(를) 라이브러리에 저장했습니다',
+    removed: '저장한 링크에서 “{name}”을(를) 제거했습니다',
+    open: '라이브러리 열기',
+    remove: '제거',
+  },
   normalization: {
     level: '재생 음량',
     levelNormal: '보통',
@@ -384,6 +397,7 @@ export default {
     queue: '대기열',
     monitor: '모니터링',
     discover: '둘러보기',
+    stats: '통계',
     charts: '차트',
     settings: '설정',
     more: '더보기',
@@ -662,6 +676,29 @@ export default {
     tapThere:
       '{device}에서 재생을 눌러 이어서 들으세요. 그때까지 여기서 계속 재생됩니다.',
   },
+  stillMissing: {
+    hint: '실패한 뒤 아직 다운로드되지 않은 모든 곡입니다(감시 항목과 대기열). 저장되므로 새로고침이나 재시작 후에도 남아 있습니다. 어떤 소스든 곡을 다운로드하면 목록에서 사라집니다. 업데이트(yt-dlp 수정, 새 소스) 후 다시 시도하세요.',
+    tryAll: '모두 다시 시도 ({count})',
+    tryOne: '다시 시도',
+    retrying: '다시 시도 중',
+    fromQueue: '대기열에서',
+    attempts: {
+      one: '{count}회 실패',
+      other: '{count}회 실패',
+    },
+    since: '처음 {when}',
+    last: '마지막 {when}',
+    emptyTitle: '없는 곡이 없습니다',
+    emptyBody: '실패한 곡은 모두 그 뒤 다운로드되었습니다.',
+    started: {
+      one: '{count}개 다시 시도 시작',
+      other: '{count}개 다시 시도 시작',
+    },
+    checkFailed: {
+      one: '감시 항목 {count}개를 확인하지 못했습니다',
+      other: '감시 항목 {count}개를 확인하지 못했습니다',
+    },
+  },
   slskdMisses: {
     title: 'slskd를 쓰지 못한 이유',
     hint: 'slskd에 없어서 다른 소스가 받았거나 아무 데서도 찾지 못한 곡입니다. 이유를 누르면 예시와 바꿀 설정이 나옵니다.',
@@ -687,6 +724,7 @@ export default {
       transfer_failed: '전송 실패',
       tag_mismatch: '파일 속 곡이 다름',
       unknown: '알 수 없음',
+      offline: 'slskd가 Soulseek 네트워크에 연결되어 있지 않았음',
     },
     fix: {
       not_configured: '설정 → 오디오 소스에서 서버 URL과 API 키를 입력하세요.',
@@ -711,6 +749,8 @@ export default {
       tag_mismatch:
         '받은 파일의 태그가 다른 곡을 가리켜 slskd 폴더에 따로 두었습니다.',
       unknown: '이유 없이 기록됨.',
+      offline:
+        'slskd는 실행 중이었지만 Soulseek 네트워크에 로그인되어 있지 않았습니다(Soulseek 서버가 다운되었거나 slskd 연결이 끊김). slskd는 스스로 다시 연결합니다. 이런 일이 연달아 일어나면 다운로드가 일시 중지됩니다(설정 → 오디오 소스).',
     },
   },
   queue: {
@@ -731,6 +771,7 @@ export default {
     tabQueued: '대기 중',
     tabDone: '완료',
     tabFailed: '실패',
+    tabMissing: '아직 없음',
     tabAll: '전체',
     countActive: {
       one: '{count}개 다운로드 중',
@@ -820,6 +861,22 @@ export default {
     importFailed: '해당 CSV 파일을 가져올 수 없습니다.',
     exclusionsHint:
       '관리자가 다운로드를 중지한 트랙입니다. 다시 허용하면 다운로드됩니다.',
+    bySourceSwitch: '소스별로 보기',
+    bySourceSwitchHint:
+      '각 오디오 소스가 이 곡들에 대해 알려 준 내용을 시도한 순서대로 보여 줍니다.',
+    bySourceTitle: '소스별 실패',
+    bySourceHint:
+      '각 곡은 시도한 소스마다 한 번씩 셉니다. 거의 모든 곡에서 실패하는 소스가 있다면 곡이 아니라 그 소스에 문제가 있는 것입니다.',
+    bySourceSongs: { one: '{count}곡', other: '{count}곡' },
+    sourcesTried: '시도한 소스',
+    sourceNothing: '찾은 것 없음',
+    sourceNothingBecause: '쓸 만한 것을 찾지 못함',
+    sourceSkipped: '피해야 할 형식의 파일을 찾음',
+    sourceFailed: '다운로드 실패',
+    sourceRejected: '다운로드했지만 릴리스와 일치하지 않음',
+    sourceNotRecorded: '기록 없음',
+    sourceNotRecordedHint:
+      '이 버전이 소스별 정보를 기록하기 전에, 또는 어떤 소스도 시도하기 전에 실패했습니다.',
   },
   library: {
     playlistKind: {
@@ -1011,6 +1068,13 @@ export default {
     acoustidNoTool:
       '서버에서 지문을 만들 수 없습니다: fpcalc(Chromaprint)를 설치하세요.',
     acoustidOpenSettings: '설정 열기',
+    replaygain: 'ReplayGain 태그 추가',
+    replaygainHint:
+      '트랙 게인이 없는 파일의 라우드니스를 측정해 ReplayGain 태그로 기록합니다. Navidrome 등 다른 플레이어용입니다.',
+    replaygainQuickTitle: '오래된 노래의 ReplayGain',
+    replaygainQuickHint:
+      'Navidrome을 비롯한 많은 플레이어는 파일의 ReplayGain 태그로 곡의 음량을 맞춥니다. 태그가 없는 곡을 FFmpeg로 측정해 트랙 게인과 피크를 기록합니다(Opus 파일은 R128_TRACK_GAIN). 다른 업그레이드와 같은 검증된 사본을 거치며, 이 태그만 바뀝니다. 측정할 때 파일 전체를 읽으므로 라이브러리가 크면 시간이 걸립니다. 내장 플레이어가 이미 측정한 곡은 다시 측정하지 않습니다.',
+    replaygainAddButton: 'ReplayGain 태그 추가',
     lyricsPlainOnly:
       '동기화되지 않은 가사만 있음: {count} — 동기화 가사를 찾으면 바뀝니다',
     lyricsOutcome:
@@ -1031,7 +1095,58 @@ export default {
     stageLyrics: '가사 검색 중',
     stageWriting: '파일 기록 중',
     stageFingerprint: '지문 생성 중',
+    stageMeasuring: '라우드니스 측정 중',
     loadFailed: '라이브러리 업그레이드 정보를 불러오지 못했습니다',
+  },
+  stats: {
+    title: '통계',
+    subtitle: '무엇을 듣고 무엇을 다운로드했는지 보여줍니다.',
+    allTime: '전체 기간',
+    loading: '통계를 불러오는 중',
+    loadFailed: '통계를 불러오지 못했습니다.',
+    startsNowTitle: '청취 통계는 지금부터 시작됩니다',
+    startsNowBody:
+      '이전에는 Downtify가 어떤 곡을 재생했는지 저장하지 않았으므로 재생은 지금부터 집계됩니다. 곡의 절반(또는 4분)이 재생되면 한 번으로 집계됩니다. 다운로드는 처음부터 집계됩니다.',
+    tilePlays: '재생',
+    tileTime: '청취 시간',
+    tileSongs: '곡',
+    tileArtists: '아티스트',
+    tileDownloads: '다운로드됨',
+    downloadsTileHint: '아직 라이브러리에 있는 곡',
+    tileDisk: '디스크 공간',
+    diskTileHint: '다운로드한 곡이 차지하는 공간',
+    activityTitle: '기간별 추이',
+    playsRow: '재생',
+    downloadsRow: '다운로드한 곡',
+    perDay: '일별',
+    perWeek: '주별',
+    perMonth: '월별',
+    topArtists: '많이 들은 아티스트',
+    topTracks: '많이 들은 곡',
+    topAlbums: '많이 들은 앨범',
+    noPlays: '이 기간에 재생한 곡이 없습니다.',
+    genresTitle: '장르',
+    genresHint: '각 곡의 장르 태그별 재생 횟수입니다.',
+    noGenres: '재생한 곡 중 장르 태그가 있는 곡이 없습니다.',
+    otherGenres: { one: '장르 {count}개 더', other: '장르 {count}개 더' },
+    noGenre: {
+      one: '장르 없는 재생 {count}회',
+      other: '장르 없는 재생 {count}회',
+    },
+    downloadsTitle: '내 다운로드',
+    downloadsHint:
+      '이 기간에 다운로드했고 아직 라이브러리에 있는 곡을 아티스트별로 보여줍니다.',
+    noDownloads: '이 기간에 다운로드한 곡이 없습니다.',
+    plays: { one: '{count}회 재생', other: '{count}회 재생' },
+    songs: { one: '{count}곡', other: '{count}곡' },
+    trackedSince:
+      '{date}부터 재생을 집계했습니다. 통계는 본인만 볼 수 있습니다.',
+    clear: '통계 지우기',
+    clearTitle: '통계를 지우시겠습니까?',
+    clearBody:
+      '재생한 곡 기록이 삭제되고 청취 통계가 0부터 다시 시작됩니다. 다운로드와 둘러보기의 청취 기록은 그대로 유지됩니다.',
+    cleared: '통계를 지웠습니다',
+    clearFailed: '통계를 지우지 못했습니다.',
   },
   usage: {
     title: '저장 공간 및 사용량',
@@ -1149,6 +1264,51 @@ export default {
       metadata: '아티스트 사진 및 프로필',
       temporary: '임시 파일',
       other: '기타',
+    },
+    forecast: {
+      title: '디스크가 가득 차는 시점',
+      hint: '위에서 어떤 기간을 골랐든 최근 {weeks}주 동안의 증가량으로 계산합니다.',
+      fullIn: '약 {span} 후 가득 참',
+      beyond: '10년 넘게 가득 차지 않음',
+      notGrowing: '디스크가 차고 있지 않음',
+      notGrowingHint:
+        '최근 라이브러리가 평소 속도로 늘지 않아 날짜를 알려 드릴 수 없습니다.',
+      backlogTooBig: '남은 다운로드가 들어가지 않음',
+      backlogTooBigHint:
+        '아직 약 {size}를 받아야 하는데 디스크 여유 공간은 {free}입니다.',
+      around: '{date} 무렵, 지금 여유 공간 {free}.',
+      range:
+        '최근 2주 속도가 이어지면 {soonest}, 더 느린 속도면 {latest} 사이.',
+      tenYears: '10년 이상',
+      rough: {
+        one: '아직 {count}일치 기록뿐이라 대략적인 추정입니다.',
+        other: '아직 {count}일치 기록뿐이라 대략적인 추정입니다.',
+      },
+      span: {
+        day: { one: '{count}일', other: '{count}일' },
+        week: { one: '{count}주', other: '{count}주' },
+        month: { one: '{count}개월', other: '{count}개월' },
+        year: { one: '{count}년', other: '{count}년' },
+      },
+      usualPace: '평소 속도',
+      recentPace: { one: '최근 하루', other: '최근 {count}일' },
+      stillTitle: '아직 받을 것',
+      stillHint:
+        '{songs}곡, 곡당 {each}로 약 {size}를 먼저 여유 공간에서 뺍니다.',
+      queue: '대기열에서 기다리는 중',
+      leftOutTitle: '평소 속도에서 제외',
+      leftOutHint:
+        '디스크가 실제보다 훨씬 빨리 찰 것처럼 보이게 만드는 일회성 급증입니다.',
+      firstCheck: '{name}: 첫 다운로드',
+      busyWeek: '바쁜 주, {from} – {to}',
+      driversTitle: '늘어나는 원인',
+      driversHint:
+        '각 감시 항목이 첫 다운로드 이후 추가한 양을 최근 {weeks}주의 주간 평균으로 보여 줍니다.',
+      moreWatches: {
+        one: '감시 항목 {count}개 더',
+        other: '감시 항목 {count}개 더',
+      },
+      otherGrowth: '그 밖의 모든 것(직접 받은 다운로드에서 삭제분 제외)',
     },
   },
   album: {
@@ -1384,9 +1544,13 @@ export default {
     resizeTransportSection: '재생 컨트롤 영역 크기 조절',
     nowPlaying: '현재 재생 중',
     openNowPlaying: '현재 재생 화면 열기',
+    moreControls: '더 많은 컨트롤',
+    closePlayer: '플레이어 닫기',
     closeNowPlaying: '현재 재생 화면 닫기',
     queue: '대기열',
     upNext: '다음 재생 곡',
+    hideUpNext: '다음 재생 곡 숨기기',
+    showUpNext: '다음 재생 곡 보기',
     lyrics: '가사',
     karaoke: '노래방',
     karaokeWindow: '새 창에서 열기',
@@ -1425,6 +1589,16 @@ export default {
     noLyricsHint:
       '설정에서 “가사 다운로드”를 켜면 새로 다운로드할 때 가사가 함께 저장됩니다.',
     lyricsNotSynced: '싱크 가사가 지원되지 않는 곡입니다.',
+    lyricsTiming: '가사 싱크 조정',
+    lyricsSooner: '가사 더 빨리 표시',
+    lyricsLater: '가사 더 늦게 표시',
+    lyricsOffsetValue: '{value}초',
+    lyricsOffsetHint:
+      '노래와 맞을 때까지 가사를 옮긴 뒤 저장하세요. 다른 플레이어에도 반영됩니다.',
+    lyricsOffsetSave: '저장',
+    lyricsOffsetReset: '초기화',
+    lyricsOffsetSaved: '가사 싱크를 저장했습니다',
+    lyricsOffsetFailed: '가사 싱크를 저장하지 못했습니다',
     cannotPlay: '이 파일을 재생할 수 없습니다.',
     cannotPlaySong: '이 곡을 재생할 수 없습니다',
     skipSong: '건너뛰기',
@@ -1580,6 +1754,8 @@ export default {
       '데일리 믹스, 위클리 디스커버리, 릴리즈 레이더 등 Spotify의 ‘회원님을 위한’ 플레이리스트는 로그인한 본인에게만 그 곡들을 보여 줍니다. Downtify는 계정 없이 Spotify를 읽기 때문에 로그인하지 않은 사람에게 보이는 버전을 받으며, 곡이 완전히 다른 경우가 많습니다. 내 버전을 유지하려면 Spotify에서 곡들을 내 플레이리스트로 복사한 뒤 그 플레이리스트를 사용하세요.',
     personalMixWatch: '그래도 모니터링',
     personalMixBadge: '개인 믹스',
+    companionQueued:
+      'Spotify 동반 확장이 다음으로 "{name}"을(를) 읽은 뒤 확인합니다',
     openSource: '원본 링크 열기',
     everyMinutes: { one: '매분', other: '{count}분마다' },
     everyHours: { one: '매시간', other: '{count}시간마다' },
@@ -1648,6 +1824,12 @@ export default {
     save: '저장',
     saved: '모니터링 설정이 업데이트되었습니다',
     retargeted: '이제 {name}을(를) 모니터링합니다',
+    filterCantRead: '읽을 수 없음',
+    cantRead: '읽을 수 없음',
+    cantReadLine:
+      '{reason}. 최근 {count}번의 확인이 실패하여, 이 감시 항목은 다시 읽을 수 있을 때까지 새 곡을 받지 않습니다.',
+    cantReadTitle:
+      '{reason}. 연속 {count}번 확인 실패(처음 {when}). 이 감시 항목은 읽을 수 있을 때까지 새 곡을 받지 않습니다. 오류: {error}',
   },
   artistReleases: {
     title: '발매작',
@@ -1823,6 +2005,8 @@ export default {
     noSongs: '디스크에 이 모니터링의 곡이 없습니다',
     noSongsHint:
       '확인 과정에서 곡을 다운로드하거나 라이브러리에서 찾으면 여기에 표시됩니다.',
+    nextTry: '다음 시도 {when}',
+    nextTryNextCheck: '다음 확인 때 다시 시도',
   },
   origin: {
     menu: '출처 보기',
@@ -1941,6 +2125,19 @@ export default {
     showLyrics: '플레이어에 가사 표시',
     showLyricsHint:
       '비활성화하면 가사 패널, 버튼, 단축키가 숨겨집니다. 파일에 포함된 가사는 유지되며 새 다운로드 시에도 정상적으로 수집됩니다.',
+    playVideos: '뮤직비디오 재생',
+    playVideosHint:
+      '곡에 뮤직비디오가 있으면 현재 재생 중 화면의 배경으로 어둡게, 소리 없이 보여 줍니다. 커버, 가사, 곡은 그대로입니다.',
+    musicVideosGroup: '뮤직비디오',
+    musicVideos: '뮤직비디오 다운로드',
+    musicVideosHint:
+      '다운로드한 각 곡의 공식 뮤직비디오를 같은 폴더에 저장합니다. Plex, Jellyfin, 플레이어용입니다. 비디오는 곡 다음에 하나씩, 최대 1080p로 받습니다.',
+    musicVideoName: '비디오 파일 이름',
+    musicVideoNameHint:
+      '확장자 제외. 변수: {variables}. 기본값은 곡 파일 이름 뒤에 “-video”를 붙인 것으로, Plex가 비디오를 트랙에 연결하는 방식입니다.',
+    musicVideoFormat: '비디오 형식',
+    musicVideoFormatHint:
+      'MP4는 어디서나 재생됩니다. 미디어 서버가 MP4 비디오를 곡으로 표시하면 MKV를 고르세요.',
     searchGroup: '검색',
     playlistsGroup: '재생목록',
     showPublicPlaylists: '공개 재생목록 표시',
@@ -2100,6 +2297,9 @@ export default {
     avoidFormatsHint:
       '다운로드는 이 형식의 파일을 라이브러리에 절대 들이지 않습니다. slskd는 이 형식을 건너뛰고 다른 파일을 찾으며, 어떤 소스가 그래도 이 형식을 주면 아무것도 찾지 못한 것으로 보고 다음 소스를 시도합니다. 다운로드 형식은 여기에 넣을 수 없습니다.',
     avoidFormatsLocked: '다운로드 형식은 피할 수 없습니다',
+    verifyAudio: '다운로드한 음원 확인',
+    verifyAudioHint:
+      'YouTube나 SoundCloud에서 다운로드한 곡을 한 번씩 디코딩합니다. 음원이 손상된 채 받아졌다면(길이가 다르거나 디코딩 오류가 있으면) 대신 다음으로 좋은 포맷을 다운로드합니다. 곡마다 잠시 시간이 걸립니다.',
     filesGroup: '파일',
     template: '파일명 템플릿',
     templateHint: '/ 문자를 사용하여 하위 폴더를 구성할 수 있습니다.',
@@ -2110,9 +2310,15 @@ export default {
     byAlbum: '앨범별로 정리',
     byAlbumHint:
       '앨범별 폴더에 곡을 저장합니다. “아티스트별로 정리”와 함께 사용하면 아티스트/앨범 구조가 됩니다.',
+    matchFolderCase: '대소문자만 다른 폴더와 파일 재사용',
+    matchFolderCaseHint:
+      '대소문자를 구분하는 디스크에서 새 다운로드는 두 번째 폴더를 만드는 대신 이름이 대소문자만 다른 기존 폴더에 저장되고(“LINKIN PARK” → “Linkin Park”), 이름이 대소문자만 다른 파일은 곡을 두 번 저장하는 대신 그 곡의 파일로 간주됩니다. 태그는 변경되지 않습니다.',
     overwrite: '파일이 이미 존재해도 다시 다운로드',
     overwriteHint:
       '비활성화하면 이미 라이브러리에 있는 곡을 건너뛰어 네트워크 대역폭을 절약합니다.',
+    overwriteKeepBetter: '같거나 더 좋은 오디오일 때만 교체',
+    overwriteKeepBetterHint:
+      '다시 다운로드한 곡은 오디오가 기존 파일 이상일 때만 그 파일을 교체합니다. 무손실이 손실보다 우선하고, 그다음은 비트레이트로 판단합니다. 그렇지 않으면 기존 파일을 그대로 둡니다.',
     completeAlbums: '모든 앨범을 완전하게 유지',
     completeAlbumsHint:
       '아티스트 모니터링이 곡이 실린 각 릴리스(앨범, 베스트 앨범, 디럭스 에디션)마다 이미 있는 사본을 연결하지 않고 곡을 다시 다운로드합니다. 디스크 공간을 더 사용합니다.',
@@ -2148,6 +2354,10 @@ export default {
     syncDelay: '동기화 조회 간격',
     syncDelayHint:
       '가져온 트랙 묶음(동시 다운로드 수 단위)마다 가사, 커버, 장르를 조회하기 전 잠시 대기합니다. 대규모 폴더 처리 시 API 요청 제한(Rate Limit)을 방지합니다.',
+    loudnessGroup: '라우드니스',
+    replaygain: 'ReplayGain 태그 쓰기',
+    replaygainHint:
+      '새로 다운로드한 곡마다 측정해 트랙 게인과 피크를 파일에 기록하므로, Navidrome 등 다른 플레이어가 음량을 맞출 수 있습니다. 곡마다 몇 초가 더 걸립니다. 오래된 파일은 라이브러리 → 라이브러리 업그레이드에서 추가합니다. 기본값은 꺼짐입니다.',
     idsGroup: '곡 ID',
     isrc: 'ISRC 코드 쓰기',
     isrcHint:
@@ -2414,6 +2624,51 @@ export default {
     experimental: '실험적 기능',
     experimentalHint:
       '모바일 앱은 아직 개발 중입니다. Android 앱은 정식 출시 전이며, Castify 버전에 따라 기기 페어링 및 스트리밍 프로토콜이 변경될 수 있습니다.',
+    slskdOutagePause: 'slskd가 작동하지 않으면 다운로드 일시 중지',
+    slskdOutagePauseHint:
+      'slskd가 검색하지 못한 곡(오프라인이거나 Soulseek 네트워크에서 끊김)이 이만큼 연달아 나오면, YouTube에서 받는 대신 대기열이 일시 중지되고 알림 채널에 알립니다. slskd가 돌아오면 스스로 다시 시작합니다. 0이면 끕니다.',
+    ytdlpTitle: 'yt-dlp',
+    ytdlpHint:
+      'YouTube에서 다운로드하는 프로그램입니다. YouTube는 자주 바뀌며, 그러면 오래된 yt-dlp는 업데이트될 때까지 모든 다운로드에 실패합니다.',
+    ytdlpRunning: '사용 중: {version}',
+    ytdlpFromImage: '내장',
+    ytdlpFromUpdate: '업데이트됨',
+    ytdlpLatest: '최신: {version}',
+    ytdlpChecked: '{when} 확인',
+    ytdlpAuto: 'yt-dlp 자동 업데이트',
+    ytdlpAutoHint:
+      '하루에 한 번 Downtify가 더 새로운 yt-dlp를 찾아 PyPI에서 받고, 게시된 체크섬으로 확인한 뒤 YouTube 동영상으로 테스트합니다. 테스트를 통과한 버전만 사용하며, 이전 버전은 보관합니다.',
+    ytdlpAutoRestart: '한가할 때 다시 시작',
+    ytdlpAutoRestartHint:
+      '새 yt-dlp는 Downtify가 시작될 때 불러옵니다. 이 옵션을 켜면 다운로드나 실행 중인 작업이 없을 때 Downtify가 스스로 다시 시작합니다.',
+    ytdlpCheck: '지금 확인',
+    ytdlpChecking: '확인 중…',
+    ytdlpDownloading: '다운로드 중…',
+    ytdlpTesting: '테스트 중…',
+    ytdlpRestart: '지금 다시 시작',
+    ytdlpRestarting: 'Downtify 다시 시작 중…',
+    ytdlpPending:
+      'yt-dlp {version}이(가) 준비되었으며 다음에 다시 시작할 때 불러옵니다.',
+    ytdlpPendingImage: '다음에 다시 시작할 때 내장 yt-dlp를 다시 불러옵니다.',
+    ytdlpUsePrevious: '{version}(으)로 되돌리기',
+    ytdlpUseImage: '내장 버전 사용',
+    ytdlpUseImageConfirm:
+      'Downtify에 포함된 yt-dlp로 되돌릴까요? 자동 업데이트도 꺼집니다.',
+    ytdlpUpdateOut:
+      'yt-dlp {version}이(가) 나왔습니다. 다음 Downtify 릴리스 전에 사용하려면 자동 업데이트를 켜세요.',
+    ytdlpFailing:
+      'YouTube 다운로드가 계속 실패하고 있습니다(연속 {count}회). 마지막 오류: {error}',
+    ytdlpBootError: '업데이트된 yt-dlp를 불러오지 못했습니다: {error}',
+    ytdlpNotify:
+      '설정 > 알림에서 YouTube 다운로드가 계속 실패할 때, yt-dlp가 업데이트될 때, 쿠키가 로그아웃될 때 알림을 받을 수 있습니다.',
+    diskSpaceGroup: '디스크 공간',
+    minFreeSpace: '여유 공간이 이보다 적으면 다운로드 일시 중지(GB)',
+    minFreeSpaceHint:
+      '다운로드 폴더와 데이터 폴더를 30초마다 확인합니다. 여유 공간이 이보다 1GB 더 생기면 다운로드가 스스로 다시 시작합니다. 0이면 끕니다.',
+    themeGrey: '회색',
+    slskdOutagePause: 'slskd가 작동하지 않으면 다운로드 일시 중지',
+    slskdOutagePauseHint:
+      'slskd가 검색하지 못한 곡(오프라인이거나 Soulseek 네트워크에서 끊김)이 이만큼 연달아 나오면, YouTube에서 받는 대신 대기열이 일시 중지되고 알림 채널에 알립니다. slskd가 돌아오면 스스로 다시 시작합니다. 0이면 끕니다.',
   },
   shortcuts: {
     title: '키보드 단축키',
@@ -2457,6 +2712,76 @@ export default {
     noticeKeptPassword: '이전에 설정한 비밀번호',
     noticeChange: '로그인 후 설정 → 일반에서 비밀번호를 변경하세요.',
     noticeOk: '확인',
+  },
+  companion: {
+    title: 'Spotify 동반 확장',
+    hint: 'Downtify가 로그인 없이 보는 일반 버전이 아니라, Spotify 개인 믹스(Daily Mix, Discover Weekly, 기분 믹스…)의 내 버전을 모니터링이 따라가게 합니다. 동반 확장은 Spotify에 로그인한 브라우저(내 컴퓨터 또는 서버의 브라우저 컨테이너)에서 믹스를 읽는 브라우저 확장입니다. Spotify 로그인은 그 브라우저에만 남습니다.',
+    enable: '동반 확장으로 개인 믹스 읽기',
+    enableHint:
+      '켜져 있는 동안 개인 믹스는 절대 로그인 없이 읽지 않습니다. 동반 확장이 읽을 수 없으면 기다립니다.',
+    status: '상태',
+    status_off: '꺼짐',
+    status_never_connected: '확장을 기다리는 중',
+    status_ready: '준비됨',
+    status_signed_out: 'Spotify에서 로그아웃됨',
+    status_no_player: 'Spotify 탭 없음',
+    status_other_account: '다른 계정',
+    status_away: '연락 없음',
+    status_error: '문제가 발생함',
+    signedInAs: '{name}(으)로 로그인됨',
+    lastSeen: '마지막 연락 {when}',
+    counts: '개인 믹스 {mixes}개 · 읽을 차례 {due}개 · 오늘 읽음 {reads}개',
+    readingNow: '{name} 읽는 중…',
+    nextSlot: '다음 시간대: {name}, {time}',
+    otherAccount:
+      '동반 확장의 브라우저가 {expected}이(가) 아닌 {name}(으)로 로그인되어 있습니다. 다시 로그인하거나 여기서 바꿀 때까지 개인 믹스 모니터링은 대기합니다.',
+    useAccount: '대신 {name}용으로 읽기',
+    slots: '시간대',
+    slotsHint:
+      '믹스는 이 시간대 안에서만, 한 번에 하나씩 시간대 전체에 나눠 읽습니다. 자리 수는 한 시간대에 읽을 수 있는 믹스 수입니다.',
+    slotName: '이름',
+    slotNamePlaceholder: '시간대 {n}',
+    start: '시작',
+    end: '끝',
+    seats: '자리',
+    days: '요일',
+    removeSlot: '이 시간대 삭제',
+    addSlot: '시간대 추가',
+    seatsUsed: '지금 열림: {seats}자리 중 {used}자리 사용',
+    kind_daily: 'Daily Mix',
+    kind_weekly: 'Discover Weekly 및 Release Radar',
+    kind_mixes: '기타 믹스 및 라디오',
+    problemDays: '요일을 하나 이상 고르세요.',
+    problemKinds: '믹스 종류를 하나 이상 고르세요.',
+    problemTimes: '시작과 끝은 달라야 합니다.',
+    minGap: '읽기 사이 최소 간격',
+    minGapHint: '초(20~3600).',
+    awayAlert: '이 시간 동안 연락이 없으면 알림',
+    awayAlertHint:
+      '시간. 로그아웃, 계정 변경, 복귀와 마찬가지로 "Spotify 동반 확장" 알림(설정 > 알림)으로 보냅니다.',
+    save: '저장',
+    saved: '저장됨',
+    download: '동반 확장 내려받기',
+    downloadHint:
+      '이 서버의 주소와 새 키가 들어 있는 브라우저 확장 ZIP입니다(키는 연결된 앱에 표시되며 거기서 취소할 수 있습니다). 남에게 공유하지 마세요. 압축을 푼 폴더를 Chrome, Brave, Edge에서 불러오거나(확장 프로그램 > 개발자 모드 > 압축해제된 확장 프로그램 로드) 서버의 브라우저 컨테이너에서 불러오세요.',
+    guide: '설정 안내',
+    badgeYours: '내 버전',
+    badgeYoursHint:
+      '한 사람을 위해 만든 Spotify 믹스로, Spotify 동반 확장이 내 버전으로 읽었습니다.',
+    badgeHeld: '대기 중',
+    badgeHeldHint:
+      '한 사람을 위해 만든 Spotify 믹스입니다. 지금은 Spotify 동반 확장이 읽을 수 없어 기다립니다. 설정 > 앱 > Spotify 동반 확장을 확인하세요.',
+    agent: 'AI 에이전트로 설정',
+    agentHint:
+      '서버에 있는 AI 에이전트(Hermes, OpenClaw, Claude Code…)가 그곳의 브라우저, 브라우저 컨테이너 또는 헤드리스 Chromium에 동반 확장을 설치하고 작동하는지 확인하도록 하는 안내입니다. 하루 동안 유효한 비공개 링크가 들어 있어, 에이전트가 이 링크로 확장을 내려받고 상태를 확인합니다. Spotify 로그인은 여전히 직접 하며, 에이전트는 비밀번호를 절대 묻지 않도록 안내받습니다.',
+    agentAddress: '브라우저가 사용할 주소',
+    agentAddressHint:
+      '선택 사항입니다. 비워 두면 이 페이지의 주소를 사용합니다. 컨테이너에서는 localhost가 아니라 서버의 네트워크 주소를 사용하세요.',
+    agentMake: '안내 만들기',
+    agentReady:
+      '이 내용을 AI 에이전트에 붙여넣으세요. 링크는 {time}까지 유효하며, 비공개로 유지하세요.',
+    agentCopy: '복사',
+    agentCopied: '복사됨',
   },
   aurral: {
     title: 'Aurral',
@@ -2688,6 +3013,9 @@ export default {
     event_download_done: '다운로드된 곡',
     event_new_releases: '새 발매 발견',
     event_watch_done: '감시 항목 다운로드',
+    event_spotify_companion:
+      'Spotify 동반 확장: 로그아웃, 다른 계정, 연락 없음 또는 복귀',
+    event_youtube_cookies: 'YouTube 쿠키: 로그아웃 또는 다시 로그인',
     test: '테스트',
     testHint:
       '위에 입력된 내용으로 지금 메시지 하나를 보냅니다. 저장 여부와 상관없습니다.',
@@ -2700,6 +3028,14 @@ export default {
     save: '알림 저장',
     saved: '알림을 저장했습니다',
     unsaved: '저장하지 않은 변경 사항',
+    event_slskd_outage:
+      'slskd가 Soulseek에서 끊김: 다운로드 일시 중지 또는 재개',
+    event_ytdlp:
+      'yt-dlp: YouTube 다운로드 실패 또는 복구, 업데이트됨, 새 버전 출시',
+    event_youtube_cookies: 'YouTube 쿠키 로그아웃 또는 로그인 필요',
+    event_watch_failing: '감시 항목을 읽을 수 없거나 다시 작동함',
+    event_disk_space: '디스크가 거의 가득 참: 다운로드 일시 중지 또는 재개',
+    event_spotify: 'Spotify 플레이어 변경: 스스로 복구 또는 고장',
   },
   port: {
     label: '포트',
@@ -2848,6 +3184,7 @@ export default {
       audio_replaced: '음원 교체',
       metadata_edited: '정보 편집',
       album_compilation: '컴필레이션 표시',
+      lyrics_offset: '가사 싱크 조정',
       library_hidden: '사용자에게서 숨긴 항목',
       library_shown: '사용자에게 표시한 항목',
       device_paired: '앱 연결',
@@ -2870,6 +3207,7 @@ export default {
       audio_replaced: '{what}의 음원을 교체함',
       metadata_edited: '{what}의 정보를 편집했습니다',
       album_compilation: '{what}의 Various Artists 컴필레이션 여부를 변경함',
+      lyrics_offset: '{what}의 가사 싱크를 조정함',
       library_hidden: '{what}을(를) 사용자에게서 숨김',
       library_shown: '{what}을(를) 사용자에게 표시함',
       device_paired: '{what} 기기를 연결함',
@@ -3205,6 +3543,42 @@ export default {
     formatsInTrash: '원본은 30일 동안 음악 휴지통에 있습니다.',
     formatsDeleted: '원본을 삭제했습니다.',
     formatsFailed: '변환하지 못해 그대로 둔 파일: {count}',
+    broken: {
+      title: '손상된 곡',
+      hint: '재생되지 않는 곡: 빈 파일이나 오디오로 읽을 수 없는 파일로, 대개 도중에 멈춘 다운로드가 남긴 것입니다. 각 곡은 다른 곡처럼 다시 다운로드할 수 있으며, 새 파일이 재생목록, 좋아요, 감시를 이어받습니다. 끝나지 않은 다운로드가 남긴 조각(.part, .ytdl, .webm)도 찾습니다.',
+      find: '손상된 곡 찾기',
+      none: '손상된 곡이 없습니다.',
+      found: '손상된 곡: {count}.',
+      unknownNote:
+        '어떤 곡인지 Downtify가 알 수 없어(기록, 태그, "아티스트 - 제목" 이름 없음) 다시 다운로드할 수 없는 곡: {count}.',
+      reasonEmpty: '빈 파일',
+      reasonUnreadable: '오디오로 읽을 수 없음',
+      unknown: '알 수 없는 곡',
+      listLabel: '손상된 곡',
+      again: '다시 다운로드 ({count})',
+      againTitle: '이 곡들을 다시 다운로드할까요?',
+      againBody:
+        '다시 다운로드할 곡: {count}. 각 곡은 설정한 순서대로 소스에서 다운로드되고, 새 파일이 손상된 파일의 재생목록, 좋아요, 감시를 이어받으며, 손상된 파일은 {where} 이동합니다. 다운로드되지 않은 곡은 파일이 그대로 남습니다. 시간이 걸릴 수 있으며, 곡 사이에서 멈출 수 있습니다.',
+      againConfirm: '다시 다운로드',
+      replaced: '다시 다운로드됨: {count}.',
+      stopped: '멈춤. 그대로 남은 곡: {count}.',
+      failed: '다시 다운로드하지 못해 그대로 남은 곡: {count}',
+      leftovers: '끝나지 않은 다운로드의 잔여 파일: {count} · {size}',
+      leftoversNone: '끝나지 않은 다운로드의 잔여 파일이 없습니다.',
+      leftoversRemove: '잔여 파일 제거',
+      leftoversTitle: '이 잔여 파일을 제거할까요?',
+      leftoversBody:
+        '영구히 제거할 파일: {count} ({size}). 끝나지 않은 다운로드의 조각(.part, .ytdl, .webm…)이며 곡이 아닙니다.',
+      leftoversConfirm: '제거',
+      leftoversRemoved: '제거됨: {count} · {size}.',
+      badge: '고칠 항목: {count}',
+      error: {
+        missing: '파일이 없습니다',
+        broken_plays: '이제 재생됩니다',
+        broken_unknown: '어떤 곡인지 Downtify가 알 수 없습니다',
+        broken_download_failed: '어느 소스에도 없었습니다',
+      },
+    },
     convertError: {
       missing: '파일이 없습니다',
       convert_failed: 'ffmpeg가 읽지 못했습니다',
@@ -3229,6 +3603,10 @@ export default {
     step: {
       convert: '파일 변환 중…',
       convert_publish: '라이브러리 업데이트 중…',
+      broken_list: '라이브러리 파일 목록을 만드는 중…',
+      broken_read: '각 곡을 확인하는 중…',
+      redownload: '곡을 다시 다운로드하는 중…',
+      leftovers_clean: '잔여 파일을 제거하는 중…',
       starting: '시작하는 중…',
       library: '라이브러리 읽는 중…',
       playlists: '재생목록 읽는 중…',
@@ -3586,6 +3964,152 @@ export default {
       genre: 'Genre',
       explicit: 'Explicit',
       compilation: 'Compilation',
+    },
+  },
+  quota: {
+    title: '저장 공간',
+    used: '{limit} 중 {used} 사용',
+    usedUnlimited: '{used} 다운로드함',
+    left: '{left} 남음',
+    unlimited: '제한 없음',
+    full: '공간이 부족합니다. 다운로드 일부를 삭제하거나 관리자가 공간을 더 줄 때까지 새 다운로드가 거부됩니다.',
+    fullBadge: '공간 없음',
+    groupTitle: '저장 공간 할당량',
+    groupHint:
+      '각 사용자가 다운로드할 수 있는 양입니다. 관리자는 제한되지 않습니다. 두 사용자가 다운로드한 곡은 두 사람 모두에게 계산됩니다.',
+    defaultLabel: '기본 할당량',
+    defaultHint:
+      '자체 할당량이 없는 모든 사용자에게 적용됩니다. 제한하지 않으려면 비워 두세요.',
+    quotaLabel: '저장 공간 할당량',
+    modeDefault: '기본값',
+    modeUnlimited: '무제한',
+    modeCustom: '사용자 지정',
+    modeDefaultHint: '기본 할당량({limit})을 따릅니다.',
+    modeDefaultNone: '기본값을 따릅니다: 제한 없음.',
+    modeUnlimitedHint: '이 사용자는 제한이 없습니다.',
+    modeCustomHint: '자체 할당량(GB).',
+    adminHint: '관리자는 제한되지 않습니다.',
+    usageOf: '할당량 {limit} 중 {used}',
+    resetUsage: '사용량 초기화',
+    resetTitle: '{name}의 사용량을 초기화할까요?',
+    resetBody:
+      '다운로드한 곡 기록을 잊어 사용량이 0부터 다시 시작합니다. 파일은 삭제되지 않지만, 더 이상 다운로드한 사람으로서 그 곡들을 삭제할 수 없습니다.',
+    resetDone: '사용량을 초기화했습니다',
+    invalid: '0보다 큰 GB 크기를 입력하세요',
+  },
+  lowBitrate: {
+    title: '낮은 비트레이트 보고서',
+    subtitle:
+      '특정 비트레이트 미만인 파일과, 이를 대체할 Soulseek의 더 나은 사본.',
+    backToUpgrade: '라이브러리 업그레이드',
+    adminOnly: '관리자만 볼 수 있습니다',
+    howItWorks:
+      '사본을 승인하기 전에는 아무것도 바뀌지 않습니다. 찾기는 Soulseek(slskd)에서 검색만 하고 아무것도 쓰지 않습니다. 교체는 고른 사본을 내려받아 이전 파일의 태그, 커버, 가사를 입히고, 모든 플레이리스트·좋아요·평점을 옮긴 뒤, 이전 파일을 음악 휴지통에 넣습니다. 휴지통에서 복원할 수 있습니다.',
+    slskdOff:
+      'Soulseek(slskd)이 설정되지 않아 더 나은 사본을 찾을 수 없습니다. 설정 → 소스에서 켜세요.',
+    trashOff:
+      '이 서버에서 음악 휴지통이 꺼져 있습니다. 모든 교체를 되돌릴 수 있도록 교체에는 휴지통이 필요합니다.',
+    threshold: '파일 표시',
+    under: '{kbps} kbps 미만',
+    includeLossless: '무손실(FLAC)도 제안',
+    includeLosslessHint:
+      '끔: 손실 사본만(MP3 320 우선, 256 kbps 이상). 다음 검색부터 적용됩니다.',
+    selectShown: '표시된 항목 모두 선택',
+    findSelected: {
+      one: '더 나은 사본 찾기({count})',
+      other: '더 나은 사본 찾기({count})',
+    },
+    replaceSelected: {
+      one: '파일 {count}개 교체',
+      other: '파일 {count}개 교체',
+    },
+    summary: {
+      one: '{kbps} kbps 미만 파일 {count}개 · {size}',
+      other: '{kbps} kbps 미만 파일 {count}개 · {size}',
+    },
+    empty: '{kbps} kbps 미만인 파일이 없습니다',
+    emptyHint: '라이브러리의 모든 손실 파일이 이 비트레이트 이상입니다.',
+    select: '“{title}” 선택',
+    kbps: '{kbps} kbps',
+    sources: {
+      youtube: 'YouTube에서',
+      'youtube-music': 'YouTube Music에서',
+      soundcloud: 'SoundCloud에서',
+      slskd: 'Soulseek에서',
+      deemix: 'Deemix에서',
+      folder: '음악 폴더에서',
+    },
+    states: {
+      queued: '대기 중',
+      downloading: '다운로드 중',
+      replacing: '교체 중',
+      done: '교체됨',
+      error: '실패',
+    },
+    searching: '검색 중…',
+    searchAgain: '다시 검색',
+    find: '찾기',
+    replace: '교체',
+    noneFound: '지금은 Soulseek에 더 나은 사본이 없습니다.',
+    candidatesFor: '“{title}”의 사본',
+    quality: '{kbps} kbps {format}',
+    qualityVbr: 'VBR ~{kbps} kbps {format}',
+    noBitrate: '{format}, 비트레이트 정보 없음',
+    best: '최적',
+    peer: '{name} 제공',
+    queued: {
+      one: '대기열에 {count}개',
+      other: '대기열에 {count}개',
+    },
+    showMore: {
+      one: '{count}개 더 보기',
+      other: '{count}개 더 보기',
+    },
+    finishedTitle: '완료됨',
+    finishedHint:
+      '이전 파일은 음악 휴지통에 있습니다. 교체를 되돌리려면 그곳에서 복원하세요.',
+    replacedWith: '{before} → {after} kbps · 현재 {file}',
+    openTrash: '휴지통 열기',
+    clearFinished: '목록 지우기',
+    confirmTitle: {
+      one: '파일 {count}개를 교체할까요?',
+      other: '파일 {count}개를 교체할까요?',
+    },
+    confirmBody:
+      '각 파일이 선택한 사본으로 교체됩니다. 이전 파일은 음악 휴지통으로 이동하므로 복원할 수 있습니다.',
+    refused: {
+      one: '파일 {count}개를 시작하지 못했습니다: {reason}',
+      other: '파일 {count}개를 시작하지 못했습니다: {reason}',
+    },
+    panelTitle: '낮은 비트레이트 보고서',
+    panelHint:
+      '256 kbps 미만 파일을 나열하고, 하나씩 승인하며 Soulseek의 더 나은 사본으로 교체합니다.',
+    open: '보고서 열기',
+    errors: {
+      slskd_off: 'Soulseek(slskd)이 꺼져 있거나 설정되지 않았습니다.',
+      slskd_unreachable: 'Soulseek(slskd)이 응답하지 않았습니다.',
+      no_tags: '파일에 검색할 제목이나 아티스트가 없습니다.',
+      search_failed: '검색에 실패했습니다.',
+      search_again: '다시 검색하세요. 해당 결과를 더 이상 알 수 없습니다.',
+      missing: '파일이 더 이상 라이브러리에 없습니다.',
+      already_running: '이 파일은 이미 교체 중입니다.',
+      trash_off: '음악 휴지통이 꺼져 있습니다.',
+      trash_refused:
+        '음악 휴지통이 이 파일을 받을 수 없습니다(제목, 아티스트, 앨범 또는 ID가 필요합니다).',
+      enqueue_failed: '상대방이 다운로드를 거부했습니다.',
+      transfer_failed: '다운로드가 완전히 도착하지 않았습니다.',
+      tag_mismatch: '내려받은 파일이 다른 곡입니다.',
+      unreadable: '내려받은 파일을 오디오로 읽을 수 없습니다.',
+      length_mismatch: '내려받은 파일의 길이가 다릅니다.',
+      not_better: '내려받은 파일이 기존 파일보다 낫지 않습니다.',
+      target_exists: '새 이름의 파일이 이미 있습니다.',
+      write_failed: '새 사본을 쓸 수 없습니다.',
+      cancelled: '대기열에서 제거됨.',
+      dedupe_replacement_pending:
+        '이 파일의 다른 교체가 아직 끝나지 않았습니다.',
+      dedupe_missing: '교체할 파일 하나가 없습니다.',
+      dedupe_invalid: '교체가 유효하지 않습니다.',
+      failed: '문제가 발생했습니다.',
     },
   },
 }

@@ -23,12 +23,15 @@ Castify covers everything you need to build and maintain a local music library f
 | [Built-in Player](player.md) | Play your library in the browser: queue management, synced lyrics, sleep timer, keyboard and media keys |
 | [Volume normalization](playback-normalization.md) | Play every song at a similar loudness, from measurements an admin starts; audio files are never changed |
 | [Liked songs](liked-songs.md) | Heart a song to like it; a playlist of everything you have liked appears on its own |
+| [Saved links](saved-links.md) | Save a pasted playlist or album link to come back and stream it from Library → Playlists; nothing is downloaded |
 | [Users & Sign-in](users.md) | Username and password sign-in (`admin` / `downtify` on a new server), admin and normal user accounts, per-user preferences, and an activity log of sign-ins and what everyone plays |
 | [Explicit Marker](explicit-marker.md) | The "E" next to songs with explicit lyrics - in search, the Library and the player - and in the file's tags |
 | [Replace Audio](replace-audio.md) | Wrong song or version? Pick the right one on YouTube Music or YouTube; the file keeps its name, tags and playlists |
+| [Low-bitrate Report](low-bitrate-report.md) | List files under 256 kbps and replace each, after your approval, with a better copy from Soulseek; the old file goes to the music trash |
 | [Server Settings](server.md) | The port Castify listens on, changed from Settings (admins), with a restart right away if you like |
 | [Mobile Apps](mobile-apps.md) | Pair phone apps by QR code and stream the library to them (original or transcoded) |
 | [Discover](discover.md) | Artists, albums and playlists you don't have yet, suggested from your library, likes and listening; hide the ones you don't want |
+| [Stats](stats.md) | Your most played artists, albums, songs and genres, your listening time, and what you downloaded, per week, month or year |
 | [slskd & Navidrome](slskd-navidrome.md) | Download from Soulseek through slskd, mirror playlists into Navidrome, and track playlist downloads |
 | [Library catalog & path sync](library-catalog.md) | How Castify tracks library files and playlists, playlists you create in the Library, and fixing paths after moving files |
 | [Existing music folders](external-library.md) | Point Castify at folders of audio you already have; Sync reads tags, matches artists and skips songs already in the library |

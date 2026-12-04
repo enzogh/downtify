@@ -43,6 +43,12 @@
     <!-- Aurral: Downtify as one of its download sources -->
     <AurralSettings v-if="auth.isAdmin.value" @key-made="loadDevices" />
 
+    <!-- The Spotify companion: your own version of personal mixes -->
+    <SpotifyCompanionSettings
+      v-if="auth.isAdmin.value"
+      @key-made="loadDevices"
+    />
+
     <!-- Paired apps -->
     <SettingGroup
       :title="t('apps.devicesGroup')"
@@ -170,7 +176,7 @@
 <script setup>
 // Settings > Apps: the server's name (an admin changes it), your paired
 // apps - everyone's, for an admin - and pairing a new one to your
-// account, and signing out everywhere. See downtify/auth.py.
+// account, and signing out everywhere. See downtify/auth/core.py.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import AppIcon from '../ui/AppIcon.vue'
 import UiButton from '../ui/UiButton.vue'
@@ -181,6 +187,7 @@ import UiSkeletonRows from '../ui/UiSkeletonRows.vue'
 import SettingGroup from './SettingGroup.vue'
 import SettingRow from './SettingRow.vue'
 import AurralSettings from './AurralSettings.vue'
+import SpotifyCompanionSettings from './SpotifyCompanionSettings.vue'
 import API from '/src/model/api'
 import { useAuth } from '/src/model/auth'
 import { useUi } from '/src/model/ui'

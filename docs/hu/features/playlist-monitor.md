@@ -52,6 +52,22 @@ A figyelést egy lejátszási lista oldaláról is elindíthatod: illeszd be a h
 
 A nyilvános Deezer-lejátszási listák ugyanúgy figyelhetők, mint a többi: illeszd be a linket a **Lejátszási listák** fülön, használd az **Új számok figyelése** gombot a lista oldalán, vagy válaszd az **Új számok figyelése** pontot egy lejátszásilista-kártya **⋯** menüjében a [Toplisták](charts.md) oldalon. Nem kell Deezer-fiók, és a lista minden száma lekérődik, bármilyen hosszú is. A számok a [hangforrásaidból](download-settings.md) töltődnek le, mint bármely más Deezer-link esetén, és a lista megkapja az M3U-fájlját, a borítóját és a könyvtárbeli bejegyzését, ahogy egy Spotify-lista is — a Könyvtár akkor is számon tartja, mely számok tartoznak hozzá, ha az M3U-fájlok ki vannak kapcsolva. Csak nyilvános listák figyelhetők, és egy Deezer-**előadó** linkje letölthető, de nem figyelhető.
 
+## Neked készült Spotify-mixek
+
+A Daily Mixeket, a Heti felfedezéseket, a Friss Radart, a hangulat-, műfaj-, évtized- és előadómixeket, a rádiókat és az On Repeatet a Spotify egyetlen hallgatónak állítja össze. A linkjük csak akkor nyitja meg az ő változatát, ha be van jelentkezve a Spotifyba. A Castify fiók nélkül olvassa a Spotifyt (soha nem kéri a Spotify-bejelentkezésedet), így ezeknél a linkeknél azt a változatot kapja, amelyet a Spotify a be nem jelentkezett felhasználóknak mutat – gyakran teljesen más dalokkal. Egy ilyen mix figyelése ezeket a dalokat tölti le, nem a tieidet.
+
+A Castify az azonosítójuk alapján ismeri fel ezeket a listákat, és:
+
+- figyelés előtt rákérdez (a **Figyelés mégis** a bejelentkezés nélküli változattal folytatja);
+- megjegyzést mutat a link oldalán, a dalok fölött;
+- az ilyen figyelést **Személyes mix** jelvénnyel jelöli a **Spotify** mellett a Monitor oldalon és a figyelés oldalán.
+
+Ha a saját változatodat szeretnéd, másold a dalokat egy saját lejátszási listába a Spotifyon (jelöld ki mindet, **Hozzáadás lejátszási listához**), és azt figyeld: a saját készítésű lista mindenkinek ugyanaz. A szerkesztői listák, például a Today's Top Hits vagy a „This Is …”, szintén mindenkinek ugyanazok, ezeket nem jelöli.
+
+Vagy hagyd, hogy a [Spotify-kísérő](spotify-companion.md) a saját változatodat olvassa: egy választható böngészőbővítmény, amely ott fut, ahol be vagy jelentkezve a Spotifyba, így a Spotify-bejelentkezésed sosem jut el a Downtifyhoz.
+
+Ha egy mixet már figyeltél, az **Aktivitás és számok** oldala (lásd [lent](#activity-and-storage-per-watch)) felsorolja, milyen dalokat hozott, így megtalálhatod és törölheted azokat, amelyek nem oda valók.
+
 ## YouTube Music-lejátszási listák
 
 Használj YouTube Music-lejátszási listát olyan dalokhoz, amelyek nincsenek a Spotifyon: remixek, élő szettek, feldolgozások, promóciós csatornák feltöltései. Minden szám **a lejátszási listában lévő pontos videóról** töltődik le. A Castify nem keresi meg újra, így azt kapod, amit a listához adtál.
@@ -133,22 +149,23 @@ Egy előadó oldalán a Könyvtárban (`/library/artist`) van egy **Előadó fig
 
 Amint a szerver létrehozta a figyelést, a gomb a **Figyelő** oldalra mutató linkké válik, ahol az intervallumot és a beállításokat módosíthatod; ha a szerver elutasítja (például mert az előadót már figyeled), az az ablakban jelenik meg. [Csak könyvtár módban](library-only.md) és a **Various Artists** oldalon nem jelenik meg.
 
-## Ellenőrzési intervallumok
+## Check intervals
 
-| Címke | Perc | Legjobb ehhez |
-|-------|---------|----------|
-| 15 percenként | 15 | Gyakran frissülő lejátszási listák |
-| 30 percenként | 30 | |
-| Óránként | 60 (alapértelmezett) | A legtöbb lejátszási lista |
-| 3 óránként | 180 | |
-| 6 óránként | 360 | |
-| 12 óránként | 720 | |
-| Naponta | 1 440 | Lassan változó lejátszási listák |
-| Hetente | 10 080 | Hetente frissülő lejátszási listák |
-| 2 hetente | 20 160 | |
-| Havonta | 43 200 | Archívum vagy ritkán frissülő lejátszási listák |
+| Label          | Minutes      | Best for                            |
+| -------------- | ------------ | ----------------------------------- |
+| Every 15 min   | 15           | Frequently updated playlists        |
+| Every 30 min   | 30           |                                     |
+| Every hour     | 60 (default) | Most playlists                      |
+| Every 3 hours  | 180          |                                     |
+| Every 6 hours  | 360          |                                     |
+| Every 12 hours | 720          |                                     |
+| Every day      | 1 440        | Slowly changing playlists           |
+| Every 3 days   | 4 320        |                                     |
+| Every week     | 10 080       | Playlists updated weekly            |
+| Every 2 weeks  | 20 160       |                                     |
+| Every month    | 43 200       | Archive or rarely updated playlists |
 
-Egy meglévő lejátszási lista intervallumát bármikor módosíthatod a figyelőkártyáról, eltávolítás és újbóli hozzáadás nélkül.
+You can change the interval of an existing playlist at any time from the monitor card without removing and re-adding it.
 
 ## A figyelt lejátszási listák kezelése
 
@@ -182,6 +199,18 @@ Kattints egy figyelés nevére vagy a **Szerkesztés** gombjára. A párbeszéda
 - **Ellenőrzés ennyi időnként** és **Aktív**.
 
 Ez hasznos a lecserélt „élő” lejátszási listáknál: nyisd meg a figyelést, hogy lásd, valójában melyik listát követi, és illeszd be az újat, ha megváltozott.
+
+## Nem olvasható figyelések
+
+Minden ellenőrzés a lejátszási lista számainak (vagy az előadó kiadásainak) beolvasásával kezdődik. Ha ez nem sikerül — a listát törölték vagy priváttá tették, a szolgáltatás megváltozott vagy nem válaszolt —, a figyelés nem kap új számokat, és ez eddig csak a naplóban látszott.
+
+Mostantól három egymás utáni sikertelen ellenőrzés után:
+
+- a figyelés piros **Nem olvasható** címkét mutat a Figyelő oldalon (vidd fölé az egeret az okért, az időpontért és a hibáért), az oldala pedig megmondja, miért;
+- a **Nem olvasható** szűrő az **Összes** mellett csak ezeket a figyeléseket listázza;
+- a **figyelések** [értesítés](notifications.md) egyszer jelzi.
+
+Az ok a hibából levont legjobb tipp: _nem található — törölték vagy priváttá tették?_, _a szolgáltatás nem válaszolt_ vagy _a Spotify megváltoztatta a lejátszóját_. Az első ellenőrzés, amely újra be tudja olvasni, eltávolítja a címkét, „újra működik” üzenettel, ha a riasztás kiment. A számlálók a `<data>/watch_reads.json` fájlban vannak, így újraindítás után is megmaradnak; egy figyelés törlése elfelejti a számlálóját.
 
 ## Rendezés
 
@@ -220,6 +249,19 @@ A lejátszási lista M3U-ja **minden szám befejezése után** újraíródik, í
 A kézi lejátszásilista-/albumletöltések és a CSV-importok ugyanígy viselkednek. A részletekért lásd: [M3U-exportálás](m3u-export.md#when-it-is-written).
 
 Ha a [Lejátszási lista borítójának mentése](playlist-cover-art.md) be van kapcsolva, a borító átfésülésenként egyszer töltődik le, amelynek van letöltendő száma — az első előtt, hogy a mappa úgy nézzen ki, mint a lista, miközben telik. Az az átfésülés, amely nem talál újat, nem kéri le újra.
+
+## Ha egy lejátszási listát átneveznek a szolgáltatásában
+
+Nevezz át egy figyelt lejátszási listát a Spotify-on, a YouTube Musicon vagy a Deezeren, és a következő ellenőrzés a Downtifyban is átnevezi. A név a számokkal együtt érkezik, így ez nem jár külön kéréssel.
+
+- A figyelés, a Könyvtár lejátszási listája és az M3U-ja megkapja az új nevet. A borító az M3U-val együtt költözik, a rejtett számok, a megosztás és a kedvencek pedig megmaradnak.
+- **A hangfájlok maradnak a helyükön.** A már letöltött számok a régi név mappájában maradnak, és az új M3U ott mutat rájuk, így semmi sem töltődik le újra. Az új számok az új név mappájába kerülnek.
+- **A Navidrome követi.** A Castify saját Navidrome-lejátszási listája megtartja az azonosítóját és megkapja az új nevet, így a lejátszók, amelyek kitűzték, továbbra is látják. Bekapcsolt M3U-importnál a régi M3U Navidrome-beli importja törlődik, az átnevezett M3U-t pedig a következő szkennelés importálja.
+
+A régi név két esetben marad, és a napló megmondja, miért:
+
+- Saját nevet adtál a lejátszási listának az **Átnevezés** gombbal a Könyvtárban. Ez a név a tiéd, és a forrás új neve nem írja felül.
+- Egy másik lejátszási listának már ez az új neve. A kettő soha nem olvad össze.
 
 ## Mi történik a listát elhagyó dalokkal
 
@@ -283,6 +325,28 @@ Egy figyelés oldala ezeket is mutatja:
 - **Megnyitás a könyvtárban** (a lista oldala, előadófigyelésnél az előadóé), **Eredeti megnyitása** és **Ellenőrzés most**
 
 A figyelés azonosítója (`#12`) a neve mellett látszik, így ugyanannak a linknek két figyelése — például két fiók, amely ugyanazt a listát követi — megkülönböztethető.
+
+### Egy előadó kiadványai
+
+Egy előadó-figyelés oldala az előadó teljes katalógusát is mutatja a legutóbbi ellenőrzés szerint: minden kiadványt, amelyet a YouTube Music, a Deezer és a MusicBrainz listáz (ugyanaz az album két forrásból egyszer jelenik meg), albumok, mixtape-ek, EP-k, kislemezek, valamint élő, válogatás- és remixkiadványok szerint. Mindegyiknél látszik, mi van belőle a könyvtárban: **Teljes** a számok számával, **Részben**, **Letöltendő**, **A figyelés előtt jelent meg** (egy **Csak új kiadványok** figyelés kihagyta), **Nem figyelt** (olyan típus vagy fajta, amelyet a figyelés nem tölt le) vagy **Kikapcsolva**. A vendégszereplések és a bootlegek saját szűrőt kapnak, és soha nem töltődnek le.
+
+A **Nézd meg, mi van meg** beolvassa minden kiadvány számlistáját, és összeveti a teljes könyvtárral úgy, ahogy az előadó-figyelés a dalokat párosítja (ugyanaz az előadó és cím, ugyanaz a hossz), bárki töltötte is le őket. Így egy album, amely már a figyelés előtt megvolt, **Teljes**-ként jelenik meg, a kiadvány melletti nyíl pedig kilistázza a számait, mindegyiket a könyvtáradban lévőként vagy hiányzóként jelölve. Semmi nem töltődik le. A háttérben fut, és nagy előadónál lassú, mert a MusicBrainz másodpercenként egy kérést enged. A számlisták megmaradnak, így egy későbbi ellenőrzés csak a még be nem olvasott kiadványokat olvassa; a rendes ellenőrzés is megőrzi az általa letöltött kiadványok számlistáit.
+
+A **Hiányzók letöltése** ezután letölti a hiányzó dalokat minden olyan kiadványból, amelyet a figyelés letölt (bekapcsolt, vagy figyelt típusú és fajtájú), a már feldolgozottakból is, egy ellenőrzésként, amelyet a **sorban** követhetsz. Előtte rákérdez, a dalok számával. A könyvtáradban már meglévő dalok összekapcsolódnak, nem töltődnek le újra, a figyelés által nem letöltött kiadványokhoz pedig nem nyúl: egy kiadvány bevonásához előbb kapcsold be.
+
+A kiadvány melletti kapcsoló felülírja a figyelést, mint a Lidarr albumonkénti figyelése. Bekapcsolva letölti akkor is, ha a típusát nem figyeled, vagy a figyelés kezdete előtt jelent meg, és azonnal indul egy ellenőrzés. Kikapcsolva többé nem tölti le. A könyvtárban már meglévő dalok mindkét esetben megmaradnak. A **MusicBrainzről töltsd le ezeket is** csak ennél az előadónál választja ki, mely, csak a MusicBrainz által megkülönböztetett kiadványfajták töltődjenek le: alapból a mixtape-ek és a filmzenék; az élő albumok, válogatások, remixek, DJ-mixek és demók bekapcsolva.
+
+### Keresett
+
+A Figyelő oldal **Keresett** lapja, a **Listák** és az **Előadók** mellett, egyetlen lista mindarról, amit az előadó-figyeléseid letöltenének, de a könyvtárban még nincs meg teljesen. Minden előadó-figyelésedhez (az admin mindenkiét látja) felsorolja azokat a kiadványokat, amelyeket a figyelés letölt (bekapcsolt, vagy figyelt típusú és fajtájú), és amelyek **Részben** vannak meg, vagy **Letöltendő** állapotúak, azzal, hány dala van meg belőlük a könyvtárban („meglévő / összes”). A szüneteltetett figyelések kimaradnak, ahogy az a kiadvány is, amelynek kikapcsolod a kapcsolóját. A kiadványok előadók szerint csoportosítva vannak, mindegyik csoportban a figyelés oldalára mutató hivatkozással és az adott előadó **Hiányzók letöltése** gombjával. Felül egy összegzés számolja a hiányzó dalokat és a kiadványokat, amelyekhez tartoznak, valamint hány kiadvány nincs még ellenőrizve. Egy keresőmező és egy típusszűrő szűkíti a listát.
+
+A **Még nincs ellenőrizve** jelvényű kiadvány számlistáját még nem olvasták be (a **Nézd meg, mi van meg** olvassa be, lásd [Egy előadó kiadványai](#an-artists-releases)), így a mérete nem ismert: még ha a katalógus meg is ad egy darabszámot, lehet, hogy már megvan a könyvtáradban. Szám helyett a jelvényt mutatja, nem számít bele a hiányzó dalokba, az előadója pedig a lista feletti **Még nincs ellenőrizve** sorban szerepel (az első néhány név, utána „és még 85”). Az előadó **Hiányzók letöltése** gombja akkor érhető el, ha vannak ismerten hiányzó dalai vagy még nem ellenőrzött kiadványai.
+
+Az **Összes előadó ellenőrzése** a **Nézd meg, mi van meg** műveletet futtatja az ilyen előadókon, egyszerre egyen, a háttérben. Nagy előadóknál lassú, mert a MusicBrainz másodpercenként egy kérést enged. A **Leállítás** az éppen soron lévő előadó beolvasását a következő kiadványánál fejezi be: ami beolvasódott, megmarad, egy későbbi **Összes előadó ellenőrzése** onnan folytatja.
+
+Az **Az összes hiányzó letöltése** először rákérdez a dalok számával (és ha vannak még nem ellenőrzött kiadványok, jelzi, hogy ami azokból hiányzik, az még hozzájön: előbb az **Összes előadó ellenőrzése** pontos számot ad), majd minden előadó **Hiányzók letöltése** műveletét futtatja, egyszerre egy előadóét. A dalok a **sorban** töltődnek le. A **Leállítás** hagyja befejezni az éppen soron lévő előadót, aztán megáll.
+
+A kettő közül egyszerre csak egy fut, és egy másik fiók futása a tiédet is blokkolja. A saját futásod előrehaladását látod (az admin bármelyikét), és csak könyvtár módban mindkettő le van tiltva. Az előrehaladás sora az éppen soron lévő előadót is számolja („Ellenőrzés: 1 / 87: Ace”), a **Leállítás** után pedig „Leállítás…” áll, amíg a futás véget nem ér.
 
 ## Honnan jött egy szám
 

@@ -1,5 +1,5 @@
-"""Public links to one song (``downtify/song_links.py`` and
-``downtify/song_link_routes.py``). Offline.
+"""Public links to one song (``downtify/library/song_links.py`` and
+``downtify/web/routes/song_links.py``). Offline.
 
 A signed-in user makes a link to a library song; anyone with the link
 plays it at ``/s/<token>`` without signing in, and nothing else. The
@@ -19,11 +19,21 @@ import pytest
 from fastapi import HTTPException, Response
 from starlette.requests import Request
 
-from downtify import api, song_link_routes
-from downtify.auth import CLIENT, PUBLIC, Principal, classify
-from downtify.library_catalog import LibraryContext
-from downtify.library_visibility import HiddenRules
-from downtify.song_links import STREAM, SongLinks, StreamSong, valid_token
+from downtify.auth.core import CLIENT, PUBLIC, Principal, classify
+from downtify.library import catalog
+from downtify.library.catalog import LibraryContext
+from downtify.library.song_links import (
+    STREAM,
+    SongLinks,
+    StreamSong,
+    valid_token,
+)
+from downtify.library.visibility import HiddenRules
+from downtify.services import access
+from downtify.services import state as app_state
+from downtify.web import deps
+from downtify.web.routes import song_links as song_link_routes
+from downtify.web.routes import stream as stream_routes
 
 ADMIN_ID = 1
 ANA = 2
@@ -88,20 +98,20 @@ def world(tmp_path, monkeypatch):
     }
     hidden: set[str] = set()
     store = SongLinks(tmp_path / 'lib.db')
-    monkeypatch.setattr(api, 'library_context', lambda: ctx)
-    monkeypatch.setattr(api.state, 'song_links', store)
-    monkeypatch.setitem(api.state.settings, 'allow_song_links', True)
-    monkeypatch.setitem(api.state.settings, 'library_only', False)
+    monkeypatch.setattr(app_state, 'library_context', lambda: ctx)
+    monkeypatch.setattr(app_state.state, 'song_links', store)
+    monkeypatch.setitem(app_state.state.settings, 'allow_song_links', True)
+    monkeypatch.setitem(app_state.state.settings, 'library_only', False)
     monkeypatch.setattr(song_link_routes, '_entry', entries.get)
-    monkeypatch.setattr(api, 'hidden_rules', lambda: _Hides(hidden))
+    monkeypatch.setattr(access, 'hidden_rules', lambda: _Hides(hidden))
     monkeypatch.setattr(
-        api,
+        access,
         'allowed_entry_keys',
         lambda request: (
             None
-            if api.request_is_admin(request) or not hidden
+            if deps.request_is_admin(request) or not hidden
             else {
-                api.entry_content_key(e)
+                catalog.entry_content_key(e)
                 for f, e in entries.items()
                 if f not in hidden
             }
@@ -170,7 +180,7 @@ def test_create_refuses_what_is_not_a_library_song(world, file):
 
 
 def test_create_refuses_while_switched_off(world, monkeypatch):
-    monkeypatch.setitem(api.state.settings, 'allow_song_links', False)
+    monkeypatch.setitem(app_state.state.settings, 'allow_song_links', False)
     with pytest.raises(HTTPException) as err:
         _create(ANA, 'Air - Sexy Boy.mp3')
     assert err.value.status_code == 403
@@ -237,7 +247,9 @@ def test_public_info_says_only_what_the_page_shows(world):
 def test_a_link_that_should_not_play_is_a_404(world, monkeypatch, why):
     token = _create(ANA, 'Air - Sexy Boy.mp3')['token']
     if why == 'off':
-        monkeypatch.setitem(api.state.settings, 'allow_song_links', False)
+        monkeypatch.setitem(
+            app_state.state.settings, 'allow_song_links', False
+        )
     elif why == 'hidden':
         world.hidden.add('Air - Sexy Boy.mp3')
     elif why == 'deleted':
@@ -335,7 +347,7 @@ def test_only_web_covers_are_kept():
 
 def test_library_only_mode_keeps_streams_out(world, monkeypatch):
     token = _share(ANA, SONG)['token']
-    monkeypatch.setitem(api.state.settings, 'library_only', True)
+    monkeypatch.setitem(app_state.state.settings, 'library_only', True)
     with pytest.raises(HTTPException) as err:
         _share(BO, SONG)
     assert err.value.status_code == 403
@@ -354,7 +366,7 @@ def test_a_stream_link_relays_the_video_counted_to_its_maker(
         seen.update(vid=vid, duration=duration, user_id=user_id)
         return Response(b'audio', media_type='audio/webm')
 
-    monkeypatch.setattr(api, 'relay_live_audio', relay)
+    monkeypatch.setattr(stream_routes, 'relay_live_audio', relay)
     response = asyncio.run(
         song_link_routes.song_link_audio(token, _request(0))
     )

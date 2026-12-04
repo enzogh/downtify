@@ -28,6 +28,7 @@ By default Downtify keeps its data in SQLite files under `DATABASE_DIR`. Set `DA
 | `DB_POOL_TIMEOUT` | `10` | Seconds a request waits for a free connection before it fails. |
 | `DB_SEARCH_PATH` | _(unset)_ | PostgreSQL schema to use, for a database shared with other applications. A plain identifier only: letters, digits and underscores, not starting with a digit. Unset: the server's default (`public`). |
 | `DATABASE_DIR` | `/data` | Directory for settings, caches and the SQLite files. It is still used with PostgreSQL, for everything that isn't a database table. |
+| `YTDLP_DIR` | `DATABASE_DIR/ytdlp` | Where yt-dlp downloads, converts and tags songs from YouTube and SoundCloud, outside the music folder. `in-progress/` holds unfinished downloads (removed when one fails, and at start-up); a finished song moves through `completed/` into the library. Navidrome never sees a half-done file. Keep it on the same disk as `DOWNLOAD_DIR` and the move is instant; on another disk the song is copied, then renamed into place. |
 | `POSTGRES_PASSWORD` | `downtify` | Docker Compose only (read by the repository's `docker-compose.yml`, not by the server): the password of the `downtify` user in the bundled `postgres` service, which `DATABASE_URL` uses too. Put it in a `.env` file next to the Compose file before the first start. PostgreSQL applies it only when it creates its data volume, so changing it later doesn't change an existing database's password. |
 
 ```yaml
@@ -105,7 +106,7 @@ YouTube periodically challenges automated downloaders. These variables give you 
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `DOWNTIFY_FORCE_IPV4` | _(unset)_ | Set to `1` to force yt-dlp to use IPv4 only. Useful when your host has a broken or rate-limited IPv6 address. |
-| `DOWNTIFY_YT_SLEEP_REQUESTS` | _(unset)_ | Seconds yt-dlp waits between its requests to YouTube during a download. Unset, downloads aren't paced — until YouTube answers `429 Too Many Requests` or "Sign in to confirm you're not a bot": that song is retried once with a 1 s pause, and every download stays paced for the next 15 minutes. Set a number to force a pause always (`1` is the old behaviour, about 7 s slower per song), or `0` to never pause. To space out whole downloads instead, use **Settings → Downloads → Delay between downloads**. |
+| `DOWNTIFY_YT_SLEEP_REQUESTS` | _(unset)_ | Seconds yt-dlp waits between its requests to YouTube during a download. Unset, downloads aren't paced — until YouTube answers `429 Too Many Requests` or "Sign in to confirm you're not a bot": that song is retried once with a 1 s pause, and every download stays paced for the next 15 minutes. Set a number to force a pause always (`1` is the old behaviour, about 7 s slower per song), or `0` to never pause. To space out whole downloads instead, use **Admin → Downloads & files → Delay between downloads**. |
 | `DOWNTIFY_YT_PLAYER_CLIENTS` | `ios,android,web_embedded,mweb,web,tv` | Comma-separated list of yt-dlp player clients to try, in order. Castify's default list already favours clients that work without a JavaScript runtime. Override this only if you know a specific client is being blocked. |
 | `DOWNTIFY_LIVE_PLAYER_CLIENTS` | `web_embedded,android` | YouTube player clients asked first when a song that isn't downloaded starts playing (comma-separated). Fewer clients answer faster; when they have no audio, every client of `DOWNTIFY_YT_PLAYER_CLIENTS` is asked instead. |
 | `DOWNTIFY_YT_PO_TOKEN` | _(unset)_ | Comma-separated Proof-of-Origin tokens for yt-dlp, each in the form `<client>.<context>+<token>` (e.g. `mweb.gvs+ABC123`). Required only if YouTube starts demanding PO Tokens for the clients you're using. |
@@ -117,7 +118,7 @@ YouTube periodically challenges automated downloaders. These variables give you 
 | `DOWNTIFY_COOKIES_FROM_BROWSER` | _(unset)_ | Browser name to extract cookies from (e.g. `chrome`, `firefox`). Requires the browser's cookie store to be accessible inside the container, so it's rarely usable in Docker. |
 
 ::: tip You probably don't need these
-You can upload a `cookies.txt` straight from **Settings → YouTube cookies** in the web UI. It's stored in `/data` (so it survives container updates), needs no bind mount or container path, and works the same on Windows, macOS and Linux. The variables above stay supported for deployments that prefer to manage the file themselves.
+You can upload a `cookies.txt` straight from **Admin → Audio sources → YouTube cookies** in the web UI. It's stored in `/data` (so it survives container updates), needs no bind mount or container path, and works the same on Windows, macOS and Linux. The variables above stay supported for deployments that prefer to manage the file themselves.
 :::
 
 ## Example: Docker Compose with anti-bot settings
@@ -140,7 +141,7 @@ services:
 
 ## Getting a cookies.txt
 
-Use a browser extension such as [Get cookies.txt LOCALLY](https://chrome.google.com/webstore/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc) (Chrome) or [cookies.txt](https://addons.mozilla.org/en-US/firefox/addon/cookies-txt/) (Firefox). Export from `youtube.com` in a private window logged into a real Google account (then close the window, so the browser doesn't rotate the cookies away), then either upload it in **Settings → YouTube cookies** or mount it into the container as shown above.
+Use a browser extension such as [Get cookies.txt LOCALLY](https://chrome.google.com/webstore/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc) (Chrome) or [cookies.txt](https://addons.mozilla.org/en-US/firefox/addon/cookies-txt/) (Firefox). Export from `youtube.com` in a private window logged into a real Google account (then close the window, so the browser doesn't rotate the cookies away), then either upload it in **Admin → Audio sources → YouTube cookies** or mount it into the container as shown above.
 
 See [YouTube Cookies](../features/youtube-cookies.md) for the full walkthrough, and [Troubleshooting](../troubleshooting.md) when downloads still fail.
 

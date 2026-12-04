@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from downtify import m3u
-from downtify.playlist_custom_order import PlaylistCustomOrder
+from downtify.playlists import m3u
+from downtify.playlists.custom_order import PlaylistCustomOrder
 
 
 @pytest.fixture

@@ -23,12 +23,15 @@ O Castify cobre tudo de que você precisa para montar e manter uma biblioteca de
 | [Player integrado](player.md) | Toque sua biblioteca no navegador: gerenciamento da fila, letras sincronizadas, timer de sono, teclado e teclas de mídia |
 | [Normalização de volume](playback-normalization.md) | Toque todas as músicas com volume parecido, a partir de medições que um admin inicia; os arquivos de áudio nunca são alterados |
 | [Músicas curtidas](liked-songs.md) | Dê um coração a uma música para curti-la; uma playlist com tudo o que você curtiu aparece sozinha |
+| [Links salvos](saved-links.md) | Salve o link de uma playlist ou álbum para voltar e ouvir em Biblioteca → Playlists; nada é baixado |
 | [Usuários e login](users.md) | Login com usuário e senha (`admin` / `downtify` em um servidor novo), contas de administrador e de usuário comum, preferências por usuário e um registro de atividade com logins e o que cada um ouve |
 | [Marca de conteúdo explícito](explicit-marker.md) | O "E" ao lado de músicas com letra explícita — na busca, na Biblioteca e no player — e nas tags do arquivo |
 | [Substituir áudio](replace-audio.md) | Música ou versão errada? Escolha a certa no YouTube Music ou no YouTube; o arquivo mantém nome, tags e playlists |
+| [Relatório de bitrate baixo](low-bitrate-report.md) | Liste arquivos abaixo de 256 kbps e substitua cada um, depois da sua aprovação, por uma cópia melhor do Soulseek; o arquivo antigo vai para a lixeira de músicas |
 | [Configurações do servidor](server.md) | A porta em que o Castify escuta, alterada pelas Configurações (administradores), com reinício imediato se quiser |
 | [Apps para celular](mobile-apps.md) | Pareie apps de celular por QR code e transmita a biblioteca para eles (original ou transcodificada) |
 | [Descobrir](discover.md) | Artistas, álbuns e playlists que você ainda não tem, sugeridos a partir da sua biblioteca, curtidas e o que você ouve; oculte os que não quer |
+| [Estatísticas](stats.md) | Seus artistas, álbuns, músicas e gêneros mais ouvidos, seu tempo de audição e o que você baixou, por semana, mês ou ano |
 | [slskd e Navidrome](slskd-navidrome.md) | Baixe do Soulseek pelo slskd, espelhe playlists no Navidrome e acompanhe os downloads de playlists |
 | [Catálogo da biblioteca e sincronia de caminhos](library-catalog.md) | Como o Castify acompanha arquivos e playlists da biblioteca, playlists que você cria na Biblioteca e a correção de caminhos depois de mover arquivos |
 | [Pastas de música existentes](external-library.md) | Aponte o Castify para pastas de áudio que você já tem; a sincronização lê as tags, associa artistas e ignora músicas que já estão na biblioteca |

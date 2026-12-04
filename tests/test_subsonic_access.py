@@ -1,4 +1,4 @@
-"""Subsonic access through Navidrome (downtify/subsonic_access.py):
+"""Subsonic access through Navidrome (downtify/integrations/subsonic_access.py):
 accounts made by users themselves, and each account's own playlists
 kept in it. Offline: Navidrome is a fake in memory."""
 
@@ -8,7 +8,7 @@ from typing import Any, Optional
 
 import pytest
 
-from downtify.subsonic_access import (
+from downtify.integrations.subsonic_access import (
     MARKER,
     SubsonicAccess,
     SubsonicAccessConfig,

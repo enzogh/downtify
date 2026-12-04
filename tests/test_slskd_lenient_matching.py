@@ -13,8 +13,8 @@ from typing import Any
 
 import pytest
 
-from downtify import slskd_provider as sp
-from downtify import track_tag_match
+from downtify.sources import slskd as sp
+from downtify.tagging import track_tag_match
 
 THATS_IT = {
     'name': "That's It (feat. Future & Metro Boomin)",
@@ -161,6 +161,10 @@ class _Searches:
     @staticmethod
     def can_connect() -> bool:
         return True
+
+    @staticmethod
+    def server_state() -> None:
+        return None
 
     def start_search(self, query: str) -> str:
         self.asked.append(query)
@@ -434,3 +438,9 @@ def test_downloaded_artists_are_compared_like_names(
     spotify: list[str], tags: list[str], same: bool
 ) -> None:
     assert track_tag_match._artist_lists_align(spotify, tags) is same
+
+
+def test_a_song_over_1000_seconds_keeps_its_length():
+    # An 18-minute song is 1082 seconds, not 1.
+    assert sp._song_duration_seconds({'duration': 1082}) == 1082
+    assert sp._song_duration_seconds({'duration': 245_000}) == 245

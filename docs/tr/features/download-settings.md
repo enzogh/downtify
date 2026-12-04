@@ -34,6 +34,16 @@ Kayıplı biçimler (MP3, M4A, OGG, OPUS) için kullanılabilir. FLAC bu ayarı 
 YouTube’un sesi en fazla yaklaşık **128–160 kbps**’e (AAC veya Opus) çıkar ve Castify her zaman mevcut en iyi akışı indirir. Bunu 256 veya 320 kbps ile kodlamak, o kaynağı sadakatle koruyan daha büyük dosyalar verir ama kaynağın hiç sahip olmadığı ayrıntıyı geri getiremez. Dosya boyutu sizin için daha önemliyse daha düşük bir bit hızı seçin.
 :::
 
+## Kaçınılacak biçimler
+
+İndirmeler, kaynak ne olursa olsun, bu biçimlerdeki bir dosyayı kütüphaneye asla getirmez. slskd, kendi biçim listesi ve **Yalnızca listelenen biçimlere izin ver** ne derse desin, seçerken bu dosyaları dışarıda bırakır; yine de böyle bir dosya veren kaynak (Deemix ya da slskd’de zaten olan bir dosya) hiçbir şey bulamamış sayılır ve sıradaki kaynak denenir. YouTube ve SoundCloud indirmeleri yukarıdaki **Biçim**e dönüştürülür, bu yüzden asla böyle dosya çıkarmaz. İndirme biçiminin kendisinden kaçınılamaz. Kütüphanede zaten olan dosyalar, Doctor’daki **Dönüştürülecek biçimler** ile dönüştürülür.
+
+## İndirilen sesi denetle
+
+**Ayarlar → İndirmeler ve dosyalar → İndirilen sesi denetle** (varsayılan olarak açık), YouTube veya SoundCloud’dan indirilen her şarkının kodunu, indirmenin hemen ardından ve yukarıdaki **Biçim**e dönüştürülmeden önce bir kez çözer; böylece denetim her biçimle çalışır. Gerçekten çözülebilen uzunluğu, dosya başlığının bildirdiği uzunlukla ve YouTube’un (ya da SoundCloud’un) video için verdiği uzunlukla karşılaştırır. YouTube ara sıra bozuk bir akış verir; çoğunlukla Premium Opus biçimi (774; çerezlerin bir YouTube Premium hesabına aitse yt-dlp bunu seçer): başlık 59 dakika der ama yalnızca iki buçuk dakikanın kodu çözülür ya da kod çözme binlerce hataya takılır. Böyle bir akış olduğu gibi dönüştürülse, temiz görünen ama kesik ya da takılan bir dosya çıkardı. Bunun yerine silinir ve aynı videonun bir sonraki en iyi biçimi indirilir, en fazla üç kez daha; bu sırada kuyruk *Checking audio* gösterir. Her biçim bozuk gelirse indirme bunu söyleyen bir mesajla başarısız olur ve hiçbir şey saklanmaz.
+
+Bir indirme, başlığının ya da videonun uzunluğunun söylediğinden 3 saniyeden ya da %10’dan (hangisi fazlaysa) daha kısa çözülürse veya kod çözme 50 ya da daha fazla hata bildirirse bozuk sayılır; temiz bir indirme hiç hata bildirmez. Denetim şarkı başına biraz zaman ekler. ffmpeg denetimi yapamazsa dosya korunur ve nedeni günlüğe yazılır. **Sesi değiştir** de aynı denetimden geçer; slskd ve Deemix dosyalarının kodu çözülmez. Her indirmeyi geldiği gibi tutmak için ayarı kapat.
+
 ## Çıktı dosya adı şablonu
 
 Varsayılan dosya adı şablonu şudur:
@@ -216,3 +226,6 @@ Castify, biçimden bağımsız olarak indirilen her dosyaya aşağıdaki etiketl
 | Yıl | Spotify embed (parça düzeyinde getirme) |
 | Albüm kapağı | Spotify tarafından çözülen parçalar için Spotify embed (parça düzeyinde kapak); aksi halde YouTube Music küçük resmi veya Deezer kapağı. İsteğe bağlı — bkz. [Kapakları indir](#download-cover-art) ve [Kapak çözünürlüğü](#cover-art-resolution) |
 | Söz | lrclib (etkinse) |
+| ISRC | Deezer, yalnızca kesin olduğunda. İsteğe bağlı — **ISRC kodlarını yaz** (aşağıya bakın) |
+
+**ISRC**, bir plak şirketinin tek bir kayda verdiği koddur; örneğin `USCM51600061`. **Ayarlar → Etiketler ve sözler → ISRC kodlarını yaz** açıkken (varsayılan), her yeni indirme Deezer’da aranır: Deezer’dan bir indirme kendi parçasının kodunu alır; diğer her indirme sanatçı, başlık ve süreye göre aranır ve kod yalnızca tüm eşleşmeler aynı olduğunda yazılır. Deezer’ın kesin olarak bulamadığı bir şarkıya yanlış kod yerine hiç kod yazılmaz. Sanatçı İzleme ve kopya denetimi şarkıları önce bu koda göre karşılaştırır; böylece iki katalog aynı kaydı farklı adlandırsa da tanınır. Kitaplığınızdaki mevcut dosyalar değişmez ve Navidrome şarkıları ISRC ile tanımlamadığı için kodu yazmak orada hiçbir şeyi değiştirmez.

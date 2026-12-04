@@ -12,10 +12,12 @@ import pytest
 from fastapi import HTTPException
 from starlette.requests import Request
 
-from downtify import api, discover_routes, listening_history
-from downtify.auth import Principal
-from downtify.discover import DiscoverStore
-from downtify.listening_history import ListeningHistory, clean_play
+from downtify.auth.core import Principal
+from downtify.discovery.discover import DiscoverStore
+from downtify.player import listening_history
+from downtify.player.listening_history import ListeningHistory, clean_play
+from downtify.services import state as app_state
+from downtify.web.routes import discover as discover_routes
 
 NOW = datetime(2026, 11, 27, 12, 0, tzinfo=timezone.utc)
 
@@ -147,7 +149,7 @@ def _request(user_id: int, payload: Any = None) -> Request:
 def test_routes_keep_plays_per_user(
     store: DiscoverStore, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(api.state, 'discover', store)
+    monkeypatch.setattr(app_state.state, 'discover', store)
     recent = datetime.now(timezone.utc) - timedelta(minutes=5)
     body = {'plays': [_play('r1', played_at=recent.isoformat())]}
     out = asyncio.run(discover_routes.record_plays_endpoint(_request(7, body)))
@@ -167,7 +169,7 @@ def test_routes_keep_plays_per_user(
 def test_record_route_wants_a_list(
     store: DiscoverStore, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(api.state, 'discover', store)
+    monkeypatch.setattr(app_state.state, 'discover', store)
     with pytest.raises(HTTPException) as err:
         asyncio.run(
             discover_routes.record_plays_endpoint(_request(1, {'plays': 'x'}))
@@ -219,8 +221,8 @@ def test_everyone_reads_all_users(store: DiscoverStore) -> None:
 def test_admin_listening_route(
     store: DiscoverStore, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(api.state, 'discover', store)
-    monkeypatch.setattr(api.state, 'auth', None)
+    monkeypatch.setattr(app_state.state, 'discover', store)
+    monkeypatch.setattr(app_state.state, 'auth', None)
     recent = datetime.now(timezone.utc) - timedelta(minutes=5)
     store.history.record([_play('r', played_at=recent.isoformat())], 3)
     out = asyncio.run(discover_routes.admin_listening_endpoint(7))

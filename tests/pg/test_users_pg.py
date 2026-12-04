@@ -4,9 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from downtify.db.config import Dialect
-from downtify.db.errors import IntegrityError
-from downtify.users import (
+from downtify.auth.users import (
     DEFAULT_PASSWORD,
     DEFAULT_USERNAME,
     ROLE_ADMIN,
@@ -17,6 +15,8 @@ from downtify.users import (
     hash_password,
     verify_password,
 )
+from downtify.core.db.config import Dialect
+from downtify.core.db.errors import IntegrityError
 from tests.db.helpers import execute, query
 
 ISSUER = 'https://idp.example'
@@ -156,7 +156,8 @@ def test_create_get_list_and_lookup(backend_db) -> None:
     assert alice['username'] == 'Alice'
     assert alice['role'] == ROLE_USER
     assert alice['default_password'] is False
-    assert store.get(alice['id']) == alice
+    # get() also carries the avatar (none set yet).
+    assert store.get(alice['id']) == {**alice, 'avatar_url': ''}
     assert store.get(999) is None
     assert store.by_username('alice') == alice
     assert store.by_username('nobody') is None

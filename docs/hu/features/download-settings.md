@@ -34,6 +34,16 @@ A letöltött hang minden veszteséges formátumnál a választott bitrátán k�
 A YouTube hangja legfeljebb nagyjából **128–160 kbps**-ig terjed (AAC vagy Opus), a Castify pedig mindig a legjobb elérhető adatfolyamot tölti le. 256 vagy 320 kbps-en kódolva nagyobb fájlokat kapsz, amelyek hűen megőrzik azt a forrást, de nem tudnak olyan részletet visszahozni, ami a forrásban sosem volt. Válassz alacsonyabb bitrátát, ha a fájlméret fontosabb.
 :::
 
+## Kerülendő formátumok
+
+A letöltések soha nem hoznak a könyvtárba ilyen formátumú fájlt, bármelyik forrásból. Az slskd kihagyja ezeket a választáskor, bármit mond a saját formátumlistája és az **Csak a felsorolt formátumok**, és ha egy forrás mégis ilyet ad (a Deemix, vagy egy fájl, amely már megvolt az slskd-nél), az úgy számít, mintha semmit sem talált volna, és a következő forrás jön. A YouTube- és SoundCloud-letöltések a fenti **Formátum**ra alakulnak, így sosem adnak ilyet. Maga a letöltési formátum nem kerülhető el. A könyvtárban már meglévő fájlokat a Doctor **Átalakítandó formátumok** része alakítja át.
+
+## Letöltött hang ellenőrzése
+
+A **Beállítások → Letöltések és fájlok → Letöltött hang ellenőrzése** (alapból be van kapcsolva) minden YouTube-ról vagy SoundCloudról letöltött dalt egyszer dekódol, közvetlenül a letöltés után és még azelőtt, hogy a fenti **Formátum**ra alakulna, így az ellenőrzés bármilyen formátummal működik. Összeveti a ténylegesen dekódolható hosszt azzal, amit a fájl fejléce állít, és azzal, amit a YouTube (vagy a SoundCloud) a videó hosszának mond. A YouTube időnként sérült streamet ad — leginkább a Premium Opus formátumát (774, ezt választja a yt-dlp, ha a sütijeid egy YouTube Premium-fiókhoz tartoznak): a fejléc 59 percet állít, de csak két és fél perc dekódolható, vagy a dekódolás több ezer hibába fut. Így átalakítva egy ilyen streamből ép kinézetű, de csonka vagy akadozó fájl lenne. Ehelyett törlődik, és ugyanannak a videónak a következő legjobb formátuma töltődik le, legfeljebb még három; közben a letöltési sor *Checking audio* feliratot mutat. Ha minden formátum sérülten érkezik, a letöltés ezt kimondó üzenettel meghiúsul, és semmi sem marad meg.
+
+Egy letöltés akkor számít sérültnek, ha több mint 3 másodperccel vagy 10%-kal (amelyik több) rövidebbre dekódolódik, mint amit a fejléce vagy a videó hossza mond, vagy ha a dekódolás legalább 50 hibát jelez; egy ép letöltés egyet sem. Az ellenőrzés dalonként egy pillanatig tart. Ha az ffmpeg nem tudja elvégezni, a fájl megmarad, és az ok a naplóba kerül. A **Hang cseréje** ugyanezen az ellenőrzésen megy át; az slskd és a Deemix fájljait nem dekódolja. Kapcsold ki a beállítást, ha minden letöltést úgy akarsz megtartani, ahogy érkezik.
+
 ## Kimeneti fájlnév-sablon
 
 Az alapértelmezett fájlnév-sablon:
@@ -216,3 +226,6 @@ A Castify a következő címkéket ágyazza be minden letöltött fájlba, form�
 | Év | Spotify embed (számszintű lekérés) |
 | Albumborító | Spotify embed (számszintű borító) a Spotify által feloldott számoknál; egyébként YouTube Music bélyegkép vagy Deezer-borító. Opcionális — lásd: [Borítók letöltése](#download-cover-art) és [Borító felbontása](#cover-art-resolution) |
 | Dalszöveg | lrclib (ha engedélyezett) |
+| ISRC | Deezer, csak ha biztos. Opcionális — **ISRC-kódok írása** (lásd lent) |
+
+Az **ISRC** az a kód, amelyet egy kiadó egy felvételnek ad, például `USCM51600061`. Ha a **Beállítások → Címkék és dalszövegek → ISRC-kódok írása** be van kapcsolva (alapértelmezés), minden új letöltést kikeres a Deezeren: egy Deezer-letöltés a saját számának kódját kapja; minden mást előadó, cím és hossz alapján keres, és a kódot csak akkor írja be, ha minden találat egyezik. Az a dal, amelyet a Deezer nem tud biztosan azonosítani, inkább kód nélkül marad, mint hogy rosszat kapjon. Az Előadófigyelés és a duplikátumellenőrzés először e kód alapján hasonlít össze, így ugyanaz a felvétel akkor is felismerhető, ha két katalógus másképp nevezi. A könyvtáradban már meglévő fájlok nem változnak, a Navidrome pedig nem az ISRC alapján azonosítja a dalokat, így a beírása ott semmit sem változtat.

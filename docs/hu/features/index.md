@@ -23,12 +23,15 @@ A Castify mindent lefed, amire szükséged van egy helyi zenekönyvtár felépí
 | [Beépített lejátszó](player.md) | Játszd le a könyvtárad a böngészőben: sorkezelés, időzített dalszövegek, elalvási időzítő, billentyűzet és médiabillentyűk |
 | [Hangerő-normalizálás](playback-normalization.md) | Minden dal hasonló hangerővel szól, egy rendszergazda által indított mérések alapján; a hangfájlok sosem változnak |
 | [Kedvelt számok](liked-songs.md) | Szívvel kedvelj egy számot; a kedvelt számokból magától megjelenik egy lejátszási lista |
+| [Mentett linkek](saved-links.md) | Lejátszási lista vagy album linkjének mentése, hogy később a Könyvtár → Lejátszási listák alól meghallgathasd; semmi sem töltődik le |
 | [Felhasználók és bejelentkezés](users.md) | Bejelentkezés felhasználónévvel és jelszóval (`admin` / `downtify` új szerveren), adminisztrátori és normál felhasználói fiókok, felhasználónkénti beállítások és tevékenységnapló a bejelentkezésekről és arról, ki mit hallgat |
 | [Explicit jelölés](explicit-marker.md) | Az „E” az explicit szövegű dalok mellett — a keresésben, a Könyvtárban és a lejátszóban — és a fájl címkéiben |
 | [Hang cseréje](replace-audio.md) | Rossz dal vagy verzió? Válaszd ki a helyeset a YouTube Musicon vagy a YouTube-on; a fájl megtartja nevét, címkéit és lejátszási listáit |
+| [Alacsony bitráta jelentés](low-bitrate-report.md) | Listázd a 256 kbps alatti fájlokat, és cseréld le mindegyiket a jóváhagyásod után egy jobb Soulseek-másolatra; a régi fájl a zenei kukába kerül |
 | [Szerverbeállítások](server.md) | A port, amelyen a Castify figyel, a Beállításokból módosítható (adminisztrátorok), kívánság szerint azonnali újraindítással |
 | [Mobilalkalmazások](mobile-apps.md) | Párosíts telefonos alkalmazásokat QR-kóddal, és streameld nekik a könyvtárat (eredeti vagy átkódolt) |
 | [Felfedezés](discover.md) | Előadók, albumok és lejátszási listák, amelyek még nincsenek meg, a könyvtárad, kedvelésid és hallgatásod alapján ajánlva; rejtsd el, amit nem akarsz |
+| [Statisztika](stats.md) | A legtöbbet hallgatott előadóid, albumaid, dalaid és műfajaid, a hallgatási időd és amit letöltöttél – hetente, havonta vagy évente |
 | [slskd és Navidrome](slskd-navidrome.md) | Tölts le a Soulseekről a slskd-n át, tükrözd a lejátszási listákat a Navidrome-ba, és kövesd a lejátszási listák letöltéseit |
 | [Könyvtárkatalógus és útvonal-szinkronizálás](library-catalog.md) | Hogyan követi a Castify a könyvtár fájljait és lejátszási listáit, a Könyvtárban létrehozott lejátszási listák, és az útvonalak javítása fájlok áthelyezése után |
 | [Meglévő zenemappák](external-library.md) | Irányítsd a Castifyt a már meglévő hangfájlmappákra; a szinkronizálás beolvassa a címkéket, párosítja az előadókat, és kihagyja a könyvtárban már meglévő dalokat |

@@ -9,9 +9,14 @@ import pytest
 from fastapi import HTTPException
 from starlette.requests import Request
 
-from downtify import api
-from downtify.activity import NowPlaying
-from downtify.auth import Principal
+from downtify.auth.activity import NowPlaying
+from downtify.auth.core import Principal
+from downtify.services import access
+from downtify.services import downloads as download_service
+from downtify.services import state as app_state
+from downtify.web.routes import playlists as playlists_routes
+from downtify.web.routes import queue as queue_routes
+from downtify.web.routes import system as system_routes
 
 
 def _request(user_id: int = 0) -> Request:
@@ -26,57 +31,60 @@ def _request(user_id: int = 0) -> Request:
 
 
 def test_clear_completed_queue_removes_only_done_jobs():
-    api.state.download_jobs.clear()
+    app_state.state.download_jobs.clear()
     try:
-        done_id = api._register_job(
+        done_id = download_service.register_job(
             {'song_id': 'done-1', 'name': 'A'},
             status='done',
             user_id=5,
         )
-        err_id = api._register_job(
+        err_id = download_service.register_job(
             {'song_id': 'err-1', 'name': 'B'},
             status='error',
             user_id=5,
         )
-        q_id = api._register_job(
+        q_id = download_service.register_job(
             {'song_id': 'q-1', 'name': 'C'},
             status='queued',
             user_id=5,
         )
 
-        result = api.clear_completed_queue(_request(5))
+        result = queue_routes.clear_completed_queue(_request(5))
 
         assert result['removed'] == 1
-        assert done_id not in api.state.download_jobs
-        assert err_id in api.state.download_jobs
-        assert q_id in api.state.download_jobs
+        assert done_id not in app_state.state.download_jobs
+        assert err_id in app_state.state.download_jobs
+        assert q_id in app_state.state.download_jobs
     finally:
-        api.state.download_jobs.clear()
+        app_state.state.download_jobs.clear()
 
 
 def test_queue_rows_carry_waiting_positions():
-    api.state.download_jobs.clear()
+    app_state.state.download_jobs.clear()
     try:
-        api._register_job(
+        download_service.register_job(
             {'song_id': 'q-1', 'name': 'A'},
             status='downloading',
             user_id=5,
         )
-        api._register_job(
+        download_service.register_job(
             {'song_id': 'q-2', 'name': 'B'}, status='queued', user_id=5
         )
-        api._register_job(
+        download_service.register_job(
             {'song_id': 'd-1', 'name': 'C'}, status='done', user_id=5
         )
 
-        rows = {j['song']['song_id']: j for j in api.get_queue(_request(5))}
+        rows = {
+            j['song']['song_id']: j
+            for j in queue_routes.get_queue(_request(5))
+        }
 
         assert rows['q-1']['position'] == 1
         assert rows['q-2']['position'] == 2
         assert rows['d-1']['position'] is None
         assert rows['q-1']['user_ids'] == [5]
     finally:
-        api.state.download_jobs.clear()
+        app_state.state.download_jobs.clear()
 
 
 def _admin_request(user_id: int = 1) -> Request:
@@ -93,15 +101,20 @@ def _admin_request(user_id: int = 1) -> Request:
 
 
 def test_admin_queue_rows_name_who_asked(monkeypatch):
-    monkeypatch.setattr(api, '_usernames', lambda: {1: 'boss', 5: 'maria'})
-    api.state.download_jobs.clear()
+    monkeypatch.setattr(access, '_usernames', lambda: {1: 'boss', 5: 'maria'})
+    app_state.state.download_jobs.clear()
     try:
-        api._register_job({'song_id': 'm-1'}, status='queued', user_id=5)
-        api._register_job({'song_id': 'b-1'}, status='queued', user_id=1)
-        api._register_job({'song_id': 'w-1'}, status='queued')
+        download_service.register_job(
+            {'song_id': 'm-1'}, status='queued', user_id=5
+        )
+        download_service.register_job(
+            {'song_id': 'b-1'}, status='queued', user_id=1
+        )
+        download_service.register_job({'song_id': 'w-1'}, status='queued')
 
         rows = {
-            j['song']['song_id']: j for j in api.get_queue(_admin_request())
+            j['song']['song_id']: j
+            for j in queue_routes.get_queue(_admin_request())
         }
         assert rows['m-1']['users'] == ['maria']
         assert rows['m-1']['mine'] is False
@@ -110,33 +123,37 @@ def test_admin_queue_rows_name_who_asked(monkeypatch):
         assert rows['w-1']['mine'] is False
 
         # A user's own rows: no names of anyone else.
-        own = api.get_queue(_request(5))
+        own = queue_routes.get_queue(_request(5))
         assert [j['song']['song_id'] for j in own] == ['m-1']
         assert own[0]['mine'] is True
         assert 'users' not in own[0]
     finally:
-        api.state.download_jobs.clear()
+        app_state.state.download_jobs.clear()
 
 
 def test_clear_others_keeps_only_the_admins_jobs(monkeypatch):
 
     dropped: list = []
-    monkeypatch.setattr(api, '_drop_pending', dropped.append)
-    api.state.download_jobs.clear()
+    monkeypatch.setattr(download_service, 'drop_pending', dropped.append)
+    app_state.state.download_jobs.clear()
     try:
-        api._register_job({'song_id': 'm-1'}, status='downloading', user_id=5)
-        api._register_job({'song_id': 'b-1'}, status='queued', user_id=1)
-        api._register_job({'song_id': 'w-1'}, status='done')
+        download_service.register_job(
+            {'song_id': 'm-1'}, status='downloading', user_id=5
+        )
+        download_service.register_job(
+            {'song_id': 'b-1'}, status='queued', user_id=1
+        )
+        download_service.register_job({'song_id': 'w-1'}, status='done')
 
         with pytest.raises(HTTPException):
-            api.clear_others_queue(_request(5))
-        result = api.clear_others_queue(_admin_request())
+            queue_routes.clear_others_queue(_request(5))
+        result = queue_routes.clear_others_queue(_admin_request())
 
         assert result == {'removed': 2}
-        assert list(api.state.download_jobs) == ['b-1']
+        assert list(app_state.state.download_jobs) == ['b-1']
         assert sorted(dropped[0]) == ['m-1', 'w-1']
     finally:
-        api.state.download_jobs.clear()
+        app_state.state.download_jobs.clear()
 
 
 class _Socket:
@@ -149,7 +166,7 @@ class _Socket:
 
 def test_ownerless_job_frames_skip_signed_in_users():
 
-    manager = api.ConnectionManager()
+    manager = app_state.ConnectionManager()
     user, admin, anon = _Socket(), _Socket(), _Socket()
     manager._clients = {'u': user, 'a': admin, 'x': anon}
     manager._users = {'u': 5, 'a': 1}
@@ -175,12 +192,12 @@ def test_progress_after_the_end_is_not_sent(monkeypatch):
         sent.append((set(users), message))
 
     monkeypatch.setattr(
-        api.state.connections, 'broadcast_job', fake_broadcast_job
+        app_state.state.connections, 'broadcast_job', fake_broadcast_job
     )
     job = {'status': 'downloading', 'user_ids': {5}}
-    asyncio.run(api._send_progress(job, {'progress': 50}))
+    asyncio.run(download_service._send_progress(job, {'progress': 50}))
     job['status'] = 'done'
-    asyncio.run(api._send_progress(job, {'progress': 100}))
+    asyncio.run(download_service._send_progress(job, {'progress': 100}))
 
     assert sent == [({5}, {'progress': 50})]
 
@@ -195,11 +212,15 @@ def test_private_playlist_edits_reach_the_owners_own_devices(monkeypatch):
     async def fake_announce():
         shared.append(True)
 
-    monkeypatch.setattr(api.state.connections, 'send_user', fake_send_user)
-    monkeypatch.setattr(api, 'announce_playlists_changed', fake_announce)
+    monkeypatch.setattr(
+        app_state.state.connections, 'send_user', fake_send_user
+    )
+    monkeypatch.setattr(
+        playlists_routes, 'announce_playlists_changed', fake_announce
+    )
 
     asyncio.run(
-        api.announce_playlist_edited(
+        playlists_routes.announce_playlist_edited(
             {'visibility': 'private', 'owner_id': 5}, _request(5)
         )
     )
@@ -208,7 +229,7 @@ def test_private_playlist_edits_reach_the_owners_own_devices(monkeypatch):
 
     sent.clear()
     asyncio.run(
-        api.announce_playlist_edited(
+        playlists_routes.announce_playlist_edited(
             {'visibility': 'private', 'owner_id': 5}, _admin_request()
         )
     )
@@ -216,7 +237,7 @@ def test_private_playlist_edits_reach_the_owners_own_devices(monkeypatch):
 
     sent.clear()
     asyncio.run(
-        api.announce_playlist_edited(
+        playlists_routes.announce_playlist_edited(
             {'visibility': 'public', 'owner_id': 5}, _request(5)
         )
     )
@@ -235,14 +256,14 @@ def test_open_pages_are_listed_as_idle_devices(monkeypatch):
         state='playing',
         track={'file': 'a.mp3'},
     )
-    monkeypatch.setattr(api.state, 'now_playing', now)
-    manager = api.ConnectionManager()
+    monkeypatch.setattr(app_state.state, 'now_playing', now)
+    manager = app_state.ConnectionManager()
     manager._clients = {'tab-1': _Socket(), 'tab-2': _Socket(), 'x': _Socket()}
     manager._users = {'tab-1': 5, 'tab-2': 5, 'x': 6}
     manager._labels = {'tab-2': 'Web (Firefox on Linux)'}
-    monkeypatch.setattr(api.state, 'connections', manager)
+    monkeypatch.setattr(app_state.state, 'connections', manager)
 
-    rows = api.devices_for_user(5)
+    rows = system_routes.devices_for_user(5)
 
     assert [row['player'] for row in rows] == ['tab-1', 'tab-2']
     assert rows[0]['idle'] is False
@@ -257,4 +278,4 @@ def test_open_pages_are_listed_as_idle_devices(monkeypatch):
         'idle': True,
         'app': False,
     }
-    assert api.devices_for_user(0) == []
+    assert system_routes.devices_for_user(0) == []

@@ -1,4 +1,4 @@
-"""Request pacing of YouTube downloads (downtify.downloader).
+"""Request pacing of YouTube downloads (downtify.downloads.downloader).
 
 Downloads run unpaced until YouTube answers ``429`` or its bot check;
 then the song is retried once, paced, and every download stays paced
@@ -11,9 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from downtify import downloader as downloader_mod
-from downtify import ip_rotation
-from downtify.downloader import (
+from downtify.downloads import downloader as downloader_mod
+from downtify.downloads.downloader import (
     RATE_LIMIT_PACING_SECONDS,
     RATE_LIMIT_PACING_WINDOW_SECONDS,
     Downloader,
@@ -22,7 +21,8 @@ from downtify.downloader import (
     request_pacing_seconds,
     yt_extractor_args,
 )
-from downtify.ip_rotation import MAX_ROTATIONS_PER_ATTEMPT
+from downtify.sources.ytdlp import ip_rotation
+from downtify.sources.ytdlp.ip_rotation import MAX_ROTATIONS_PER_ATTEMPT
 
 _SONG = {'name': 'Urus', 'artists': ['Favé']}
 _429 = 'ERROR: [youtube] x: HTTP Error 429: Too Many Requests'

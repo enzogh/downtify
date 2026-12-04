@@ -82,6 +82,19 @@
             size="sm"
           />
         </div>
+        <StillMissing v-if="tab === 'missing'" />
+        <div
+          v-if="tab === 'failed' && items.length"
+          ref="failedTools"
+          class="flex flex-col gap-3"
+        >
+          <UiSwitch
+            v-model="bySource"
+            :label="t('queue.bySourceSwitch')"
+            :description="t('queue.bySourceSwitchHint')"
+          />
+          <FailedBySource v-if="bySource" :items="items" />
+        </div>
         <!-- The server's queue isn't read yet: not "nothing queued". -->
         <UiSkeletonRows
           v-if="!queue.length && !queueSynced"
@@ -114,8 +127,9 @@
           "
         />
 
+        <!-- "By source" shows the failed songs grouped instead. -->
         <div
-          v-else
+          v-else-if="!(tab === 'failed' && bySource)"
           ref="listRoot"
           class="relative overflow-hidden rounded-panel border border-line-2 bg-surface"
           :style="{ height: `${totalSize + 2}px` }"
@@ -144,6 +158,7 @@
               :compact="
                 row.item.state === 'queued' || row.item.state === 'done'
               "
+              :show-sources="bySource && tab === 'failed'"
             />
           </div>
         </div>
@@ -275,7 +290,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useWindowVirtualizer } from '@tanstack/vue-virtual'
 import AppIcon from '/src/components/ui/AppIcon.vue'
@@ -294,6 +309,9 @@ import QueueItem from '/src/components/queue/QueueItem.vue'
 import DownloadExclusions from '/src/components/queue/DownloadExclusions.vue'
 import CsvImport from '/src/components/queue/CsvImport.vue'
 import SlskdMisses from '/src/components/queue/SlskdMisses.vue'
+import StillMissing from '/src/components/queue/StillMissing.vue'
+import FailedBySource from '/src/components/queue/FailedBySource.vue'
+import UiSwitch from '/src/components/ui/UiSwitch.vue'
 import {
   queueSynced,
   useDownloadManager,
@@ -303,6 +321,7 @@ import {
 import { useAuth } from '/src/model/auth'
 import { useLibrary } from '/src/model/library'
 import { useQueuePause } from '/src/model/queuePause'
+import { useStillMissing } from '/src/model/stillMissing'
 import { useUi } from '/src/model/ui'
 import {
   MAX_DONE_SHOWN,
@@ -325,11 +344,13 @@ const library = useLibrary()
 const ui = useUi()
 const auth = useAuth()
 const queuePause = useQueuePause()
+const missing = useStillMissing()
 const listRoot = ref(null)
 const scrollMargin = ref(0)
 
 syncQueueFromServer().catch(() => {})
 queuePause.refresh().catch(() => {})
+missing.refresh().catch(() => {})
 
 // In User view an admin's queue shows only their own downloads, like
 // any user's.
@@ -350,7 +371,25 @@ const counts = computed(() => {
   return result
 })
 
-const TABS = ['active', 'queued', 'done', 'failed', 'all']
+// The Failed tab's "By source" switch, remembered in this browser.
+const BY_SOURCE_KEY = 'downtify.queue.failedBySource'
+function readBySource() {
+  try {
+    return localStorage.getItem(BY_SOURCE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+const bySource = ref(readBySource())
+watch(bySource, (on) => {
+  try {
+    localStorage.setItem(BY_SOURCE_KEY, on ? '1' : '0')
+  } catch {
+    // Private window or blocked storage: the switch still works.
+  }
+})
+
+const TABS = ['active', 'queued', 'done', 'failed', 'missing', 'all']
 const tab = computed(() => {
   const requested = String(route.params.tab || '')
   if (TABS.includes(requested)) return requested
@@ -373,6 +412,12 @@ const tabs = computed(() =>
     ['queued', t('queue.tabQueued'), counts.value.queued],
     ['done', t('queue.tabDone'), counts.value.done],
     ['failed', t('queue.tabFailed'), counts.value.failed],
+    // Saved on the server: stays after a reload, unlike the tabs above.
+    [
+      'missing',
+      t('queue.tabMissing'),
+      missing.loaded.value ? missing.songs.value.length : undefined,
+    ],
     ['all', t('queue.tabAll'), queue.value.length],
   ].map(([id, label, count]) => ({
     id,
@@ -438,9 +483,30 @@ function measureRow(el) {
 
 onMounted(measureOffset)
 watch(
-  () => [tab.value, items.value.length, queuePause.paused.value],
+  () => [
+    tab.value,
+    items.value.length,
+    queuePause.paused.value,
+    bySource.value,
+  ],
   () => requestAnimationFrame(measureOffset)
 )
+
+// The "By source" summary sits above the list and grows as failures
+// arrive: the list's offset follows it.
+const failedTools = ref(null)
+let toolsObserver = null
+watch(failedTools, (el) => {
+  toolsObserver?.disconnect()
+  toolsObserver = null
+  if (el && typeof ResizeObserver !== 'undefined') {
+    toolsObserver = new ResizeObserver(() =>
+      requestAnimationFrame(measureOffset)
+    )
+    toolsObserver.observe(el)
+  }
+})
+onBeforeUnmount(() => toolsObserver?.disconnect())
 
 const totalSize = computed(() => virtualizer.value.getTotalSize())
 const rows = computed(() =>
@@ -488,6 +554,16 @@ const activeBatches = computed(() =>
 watch(
   () => counts.value.done,
   () => library.refreshSoon(1500)
+)
+
+watch(tab, (now) => {
+  if (now === 'missing') missing.refresh().catch(() => {})
+})
+
+// A song that finished or failed may join or leave "Still missing".
+watch(
+  () => [counts.value.done, counts.value.failed],
+  () => missing.refreshSoon()
 )
 
 async function toggleQueue(change) {

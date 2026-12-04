@@ -34,6 +34,16 @@ O áudio baixado é codificado no bitrate que você escolher, em todos os format
 O áudio do YouTube chega a no máximo **128–160 kbps** (AAC ou Opus), e o Castify sempre baixa o melhor fluxo disponível. Codificá-lo a 256 ou 320 kbps gera arquivos maiores que preservam essa fonte fielmente, mas não recuperam detalhes que a fonte nunca teve. Escolha um bitrate menor se o tamanho dos arquivos importa mais para você.
 :::
 
+## Formatos a evitar
+
+Os downloads nunca trazem para a sua biblioteca um arquivo nesses formatos, seja qual for a fonte. O slskd deixa esses arquivos de fora ao escolher um, não importa o que digam sua lista de formatos e **Permitir só os formatos listados**, e uma fonte que entregue um mesmo assim (Deemix, ou um arquivo que o slskd já tinha) conta como não tendo encontrado nada, e a próxima fonte é tentada. Os downloads do YouTube e do SoundCloud são convertidos para o **Formato** acima, então nunca geram um. O próprio formato de download não pode ser evitado. Arquivos que já estão na biblioteca são convertidos em **Formatos a converter** do Doctor.
+
+## Verificar o áudio baixado
+
+**Configurações → Downloads e arquivos → Verificar o áudio baixado** (ativado por padrão) decodifica uma vez cada música baixada do YouTube ou do SoundCloud, logo depois do download e antes de convertê-la para o **Formato** acima, então a verificação funciona com qualquer formato. Ela compara a duração que realmente decodifica com a que o cabeçalho do arquivo informa e com a que o YouTube (ou o SoundCloud) dá para o vídeo. De vez em quando o YouTube entrega um fluxo danificado — principalmente seu formato Opus Premium (774, que o yt-dlp escolhe quando seus cookies são de uma conta YouTube Premium): o cabeçalho diz 59 minutos enquanto só dois minutos e meio decodificam, ou a decodificação esbarra em milhares de erros. Convertido assim, esse fluxo viraria um arquivo de aparência limpa, mas cortado ou com falhas. Em vez disso, ele é apagado e o próximo melhor formato do mesmo vídeo é baixado, até mais três; enquanto isso, a fila mostra *Checking audio*. Se todos os formatos chegarem danificados, o download falha com uma mensagem dizendo isso, e nada é mantido.
+
+Um download conta como danificado quando decodifica mais de 3 segundos ou 10 % (o que for maior) mais curto do que dizem o cabeçalho ou a duração do vídeo, ou quando a decodificação relata 50 erros ou mais; um download limpo não relata nenhum. A verificação leva um instante por música. Se o ffmpeg não conseguir fazê-la, o arquivo é mantido e o motivo vai para o log. **Substituir áudio** passa pela mesma verificação; arquivos do slskd e do Deemix não são decodificados. Desative a configuração para manter cada download como ele chega.
+
 ## Modelo de nome de arquivo
 
 O modelo de nome de arquivo padrão é:
@@ -216,3 +226,6 @@ O Castify incorpora as tags a seguir em todo arquivo baixado, qualquer que seja 
 | Ano | Embed do Spotify (busca no nível da faixa) |
 | Capa do álbum | Embed do Spotify (capa no nível da faixa) para faixas resolvidas pelo Spotify; miniatura do YouTube Music ou capa do Deezer nos demais casos. Opcional — veja [Baixar capa](#download-cover-art) e [Resolução da capa](#cover-art-resolution) |
 | Letra | lrclib (se ativado) |
+| ISRC | Deezer, só quando há certeza. Opcional — **Gravar códigos ISRC** (veja abaixo) |
+
+O **ISRC** é o código que uma gravadora dá a uma gravação, como `USCM51600061`. Com **Configurações → Tags e letras → Gravar códigos ISRC** ativado (padrão), cada novo download é buscado no Deezer: um download do Deezer usa o código da própria faixa; qualquer outro é buscado por artista, título e duração, e o código só é gravado quando todos os resultados concordam. Uma música que o Deezer não identifica com certeza fica sem código em vez de receber um errado. O Monitoramento de artistas e a verificação de duplicatas comparam primeiro por esse código, então a mesma gravação é reconhecida mesmo quando dois catálogos a chamam de forma diferente. Os arquivos que já estão na sua biblioteca não mudam, e o Navidrome não identifica músicas pelo ISRC, então gravá-lo não muda nada lá.

@@ -11,6 +11,7 @@
         <!-- Backdrop: the artwork, blown up and blurred. Clipped, or what
              sticks out lets the whole view scroll. -->
         <div
+          ref="backdrop"
           class="pointer-events-none absolute inset-0 overflow-hidden"
           aria-hidden="true"
         >
@@ -27,6 +28,29 @@
               class="absolute inset-0 size-full scale-125 object-cover opacity-55 blur-[90px] saturate-150"
             />
           </Transition>
+          <!-- The song's music video (issue #680): the whole background,
+               muted and in step with the song, faded in once it can play,
+               under a dark veil so the cover and the lyrics stay readable.
+               Cropped like a cover image, never letterboxed. -->
+          <template v-if="videoURL">
+            <MusicVideo
+              :key="videoURL"
+              :src="videoURL"
+              :player="player"
+              class="absolute max-w-none transition-opacity duration-(--dur-sheet) ease-out-soft"
+              :class="[
+                videoReady ? 'opacity-100' : 'opacity-0',
+                videoPlacement ? '' : 'inset-0 object-cover',
+              ]"
+              :style="videoPlacementStyle"
+              @ready="videoReady = true"
+              @failed="onVideoFailed"
+            />
+            <div
+              class="absolute inset-0 bg-black/55 transition-opacity duration-(--dur-sheet) ease-out-soft"
+              :class="videoReady ? 'opacity-100' : 'opacity-0'"
+            />
+          </template>
           <div
             class="absolute inset-0 bg-gradient-to-b from-black/25 via-black/45 to-black/80"
           />
@@ -72,8 +96,32 @@
                 }}</span>
               </span>
             </component>
+            <!-- Wide screens: hide the Up next column, the words (or the
+                 artwork) take the whole width (issue #679). -->
+            <button
+              v-if="canHideUpNext"
+              type="button"
+              class="ml-auto hidden size-10 shrink-0 items-center justify-center rounded-full bg-white/8 text-white/80 transition-colors duration-(--dur-fast) hover:bg-white/15 hover:text-white xl:flex"
+              :aria-label="
+                showUpNext ? t('player.hideUpNext') : t('player.showUpNext')
+              "
+              :title="
+                showUpNext ? t('player.hideUpNext') : t('player.showUpNext')
+              "
+              :aria-pressed="!showUpNext"
+              @click="showUpNext = !showUpNext"
+            >
+              <Transition name="swap" mode="out-in">
+                <AppIcon
+                  :key="showUpNext ? 'close' : 'open'"
+                  :name="showUpNext ? 'panel-right-close' : 'panel-right-open'"
+                  :size="20"
+                />
+              </Transition>
+            </button>
             <div
-              class="ml-auto hidden gap-1 rounded-[12px] bg-white/8 p-1 lg:flex"
+              class="hidden gap-1 rounded-[12px] bg-white/8 p-1 lg:flex"
+              :class="canHideUpNext ? 'ml-auto xl:ml-0' : 'ml-auto'"
               role="tablist"
             >
               <button
@@ -112,7 +160,12 @@
 
           <!-- Body -->
           <div
-            class="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] gap-6 overflow-hidden py-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-stretch lg:gap-10 lg:py-4 xl:grid-cols-[auto_minmax(0,1fr)_minmax(220px,340px)] xl:gap-12"
+            class="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] gap-6 overflow-hidden py-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-stretch lg:gap-10 lg:py-4"
+            :class="
+              sideUpNext
+                ? 'xl:grid-cols-[auto_minmax(0,1fr)_minmax(220px,340px)] xl:gap-12'
+                : 'xl:gap-16'
+            "
           >
             <!-- Artwork + title (hidden on phones while a panel is open) -->
             <div
@@ -238,7 +291,7 @@
 
             <!-- Up next always visible on wide screens -->
             <aside
-              v-if="panel !== 'queue'"
+              v-if="sideUpNext"
               class="hidden h-full min-h-0 max-h-full rounded-panel border border-white/10 bg-white/6 p-3 backdrop-blur-xl xl:block"
             >
               <UpNextPanel />
@@ -482,7 +535,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { useMediaQuery, useNow } from '@vueuse/core'
+import { useElementSize, useMediaQuery, useNow } from '@vueuse/core'
 import AppIcon from '../ui/AppIcon.vue'
 import CoverArt from '../ui/CoverArt.vue'
 import ExplicitBadge from '../ui/ExplicitBadge.vue'
@@ -498,6 +551,9 @@ import TrackDetails from '../player/TrackDetails.vue'
 import TrackArtistLinks from '../library/TrackArtistLinks.vue'
 import EqualizerPanel from '../player/EqualizerPanel.vue'
 import { usePlaybackLoading } from '../player/usePlaybackLoading'
+import MusicVideo from '../player/MusicVideo.vue'
+import { coverPicture } from '/src/lib/musicVideo'
+import { musicVideoCrop, useMusicVideo } from '/src/model/musicVideo'
 import { usePlayer } from '/src/model/player'
 import StreamNotice from '../player/StreamNotice.vue'
 import StreamSaveButton from '../player/StreamSaveButton.vue'
@@ -505,7 +561,13 @@ import { useStreamSave } from '/src/model/streamSave'
 import { usePlayerPrefs } from '/src/model/playerPrefs'
 import { useNowPlaying } from '/src/model/ui'
 import { formatBytes, formatDuration, hueFor } from '/src/lib/format'
-import { availablePanels, defaultPanel, requestedPanel } from '/src/lib/panels'
+import {
+  availablePanels,
+  canShowUpNextBeside,
+  defaultPanel,
+  requestedPanel,
+  showsUpNextBeside,
+} from '/src/lib/panels'
 import { useCoverPalette } from '/src/model/coverPalette'
 import { groupingArtistName } from '/src/lib/library'
 import { saveName } from '/src/lib/paths'
@@ -518,7 +580,7 @@ import { useI18n } from '/src/i18n'
 const player = usePlayer()
 const playlistActions = usePlaylistActions()
 const streamSave = useStreamSave()
-const { showLyrics } = usePlayerPrefs()
+const { showLyrics, showUpNext, playVideos } = usePlayerPrefs()
 const nowPlaying = useNowPlaying()
 const auth = useAuth()
 const buyLinks = useBuyLinks()
@@ -563,6 +625,37 @@ const tint = computed(
     `oklch(0.3 0.06 ${hueFor(track.value?.album || track.value?.title)})`
 )
 
+// The playing song's music video (Settings > General > Play music videos),
+// shown as the backdrop behind a dark veil.
+const videoURL = useMusicVideo(track, () => playVideos.value !== false)
+const videoCrop = computed(() =>
+  videoURL.value ? musicVideoCrop(track.value?.file) : null
+)
+const videoReady = ref(false)
+const backdrop = ref(null)
+const { width: backdropWidth, height: backdropHeight } =
+  useElementSize(backdrop)
+const videoPlacement = computed(() =>
+  coverPicture(videoCrop.value, backdropWidth.value, backdropHeight.value)
+)
+const videoPlacementStyle = computed(() => {
+  const box = videoPlacement.value
+  if (!box) return undefined
+  return {
+    left: `${box.left}px`,
+    top: `${box.top}px`,
+    width: `${box.width}px`,
+    height: `${box.height}px`,
+  }
+})
+watch(videoURL, () => {
+  videoReady.value = false
+})
+function onVideoFailed() {
+  videoReady.value = false
+  videoURL.value = ''
+}
+
 const PANEL_TABS = {
   lyrics: { icon: 'lyrics', label: 'player.lyrics' },
   queue: { icon: 'queue', label: 'player.upNext' },
@@ -603,6 +696,12 @@ const panel = computed(
     })
 )
 const mobilePanel = computed(() => isMobile.value && !!requested.value)
+// The Up next column beside the main panel (wide screens only), unless
+// the main panel is the queue itself or the viewer hid it (issue #679).
+const canHideUpNext = computed(() => canShowUpNextBeside(panel.value))
+const sideUpNext = computed(() =>
+  showsUpNextBeside(panel.value, showUpNext.value)
+)
 
 function setPanel(id) {
   router.replace({ query: { ...route.query, panel: id } })

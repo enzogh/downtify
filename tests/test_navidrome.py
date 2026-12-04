@@ -2,18 +2,18 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from downtify import navidrome
-from downtify.library_catalog import LibraryContext
-from downtify.library_delete import TagMismatchDeleteContext
-from downtify.navidrome import (
+from downtify.integrations import navidrome
+from downtify.integrations.navidrome import (
     NavidromeClient,
     _effective_navidrome_settings,
     _path_matches,
     _songs_for_playlist_sync,
     sync_playlist_to_navidrome,
 )
-from downtify.navidrome_index import NavidromeIndex
-from downtify.track_tag_match import spotify_aligns_with_file_tags
+from downtify.integrations.navidrome_index import NavidromeIndex
+from downtify.library.catalog import LibraryContext
+from downtify.library.delete import TagMismatchDeleteContext
+from downtify.tagging.track_tag_match import spotify_aligns_with_file_tags
 
 
 def _route_mock_get(responses: dict[str, MagicMock]):
@@ -233,6 +233,39 @@ def test_search_song_id_matches_title_and_artist():
     assert sid == 'song-1'
 
 
+def test_search_song_id_finds_a_song_over_1000_seconds():
+    # Lengths over 1000 were taken for milliseconds, so an 18-minute song
+    # never matched its Navidrome row and was left out of synced playlists.
+    client = NavidromeClient({
+        'url': 'https://navidrome.test',
+        'username': 'u',
+        'password': 'p',
+    })
+
+    def fake_request(endpoint, extra=None, **kwargs):
+        return {
+            'searchResult3': {
+                'song': [
+                    {
+                        'id': 'epic',
+                        'title': 'Empire of the Clouds',
+                        'artist': 'Iron Maiden',
+                        'duration': 1082,
+                        'path': 'Iron Maiden/11 - Empire of the Clouds.opus',
+                    }
+                ]
+            }
+        }
+
+    client._request = fake_request  # type: ignore[method-assign]
+    sid = client.search_song_id({
+        'name': 'Empire of the Clouds',
+        'artists': ['Iron Maiden'],
+        'duration': 1082,
+    })
+    assert sid == 'epic'
+
+
 @pytest.mark.parametrize(
     ('title', 'candidate_title', 'artist', 'filename'),
     [
@@ -391,8 +424,8 @@ def test_search_song_id_matches_by_filename_in_navidrome_path():
     assert any('tona' in q.casefold() for q in calls)
 
 
-@patch('downtify.navidrome.httpx.post')
-@patch('downtify.navidrome.httpx.get')
+@patch('downtify.integrations.navidrome.httpx.post')
+@patch('downtify.integrations.navidrome.httpx.get')
 def test_sync_playlist_creates_playlist(mock_get, mock_post):
     ping_resp = MagicMock()
     ping_resp.json.return_value = {'subsonic-response': {'status': 'ok'}}
@@ -488,8 +521,8 @@ def test_sync_playlist_creates_playlist(mock_get, mock_post):
     assert result.matched == 1
 
 
-@patch('downtify.navidrome.httpx.post')
-@patch('downtify.navidrome.httpx.get')
+@patch('downtify.integrations.navidrome.httpx.post')
+@patch('downtify.integrations.navidrome.httpx.get')
 def test_sync_playlist_updates_existing_by_id(mock_get, mock_post):
     """Existing playlists are replaced in place (createPlaylist + playlistId)."""
 
@@ -582,8 +615,8 @@ def test_sync_playlist_updates_existing_by_id(mock_get, mock_post):
     assert not any('deletePlaylist' in url for url in all_get_urls)
 
 
-@patch('downtify.navidrome.httpx.post')
-@patch('downtify.navidrome.httpx.get')
+@patch('downtify.integrations.navidrome.httpx.post')
+@patch('downtify.integrations.navidrome.httpx.get')
 def test_sync_playlist_uses_navidrome_index_cache(
     mock_get, mock_post, tmp_path
 ):
@@ -646,7 +679,7 @@ def test_sync_playlist_uses_navidrome_index_cache(
     assert not any('search3' in url for url in all_get_urls)
 
 
-@patch('downtify.navidrome.httpx.post')
+@patch('downtify.integrations.navidrome.httpx.post')
 def test_create_playlist_batches_many_songs(mock_post):
     """Large playlists use POST and batch songIdToAdd to avoid HTTP 414."""
 
