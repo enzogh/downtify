@@ -6,6 +6,8 @@ icon: lucide/sliders-horizontal
 
 Öffne **Einstellungen** in der Seitenleiste (am Handy: **Mehr → Einstellungen**). Die Seite ist in Bereiche gegliedert — Allgemein, Audioquellen, Downloads und Dateien, Tags und Songtexte, Navidrome, Bibliothek und Über. Änderungen werden zurückgehalten, bis du in der unten erscheinenden Leiste auf **Änderungen speichern** drückst; wer die Seite mit ungespeicherten Änderungen verlässt, wird vorher gefragt. Einstellungen werden auf die Festplatte geschrieben und überstehen Container-Neustarts.
 
+Um eine bestimmte Einstellung zu finden, tippe ein paar Wörter ihres Namens — oder dessen, was sie tut — oben auf der Seite in **Einstellungen durchsuchen**, zum Beispiel *Cover*, *Discord* oder *Diagnose*. Die Treffer zeigen Einstellungen, Schaltflächen wie **Diagnose exportieren** und ganze Bereiche, jeweils mit dem Bereich, in dem sie stehen. Wähle einen aus (oder drücke **Enter** für den ersten), und die Seite öffnet diesen Bereich, scrollt dorthin und hebt ihn kurz hervor. Durchsucht werden nur die Bereiche, die du öffnen darfst.
+
 ## Format
 
 | Format | Endung | Hinweise |
@@ -97,6 +99,17 @@ Das Limit gilt für jeden Batch-Download — Playlist-/Album-Downloads, den Batc
 Die Plätze werden fair zwischen den Konten aufgeteilt. Jeder freie Platz geht an das Konto, das gerade die wenigsten Songs herunterlädt. Eine lange Playlist, die jemand in die Warteschlange stellt, hält also keinen einzelnen Song auf, den jemand anderes danach anfordert: Er startet am nächsten freien Platz. Die Songs jedes Kontos behalten ihre Reihenfolge. Auf einem Server mit nur einem Konto (oder ohne Anmeldung) läuft die Warteschlange einfach der Reihe nach. Ein niedrigerer Wert lässt laufende Downloads zu Ende laufen; nichts wird abgebrochen.
 
 In einer Playlist oder einem Album sucht Castify, während Songs heruntergeladen werden, schon die nächsten paar Songs heraus (ihre vollständigen Angaben und ihren YouTube-Music-Treffer), damit jeder Song starten kann, sobald er einen Platz bekommt. Das geschieht nur, wenn YouTube Music (oder YouTube) die erste [Audioquelle](#audio-provider) ist; Soulseek, Deezer und SoundCloud suchen weiterhin erst, wenn der Song an der Reihe ist. Es wird nie mehr als *Parallele Downloads* + 2 Songs im Voraus gesucht, und wer die Audioquellen zwischendurch ändert, lässt einen Song neu suchen.
+
+## Plätze für die Wartung
+
+Download-Plätze nur für Wartungsaufgaben: Songs aus dem [Bericht zu niedriger Bitrate](low-bitrate-report.md) ersetzen und [YouTube-Downloads verbessern](youtube-upgrade.md). **Audio ersetzen** in der Bibliothek ist eine Korrektur von Hand und nutzt deshalb weiter die normalen Plätze. Wähle **Aus (geteilt)**, die Voreinstellung, oder **1 bis 8**.
+
+- **Aus**: Diese Aufgaben teilen sich die Plätze von **Parallele Downloads** mit allen anderen Downloads, wie bisher.
+- **1 bis 8**: Sie bekommen so viele eigene Plätze, zusätzlich zu **Parallele Downloads**. Normale Downloads nutzen sie nie, und Wartungsaufgaben nutzen nie die normalen. Eine lange Verbesserung wartet also nicht auf deine Downloads, und deine Downloads warten nie auf sie. Mit 8 parallelen Downloads und 2 Plätzen für die Wartung laden bis zu 10 Songs gleichzeitig.
+
+**YouTube-Downloads verbessern** arbeitet dann an so vielen Songs gleichzeitig, wie es Plätze gibt, und wartet nicht mehr, bis deine eigenen Downloads fertig sind (eine pausierte Download-Warteschlange hält es weiter an). Die slskd-Suchen und -Übertragungen dieser Aufgaben nutzen dieselben Plätze. Die empfohlene Container-Grenze auf der Seite [Wartung](maintenance.md) zählt diese Plätze als Downloads. Eine Änderung gilt ohne Neustart.
+
+Solange der [Fokusmodus](maintenance.md#focus-mode) an ist, nutzen diese Aufgaben und **Audio ersetzen** alle Plätze zusammen.
 
 ## Pause zwischen Downloads
 

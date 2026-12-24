@@ -1,4 +1,22 @@
 export default {
+  radioSettings: {
+    title: '電台',
+    description: '將 Castify 連線至 SUB/WAVE 電台。',
+    connection: 'SUB/WAVE API 位址',
+    noEndpoint: '在 Castify 伺服器上設定 DOWNTIFY_SUBWAVE_URL。',
+    check: '檢查連線',
+    enable: '啟用電台',
+    enableHint: '允許在 Castify 收聽並選擇節目。',
+    transition: '轉場風格',
+    transitionHint: '無聽眾時，在播放前套用。',
+    station: '電台設定',
+    short: '短淡入淡出 · 4 秒',
+    steady: '均衡淡入淡出 · 10 秒',
+    long: '長淡入淡出 · 16 秒',
+    pending: '正在等待套用轉場風格。',
+    connected: '已驗證 SUB/WAVE API 和憑證。',
+    failed: '無法驗證或儲存 SUB/WAVE 設定。',
+  },
   artistSuggestions: {
     title: '值得追蹤的藝人',
     listening: '根據你的收聽記錄',
@@ -290,7 +308,7 @@ export default {
     search: '搜尋「{query}」',
     website: '官方網站',
     failed: '無法在商店中查詢。',
-    note: 'Bandcamp 會將每筆銷售的大部分收入交給藝人。這些只是一般連結：Downtify 不販售任何東西，也不會從中獲利。',
+    note: 'Bandcamp 會將每筆銷售的大部分收入交給藝人。這些只是一般連結：Castify 不販售任何東西，也不會從中獲利。',
   },
   playlistSearch: {
     placeholder: '搜尋這份播放清單',
@@ -305,12 +323,12 @@ export default {
     noMatchHint: '試試其他關鍵字或篩選條件。',
   },
   whatsNew: {
-    title: 'Downtify {version} 新功能',
-    intro: 'Downtify 已更新至 {version}。以下是變更內容：',
-    noHighlights: 'Downtify 已更新至 {version}。完整的變更清單在 GitHub 上。',
+    title: 'Castify {version} 新功能',
+    intro: 'Castify 已更新至 {version}。以下是變更內容：',
+    noHighlights: 'Castify 已更新至 {version}。完整的變更清單在 GitHub 上。',
     changelog: '完整更新日誌',
     gotIt: '知道了',
-    star: '喜歡 Downtify 嗎？在 GitHub 上給它一顆星',
+    star: '喜歡 Castify 嗎？在 GitHub 上給它一顆星',
     reopen: '新功能',
     reopenHint: '此版本的重點及其完整更新日誌的連結。',
   },
@@ -343,6 +361,175 @@ export default {
     lengthMinutes: '{minutes} 分鐘',
     lengthHours: '{hours} 小時 {minutes} 分鐘',
   },
+  covers: {
+    hint: '已儲存的播放清單圖片和專輯封面（cover.jpg）可能比來源現在提供的還小。監看檢查會自動升級播放清單圖片，專輯的 cover.jpg 會跟隨更大的歌曲封面。這裡可一次檢查全部。',
+    settingsLabel: '升級播放清單和專輯封面',
+    doctorTitle: '較小的播放清單和專輯封面',
+    check: '檢查封面',
+    upgrade: '升級封面',
+    upgradeThese: {
+      one: '升級 {count} 個封面',
+      other: '升級 {count} 個封面',
+    },
+    listing: '正在列出播放清單和專輯資料夾…',
+    progress: '{done}/{total} · {phase}',
+    phasePlaylists: '監看的播放清單',
+    phaseAlbums: '專輯資料夾',
+    stop: '停止',
+    canUpgrade: {
+      one: '{count} 個封面可以更大。',
+      other: '{count} 個封面可以更大。',
+    },
+    allBest: '所有封面都已是最大尺寸。',
+    upgraded: {
+      one: '已升級 {count} 個封面。',
+      other: '已升級 {count} 個封面。',
+    },
+    nothingUpgraded: '沒有需要升級的封面。',
+    otherCounts: '{best} 個已是最大，{none} 個無可比較。',
+    failedCount: {
+      one: '{count} 個無法取得。',
+      other: '{count} 個無法取得。',
+    },
+    stoppedNote: '在結束前已停止。',
+    failed: '檢查因錯誤而停止。請查看紀錄。',
+    startFailed: '無法開始封面檢查。',
+    listLabel: '可以更大的封面',
+    kindPlaylist: '播放清單',
+    kindAlbum: '專輯',
+    size: '{before} → {after} px',
+    itemFailed: '無法取得',
+    showMore: '顯示更多',
+    badgeRunning: '檢查中…',
+    badgeCanUpgrade: {
+      one: '{count} 個可以更大',
+      other: '{count} 個可以更大',
+    },
+    badgeFine: '已是最新',
+  },
+  maintenance: {
+    title: '維護',
+    subtitle: '資料庫的大型工作，以及它們共用的記憶體。',
+    adminOnly: '僅限管理員',
+    adminOnlyHint: '請讓管理員來處理這些工作。',
+    loadFailed: '無法載入此頁面，正在重試。',
+    underMinute: '不到一分鐘',
+    aboutMinutes: '約 {m} 分鐘',
+    aboutHours: '約 {h} 小時 {m} 分鐘',
+    waitingToast: '正在排隊（第 {n} 位）— 請查看「維護」',
+    open: '開啟',
+    memoryTitle: '記憶體',
+    memoryOf: '預算 {budget}，已用 {used}',
+    limitOf: '上限 {limit}',
+    unreadable: '此處無法讀取記憶體使用量。',
+    sourceContainer: '讀取自容器的記憶體。',
+    sourceProcess: '讀取自 Castify 本身的記憶體，找不到容器上限。',
+    levelCareful: '記憶體快滿了，一次只執行一個大型工作。',
+    levelHold: '記憶體偏高，大型工作先等待。',
+    modeAuto: '自動',
+    modeManual: '手動設定',
+    budgetLabel: '記憶體預算（GB）',
+    autoHint: 'Castify 會依容器上限選擇預算。',
+    save: '儲存',
+    saved: '記憶體預算已儲存',
+    saveFailed: '無法儲存記憶體預算',
+    recommended: '建議的容器上限：{gb} GB',
+    why: '為什麼？',
+    part_base: 'Castify 本身約 {gb} GB',
+    part_library: '資料庫的大小約 {gb} GB',
+    part_downloads: '同時下載約 {gb} GB',
+    part_headroom: '為一個大型工作預留約 {gb} GB',
+    runningTitle: '執行中',
+    details: '詳細資料',
+    pauseStop: '暫停或停止',
+    waitingTitle: '排隊中',
+    remove: '移除',
+    removeFailed: '無法移除',
+    interruptedTitle: '因重新啟動而中斷',
+    interruptedHint: '這些工作在 Castify 重新啟動時正在執行或排隊等候。',
+    startAgain: '重新開始',
+    startTitle: '開始工作',
+    ratingsHint:
+      '像 dztnr 一樣，依歌曲在 Deezer 上的熱門程度為 Navidrome 中的歌曲評 0–5 顆星。星等屬於設定中的 Navidrome 帳號。',
+    ratingsNeedNavidrome: '在設定中開啟 Navidrome 後才能為歌曲評星。',
+    ratingsSaveFailed: '無法儲存評分選項',
+    start: '開始',
+    started: '已開始',
+    startFailed: '無法開始工作',
+    doctorBusy: 'Doctor 正忙，請稍後再試。',
+    recentTitle: '最近',
+    nothingRecent: '還沒有工作。',
+    stateDone: '已完成',
+    stateFailed: '失敗',
+    stateStopped: '已停止',
+    boardTitle: '佇列',
+    pauseQueue: '暫停佇列',
+    resumeQueue: '繼續佇列',
+    pausedHint:
+      '佇列已暫停。執行中的工作會完成，之後在你繼續之前不會開始新工作。',
+    heldLowMemory: '暫緩：記憶體不足。記憶體足夠時佇列會繼續。',
+    nothingQueued: '沒有執行中或等待中的工作。',
+    next: '下一個',
+    moveUp: '上移',
+    moveDown: '下移',
+    moveFailed: '無法移動，它可能已經開始了。',
+    pauseFailed: '無法變更佇列',
+    focusTitle: '專注模式',
+    focusHint:
+      '暫停一般下載和監看檢查，把所有下載位都給執行中的工作。佇列清空後會自動關閉。',
+    focusOn: '一般下載和監看檢查正在等待。佇列清空後，專注模式會關閉。',
+    focusNoJob: '下載正在等待。把一個工作加入佇列即可開始，或關閉專注模式。',
+    focusStaysPaused: '之後下載仍會維持暫停，和先前一樣。',
+    focusFailed: '無法變更專注模式',
+    queuedAfter: '已排隊：在「{title}」之後執行',
+    skippedBecause: '未執行：{reason}',
+    stateSkipped: '已略過',
+    stateInterrupted: '因重新啟動而停止',
+    alsoRunning: '佇列之外也在執行',
+    causeFailed: '「{title}」失敗了',
+    causeStopped: '「{title}」已被停止',
+    startRunning: '執行中',
+    startWaiting: '等待中',
+    sectionRunning: '執行中 {percent}%',
+    sectionPaused: '已暫停 {percent}%',
+    sectionPausedShort: '已暫停',
+    sectionQueued: '排隊中，第 {position} 位',
+    sectionLoudness: '響度',
+    sectionRatings: '來自 Deezer 的評分',
+    sectionArtistPictures: '藝人圖片',
+    sharpenHint:
+      '當藝人的某個服務有明顯更清晰的圖片時，用它取代過小、空白或形狀不對的藝人照片和橫幅。你自己選擇或上傳的圖片絕不會被更動。',
+    sharpenLast: '上次執行：{when} · {state}',
+    sharpenNever: '最近清單中沒有執行記錄。',
+    sharpenNow: '立即優化',
+    sharpenDaily: '每天自動執行一次。',
+    settingOn: '開',
+    settingOff: '關',
+    sectionAiHelper: 'AI 助手',
+    sectionsNav: '維護區塊',
+    sectionBusy: '執行中或等待中',
+    sectionUpgradeCount: {
+      one: '{count} 首歌曲可改善',
+      other: '{count} 首歌曲可改善',
+    },
+    sectionYoutubeCount: {
+      one: '{count} 首沒有 slskd 副本',
+      other: '{count} 首沒有 slskd 副本',
+    },
+    sectionLowBitrateCount: {
+      one: '{count} 首低位元率歌曲',
+      other: '{count} 首低位元率歌曲',
+    },
+    sectionDoctorCount: {
+      one: '發現 {count} 個問題',
+      other: '發現 {count} 個問題',
+    },
+    doctorAiWaiting: {
+      one: 'AI 助手有 {count} 則建議',
+      other: 'AI 助手有 {count} 則建議',
+    },
+    editInSettings: '在設定中編輯',
+  },
   admin: {
     title: '管理',
     subtitle: '你的伺服器、使用者以及他們在聽什麼。',
@@ -350,17 +537,35 @@ export default {
     cardHint: '來源、檔案、使用者、活動和伺服器狀態。',
     period: '期間',
     periodHint: '所有帳戶在所有裝置上的播放。',
-    days: { one: '{count} 天', other: '{count} 天' },
+    days: {
+      one: '{count} 天',
+      other: '{count} 天',
+    },
     tilePlays: '播放次數',
     tileListeners: '聽眾',
     tileLibrary: '伺服器上的歌曲',
     tileQueue: '進行中的下載',
-    accounts: { one: '{count} 個帳戶', other: '{count} 個帳戶' },
-    artists: { one: '{count} 位藝人', other: '{count} 位藝人' },
-    failed: { one: '{count} 個失敗', other: '{count} 個失敗' },
+    accounts: {
+      one: '{count} 個帳戶',
+      other: '{count} 個帳戶',
+    },
+    artists: {
+      one: '{count} 位藝人',
+      other: '{count} 位藝人',
+    },
+    failed: {
+      one: '{count} 個失敗',
+      other: '{count} 個失敗',
+    },
     noFailures: '沒有失敗',
-    plays: { one: '{count} 次播放', other: '{count} 次播放' },
-    listeners: { one: '{count} 位聽眾', other: '{count} 位聽眾' },
+    plays: {
+      one: '{count} 次播放',
+      other: '{count} 次播放',
+    },
+    listeners: {
+      one: '{count} 位聽眾',
+      other: '{count} 位聽眾',
+    },
     minutes: '{count} 分鐘',
     hours: '{count} 小時',
     chartTitle: '每日播放',
@@ -401,6 +606,7 @@ export default {
     search: '搜尋',
     library: '媒體庫',
     queue: '佇列',
+    maintenance: '維護',
     monitor: '監控',
     discover: '探索',
     stats: '統計',
@@ -412,6 +618,8 @@ export default {
     forward: '前進',
     collapse: '收合側邊欄',
     expand: '展開側邊欄',
+    resize: '調整側邊欄寬度',
+    resizeHint: '拖曳以調整大小 · 按兩下恢復預設',
     updateAvailable: '有新版本 {version} 可更新',
     signOut: '登出',
     signOutAs: '登出（{name}）',
@@ -489,7 +697,7 @@ export default {
       '搜尋 YouTube Music，或貼上歌曲、專輯或播放清單的 Spotify 或 YouTube Music 連結。',
     step2Title: '下載音樂',
     step2Body:
-      'Downtify 會取得音訊，並為每個檔案寫入標題、藝人、專輯、封面和歌詞。',
+      'Castify 會取得音訊，並為每個檔案寫入標題、藝人、專輯、封面和歌詞。',
     step3Title: '隨處聆聽',
     step3Body:
       '可以直接在這裡播放、用播放清單監控保持同步，或讓 Jellyfin、Plex、Navidrome 讀取你的媒體庫。',
@@ -524,13 +732,36 @@ export default {
     showAllSongs: '顯示全部 {count} 首歌曲',
     recent: '最近的搜尋',
     inLibrary: '已在媒體庫',
+    videos: '音樂影片',
+    showAllVideos: '顯示全部 {count} 部影片',
+    videoOfficial: '官方',
+    videoViews: '{views} 次觀看',
+    videoPreview: '觀看 {name}',
+    videoPreviewLoading: '正在準備預覽…',
+    videoPreviewFailed: '預覽載入失敗',
+    videoSave: '儲存影片',
+    videoSaveHint:
+      '儲存在媒體庫中「{title}」的旁邊，播放時會顯示在「正在播放」中。',
+    videoReplace: '取代影片',
+    videoReplaceHint: '「{title}」已有音樂影片：將由這部影片取代。',
+    videoDownloadSong: '下載歌曲 + 影片',
+    videoDownloadSongHint:
+      '這首歌還不在你的媒體庫中：Castify 會先下載歌曲，再把這部影片儲存在它旁邊。',
+    videoSaved: '影片已儲存',
+    videoSavedHint: '這是與「{title}」一起儲存的音樂影片。',
+    videoTaken: '已有影片',
+    videoTakenHint: '「{title}」已有音樂影片。只有管理員可以取代。',
+    videoQueued: '已排入佇列',
+    videoQueuedHint:
+      '歌曲已在下載佇列中；歌曲下載完成後，這部影片會儲存在它旁邊。',
+    videoSaving: '正在儲存影片…',
     explicit: '露骨內容',
     openSource: '在 YouTube Music 開啟',
     typeAlbum: '專輯',
     typeSingle: '單曲',
     typeEp: 'EP',
     unsupportedLink:
-      'Downtify 無法下載這個連結。請貼上 Spotify 歌曲、專輯或播放清單、YouTube Music 連結，或 SoundCloud 歌曲。',
+      'Castify 無法下載這個連結。請貼上 Spotify 歌曲、專輯或播放清單、YouTube Music 連結，或 SoundCloud 歌曲。',
     tipSearchTitle: '依名稱搜尋',
     tipSearchBody: '輸入藝人、專輯或歌曲，結果來自 YouTube Music。',
     tipSpotifyTitle: '貼上 Spotify 連結',
@@ -805,7 +1036,10 @@ export default {
     },
     pausedTitle: '下載已暫停',
     pausedBody: '繼續之前不會開始新的下載。',
-    pausedKept: '等待中的歌曲會留在佇列裡，Downtify 重新啟動或更新後也一樣。',
+    pausedKept: '等待中的歌曲會留在佇列裡，Castify 重新啟動或更新後也一樣。',
+    focusTitle: '專注模式已開啟',
+    focusBody: '下載和監看檢查會等到維護佇列清空。不會遺失任何內容。',
+    focusResume: '關閉專注模式並繼續',
     emptyTitle: '佇列是空的',
     emptyBody: '搜尋音樂或貼上連結，下載項目就會顯示在這裡。',
     emptyAction: '尋找音樂',
@@ -848,6 +1082,21 @@ export default {
     sources: '下載來源',
     fromWatch: '來自 {name}',
     fromWatchTitle: '監控正在為 {name} 下載此歌曲。開啟該監控。',
+    queuedBy: {
+      title: '是什麼把這首歌加入了佇列',
+      song: '單曲',
+      playlist: '播放清單：{name}',
+      playlistAny: '播放清單下載',
+      album: '專輯：{name}',
+      albumAny: '專輯下載',
+      csv: 'CSV 匯入：{name}',
+      csvAny: 'CSV 匯入',
+      doctor: 'Doctor：補齊專輯',
+      backup: '從備份還原',
+      replace: '取代音訊',
+      low_bitrate: '低位元率報告',
+      app: '由音樂應用程式要求',
+    },
     watches: '依監控下載',
     watchesHint: '佇列中歌曲來自的監控。開啟監控可暫停或停止監控。',
     watchWaiting: '還剩 {count}',
@@ -864,7 +1113,10 @@ export default {
     bySourceTitle: '依來源統計失敗',
     bySourceHint:
       '每首歌曲在它嘗試過的每個來源下各計一次。如果某個來源幾乎每首都失敗，問題出在該來源，而不是歌曲。',
-    bySourceSongs: { one: '{count} 首歌曲', other: '{count} 首歌曲' },
+    bySourceSongs: {
+      one: '{count} 首歌曲',
+      other: '{count} 首歌曲',
+    },
     sourcesTried: '已嘗試的來源',
     sourceNothing: '什麼也沒找到',
     sourceNothingBecause: '沒找到可用的',
@@ -886,6 +1138,7 @@ export default {
     noPlaylistsBody: 'Gather the songs you love in one place.',
     title: '媒體庫',
     tracks: '歌曲',
+    videos: '影片',
     albums: '專輯',
     artists: '藝人',
     playlists: '播放清單',
@@ -922,7 +1175,7 @@ export default {
     noMatchesHint: '試試其他篩選條件。',
     clearFilters: '清除篩選條件',
     loadFailed: '無法載入媒體庫',
-    loadFailedHint: '請確認 Downtify 正在執行，然後再試一次。',
+    loadFailedHint: '請確認 Castify 正在執行，然後再試一次。',
     maybeDeleted: '可能已被刪除或重新命名。',
     backToLibrary: '返回媒體庫',
     selectAll: '全選',
@@ -967,7 +1220,7 @@ export default {
     replaceAudio: '使用已驗證的 Deemix 錄音版本',
     replaceAudioHint:
       '藝人、標題和專輯必須完全相符。音樂會保留在 Deemix 資料夾中。比對結果不明確時不會更動原始檔案。這次掃描會取代音訊，而不是重新寫入標籤。',
-    deleteOriginals: '匯入後移除 Downtify 的舊音訊',
+    deleteOriginals: '匯入後移除 Castify 的舊音訊',
     deleteOriginalsHint:
       '只有在播放清單、喜歡記錄和播放參照都更新後，才會移除每個已驗證的原始檔案。外部檔案和附屬檔案不會被移除。',
     replacementProgress:
@@ -978,7 +1231,7 @@ export default {
     title: '升級媒體庫',
     subtitle: '改善已下載的音樂，不必重新下載。',
     intro:
-      'Downtify 會檢查媒體庫中的每首歌曲，修復舊版本留下的問題，例如封面太小、缺少歌詞、標籤不完整。',
+      'Castify 會檢查媒體庫中的每首歌曲，修復舊版本留下的問題，例如封面太小、缺少歌詞、標籤不完整。',
     audioNote:
       '音訊檔案不會被取代：這裡只更新封面、歌詞和標籤。從錯誤來源下載的歌曲會維持原樣，請刪除後重新下載。',
     safeNote:
@@ -1010,7 +1263,7 @@ export default {
     lyricsHint: '透過你的提供者清單查詢沒有歌詞的歌曲，並嵌入找到的歌詞。',
     metadata: '更新標籤',
     metadataHint:
-      '從 Spotify 補上專輯、專輯藝人、發行日期和曲目編號。僅適用於 Downtify 仍記得對應 Spotify 歌曲的項目。',
+      '從 Spotify 補上專輯、專輯藝人、發行日期和曲目編號。僅適用於 Castify 仍記得對應 Spotify 歌曲的項目。',
     tracksAffected: {
       one: '{count} 首歌曲',
       other: '{count} 首歌曲',
@@ -1026,7 +1279,7 @@ export default {
     preferYoutube: '優先使用 YouTube Music',
     recheck: '歌曲檢查後，多久內不再檢查',
     recheckHint:
-      '剛檢查過的歌曲會在下次掃描時略過。Downtify 更新到新版本後，一律會重新檢查全部歌曲。',
+      '剛檢查過的歌曲會在下次掃描時略過。Castify 更新到新版本後，一律會重新檢查全部歌曲。',
     recheckDays: {
       one: '{count} 天',
       other: '{count} 天',
@@ -1054,7 +1307,7 @@ export default {
     isrcHint: '為沒有 ISRC 的檔案加入錄音的 ISRC，只在 Deezer 確認無誤時加入。',
     isrcQuickTitle: '舊歌曲的 ISRC',
     isrcQuickHint:
-      '在 Downtify 開始寫入 ISRC 之前下載的歌曲沒有 ISRC。ISRC 是錄音自己的代碼：Downtify 用它找出重複項，音樂回收桶也用它辨識檔案。只加入 Deezer 確認無誤的代碼（演出者和標題相同，長度相差不超過 3 秒）；其他檔案保持原樣。先查詢一下，查看清單。',
+      '在 Castify 開始寫入 ISRC 之前下載的歌曲沒有 ISRC。ISRC 是錄音自己的代碼：Castify 用它找出重複項，音樂回收桶也用它辨識檔案。只加入 Deezer 確認無誤的代碼（演出者和標題相同，長度相差不超過 3 秒）；其他檔案保持原樣。先查詢一下，查看清單。',
     isrcLookupButton: '查詢 ISRC（不寫入任何內容）',
     isrcAddButton: '加入 ISRC',
     acoustid: '依聲音加入 ISRC',
@@ -1104,7 +1357,7 @@ export default {
     loadFailed: '無法載入你的統計。',
     startsNowTitle: '你的收聽統計從現在開始',
     startsNowBody:
-      'Downtify 之前沒有記錄你播放過哪些歌曲，所以播放次數從現在開始計算：一首歌播放到一半（或四分鐘）就算一次。你的下載則從一開始就會統計。',
+      'Castify 之前沒有記錄你播放過哪些歌曲，所以播放次數從現在開始計算：一首歌播放到一半（或四分鐘）就算一次。你的下載則從一開始就會統計。',
     tilePlays: '播放次數',
     tileTime: '收聽時間',
     tileSongs: '歌曲',
@@ -1126,13 +1379,25 @@ export default {
     genresTitle: '曲風',
     genresHint: '依每首歌的曲風標籤統計的播放次數。',
     noGenres: '播放過的歌曲都沒有曲風標籤。',
-    otherGenres: { one: '另外 {count} 種曲風', other: '另外 {count} 種曲風' },
-    noGenre: { one: '{count} 次播放沒有曲風', other: '{count} 次播放沒有曲風' },
+    otherGenres: {
+      one: '另外 {count} 種曲風',
+      other: '另外 {count} 種曲風',
+    },
+    noGenre: {
+      one: '{count} 次播放沒有曲風',
+      other: '{count} 次播放沒有曲風',
+    },
     downloadsTitle: '你的下載',
     downloadsHint: '這段期間你下載且仍在媒體庫中的歌曲，依藝人統計。',
     noDownloads: '這段期間沒有下載任何內容。',
-    plays: { one: '{count} 次播放', other: '{count} 次播放' },
-    songs: { one: '{count} 首歌曲', other: '{count} 首歌曲' },
+    plays: {
+      one: '{count} 次播放',
+      other: '{count} 次播放',
+    },
+    songs: {
+      one: '{count} 首歌曲',
+      other: '{count} 首歌曲',
+    },
     trackedSince: '自 {date} 起統計播放次數。只有你能看到自己的統計。',
     clear: '清除統計',
     clearTitle: '要清除你的統計嗎？',
@@ -1140,6 +1405,55 @@ export default {
       '你播放過的歌曲紀錄會被刪除，收聽統計從零開始。你的下載和「探索」的收聽記錄維持不變。',
     cleared: '統計已清除',
     clearFailed: '無法清除你的統計。',
+  },
+  yearRecap: {
+    title: '你的年度音樂',
+    cardTitle: '你的 {year} 年度音樂',
+    cardBody: '你最常聽的藝人、歌曲和曲風，以及你聽了多久。',
+    subtitle: '你從 {from} 到 {to} 的播放紀錄。',
+    year: '年份',
+    share: '分享',
+    loading: '正在載入你的年度音樂',
+    loadFailed: '無法載入你的年度音樂。',
+    since: '自 {date} 起',
+    sinceBody:
+      'Castify 從 {date} 開始統計你播放的歌曲，所以你的這一年從那天算起。',
+    emptyTitle: '{year} 年沒有播放紀錄',
+    emptyBody: '一首歌播放一半（或四分鐘）後才會計入。',
+    minutesListened: '收聽分鐘數',
+    listeningTime: '{time} 的音樂',
+    tileAlbums: '專輯',
+    topArtist: '最常聽的藝人',
+    topGenre: '最愛曲風',
+    topGenres: '最常聽的曲風',
+    monthsTitle: '逐月',
+    biggestMonth: '播放最多的月份',
+    busiestDay: '播放最多的一天',
+    firstSong: '年度第一首歌',
+    streak: '最長連續天數',
+    streakDays: {
+      one: '連續 {count} 天',
+      other: '連續 {count} 天',
+    },
+    newArtists: '新發現',
+    newArtistsBody: {
+      one: '位藝人是你第一次聽',
+      other: '位藝人是你第一次聽',
+    },
+    noNewArtists: '今年沒有第一次聽的藝人。',
+    privateNote: '只有你能看到此頁面。分享圖片在你的瀏覽器中產生。',
+    shareTitle: '分享你的一年',
+    shareBody:
+      '圖片在這裡、在你的瀏覽器中產生：除非你分享，否則不會傳送到任何地方。',
+    formatStory: '直式',
+    formatSquare: '方形',
+    saveImage: '儲存圖片',
+    making: '正在產生圖片',
+    makeFailed: '無法產生圖片。',
+    shareFailed: '無法分享圖片。',
+    cardHeading: '我的 {year} 年度音樂',
+    cardMinutes: '收聽分鐘',
+    imageAlt: '你的 {year} 年度音樂圖片',
   },
   usage: {
     title: '儲存空間與用量',
@@ -1177,7 +1491,7 @@ export default {
     estimatedNote:
       '{date} 之前的大小是根據媒體庫現有歌曲的日期估算，因此不含之後刪除的歌曲。',
     allEstimatedNote:
-      'Downtify 從現在起每小時記錄一次媒體庫大小。更早的日期是根據媒體庫現有歌曲的日期估算。',
+      'Castify 從現在起每小時記錄一次媒體庫大小。更早的日期是根據媒體庫現有歌曲的日期估算。',
     addedPerDay: '每日新增',
     addedPerWeek: '每週新增',
     sourcesTitle: '依來源',
@@ -1214,10 +1528,10 @@ export default {
     perWeek: '每週',
     downloadedBySource: '依來源統計下載量 · {size}',
     noDownloads: '此期間沒有下載任何內容。',
-    logEmptyNote: '尚未計入任何下載：Downtify 從這個版本開始統計。',
+    logEmptyNote: '尚未計入任何下載：Castify 從這個版本開始統計。',
     logSinceNote: '下載次數從 {date} 開始統計。',
     cleanupTitle: '可以清理的項目',
-    cleanupHint: 'Downtify 判斷為多餘或殘留的儲存空間。這裡不會刪除任何檔案。',
+    cleanupHint: 'Castify 判斷為多餘或殘留的儲存空間。這裡不會刪除任何檔案。',
     duplicatesTitle: '重複的歌曲',
     duplicatesHint:
       '{exact} 首以相同檔案儲存了兩次，{likely} 首可能是其他來源的同一首歌曲。顯示的大小是只保留最大副本時可釋放的空間。',
@@ -1227,7 +1541,7 @@ export default {
     },
     workingTitle: 'slskd 工作副本',
     workingHint:
-      'Downtify 複製到媒體庫後，留在 slskd 資料夾中的 Soulseek 傳輸檔案。',
+      'Castify 複製到媒體庫後，留在 slskd 資料夾中的 Soulseek 傳輸檔案。',
     workingInPlace:
       'slskd 檔案會留在原處，因此 slskd 資料夾也是媒體庫的一部分。',
     leftoversTitle: '殘留的暫存檔案',
@@ -1235,7 +1549,7 @@ export default {
     orphansTitle: '孤立的附屬檔案',
     orphansHint: '歌曲已不存在的歌詞檔和專輯封面。',
     foldersTitle: '資料夾',
-    foldersHint: 'Downtify 寫入的資料夾內所有內容，依類型分類。',
+    foldersHint: 'Castify 寫入的資料夾內所有內容，依類型分類。',
     rescan: '重新掃描',
     scanFailed: '無法掃描資料夾。',
     scanning: '正在掃描資料夾…',
@@ -1272,13 +1586,28 @@ export default {
         other: '目前只有 {count} 天的紀錄，所以這只是粗略估計。',
       },
       span: {
-        day: { one: '{count} 天', other: '{count} 天' },
-        week: { one: '{count} 週', other: '{count} 週' },
-        month: { one: '{count} 個月', other: '{count} 個月' },
-        year: { one: '{count} 年', other: '{count} 年' },
+        day: {
+          one: '{count} 天',
+          other: '{count} 天',
+        },
+        week: {
+          one: '{count} 週',
+          other: '{count} 週',
+        },
+        month: {
+          one: '{count} 個月',
+          other: '{count} 個月',
+        },
+        year: {
+          one: '{count} 年',
+          other: '{count} 年',
+        },
       },
       usualPace: '平常速度',
-      recentPace: { one: '最近一天', other: '最近 {count} 天' },
+      recentPace: {
+        one: '最近一天',
+        other: '最近 {count} 天',
+      },
       stillTitle: '尚待下載',
       stillHint:
         '{songs} 首歌曲，以每首 {each} 計約 {size}，會先從可用空間中扣除。',
@@ -1309,6 +1638,25 @@ export default {
     unmarkedCompilation: '這張專輯已不再標記為群星',
     compilationPartial: '部分歌曲無法變更',
     compilationFailed: '無法變更專輯',
+  },
+  completeAlbum: {
+    menu: '補齊專輯',
+    title: '補齊專輯',
+    body: '下載這張專輯缺少的歌曲。在你確認之前不會下載任何內容。',
+    loading: '正在尋找專輯…',
+    owned: '媒體庫中有 {owned}/{total} 首',
+    edition: '版本',
+    complete: '已經完整：你擁有此版本的所有歌曲。',
+    partial: '部分版本無法讀取。請稍後再試以查看全部版本。',
+    inLibrary: '已在媒體庫中',
+    download: {
+      one: '下載 {count} 首歌曲',
+      other: '下載 {count} 首歌曲',
+    },
+    notFound: 'Castify 找不到這張專輯',
+    notFoundBody:
+      'Deezer 和 YouTube Music 都沒有 {artist} 的《{album}》。你仍然可以在 YouTube Music 上搜尋其中的歌曲。',
+    failed: '無法查詢這張專輯',
   },
   artist: {
     guest: '客串',
@@ -1402,7 +1750,7 @@ export default {
       unavailable: '這份播放清單無法進行診斷。',
       items: {
         spotify_tracks: 'Spotify 歌曲',
-        downloaded: 'Downtify 已下載',
+        downloaded: 'Castify 已下載',
         physical_files: '找到的實體檔案',
         track_index: 'TrackIndex 對應',
         monitor_history: '監控記錄',
@@ -1537,8 +1885,8 @@ export default {
     karaoke: '卡拉OK',
     karaokeWindow: '在新視窗中開啟',
     karaokeWindowBlocked:
-      '瀏覽器封鎖了新視窗。請允許 Downtify 的彈出式視窗後再試一次。',
-    karaokeWaiting: '正在等待 Downtify 主視窗播放歌曲',
+      '瀏覽器封鎖了新視窗。請允許 Castify 的彈出式視窗後再試一次。',
+    karaokeWaiting: '正在等待 Castify 主視窗播放歌曲',
     fullscreen: '全螢幕',
     details: '詳細資訊',
     playing: '播放中',
@@ -1751,7 +2099,7 @@ export default {
     watched: '監看中',
     personalMixTitle: '為單一聽眾產生的 Spotify 混音歌單',
     personalMixBody:
-      '每日精選（Daily Mix）、每週新發現、新歌雷達以及 Spotify 其他「為你打造」的歌單，只在你登入時向你本人顯示你的歌曲。Downtify 不使用帳號讀取 Spotify，因此拿到的是 Spotify 向未登入使用者顯示的版本，歌曲往往完全不同。要保留你的版本，請在 Spotify 上把這些歌曲複製到你自己的歌單，然後使用那個歌單。',
+      '每日精選（Daily Mix）、每週新發現、新歌雷達以及 Spotify 其他「為你打造」的歌單，只在你登入時向你本人顯示你的歌曲。Castify 不使用帳號讀取 Spotify，因此拿到的是 Spotify 向未登入使用者顯示的版本，歌曲往往完全不同。要保留你的版本，請在 Spotify 上把這些歌曲複製到你自己的歌單，然後使用那個歌單。',
     personalMixWatch: '仍要監看',
     personalMixBadge: '個人混音',
     companionQueued: 'Spotify 夥伴擴充功能接下來讀取「{name}」，隨後進行檢查',
@@ -1786,7 +2134,7 @@ export default {
     searchArtistsHelp: '看看照片，不確定時打開主頁確認，再追蹤正確的那位。',
     userLinkTitle: '這是 Spotify 使用者連結，不是藝人連結',
     userLinkBody:
-      'open.spotify.com/user/… 是聽眾的帳號：某人建立的播放清單，而不是藝人的音樂。Downtify 無法追蹤它。藝人的作品在其藝人頁面 open.spotify.com/artist/…，在 Spotify 上發行過音樂的每位藝人都有。',
+      'open.spotify.com/user/… 是聽眾的帳號：某人建立的播放清單，而不是藝人的音樂。Castify 無法追蹤它。藝人的作品在其藝人頁面 open.spotify.com/artist/…，在 Spotify 上發行過音樂的每位藝人都有。',
     userLinkYours: '你的連結',
     userLinkArtist: '藝人連結',
     userLinkHint: '改為搜尋藝人名字，並依照片選擇。',
@@ -1919,6 +2267,47 @@ export default {
       not_own: '客串或私錄',
     },
   },
+  reconcile: {
+    heldTitle: '媒體庫資料夾中缺少 {count} 首已下載的歌曲',
+    heldBody:
+      '這占了監控下載的 {checked} 首歌曲中的很大一部分，所以 Castify 沒有遺忘它們：某個音樂資料夾可能沒有掛載或無法存取。在你決定之前不會重新下載任何內容。如果資料夾恢復，下一次每小時檢查時這則提示就會消失。',
+    heldSample: '顯示前 {count} 首',
+    forget: '遺忘它們',
+    forgetTitle: '遺忘 {count} 首缺少的歌曲？',
+    forgetBody:
+      '它們的監控會在下次檢查時重新下載。只有在檔案確實不見了時才這樣做，而不是資料夾只是暫時離線。',
+    forgotten: '已遺忘：{count} 首。它們的監控會重新下載。',
+    failed: '操作失敗。Castify 還能存取嗎？',
+    removedTitle: '因檔案遺失而遺忘的歌曲（{count}）',
+    removedBody:
+      'Castify 每小時檢查一次監控下載的歌曲。檔案在所有媒體庫資料夾中都找不到的歌曲會被遺忘，其監控會在下次檢查時重新下載。',
+    clear: '清空清單',
+  },
+  watchProgress: {
+    title: '下載進度',
+    titleArtists: '關注的藝人：下載進度',
+    titlePlaylists: '關注的播放清單：下載進度',
+    colProgress: '進度',
+    done: '已下載',
+    toGo: '待下載',
+    failed: '失敗',
+    summary: '已下載 {done}/{total} 首歌曲 · {complete}/{watches} 個關注已完成',
+    tooltip:
+      '已下載 {done}/{total} 首歌曲 · 待下載 {toGo} 首 · 失敗 {failed} 首',
+    failedShort: '失敗 {count} 首',
+    failedHint:
+      '目前沒有任何來源提供這些歌曲。關注會稍後重試；開啟佇列中的「仍然缺少」清單可立即重試。',
+    unread: '尚未統計的發行：{count}',
+    unreadHint:
+      '它們的曲目清單尚未讀取，因此總數可能還會增加。「待補」分頁中的「檢查所有藝人」會讀取它們，不會下載任何內容。',
+    repeats: '下載了不只一次的歌曲：{count}',
+    repeatsHint:
+      '少量是正常的（檔案被刪除後重新下載）。如果某個關注有很多，可能表示它在反覆下載同樣的歌曲。',
+    filterFailing: '失敗的歌曲',
+    sortProgress: '進度',
+    sortFailed: '失敗的歌曲',
+    loadFailed: '無法載入進度。',
+  },
   watchStats: {
     colActivity: '活動',
     colStorage: '儲存空間',
@@ -1961,8 +2350,8 @@ export default {
     tileSharedHint: '{size}，其他監看項目也有，只儲存一份',
     tileFailing: '持續失敗',
     unknownNote: {
-      one: '{count} 首歌曲是在 Downtify 開始記錄歌曲來源之前加入的。',
-      other: '{count} 首歌曲是在 Downtify 開始記錄歌曲來源之前加入的。',
+      one: '{count} 首歌曲是在 Castify 開始記錄歌曲來源之前加入的。',
+      other: '{count} 首歌曲是在 Castify 開始記錄歌曲來源之前加入的。',
     },
     missingNote: {
       one: '這個監看項目記錄的 {count} 首歌曲已不在磁碟上。',
@@ -1993,8 +2382,8 @@ export default {
       other: '{count} 首來自首次檢查',
     },
     periodUnknown: {
-      one: '其中 {count} 首是在 Downtify 開始記錄來源之前加入的',
-      other: '其中 {count} 首是在 Downtify 開始記錄來源之前加入的',
+      one: '其中 {count} 首是在 Castify 開始記錄來源之前加入的',
+      other: '其中 {count} 首是在 Castify 開始記錄來源之前加入的',
     },
     barsPerDay: '每日新歌曲數',
     barsPerWeek: '每週新歌曲數',
@@ -2029,13 +2418,89 @@ export default {
     nextTry: '下次嘗試 {when}',
     nextTryNextCheck: '下次檢查時重試',
   },
+  songDetails: {
+    menu: '歌曲詳細資料',
+    title: '歌曲詳細資料',
+    body: 'Castify 為此檔案儲存的資訊，以及它在 Navidrome 中如何比對。',
+    failed: '無法載入詳細資料。Castify 還能連線嗎？',
+    fileTitle: '檔案',
+    stored: '儲存為',
+    onDisk: '伺服器上的位置',
+    missing: '檔案遺失',
+    size: '大小',
+    modified: '修改時間',
+    tagsTitle: '檔案中的標籤',
+    tag: {
+      title: '標題',
+      artists: '演出者',
+      album: '專輯',
+      album_artist: '專輯演出者',
+      track_number: '音軌',
+      year: '年份',
+      duration: '長度',
+      isrc: 'ISRC',
+    },
+    savedTitle: 'Castify 儲存的資訊',
+    spotify: 'Spotify 曲目',
+    provider: '下載來源',
+    watches: '監控',
+    watchCount: {
+      one: '屬於 {count} 個監控',
+      other: '屬於 {count} 個監控',
+    },
+    contentKey: '內容鍵',
+    none: '無',
+    unknown: '未知',
+    navidromeTitle: 'Navidrome',
+    navidromeOff: 'Navidrome 尚未設定，或同步播放清單到它的功能已關閉。',
+    savedId: '已儲存的歌曲 ID：',
+    noSavedId: '此檔案還沒有儲存的 Navidrome 歌曲 ID。',
+    savedBy: {
+      content_key: '依檔案內容找到',
+      filename: '依檔名找到',
+      spotify_id: '依 Spotify ID 找到',
+      earlier: '先前找到',
+    },
+    check: '立即在 Navidrome 中檢查',
+    unreachable: '無法連線到 Navidrome。請在設定中檢查其位址和登入資訊。',
+    savedFound: '已儲存的 ID 仍是 Navidrome 中的歌曲：{title}。',
+    savedGone:
+      '已儲存的 ID 已不在 Navidrome 中（重新掃描或移動檔案會改變 ID）。',
+    verdict: {
+      matched: 'Navidrome 中有這首歌，播放清單可以包含它。',
+      moved: 'Navidrome 中有這首歌，但 ID 與儲存的不同。',
+      savedGone: 'Navidrome 中沒有與此檔案相符的歌曲。',
+      noMatch: 'Navidrome 找到了歌曲，但都沒有通過下方的檢查。',
+      noResults: 'Navidrome 搜尋找不到這首歌。Navidrome 掃描過它的資料夾了嗎？',
+    },
+    method: {
+      path: '依檔案路徑比對',
+      tags: '依標籤和長度比對',
+      title_artist: '依標題、演出者和長度比對',
+      title: '依標題和長度比對',
+      any: '已比對',
+    },
+    searches: 'Castify 進行的搜尋',
+    found: {
+      one: '找到 {count} 首',
+      other: '找到 {count} 首',
+    },
+    fallback: '備用',
+    offered: 'Navidrome 提供的歌曲',
+    checks: {
+      path: '路徑',
+      title: '標題',
+      artist: '演出者',
+      length: '長度',
+    },
+  },
   origin: {
     menu: '歌曲來源',
     title: '這首歌曲的來源',
     body: '把這首歌曲帶進媒體庫的播放清單監控項目。',
     failed: '無法載入這首歌曲的來源。',
     firstTitle: '最早由此下載',
-    none: '沒有監看項目下載過這首歌曲：它是手動下載的，或是在 Downtify 開始記錄之前下載的。',
+    none: '沒有監看項目下載過這首歌曲：它是手動下載的，或是在 Castify 開始記錄之前下載的。',
     otherAccount: '其他帳號的監看項目',
     backfill: '首次檢查',
     estimated: '可能',
@@ -2097,7 +2562,7 @@ export default {
     detach: '中斷來源連結',
     detachTitle: '要中斷「{name}」與來源的連結嗎？',
     detachBody:
-      '你將可以新增和移除歌曲。現有歌曲維持不變，但 Downtify 不會再讓它與 Spotify 或 YouTube Music 保持同步，若有監看項目也會一併移除。',
+      '你將可以新增和移除歌曲。現有歌曲維持不變，但 Castify 不會再讓它與 Spotify 或 YouTube Music 保持同步，若有監看項目也會一併移除。',
     detached: '現在可以編輯「{name}」了',
     by: '由 {owner} 建立',
     sharedWithCount: {
@@ -2116,7 +2581,7 @@ export default {
     personalSubtitle: '你的帳戶、外觀和播放。僅為你儲存。',
     apps: '應用程式',
     title: '設定',
-    subtitle: 'Downtify 如何尋找、下載音樂並寫入標籤。',
+    subtitle: 'Castify 如何尋找、下載音樂並寫入標籤。',
     sections: '分類',
     general: '一般',
     sources: '音訊來源',
@@ -2159,6 +2624,11 @@ export default {
     musicVideoFormatHint:
       'MP4 處處可播放。如果你的媒體伺服器把 MP4 影片列為歌曲，請選 MKV。',
     searchGroup: '搜尋',
+    searchPlaceholder: '搜尋設定',
+    searchLabel: '搜尋設定',
+    searchClear: '清除搜尋',
+    searchLoading: '正在尋找…',
+    searchNothing: '設定中沒有符合「{query}」的項目',
     playlistsGroup: '播放清單',
     showPublicPlaylists: '顯示公開的播放清單',
     showPublicPlaylistsHint:
@@ -2174,7 +2644,10 @@ export default {
       'Users can share a link to a song that anyone can listen to without signing in. When off, every link stops working until you turn it back on.',
     perUserLibrary: '每位使用者擁有自己的音樂庫',
     perUserLibraryHint:
-      '使用者只會看到自己下載的歌曲，以及他們可以開啟的播放清單中的歌曲。管理員仍可看到全部內容。沒有人透過 Downtify 下載的歌曲（手動放入資料夾的）這時只會對管理員顯示。',
+      '使用者只會看到自己下載的歌曲，以及他們可以開啟的播放清單中的歌曲。管理員仍可看到全部內容。沒有人透過 Castify 下載的歌曲（手動放入資料夾的）這時只會對管理員顯示。',
+    userFolders: '為每位使用者使用獨立資料夾',
+    userFoldersHint:
+      '每位使用者的新下載都會存放在音樂資料夾內以其名稱命名的專屬資料夾中，讓其他 App（例如每人一個 Navidrome 音樂庫）能分別讀取每個人的音樂。別人已經有的歌曲會連結到該資料夾，而不是重新下載。音樂庫中已有的歌曲會留在原處。',
     searchAlbums: '在搜尋結果中顯示專輯',
     searchAlbumsHint: '搜尋時也會查詢專輯，並可下載整張專輯。',
     shortcutsGroup: '鍵盤',
@@ -2199,13 +2672,13 @@ export default {
     sourceNeedsSlskd:
       'slskd：你自己的 slskd 伺服器，連接免費的 Soulseek 網路。無需訂閱；音質取決於他人分享的檔案，常見 FLAC 或 MP3 320。',
     sourceNeedsDeemix:
-      'Deemix：你自己的 Deemix 伺服器和你自己的 Deezer 帳號。免費帳號只能取得 MP3 128 kbps；MP3 320 和 FLAC 需要 Deezer 付費方案。Downtify 不提供也不繞過訂閱。',
+      'Deemix：你自己的 Deemix 伺服器和你自己的 Deezer 帳號。免費帳號只能取得 MP3 128 kbps；MP3 320 和 FLAC 需要 Deezer 付費方案。Castify 不提供也不繞過訂閱。',
     sourceNeedsYoutube:
       'YouTube Music 和 YouTube：無需設定。音訊為有損（約 128–160 kbps）。',
     sourceNeedsSoundcloud:
       'SoundCloud：無需設定，也無需帳號。串流通常為 128–160 kbps。',
     sourceNeedsCover:
-      '無論來源如何，嵌入的封面都是 Downtify 為這首歌取得的封面（設定 → 下載 → 封面尺寸）。',
+      '無論來源如何，嵌入的封面都是 Castify 為這首歌取得的封面（設定 → 下載 → 封面尺寸）。',
     deemixTitle: 'Deemix',
     deemixHint:
       '從你自己的 Deemix 伺服器下載。要取得指定音質，需有相應的 Deezer 權限。',
@@ -2214,7 +2687,7 @@ export default {
       '將音訊、封面和歌詞保留在共用的 Deemix 資料夾中，不重新寫入標籤。請在伺服器上設定私人 ARL 檔案，不要貼在這裡。',
     deemixUrl: 'Deemix 伺服器 URL',
     deemixRemote: 'Deemix 內的下載資料夾',
-    deemixLocal: 'Downtify 內的同一資料夾（支援唯讀）',
+    deemixLocal: 'Castify 內的同一資料夾（支援唯讀）',
     deemixQuality: '音質',
     slskdTitle: 'slskd',
     slskdFormats: '格式優先順序',
@@ -2238,7 +2711,7 @@ export default {
     slskdUrl: '伺服器 URL',
     slskdKey: 'API 金鑰',
     slskdFolder: 'slskd 下載資料夾',
-    slskdFolderHint: 'Downtify 容器內的路徑，不是主機上的路徑。',
+    slskdFolderHint: 'Castify 容器內的路徑，不是主機上的路徑。',
     slskdTimeout: '總逾時時間',
     slskdQueuedTimeout: '排隊逾時時間',
     slskdTimeoutHint: '單次下載允許的最長時間，逾時後嘗試下一個候選。',
@@ -2272,7 +2745,7 @@ export default {
       '開啟：直接在原處寫入標籤並保留檔案。關閉：複製到下載資料夾並寫入標籤，成功匯入後移除來源檔案。複製、寫入標籤或驗證失敗時會保留來源檔案。',
     slskdKeepCover: '檔案自帶封面較大時保留',
     slskdKeepCoverHint:
-      '分享的檔案常帶有專輯的完整尺寸封面。開啟：slskd 檔案自帶的封面比 Downtify 取得的（Spotify、YouTube Music）更大時予以保留。關閉：總是以取得的封面取代。',
+      '分享的檔案常帶有專輯的完整尺寸封面。開啟：slskd 檔案自帶的封面比 Castify 取得的（Spotify、YouTube Music）更大時予以保留。關閉：總是以取得的封面取代。',
     youtubeTitle: 'YouTube',
     cookies: 'YouTube Cookie',
     cookiesHint:
@@ -2296,7 +2769,7 @@ export default {
     cookiesSignedOutHint:
       'YouTube 已不再接受這些 Cookie。請在無痕視窗中登入 YouTube，匯出新的 cookies.txt，關閉視窗後在此上傳檔案。',
     cookiesKeepAliveHint:
-      'Downtify 每隔幾分鐘重新整理這些 Cookie，讓它們保持登入。請從無痕視窗匯出並在之後關閉該視窗：保持開啟的瀏覽器分頁會輪換 Cookie，讓此副本登出。',
+      'Castify 每隔幾分鐘重新整理這些 Cookie，讓它們保持登入。請從無痕視窗匯出並在之後關閉該視窗：保持開啟的瀏覽器分頁會輪換 Cookie，讓此副本登出。',
     audioGroup: '音訊',
     format: '格式',
     formatHint: '從 YouTube 下載的檔案會轉換成這個格式。',
@@ -2351,6 +2824,10 @@ export default {
     pacingGroup: '下載節奏',
     parallel: '同時下載數',
     parallelHint: '同時下載或同步的歌曲數量。',
+    maintenanceSlots: '維護專用下載位',
+    maintenanceSlotsHint:
+      '只給維護工作用的額外下載位：低位元率替換和升級 YouTube 下載。一般下載從不占用它們，維護也從不占用一般下載的。關閉：共用同時下載數。',
+    maintenanceSlotsOff: '關閉（共用）',
     delay: '下載間隔',
     delayHint: '在歌曲之間等待，下載大型播放清單時比較不像機器人。',
     autoDownloadPlays: 'Download after live plays',
@@ -2384,6 +2861,8 @@ export default {
     acoustidTest: '測試金鑰',
     acoustidRemoveKey: '移除金鑰',
     acoustidKeyWorks: 'AcoustID 已接受該金鑰。',
+    acoustidKeyRefused:
+      'AcoustID 拒絕了該金鑰。請使用應用程式的 API 金鑰（acoustid.org → Your applications），而非帳戶頁面上的使用者 API 金鑰。',
     acoustidSaveFailed: '無法連線到伺服器',
     acoustidToolFpcalc: '使用 fpcalc 產生指紋。',
     acoustidToolFfmpeg: '使用 FFmpeg 的 Chromaprint 產生指紋。',
@@ -2407,10 +2886,10 @@ export default {
     coverSizeRaisedShort: '已被最小封面尺寸提高到 {px} px',
     artistCover: '自動取得藝人照片',
     artistCoverHint:
-      '將藝人照片下載到 .metadata/ArtistImage，Navidrome 等服務也能使用。',
+      '將找到的最清晰藝人照片（Apple Music、Spotify、YouTube Music 或 Deezer）儲存於 .metadata/ArtistImage，Navidrome 等服務也能使用。先前儲存的小照片每天會換成更清晰的一次。',
     artistCoverBanner: '自動取得藝人橫幅',
     artistCoverBannerHint:
-      '下載藝人的主視覺橫幅，讓頁面更豐富，儲存於 .metadata/ArtistBannerImage。',
+      '將找到的最清晰寬版橫幅（Spotify、YouTube Music 或 Apple Music）儲存於 .metadata/ArtistBannerImage。先前儲存的小橫幅或空白橫幅每天會換成更清晰的一次。',
     lyricsGroup: '歌詞',
     lyrics: '下載歌詞',
     lyricsHint: '將歌詞嵌入每個檔案。時間同步的歌詞也會另存為 .lrc 附屬檔案。',
@@ -2433,8 +2912,16 @@ export default {
     lyricsSyncedOnlyHint:
       '略過沒有時間軸的歌詞，改問下一個來源。「升級音樂庫」也會把只有純文字歌詞的歌曲算作缺少歌詞。找到同步歌詞後會取代它們，檔案本身的標籤裡也會寫入。',
     ratingsGroup: '來自 Deezer 的評分',
-    ratingsHint:
-      '依歌曲在 Deezer 上的熱度，為 Navidrome 中的歌曲打 0–5 顆星，類似 dztnr。星級會儲存在上方的 Navidrome 帳號中。',
+    ratingsMoved: '已移到維護',
+    ratingsMovedHint:
+      '用 Deezer 為歌曲評分現在在維護頁面有自己的面板，與其他資料庫工作放在一起。',
+    ratingsOpenMaintenance: '開啟維護',
+    loudnessMoved: '已移到維護',
+    loudnessMovedHint:
+      '測量音樂庫響度現在在維護頁面有了自己的區塊，位於其他音樂庫任務旁邊。',
+    doctorMoved: '已移到維護',
+    doctorMovedHint:
+      '檢查音樂庫中的問題（重複、殘留檔案、損壞的歌曲）現在是維護頁面上的「醫生」區塊，位於其他音樂庫任務旁邊。',
     ratingsRepeat: '重複',
     ratingsRepeatOff: '關閉',
     ratingsRepeatDaily: '每天',
@@ -2476,7 +2963,7 @@ export default {
     ratingsFirstRows: '顯示前 {count} 首歌曲。',
     navidromeTitle: 'Navidrome',
     navidromeHint:
-      '將下載的播放清單同步到 Navidrome。Navidrome 的音樂資料夾必須包含 Downtify 的下載內容。',
+      '將下載的播放清單同步到 Navidrome。Navidrome 的音樂資料夾必須包含 Castify 的下載內容。',
     navidromeEnabled: '使用 Navidrome',
     navidromeEnabledHint: '需要伺服器 URL、使用者名稱和密碼。',
     navidromeUrl: '伺服器 URL',
@@ -2485,19 +2972,19 @@ export default {
     navidromeAdminUser: '管理員使用者名稱',
     navidromeAdminPassword: '管理員密碼',
     navidromeAdminHint:
-      '選填。讓 Downtify 可以啟動媒體庫掃描，新歌曲就能更快出現。',
+      '選填。讓 Castify 可以啟動媒體庫掃描，新歌曲就能更快出現。',
     test: {
       connection_not_deemix: '這台伺服器不是相容的 Deemix 執行個體。',
       quality_unavailable: '這個 Deezer 帳號無法串流所要求的音質。',
       button: '測試連線',
       testing: '測試中…',
       needFields: '請先填寫上方欄位。',
-      requestFailed: '無法執行測試。Downtify 還連得上嗎？',
+      requestFailed: '無法執行測試。Castify 還連得上嗎？',
       connected: '已連線到 {server}。',
       unknown: '測試傳回了非預期的回應（{code}）。',
       config_missing: '請先填寫必填欄位。',
       connection_unreachable:
-        '無法連線到 {url}。請檢查網址，並確認伺服器正在執行，且 Downtify 能連線到它。',
+        '無法連線到 {url}。請檢查網址，並確認伺服器正在執行，且 Castify 能連線到它。',
       connection_timeout: '{url} 未及時回應。',
       connection_bad_url: '網址無效，開頭須為 http:// 或 https://。',
       connection_tls:
@@ -2512,29 +2999,31 @@ export default {
       auth_api_error: 'Navidrome 回應：{detail}',
       soulseek_ok: 'slskd 已登入 Soulseek。',
       soulseek_offline: 'slskd 尚未登入 Soulseek，登入前找不到任何內容。',
-      folder_ok: 'Downtify 可以讀取 {detail}。',
+      folder_ok: 'Castify 可以讀取 {detail}。',
       folder_missing:
-        'Downtify 無法讀取 {detail}。這必須是 slskd 的下載資料夾，並掛載到此容器中。',
+        'Castify 無法讀取 {detail}。這必須是 slskd 的下載資料夾，並掛載到此容器中。',
       scan_ok: '這個帳號可以啟動媒體庫掃描。',
       scan_not_admin:
         '這個帳號無法啟動媒體庫掃描，Navidrome 只允許管理員執行。請填寫管理員使用者名稱和密碼，新歌曲才能更快出現。',
       scan_not_admin_separate:
         '這個管理員帳號實際上不是管理員，因此無法啟動媒體庫掃描。',
+      paths_real: 'Navidrome 會告訴 Castify 檔案所在位置，因此依檔案比對歌曲。',
+      paths_generated:
+        'Navidrome 隱藏了檔案所在位置，因此部分歌曲可能不會出現在播放清單中。請在 Navidrome 中開啟 Players，編輯「{detail}」並開啟 Report Real Path。',
       scan_bad_admin: 'Navidrome 拒絕了管理員使用者名稱或密碼。',
     },
     navidromeSync: '在 Navidrome 建立播放清單',
     navidromeSyncHint:
       '播放清單下載和監控檢查完成後，維護一份同名的 Navidrome 播放清單。',
-    doctor: '醫生',
     navidromeM3uImport: '讓 Navidrome 匯入 M3U 播放清單',
     navidromeM3uImportHint:
-      'Navidrome 會把 Downtify 寫入的每個 M3U 變成附封面的播放清單。開啟後，Downtify 不再透過 API 另外建立一個。',
+      'Navidrome 會把 Castify 寫入的每個 M3U 變成附封面的播放清單。開啟後，Castify 不再透過 API 另外建立一個。',
     discoverNavidromePlays: '在探索中使用 Navidrome 播放紀錄',
     discoverNavidromePlaysHint:
       '此 Navidrome 帳號播放與加星號的內容會計入管理員的探索推薦（Navidrome 只提供帳號自己的播放紀錄）。',
     navidromeScanWhenIdle: '等沒人收聽時再掃描',
     navidromeScanWhenIdleHint:
-      '只要有 Navidrome 應用程式正在播放，Downtify 在下載後發起的掃描就會等待（每分鐘檢查一次），以免打斷播放。播放停止後，新歌曲才會出現在 Navidrome 中。',
+      '只要有 Navidrome 應用程式正在播放，Castify 在下載後發起的掃描就會等待（每分鐘檢查一次），以免打斷播放。播放停止後，新歌曲才會出現在 Navidrome 中。',
     navidromePublic: '將 Navidrome 播放清單設為公開',
     primaryLibrary: '主要媒體庫資料夾',
     primaryLibraryHint:
@@ -2545,7 +3034,7 @@ export default {
       '將擷取的封面存在磁碟上，讓媒體庫載入更快。會佔用額外空間。',
     reconcile: '修正媒體庫路徑',
     reconcileHint:
-      '在 Downtify 之外移動或重新命名過檔案嗎？這會更新已儲存的路徑，並在開啟相關功能時重寫 M3U 和 Navidrome 播放清單。',
+      '在 Castify 之外移動或重新命名過檔案嗎？這會更新已儲存的路徑，並在開啟相關功能時重寫 M3U 和 Navidrome 播放清單。',
     reconcileButton: '修正路徑',
     reconcilePaths: {
       one: '已更新 {count} 個路徑。',
@@ -2566,7 +3055,7 @@ export default {
     externalLibraryHint:
       '你現有的音訊資料夾。檔案會留在原處。同步時會讀取標籤，缺少時也會取得歌詞和封面（與下載時相同），並歸類到對應的藝人。在 Docker 中，請使用容器內的路徑並掛載主機資料夾。',
     externalLibraryFolder: '資料夾',
-    externalLibraryFolderHint: 'Downtify 容器內的路徑，不是主機上的路徑。',
+    externalLibraryFolderHint: 'Castify 容器內的路徑，不是主機上的路徑。',
     externalLibraryPlaceholder: '/music/collection',
     externalLibraryAdd: '新增資料夾',
     externalLibraryRemove: '移除資料夾',
@@ -2612,6 +3101,10 @@ export default {
     externalLibraryLogNoteNoLyrics: '找不到歌詞',
     version: '版本 {version}',
     upToDate: '已是最新版本',
+    diagnostics: '匯出診斷資訊',
+    diagnosticsHint:
+      '一個包含最近日誌（logs）和設定的文字檔，用於提交錯誤回報或交給 AI 聊天排查。密碼、金鑰、權杖和電子郵件地址會被移除；公開發佈前請先檢查。',
+    diagnosticsDownload: '下載',
     users: '使用者',
     activity: '活動',
     personalHint:
@@ -2622,7 +3115,7 @@ export default {
     networkHint: '這台伺服器的連線方式。只有管理員看得到。',
     experimental: '實驗性功能',
     experimentalHint:
-      '行動應用程式仍在開發中。Android 應用程式尚未發布，配對和串流的方式在不同 Downtify 版本間仍可能變更。',
+      '行動應用程式仍在開發中。Android 應用程式尚未發布，配對和串流的方式在不同 Castify 版本間仍可能變更。',
     slskdOutagePause: 'slskd 無法使用時暫停下載',
     slskdOutagePauseHint:
       '連續這麼多首歌曲 slskd 無法搜尋（離線，或與 Soulseek 網路斷線）後，佇列會暫停，而不是改從 YouTube 下載，並通知各通知管道。slskd 恢復後會自動繼續。0 表示關閉。',
@@ -2636,27 +3129,40 @@ export default {
     ytdlpChecked: '檢查於 {when}',
     ytdlpAuto: '自動更新 yt-dlp',
     ytdlpAutoHint:
-      'Downtify 每天檢查一次是否有較新的 yt-dlp，從 PyPI 下載，以公布的檢查碼核對，並用一部 YouTube 影片測試。只有通過測試的版本才會使用；先前的版本會保留。',
+      'Castify 每天檢查一次是否有較新的 yt-dlp，從 PyPI 下載，以公布的檢查碼核對，並用一部 YouTube 影片測試。只有通過測試的版本才會使用；先前的版本會保留。',
     ytdlpAutoRestart: '閒置時重新啟動',
     ytdlpAutoRestartHint:
-      '新的 yt-dlp 會在 Downtify 啟動時載入。開啟後，Downtify 會在沒有下載或工作執行時自動重新啟動。',
+      '新的 yt-dlp 會在 Castify 啟動時載入。開啟後，Castify 會在沒有下載或工作執行時自動重新啟動。',
     ytdlpCheck: '立即檢查',
     ytdlpChecking: '檢查中…',
     ytdlpDownloading: '下載中…',
     ytdlpTesting: '測試中…',
     ytdlpRestart: '立即重新啟動',
-    ytdlpRestarting: '正在重新啟動 Downtify…',
+    ytdlpRestarting: '正在重新啟動 Castify…',
     ytdlpPending: 'yt-dlp {version} 已就緒，將在下次重新啟動時載入。',
     ytdlpPendingImage: '內建的 yt-dlp 將在下次重新啟動時重新載入。',
     ytdlpUsePrevious: '退回到 {version}',
     ytdlpUseImage: '使用內建版本',
     ytdlpUseImageConfirm:
-      '要退回到 Downtify 隨附的 yt-dlp 嗎？自動更新也會關閉。',
+      '要退回到 Castify 隨附的 yt-dlp 嗎？自動更新也會關閉。',
     ytdlpUpdateOut:
-      'yt-dlp {version} 已推出。開啟自動更新即可在下一個 Downtify 版本之前使用。',
+      'yt-dlp {version} 已推出。開啟自動更新即可在下一個 Castify 版本之前使用。',
     ytdlpFailing:
       'YouTube 下載持續失敗（連續 {count} 次）。最近的錯誤：{error}',
     ytdlpBootError: '更新後的 yt-dlp 無法載入：{error}',
+    ytdlpNightly: '每夜版',
+    ytdlpRepair: '立即修復',
+    ytdlpRepairing: '正在修復…',
+    ytdlpInstallingDeno: '正在安裝 Deno…',
+    ytdlpRepairHint:
+      '當 YouTube 下載接連失敗時，Castify 會自行修復：清除 yt-dlp 的快取並嘗試 yt-dlp 內建的播放器用戶端；開啟自動更新時，還會依序嘗試最新的 yt-dlp 正式版、它的每夜版以及更新的 Deno。「立即修復」會馬上執行同樣的步驟。',
+    ytdlpRepaired: '上次修復 {when}：{text}',
+    ytdlpNotRepaired: '{when} 的上次修復沒有解決問題：{text}',
+    ytdlpDeno: 'Deno {version}',
+    ytdlpDenoMissing: '找不到 Deno',
+    ytdlpClientsYtdlp:
+      '由於 Castify 的清單已失效，下載正在使用 yt-dlp 內建的播放器用戶端。',
+    ytdlpUseOwnClients: '使用 Castify 的用戶端',
     ytdlpNotify:
       '設定 > 通知可以在 YouTube 下載持續失敗、yt-dlp 更新以及 Cookie 登入失效時通知你。',
     diskSpaceGroup: '磁碟空間',
@@ -2664,9 +3170,6 @@ export default {
     minFreeSpaceHint:
       '每 30 秒檢查一次下載資料夾與資料資料夾。可用空間比此值多 1 GB 後下載會自動繼續。0 表示關閉。',
     themeGrey: '灰色',
-    slskdOutagePause: 'slskd 無法使用時暫停下載',
-    slskdOutagePauseHint:
-      '連續這麼多首歌曲 slskd 無法搜尋（離線，或與 Soulseek 網路斷線）後，佇列會暫停，而不是改從 YouTube 下載，並通知各通知管道。slskd 恢復後會自動繼續。0 表示關閉。',
   },
   shortcuts: {
     title: '鍵盤快速鍵',
@@ -2689,7 +3192,7 @@ export default {
     help: '顯示快速鍵',
   },
   auth: {
-    signInTitle: '登入 Downtify',
+    signInTitle: '登入 Castify',
     signInBody: '請使用你的使用者名稱和密碼登入。',
     signInBodyOidcOnly: '請使用你的身分提供者登入。',
     username: '使用者名稱',
@@ -2704,7 +3207,7 @@ export default {
     tooMany: '嘗試次數過多，請等幾分鐘後再試一次。',
     forgotHint:
       '忘記管理員密碼了嗎？請在伺服器上執行「python main.py auth-reset」。',
-    noticeTitle: 'Downtify 現在有使用者帳號了',
+    noticeTitle: 'Castify 現在有使用者帳號了',
     noticeBody:
       '現在每個人都要用使用者名稱和密碼登入，管理員可以在「設定 → 使用者」為其他人新增帳號。請使用以下方式登入：',
     noticeKeptPassword: '你之前設定的密碼',
@@ -2713,7 +3216,7 @@ export default {
   },
   companion: {
     title: 'Spotify 夥伴擴充功能',
-    hint: '讓監控跟隨你自己的 Spotify 個人混音（Daily Mix、Discover Weekly、心情混音等），而不是 Downtify 未登入時看到的通用版本。夥伴擴充功能是一個瀏覽器擴充功能，在你已登入 Spotify 的瀏覽器（你的電腦，或伺服器上的瀏覽器容器）裡讀取它們。你的 Spotify 登入只留在那個瀏覽器裡。',
+    hint: '讓監控跟隨你自己的 Spotify 個人混音（Daily Mix、Discover Weekly、心情混音等），而不是 Castify 未登入時看到的通用版本。夥伴擴充功能是一個瀏覽器擴充功能，在你已登入 Spotify 的瀏覽器（你的電腦，或伺服器上的瀏覽器容器）裡讀取它們。你的 Spotify 登入只留在那個瀏覽器裡。',
     enable: '用夥伴擴充功能讀取個人混音',
     enableHint:
       '開啟後，個人混音絕不會在未登入狀態下讀取：夥伴擴充功能讀不了時，它們就等待。',
@@ -2782,22 +3285,127 @@ export default {
   },
   aurral: {
     title: 'Aurral',
-    hint: '讓 Aurral 透過 Downtify 下載音樂。可選：在你開啟之前什麼都不會改變。',
-    enable: '允許 Aurral 透過 Downtify 下載',
+    hint: '讓 Aurral 透過 Castify 下載音樂。可選：在你開啟之前什麼都不會改變。',
+    enable: '允許 Aurral 透過 Castify 下載',
     enableHint:
-      '開啟後，Aurral 的 Downtify 外掛可以在這裡搜尋並取得歌曲和專輯。它的下載存放在獨立的資料夾，不會進入你的音樂庫，Aurral 取走後即刪除。',
+      '開啟後，Aurral 的 Castify 外掛可以在這裡搜尋並取得歌曲和專輯。它的下載存放在獨立的資料夾，不會進入你的音樂庫，Aurral 取走後即刪除。',
     key: 'Aurral 金鑰',
     keyHint:
-      '連同本伺服器的位址一起貼到 Aurral 中 Downtify 外掛的設定裡。它會列在「已配對的應用程式」中，你可以在那裡撤銷。',
+      '連同本伺服器的位址一起貼到 Aurral 中 Castify 外掛的設定裡。它會列在「已配對的應用程式」中，你可以在那裡撤銷。',
     makeKey: '產生金鑰',
     plugin: 'Aurral 外掛',
     keyOnce: '請立即複製：之後不會再顯示。',
     copy: '複製',
     copied: '已複製',
   },
+  subsonic: {
+    title: 'Subsonic 應用程式',
+    hint: '在 Symfonium、Feishin、DSub 或 Substreamer 等 Subsonic 與 OpenSubsonic 應用程式中播放你的音樂庫。',
+    enable: 'Subsonic API',
+    enableHint:
+      'Subsonic 應用程式以下方產生的應用程式密碼登入。關閉後，所有 Subsonic 應用程式都將無法使用。',
+    online: '同時搜尋 YouTube Music',
+    onlineHint:
+      '在 Subsonic 應用程式中搜尋時，也會列出尚未下載的歌曲。它們可以立即播放，加上星號即可下載。',
+    off: '管理員已在此伺服器上關閉 Subsonic API。',
+    connect: '連接應用程式',
+    connectHint:
+      '在應用程式中新增一個 Subsonic（或 OpenSubsonic）伺服器，填入此位址、你的使用者名稱和一組應用程式密碼。',
+    server: '伺服器位址',
+    username: '使用者名稱',
+    appName: '應用程式名稱',
+    appNamePlaceholder: '我手機上的 Symfonium',
+    make: '產生應用程式密碼',
+    password: '應用程式密碼',
+    passwordOnce:
+      '請立即複製：它不會再次顯示。你的 Castify 密碼無法在 Subsonic 應用程式中使用。',
+    copy: '複製',
+    copied: '已複製',
+    listed:
+      '每組應用程式密碼都列在「已配對的應用程式」中，你可以在那裡取消配對。',
+  },
+  listenbrainz: {
+    title: 'ListenBrainz',
+    hint: '把你播放的歌曲傳送到你的 ListenBrainz 個人頁面：包括 Castify、它的 App 以及連接到 Castify 的 Subsonic App 中的播放。只傳送你自己的播放，使用你自己的權杖。',
+    navidrome: 'Navidrome 是否已經把你的播放紀錄傳送到 ListenBrainz？',
+    navidromeHint:
+      '如果你在 Navidrome 中開啟了 ListenBrainz 記錄，請開啟此項。Castify 將不再傳送任何內容，交給 Navidrome 處理。',
+    navidromeOn:
+      'Castify 不會傳送你的播放紀錄。Navidrome 只傳送你在連接到 Navidrome 的 App 中播放的內容：在 Castify、Castify App 或連接到 Castify 的 Subsonic App 中播放的歌曲不經過 Navidrome，因此不會到達 ListenBrainz。關閉此項即可讓 Castify 也傳送這些播放；不會重複計算。',
+    enable: '把我的播放紀錄傳送到 ListenBrainz',
+    enableHint: '歌曲播放一半（或四分鐘）後才計算，與統計頁面相同。',
+    enableNoToken: '請先在下方儲存你的 ListenBrainz 使用者權杖。',
+    enableNavidrome: 'Navidrome 傳送你的播放紀錄時關閉。',
+    token: '使用者權杖',
+    tokenHint: '只為你的帳戶保存在此伺服器上，不會再次顯示。',
+    tokenWhere: '從這裡複製你的使用者權杖：',
+    tokenPlaceholder: '貼上你的使用者權杖',
+    save: '檢查並儲存',
+    remove: '移除',
+    server: '伺服器位址（選填）',
+    serverHint:
+      '使用 listenbrainz.org 請留空。僅當自架伺服器支援 ListenBrainz API 時填寫。',
+    connected: '已連接為 {name}。',
+    sent: {
+      one: '已傳送 {count} 次播放，最近一次 {when}。',
+      other: '已傳送 {count} 次播放，最近一次 {when}。',
+    },
+    pending: {
+      one: '{count} 次播放等待傳送。',
+      other: '{count} 次播放等待傳送。',
+    },
+    retrying: '上次無法連接 ListenBrainz。等待中的播放紀錄會被保留，稍後傳送。',
+    refused:
+      'ListenBrainz 拒絕了你的權杖，因此不會傳送任何內容。請重新儲存你目前的權杖。',
+    tokenRefused: 'ListenBrainz 拒絕了此權杖。請檢查是否完整複製。',
+    tokenBad: '這看起來不像 ListenBrainz 使用者權杖。',
+    serverBad: '伺服器位址必須以 http:// 或 https:// 開頭。',
+    unreachable: '無法連接 ListenBrainz 檢查權杖。請稍後再試。',
+    discovery: {
+      title: '每週播放清單',
+      hint: 'ListenBrainz 會根據你聽的歌為你建立播放清單。追蹤其中一個，Castify 會下載其中的歌曲，並在每次新清單推出時跟上。',
+      needToken:
+        '請先在上方儲存你的 ListenBrainz 使用者權杖：Castify 會透過你的 ListenBrainz 名稱找到播放清單。',
+      watch: '追蹤',
+      open: '開啟追蹤',
+      oldSongs: '離開播放清單的歌曲',
+      weeks: '清理前的週數',
+      counts:
+        '已離開播放清單：{out} 首等待中，{kept} 首保留，{trashed} 首移到音樂垃圾桶。',
+      kinds: {
+        weeklyExploration: 'Weekly Exploration',
+        weeklyJams: 'Weekly Jams',
+        dailyJams: 'Daily Jams',
+      },
+      kindHints: {
+        weeklyExploration: '依你的喜好挑選、你還沒聽過的歌。每週一更新。',
+        weeklyJams: '你已經熟悉並喜歡的歌。每週一更新。',
+        dailyJams: '由你熟悉的歌組成的每日混音。每天更新。',
+      },
+      modes: {
+        keep: '保留',
+        unless_kept: '未保留就清理',
+        unless_played: '未播放就清理',
+      },
+      modeHints: {
+        keep: '歌曲離開播放清單後仍留在你的音樂庫中，不會刪除任何內容。',
+        unless_kept:
+          '歌曲離開播放清單 {weeks} 週後會移到音樂垃圾桶，除非你按過喜歡、加星或評分，播放過至少 {plays} 次，或其他播放清單、追蹤或帳號也有它。',
+        unless_played:
+          '同上，但播放一次就夠：歌曲離開播放清單 {weeks} 週後，只有在你從未播放、按喜歡、加星或評分，且沒有其他地方需要它時，才會移到音樂垃圾桶。',
+      },
+      notes: {
+        trashOff:
+          '此伺服器未開啟音樂垃圾桶，因此不會刪除任何內容。由伺服器管理員開啟（見文件中的「音樂垃圾桶」）；垃圾桶中的歌曲可在 30 天內還原。',
+        notAdmin: '只有管理員的追蹤會清理歌曲，因此這裡不會刪除任何內容。',
+        noNavidrome:
+          '設定中尚未設定 Navidrome，因此只計算在 Castify 中的播放。如果你透過 Navidrome 收聽（例如在 Symfonium 中），請在 設定 → Navidrome 設定同一個 Navidrome 帳號，讓那些播放、星號和評分也能計入。',
+      },
+    },
+  },
   apps: {
     serverGroup: '這台伺服器',
-    serverGroupHint: 'Downtify 應用程式看到的伺服器資訊。',
+    serverGroupHint: 'Castify 應用程式看到的伺服器資訊。',
     serverName: '伺服器名稱',
     serverNameHint: '顯示在應用程式中，以及應用程式在網路上尋找伺服器時。',
     serverId: '伺服器 ID {id}',
@@ -2819,7 +3427,7 @@ export default {
     signOutEverywhereTitle: '要登出所有裝置嗎？',
     pairTitle: '配對手機',
     pairBody:
-      '在 Downtify 應用程式中選擇「Scan the code」，然後將相機對準這裡。',
+      '在 Castify 應用程式中選擇「Scan the code」，然後將相機對準這裡。',
     qrLabel: '配對用 QR Code',
     orTypeCode: '或輸入這組配對碼',
     expiresIn: '{time} 後到期',
@@ -2920,7 +3528,7 @@ export default {
     restore: '還原',
     fromFile: '從備份檔案還原',
     fromFileHint:
-      '載入本 Downtify 或其他 Downtify 的備份，例如載入全新安裝。此處已有的監控維持不變。',
+      '載入本 Castify 或其他 Castify 的備份，例如載入全新安裝。此處已有的監控維持不變。',
     part_settings: '設定',
     part_watches: '監控',
     part_songs: '重新下載媒體庫中缺少的歌曲',
@@ -2952,7 +3560,7 @@ export default {
     channel_webhookHint:
       '向任何位址傳送 JSON POST。Apprise API 的 /notify 位址可直接使用。',
     channelOn: '使用此管道',
-    discordMode: 'Downtify 的連線方式',
+    discordMode: 'Castify 的連線方式',
     discordModeHint:
       'Webhook：只傳送。機器人：傳送並回答指令；需要在 Discord Developer Portal 建立機器人並邀請到你的伺服器。',
     modeWebhook: 'Webhook（只傳送）',
@@ -2968,7 +3576,7 @@ export default {
       '機器人發文與回答的地方。在 Discord 開啟開發者模式，然後在頻道上按右鍵 → 複製頻道 ID。',
     commands: '回答指令',
     commandsHint:
-      '指令只會讀取：Discord 中任何人都無法在 Downtify 啟動、停止或變更任何東西。',
+      '指令只會讀取：Discord 中任何人都無法在 Castify 啟動、停止或變更任何東西。',
     allowedUsers: '允許的使用者',
     allowedUsersHint:
       '可以使用指令的 Discord 使用者 ID，以空格分隔。留空：頻道中的所有人。',
@@ -2999,6 +3607,10 @@ export default {
     task_ratings: '星級評分',
     task_wanted: '補齊缺少',
     task_backup: '備份',
+    task_loudness: '響度測量',
+    task_low_bitrate: '低位元率報告：尋找更好的版本',
+    task_youtube_upgrade: '升級 YouTube 下載',
+    task_covers: '升級播放清單和專輯封面',
     phase_start: '已開始',
     phase_progress: '進度',
     phase_finish: '已完成',
@@ -3009,7 +3621,7 @@ export default {
     event_watch_done: '追蹤項目下載',
     event_spotify_companion:
       'Spotify 夥伴擴充功能：登出、其他帳號、長時間無消息或已恢復',
-    event_youtube_cookies: 'YouTube Cookie：已登出或已重新登入',
+    event_youtube_cookies: 'YouTube Cookie 登入失效，或需要登入',
     test: '測試',
     testHint: '立即用上方填寫的內容傳送一則訊息，不論是否已儲存。',
     sendTest: '傳送測試',
@@ -3023,14 +3635,15 @@ export default {
     unsaved: '有未儲存的變更',
     event_slskd_outage: 'slskd 與 Soulseek 斷線：下載已暫停或已恢復',
     event_ytdlp: 'yt-dlp：YouTube 下載失敗或恢復、已更新、有新版本',
-    event_youtube_cookies: 'YouTube Cookie 登入失效，或需要登入',
     event_watch_failing: '追蹤項目無法讀取，或已恢復',
     event_disk_space: '磁碟快滿了：下載已暫停或已恢復',
+    event_memory: '記憶體偏高：大型工作先等待',
+    event_maintenance: '維護：工作在排隊、無法啟動，或因重新啟動而停止',
     event_spotify: 'Spotify 變更了播放器：已自動修復，或已失效',
   },
   port: {
     label: '連接埠',
-    hint: 'Downtify 監聽的連接埠。會在伺服器啟動時生效，也可以按「儲存並重新啟動」立即生效。',
+    hint: 'Castify 監聽的連接埠。會在伺服器啟動時生效，也可以按「儲存並重新啟動」立即生效。',
     locked: '由伺服器上的 {source} 設定。移除後才能在這裡選擇連接埠。',
     save: '儲存',
     saveRestart: '儲存並重新啟動',
@@ -3039,17 +3652,17 @@ export default {
     saved: '連接埠 {port} 已儲存，下次啟動時生效',
     invalid: '請使用 {min} 到 {max} 之間的連接埠',
     dockerWarning:
-      'Downtify 在 Docker 中執行：請將連接埠對應改成相同的連接埠（ports: NEW:NEW）並重新建立容器，或使用 network_mode: host，否則會無法連線到 Downtify。設定 DOWNTIFY_PORT 會改回舊的連接埠。',
+      'Castify 在 Docker 中執行：請將連接埠對應改成相同的連接埠（ports: NEW:NEW）並重新建立容器，或使用 network_mode: host，否則會無法連線到 Castify。設定 DOWNTIFY_PORT 會改回舊的連接埠。',
     proxyWarning:
-      '你是透過其他位址（反向代理或連接埠對應）連線到 Downtify：請將該位址也指向新的連接埠。',
+      '你是透過其他位址（反向代理或連接埠對應）連線到 Castify：請將該位址也指向新的連接埠。',
     confirmTitle: '要在連接埠 {port} 重新啟動嗎？',
     confirmBody:
       '進行中的下載會停止，所有頁面和應用程式都會以新的連接埠重新連線。',
     restartingTitle: '正在連接埠 {port} 重新啟動',
-    restartingBody: '正在等候 Downtify 恢復連線…這個頁面會自動開啟新的位址。',
+    restartingBody: '正在等候 Castify 恢復連線…這個頁面會自動開啟新的位址。',
     unreachable:
-      'Downtify 尚未在新的連接埠回應。請試試新的位址，或查看伺服器記錄。',
-    openNew: 'Downtify 正在重新啟動。請在新的位址開啟：',
+      'Castify 尚未在新的連接埠回應。請試試新的位址，或查看伺服器記錄。',
+    openNew: 'Castify 正在重新啟動。請在新的位址開啟：',
   },
   account: {
     menu: 'Account',
@@ -3074,7 +3687,7 @@ export default {
     needsAdmin: '只有管理員可以執行此操作',
     defaultPasswordTitle: '變更預設密碼',
     defaultPasswordBody:
-      '{name} 正以預設密碼登入，任何熟悉 Downtify 的人都知道這組密碼。請在「設定 → 一般」中變更。',
+      '{name} 正以預設密碼登入，任何熟悉 Castify 的人都知道這組密碼。請在「設定 → 一般」中變更。',
     later: '稍後',
     changePassword: '變更密碼',
   },
@@ -3133,6 +3746,7 @@ export default {
     lastSignIn: '上次登入：{when}',
     neverSignedIn: '從未登入',
     defaultPassword: '預設密碼',
+    folder: '資料夾 {folder}',
     tracksStat: {
       one: '{count} 首歌曲',
       other: '{count} 首歌曲',
@@ -3276,7 +3890,7 @@ export default {
     deleteTracksBody: '檔案會從磁碟中移除，包含這些歌曲的播放清單也會更新。',
     deletePlaylistTitle: '要刪除播放清單「{name}」嗎？',
     deletePlaylistBody:
-      '其中的歌曲會從磁碟中移除（包括其他播放清單也在使用的歌曲），M3U 檔案也會一併移除。',
+      'M3U 檔案和未共用的音訊檔案會從磁碟刪除。其他播放清單或藝人追蹤仍在使用的歌曲會保留。',
     deleteManualPlaylistBody: '只會移除播放清單，歌曲仍會留在媒體庫。',
     clearQueueTitle: '要清空佇列嗎？',
     clearQueueBody: '等待中和已完成的項目會從清單中移除，已下載的檔案會保留。',
@@ -3286,7 +3900,44 @@ export default {
     removeArtistBannerTitle: '要移除 {name} 的橫幅嗎？',
     removeArtistArtBody: '這只會移除已儲存的圖片檔案，不影響其他內容。',
   },
+  videos: {
+    watch: '觀看 {name}',
+    watchedShare: '已觀看',
+    listen: '收聽歌曲',
+    goToAlbum: '前往專輯',
+    goToArtist: '前往藝人',
+    play: '播放',
+    resumeFrom: '從 {time} 繼續',
+    shuffleAll: '隨機播放',
+    scrollBack: '向前捲動',
+    scrollOn: '向後捲動',
+    loading: '正在載入…',
+    failed: '這部影片無法播放',
+    next: '下一部影片',
+    previous: '上一部影片',
+    close: '返回',
+    resumedAt: '已從 {time} 繼續',
+    startOver: '從頭開始',
+    upNextIn: '{seconds} 秒後播放下一部',
+    upNext: '接下來',
+    seek: '定位',
+    fullscreen: '全螢幕',
+    exitFullscreen: '結束全螢幕',
+    loadFailed: '無法載入影片',
+    emptyTitle: '還沒有音樂影片',
+    emptyBody: '在搜尋結果中儲存歌曲的音樂影片，或讓每次下載都附帶影片。',
+    emptySearch: '搜尋',
+    emptySettings: '音樂影片設定',
+    latest: '最新影片',
+    continueWatching: '繼續觀看',
+    all: '全部影片',
+    filter: '篩選影片',
+    unknownArtist: '未知藝人',
+  },
   toast: {
+    musicVideoSaved: '已與「{title}」一起儲存音樂影片',
+    musicVideoSongQueued: '「{title}」已排入佇列 — 音樂影片隨後儲存',
+    musicVideoNoSong: '在 YouTube Music 上找不到這部影片對應的歌曲',
     playingNext: {
       one: '下一首播放',
       other: '接下來播放 {count} 首歌曲',
@@ -3430,8 +4081,8 @@ export default {
     androidConfirm: 'Confirm with “Install”',
     androidConfirmHint: 'Castify then opens from its icon.',
   },
-  subsonic: {
-    title: 'Subsonic access',
+  subsonicAccess: {
+    title: 'Subsonic access (Navidrome)',
     hint: 'Listen with any Subsonic app (Symfonium, Amperfy, Feishin…). You get your playlists and liked songs there, and only yours.',
     server: 'Server',
     username: 'Username',
@@ -3527,6 +4178,8 @@ export default {
     formatsFound: '{formats} 檔案：{count} 個，共 {size}。',
     formatsEstimate: '轉為 MP3 {bitrate}k：約 {size}，約節省 {saved}。',
     formatsDuplicatesFirst: '請先合併重複的歌曲，這樣每首歌只轉換一次。',
+    formatsLeftovers:
+      '另有 {count} 個 {formats} 檔案（{size}）在 slskd 的下載資料夾裡。媒體庫頁面會把它們算進去，但它們是 slskd 遺留檔案，不是媒體庫歌曲：「slskd 遺留檔案」區塊會移除媒體庫裡已有的那些。',
     formatsListLabel: '要轉換的檔案',
     formatsAbout: '約 {size}',
     formatsConvert: '轉換為 MP3 {bitrate}k（{count}）',
@@ -3546,9 +4199,13 @@ export default {
       none: '沒有損壞的歌曲。',
       found: '損壞的歌曲：{count}。',
       unknownNote:
-        'Downtify 無法判斷這些是哪首歌（沒有紀錄、標籤或「藝人 - 標題」檔名），因此無法重新下載：{count}。',
+        'Castify 無法判斷這些是哪首歌（沒有紀錄、標籤或「藝人 - 標題」檔名），因此無法重新下載：{count}。',
       reasonEmpty: '空檔案',
       reasonUnreadable: '無法當作音訊讀取',
+      reasonDamaged: '播放已損壞',
+      thorough: '徹底檢查：將每首歌完整解碼一次',
+      thoroughHint:
+        '也會找出能讀取但播放時已損壞的歌曲（比標示的長度短得多，或充滿解碼錯誤），YouTube 的 Premium Opus 串流有時就是這樣下載下來的。速度慢：在小型伺服器上解碼整個資料庫可能需要數小時。不必每次都用；在連續出現有問題的 YouTube 下載後或偶爾執行即可。',
       unknown: '未知歌曲',
       listLabel: '損壞的歌曲',
       again: '重新下載（{count}）',
@@ -3571,8 +4228,78 @@ export default {
       error: {
         missing: '檔案已不存在',
         broken_plays: '現在可以播放',
-        broken_unknown: 'Downtify 無法判斷是哪首歌',
+        broken_unknown: 'Castify 無法判斷是哪首歌',
         broken_download_failed: '你的來源都沒有這首歌',
+      },
+    },
+    albums: {
+      title: '不完整的專輯',
+      hint: '只擁有部分歌曲的專輯，常見於匯入播放清單之後。每張專輯的查找方式與「補齊專輯」相同（Deezer，找不到則 YouTube Music），只有在這張專輯上的歌曲才算已擁有。每次查找的結果會保存幾週，所以再次檢查很快。',
+      scope: '要檢查的專輯',
+      scopeEvery: '所有專輯',
+      scopeAtLeast: '至少 {count} 首歌曲',
+      compilations: '包括合輯（Various Artists）',
+      scopeHint:
+        '首次檢查會依 Deezer 允許的速度查找每張專輯，音樂庫較大時需要一段時間；可以隨時停止。之後的檢查只查找新專輯。',
+      check: '檢查專輯',
+      checked: {
+        one: '已檢查 {count} 張專輯 · {when}',
+        other: '已檢查 {count} 張專輯 · {when}',
+      },
+      count: {
+        incomplete: '不完整：{count}',
+        complete: '完整：{count}',
+        not_found: '找不到：{count}',
+        failed: '無法檢查：{count}',
+        ignored: '不感興趣：{count}',
+      },
+      lookups: '本次查找：{looked} · 來自先前的檢查：{kept}',
+      stopped: '已停止。未檢查：{count}。',
+      failedHint:
+        '無法查找（Deezer 沒有回應，YouTube Music 也沒有結果）；請稍後再檢查：{names}',
+      capped:
+        '只列出最接近完整的 {count} 張。下載或擱置一部分後，再檢查一次即可看到其餘的。',
+      none: '沒有不完整的專輯。',
+      selectAll: '全選（{count}）',
+      selectHint:
+        '勾選專輯以下載缺少的歌曲，或查看某張專輯以挑選歌曲或其他版本。',
+      selectAlbum: '選取 {title}',
+      listLabel: '不完整的專輯',
+      owned: '{owned} / {total}',
+      missing: {
+        one: '缺 {count} 首',
+        other: '缺 {count} 首',
+      },
+      queued: {
+        one: '已加入佇列 {count} 首',
+        other: '已加入佇列 {count} 首',
+      },
+      review: '查看',
+      ignore: '不感興趣',
+      ignoredToast: '{album} 將不再列出。',
+      ignored: '不感興趣：{count}（未列出）',
+      listAgain: '重新列出',
+      selected: {
+        one: '{count} 張專輯 · 缺少的歌曲：{songs}',
+        other: '{count} 張專輯 · 缺少的歌曲：{songs}',
+      },
+      download: {
+        one: '下載缺少的 {count} 首歌曲',
+        other: '下載缺少的 {count} 首歌曲',
+      },
+      downloadTitle: '下載缺少的歌曲？',
+      downloadBody:
+        '要下載的歌曲：{songs}，來自專輯：{count}。它們依你的順序從你的來源下載，並像「補齊專輯」一樣加入所屬專輯（及其資料夾）。檢查之後已進入音樂庫的歌曲會被略過。',
+      downloadConfirm: '下載',
+      queuedToast: '已加入佇列的歌曲：{count}（專輯：{albums}）。',
+      skippedOwned: '檢查之後已在音樂庫中：{count}。',
+      failedAlbums: '未加入佇列：{names}。',
+      badge: '{count} 張不完整',
+      error: {
+        albums_not_listed: '不在上次檢查中',
+        albums_not_in_library: '已不在音樂庫中',
+        albums_check_again: '請先重新檢查',
+        albums_edition_unknown: '找不到該版本',
       },
     },
     convertError: {
@@ -3583,13 +4310,16 @@ export default {
       convert_no_ffmpeg: '未安裝 ffmpeg',
       convert_trash: '音樂回收筒不涵蓋它的資料夾',
       convert_remove: '無法移除原檔案，兩者都保留',
+      convert_playing: '它正在播放，所以保持原樣',
+      convert_busy: '「升級媒體庫」正在執行，所以保持原樣；結束後再轉換一次',
+      convert_error: '發生了意料之外的問題；詳情見伺服器日誌',
       dedupe_missing: '檔案已不存在',
       dedupe_invalid: '不是資料庫中的檔案',
       dedupe_replacement_pending: '「替換音訊」仍在處理它',
     },
     title: '醫生',
     intro:
-      'Downtify 的新版本會從此修正問題，但舊版本寫下的檔案和播放清單仍維持原樣。醫生會找出這些遺留狀態，並修復能證明安全的部分。',
+      'Castify 的新版本會從此修正問題，但舊版本寫下的檔案和播放清單仍維持原樣。醫生會找出這些遺留狀態，並修復能證明安全的部分。',
     checkup: '健康檢查',
     checkupHint:
       '檢查 slskd 遺留檔案、重複的歌曲與播放清單，以及 Navidrome 顯示的內容。不會做任何變更。',
@@ -3601,8 +4331,11 @@ export default {
       convert_publish: '正在更新資料庫…',
       broken_list: '正在列出音樂庫的檔案…',
       broken_read: '正在檢查每首歌…',
+      broken_decode: '正在解碼每首歌…',
       redownload: '正在重新下載歌曲…',
       leftovers_clean: '正在移除殘留…',
+      albums_list: '正在讀取音樂庫…',
+      albums_check: '正在查找專輯…',
       starting: '正在開始…',
       library: '正在讀取音樂庫…',
       playlists: '正在讀取播放清單…',
@@ -3617,6 +4350,8 @@ export default {
       dedupe_check: '正在檢查副本…',
       dedupe_relink: '正在轉移播放清單、喜歡和監控…',
       dedupe_remove: '正在移除其他副本…',
+      dedupe_group: '正在合併重複歌曲…',
+      dedupe_publish: '正在更新資料庫…',
       merging: '正在合併播放清單…',
     },
     slskdTitle: 'slskd 遺留檔案',
@@ -3667,17 +4402,14 @@ export default {
     hasCover: '有封面',
     keeps: '保留',
     ai: {
-      title: 'AI 助手',
-      hint: '讓 Claude 等 AI 助理和你一起檢視 Doctor 發現的問題。用平常的話告訴它你想要什麼：它會說明每一組並提出建議，由你決定。',
-      helper: 'AI 助手',
+      hint: '讓 Claude 或 ChatGPT 等 AI 助理和你一起照顧音樂庫：Doctor 的發現、下載、追蹤、轉換和升級。用平常的話告訴它你想要什麼：它會說明並建議怎麼做，由你決定。',
+      status: '狀態',
       offHint:
-        '已關閉。需要幫忙時再啟動。2 小時沒人使用或 Downtify 重新啟動時會自動停止。',
+        '已關閉。需要幫忙時再啟動。2 小時沒人使用或 Castify 重新啟動時會自動停止。',
       connected: '已開啟 · {client} 已連線 · {minutes} 分鐘沒人使用後停止',
       waitingForAi: '已開啟 · 正在等待助理連線 · {minutes} 分鐘沒人使用後停止',
       start: '啟動 AI 助手',
       stop: '停止',
-      on: '已開啟',
-      waitingBadge: '{count} 項待檢視',
       whoTitle: '哪些 AI 應用程式可以連線',
       whoCode:
         'Claude Code（終端機或 Claude 桌面應用程式中），所在電腦能連到這台伺服器，例如在家用網路或 Tailscale 中。',
@@ -3688,7 +4420,7 @@ export default {
       whoChatgpt:
         'ChatGPT：需要它的開發者模式（不是每個方案都有）以及同樣的網際網路連線。',
       scope:
-        '它涵蓋醫生的每個部分：重複的播放清單、重複歌曲（包括檢查不會歸組的混音和其他版本）、以新的 Spotify ID 再次下載的歌曲、slskd 遺留檔案和 Navidrome。它只檢視和建議；在套用建議之前，什麼都不會改變。',
+        '它能處理 Doctor 的每個部分（重複的播放清單和歌曲、因新的 Spotify ID 重複下載的歌曲、slskd 殘留、Navidrome），也能處理音樂庫的其他部分：下載佇列和失敗的歌曲、追蹤項目及其缺少的內容、找出要轉換、重新下載、補齊或升級的歌曲、播放清單和音樂回收桶。它隨時可以查看和執行檢查；在你套用建議之前，什麼都不會改變。',
       connectTitle: '連線你的助理',
       clientCode: 'Claude Code',
       clientDesktop: 'Claude Desktop',
@@ -3699,17 +4431,17 @@ export default {
         '把它加到 claude_desktop_config.json（Settings › Developer › Edit Config），儲存後重新啟動 Claude Desktop。',
       otherHint: '任何支援 HTTP 方式 MCP 的應用程式：把這個網址和標頭告訴它。',
       keyHint:
-        '每次啟動助手都會產生新金鑰，停止後即失效。請勿分享：助手執行期間，持有金鑰的人可以變更你的播放清單。',
+        '每次啟動助手時金鑰都會更換，停止後即失效。請自己保管：助手執行期間，任何拿到它的人都能以管理員身分使用你的音樂庫。',
       copy: '複製',
       copied: '已複製',
       copyFailed: '無法複製。請選取文字後手動複製。',
       firstTitle: '給助理的第一則訊息',
       firstHint: '先貼上這段開始，再用自己的話說你想要什麼。',
       firstMessage:
-        '請用 downtify-doctor 工具幫我整理 Downtify 音樂庫。先呼叫 get_overview（如果檢查已經過時就重新檢查），然後用簡單的話告訴我醫生在每個部分發現了什麼。一次處理一個部分：對每一項發現，說明裡面有什麼、有什麼不同，以及你的建議。先不要套用任何變更：提出建議，我會在 Downtify 中檢視。',
-      canApply: '允許助理套用你在聊天中同意的內容',
+        '請使用 downtify 工具幫我照顧 Castify 音樂庫。先呼叫 get_overview 和 get_tasks（如果健康檢查已過時就重新執行），然後用平常的話告訴我 Doctor 發現了什麼，以及還有哪些需要處理：下載失敗的歌曲、要轉換的歌曲、損壞的歌曲、不完整的專輯。一次處理一件事：說明你發現了什麼、建議怎麼做。不要套用任何變更：請提出建議，讓我在 Castify 裡檢閱。',
+      canApply: '允許助理執行你在聊天中同意的變更',
       canApplyHint:
-        '關閉：在這裡由你按「套用」。開啟：你在聊天中同意後，助理可以自己套用這些建議。每次啟動助手時都會重新關閉。',
+        '關閉：你在這裡按「套用」。開啟：你在聊天裡同意後，助理可以自己執行這些變更（下載、轉換、升級、修復）。每次啟動助手時都會重新關閉。',
       suggestionsTitle: '助理的建議',
       none: '還沒有建議。',
       decisionMerge: '合併',
@@ -3739,17 +4471,37 @@ export default {
       andMore: '還有 {count} 個',
       ndRemoved: '將刪除',
       ndImport:
-        '同時開啟「讓 Navidrome 匯入 M3U 播放清單」，這樣 Downtify 不再建立第二份。',
+        '同時開啟「讓 Navidrome 匯入 M3U 播放清單」，這樣 Castify 不再建立第二份。',
       lockedHint: '一次修復改變了這個部分。套用之前請重新執行健康檢查。',
       section: {
         playlists: '重複的播放清單',
         songs: '重複歌曲',
         slskd: 'slskd 遺留檔案',
         navidrome: 'Navidrome',
+        actions: '音樂庫工作',
+      },
+      action: {
+        download: '下載歌曲（{count}）',
+        playlist_missing: '下載播放清單缺少的歌曲',
+        wanted: '下載追蹤的藝人缺少的歌曲',
+        watch: '追蹤播放清單或藝人',
+        check_watch: '立即檢查追蹤項目（{count}）',
+        convert: '轉換為 MP3（{count}）',
+        redownload: '重新下載損壞的歌曲（{count}）',
+        complete_albums: '補齊專輯（{count}）',
+        library_upgrade: '升級封面、歌詞和標籤',
+        youtube_upgrade: '升級 YouTube 下載',
+        low_bitrate: '替換低位元率檔案（{count}）',
+        loudness: '測量響度',
+        ratings: '將評分寫入 Navidrome',
+        restore: '從音樂回收桶還原（{count}）',
+        create_playlist: '建立播放清單',
+        edit_playlist: '修改播放清單（{count}）',
+        rename_playlist: '重新命名播放清單',
       },
       ndKind: {
         import: '從 M3U 匯入',
-        downtify: 'Downtify 的副本',
+        downtify: 'Castify 的副本',
         other: '其他',
       },
     },
@@ -3781,13 +4533,13 @@ export default {
       libraryHint: '儲存空間頁面計為 slskd 歌曲的部分。',
       leftover: '殘留檔案',
       leftoverHint: '上方 slskd 檢查會與音樂庫比較的副本。',
-      unlisted_audio: 'Downtify 不認識的音訊',
+      unlisted_audio: 'Castify 不認識的音訊',
       unlisted_audioHint:
         '從未匯入，或匯入失敗後保留下來的檔案。不在音樂庫中，其他地方也不計入。',
       other: '其他檔案',
       otherHint: '封面、歌詞以及其他不是歌曲的檔案。',
       otherKinds: '依類型劃分的其他檔案：',
-      unlisted_audioList: 'Downtify 不認識的最大音訊檔案',
+      unlisted_audioList: 'Castify 不認識的最大音訊檔案',
       otherList: '最大的其他檔案',
       units:
         '這裡的大小按 1 GB = 1024³ 位元組計算；有些檔案瀏覽器按 1000³ 計算，因此同一資料夾在那裡可能顯示得更大。',
@@ -3833,11 +4585,11 @@ export default {
     navidromeFixBody:
       '將刪除標示為「將被移除」的播放清單（{count}），然後 Navidrome 重新掃描。',
     navidromeFixImport:
-      'Downtify 也將不再為 Navidrome 匯入的播放清單建立自己的副本。',
+      'Castify 也將不再為 Navidrome 匯入的播放清單建立自己的副本。',
     navidromeSuggestImport:
-      'Navidrome 會匯入 Downtify 的 M3U 檔案（含封面），而 Downtify 也透過 API 建立同樣的播放清單，所以每個都出現兩次。',
+      'Navidrome 會匯入 Castify 的 M3U 檔案（含封面），而 Castify 也透過 API 建立同樣的播放清單，所以每個都出現兩次。',
     reason: {
-      m3u_and_api: '匯入的 M3U 與 Downtify 的副本',
+      m3u_and_api: '匯入的 M3U 與 Castify 的副本',
       imports: '匯入了兩次',
       api: '建立了兩次',
       name: '名稱相同',
@@ -3845,7 +4597,7 @@ export default {
     },
     kind: {
       import: '從 M3U 匯入',
-      downtify: '由 Downtify 建立',
+      downtify: '由 Castify 建立',
       other: '其他',
     },
     willRemove: '將被移除',
@@ -3883,6 +4635,30 @@ export default {
     dupeKeptApart: '作為不同歌曲保留：{count}',
     dupeListAgain: '重新列出',
     dupeKeptAllDone: '已全部保留。除非出現新的副本，否則不會再列出。',
+    dupeSelectAll: '全選（{count}）',
+    dupeSelectHint: '一次合併所選的組。每組保留其所選副本。',
+    dupeSelectGroup: '選擇 {title}',
+    dupeSelected: {
+      one: '已選 {count} 組 · 待移除副本：{copies}',
+      other: '已選 {count} 組 · 待移除副本：{copies}',
+    },
+    dupeSelectNone: '取消選擇',
+    dupeMergeMany: {
+      one: '合併 {count} 組',
+      other: '合併 {count} 組',
+    },
+    dupeMergeManyTitle: {
+      one: '合併 {count} 組？',
+      other: '合併 {count} 組？',
+    },
+    dupeMergeManyBody:
+      '每組保留其所選副本：你選的那個，或建議的那個。其他 {copies} 個副本將{where}移除。使用它們的所有播放清單、喜歡和監控現在都改用保留的副本，因此不會重新下載。',
+    dupeMergedMany: '已合併 {count} 組 · 移除的副本：{copies}',
+    dupeStopped: {
+      one: '已停止。{count} 組保持原樣。',
+      other: '已停止。{count} 組保持原樣。',
+    },
+    dupeNotMerged: '未合併：{count}',
     relinkedTitle: '以新的 Spotify ID 再次下載',
     relinkedHint:
       'Spotify 有時會把播放清單中的曲目換成同一首歌的另一個 ID。監看的播放清單就會再次下載它。',
@@ -3892,7 +4668,11 @@ export default {
       formats_none: '請至少選擇一種格式。',
       convert_no_ffmpeg: '伺服器上沒有安裝 ffmpeg，因此無法轉換。',
       ai_not_running: 'AI 助手未開啟，請先啟動。',
+      albums_unreachable:
+        '無法連線到 Deezer 和 YouTube Music：連續多張專輯查找失敗。請檢查伺服器的網路連線後重試。',
       doctor_busy: '醫生正在工作。',
+      broken_no_ffmpeg:
+        '伺服器上未安裝 ffmpeg，無法解碼歌曲。請關閉徹底檢查後再執行。',
       rescan_first: '其他地方的修復改變了這一部分，請先重新檢查。',
       m3u_twice: '有一個播放清單同時屬於兩個待合併的組。請重新執行健康檢查。',
       doctor_failed: '醫生因錯誤停止。請查看伺服器記錄。',
@@ -3909,7 +4689,10 @@ export default {
       dedupe_trash:
         '音樂回收桶無法接收其中一個副本（其資料夾未被涵蓋，或正在播放）。未做任何變更。',
       dedupe_replacement_pending: '替換音訊仍在處理其中一個檔案。',
-      doctor_not_ready: 'Downtify 仍在啟動。請稍後再試。',
+      dedupe_twice: '有一首歌同時屬於兩個待合併的組。請重新執行健康檢查。',
+      dedupe_remove:
+        '無法移除其他副本，因此全部保留。它們的播放清單、喜歡和監控已改用保留的副本。',
+      doctor_not_ready: 'Castify 仍在啟動。請稍後再試。',
       navidrome_off: 'Navidrome 尚未設定。',
     },
   },
@@ -3974,7 +4757,6 @@ export default {
   lowBitrate: {
     title: '低位元率報告',
     subtitle: '低於某個位元率的檔案，以及可用來取代它們的 Soulseek 更佳副本。',
-    backToUpgrade: '升級媒體庫',
     adminOnly: '僅管理員可見',
     howItWorks:
       '在你核准某個副本之前，什麼都不會改變。「尋找」在 Soulseek（slskd）上搜尋，不會寫入任何內容。「取代」會下載你選的副本，賦予它舊檔案的標籤、封面和歌詞，把所有播放清單、喜歡和評分轉到它上面，並把舊檔案放進音樂垃圾桶，你可以從那裡還原。',
@@ -4080,6 +4862,185 @@ export default {
       dedupe_replacement_pending: '此檔案的另一次取代尚未完成。',
       dedupe_missing: '取代缺少一個檔案。',
       dedupe_invalid: '取代無效。',
+      failed: '發生了問題。',
+    },
+  },
+  youtubeUpgrade: {
+    title: '升級 YouTube 下載',
+    subtitle: '把來自 YouTube 的歌曲換成 Soulseek 上真正高音質的副本。',
+    adminOnly: '僅管理員可見',
+    trueQualityTitle: 'YouTube 實際給的音質',
+    trueQuality:
+      'YouTube 和 YouTube Music 提供的音訊約為 128–160 kbps。Castify 會依你選擇的格式（例如 MP3 320）儲存，但標示無法補回來源本來就沒有的內容。真正的 320 kbps 副本來自 Soulseek。',
+    howItWorks:
+      'Castify 會找出來自 YouTube 的歌曲，並檢查沒有已知來源的舊歌曲的聲音。它會為每一首在 Soulseek（slskd）上尋找。副本通過所有檢查後，它會自動取代歌曲，舊檔案則移到音樂垃圾桶，你可以從那裡復原。如果 Soulseek 上沒有可靠的副本，歌曲就保留為 YouTube 副本。它一次只處理一首，等你自己的下載完成後再繼續，並在歌曲之間暫停，以免讓 slskd 負擔過重。',
+    slskdOff:
+      'Soulseek（slskd）尚未設定，因此無法升級任何歌曲。請在 設定 → 音訊來源 中開啟。',
+    trashOff:
+      '此伺服器上的音樂垃圾桶已關閉。升級需要它，好讓每次取代都能復原。',
+    analysisOff:
+      '此伺服器無法檢查檔案的聲音（缺少 ffmpeg），因此只會升級 Castify 確知來自 YouTube 的歌曲。',
+    start: '開始',
+    stop: '停止',
+    stopping: '正在停止。仍在下載的歌曲會等到下次執行。',
+    nightly: '每晚繼續',
+    nightlyHint: '每晚 3:00 處理剩餘歌曲中的最多 200 首。',
+    running: '處理中…',
+    idle: '未執行',
+    current: '目前：{file}',
+    waitingForDownloads: '正在等待你的下載完成',
+    queuePaused: '等待中：你的下載佇列已暫停',
+    openQueue: '開啟佇列',
+    analysing: '正在檢查沒有已知來源的歌曲：{done} / {total}',
+    confirmTitle: '開始升級？',
+    confirmBody:
+      '副本通過所有檢查時，歌曲會直接被取代，不再詢問。每個舊檔案都會移到音樂垃圾桶，所以你可以復原。',
+    counts: {
+      found: '已找到',
+      waiting: '等待中',
+      upgraded: '已升級',
+      failed: '保留為 YouTube 副本',
+      fine: '已經很好',
+      missing: '已不在媒體庫中',
+    },
+    empty: '還沒有找到任何歌曲',
+    emptyHint: '按下「開始」：Castify 會先瀏覽媒體庫，然後開始升級。',
+    stopped: {
+      unreachable:
+        '已停止：Castify 無法連到 slskd。請確認它正在執行，然後按下「開始」。',
+      offline:
+        '已停止：slskd 沒有連上 Soulseek 網路。它會自動重新連線；請稍後再按「開始」。',
+      not_configured:
+        '已停止：slskd 尚未設定。請在 設定 → 音訊來源 中填寫，然後按下「開始」。',
+    },
+    failedTitle: '保留為 YouTube 副本',
+    failedHint:
+      'Soulseek 上沒有夠好或夠可靠的副本，所以這些歌曲保留為 YouTube 副本。它們不會自動重試：想再找一次時，請按「重試」。依原因分組，並附上可能有幫助的做法。',
+    tryAgain: '重試',
+    tryAgainAll: '全部重試',
+    noRetry: '「全部重試」會略過這一項：只是再試一次也沒有幫助。',
+    retried: {
+      one: '{count} 首歌曲將在下次執行時重試。',
+      other: '{count} 首歌曲將在下次執行時重試。',
+    },
+    songs: {
+      one: '{count} 首歌曲',
+      other: '{count} 首歌曲',
+    },
+    showSongs: '顯示歌曲',
+    hideSongs: '隱藏歌曲',
+    upgradedTitle: '最近升級',
+    upgradedHint: '舊檔案在音樂垃圾桶中。在那裡復原某個檔案即可撤銷它的升級。',
+    nowFile: '現在是 {file}',
+    openTrash: '開啟垃圾桶',
+    panelTitle: '升級 YouTube 下載',
+    panelHint:
+      '來自 YouTube 的歌曲即使儲存為 MP3 320，實際也只有約 128–160 kbps。自動把它們換成 Soulseek 上的真正副本。',
+    open: '開啟',
+    queueTitle: '正在升級 YouTube 下載',
+    queueLeft: '還剩 {left} / {total} 首',
+    queueNightly: 'YouTube 下載升級每晚 3:00 執行',
+    reasons: {
+      no_results: '沒有人分享',
+      no_match: '沒有相符的副本',
+      weak_match: '只有較弱的相符',
+      low_confidence: '比對不夠接近',
+      quality_filtered: '沒有夠好的副本',
+      not_better: '沒有比你的更好的副本',
+      search_failed: '搜尋沒有成功',
+      no_tags: '沒有標題或演出者',
+      transfer_failed: '下載沒有完成',
+      tag_mismatch: '副本裡是另一首歌',
+      length_mismatch: '長度不同',
+      unreadable: '無法讀取的音訊',
+      copy_is_transcode: '副本同樣是低音質',
+      trash_off: '音樂垃圾桶已關閉',
+      trash_refused: '音樂垃圾桶拒收',
+      merge_refused: '無法移動播放清單與喜歡',
+      target_exists: '新檔名已被使用',
+      write_failed: '無法寫入副本',
+      dedupe_missing: '有檔案不見了',
+      dedupe_invalid: '取代無效',
+      dedupe_replacement_pending: '另一個取代正在進行',
+      failed: '發生了問題',
+    },
+    hints: {
+      no_results:
+        '搜尋時 Soulseek 上沒有人分享這首歌。冷門歌曲常常不在那裡，稍後重試可能會找到。在 設定 → 音訊來源 → 微調品質與比對 中加長「總逾時時間」，可以給搜尋更多時間。',
+      no_match:
+        '有找到副本，但沒有一個與標題、演出者和長度夠相符。請檢查媒體庫中這首歌的標籤；任何設定都改變不了這點。屬於其他版本的副本（mix、edit、live、remix…）會被刻意略過，以免錯誤的版本取代你的歌曲。',
+      weak_match:
+        '只找到命名不夠準確的副本（例如檔名裡沒有藝人），為避免換成錯誤的版本，歌曲保持原樣。稍後重試也許能找到命名更好的副本。',
+      low_confidence:
+        '出現了一個相近的副本，但比對不足以確保安全（可能是混音版或現場版）。任何設定都改變不了這點；稍後重試可能找到命名更準確的副本。',
+      quality_filtered:
+        '有找到相符的副本，但沒有一個是「避免的格式」（設定 → 下載與檔案）以外、256 kbps 以上的失真壓縮檔。這裡不使用無損（FLAC）副本。',
+      not_better:
+        '找到的副本都不比你這首歌的真實音質更好。更改設定也沒有幫助。',
+      search_failed:
+        'slskd 沒有執行搜尋，或是逾時了，常發生在 slskd 仍在連線 Soulseek 的時候。請重試；在 設定 → 音訊來源 → 微調品質與比對 中加長「總逾時時間」可能有幫助。',
+      no_tags:
+        '這首歌沒有可供搜尋的標題或演出者。請先替檔案補上，再按這一組的「重試」。更改設定也沒有幫助。',
+      transfer_failed:
+        '對方拒絕了下載，或檔案沒有完整傳來（有人離線、排隊太長）。請稍後重試；在 設定 → 音訊來源 → 微調品質與比對 中加長「總逾時時間」或「排隊逾時時間」可能有幫助。',
+      tag_mismatch:
+        '下載的副本標籤寫的是另一首歌，所以沒有使用。重試可能會選到另一個副本。',
+      length_mismatch:
+        '下載的副本與你的歌曲長度不同（常是另一個版本），所以沒有使用。重試可能會選到另一個副本。',
+      unreadable: '下載的副本不是可讀取的音訊。重試可能會選到另一個副本。',
+      copy_is_transcode:
+        '這個副本標示 320 kbps，但聲音顯示它同樣是由低音質音訊轉成的，所以沒有使用。重試可能會找到真正的副本。',
+      trash_off: '當時音樂垃圾桶是關閉的。請在伺服器上開啟，然後按「重試」。',
+      trash_refused:
+        '音樂垃圾桶無法接收這首歌：需要標題、演出者和專輯，或一個 ID。請修正標籤後按「重試」。',
+      merge_refused:
+        '無法把播放清單、喜歡和評分移到新副本，所以保留了你的檔案。請按「重試」；如果一直發生，請執行「醫生」。',
+      target_exists:
+        '已經有一個與新副本同名的檔案，所以保留了你的檔案。把那個檔案移走後按「重試」。',
+      write_failed:
+        '無法寫入新副本（可能磁碟已滿，或資料夾是唯讀的）。請檢查音樂資料夾，然後按「重試」。',
+      dedupe_missing: '取代時其中一個檔案已經不在了。請按「重試」。',
+      dedupe_invalid: '取代無效。請按「重試」。',
+      dedupe_replacement_pending:
+        '這首歌的另一個取代還沒完成。完成後請按「重試」。',
+      failed: '發生了意外問題。請按「重試」；詳細資訊在伺服器記錄中。',
+    },
+    rechecking: '正在重新檢查…',
+    tried:
+      '沒有 slskd 副本，於 {date} 嘗試，條件：{formats}，不低於 {kbps} kbps，時長誤差在 {seconds} 秒或 {percent}% 以內（混音 {mix}%）',
+    triedNoSettings: '沒有 slskd 副本，於 {date} 嘗試。當時沒有儲存設定。',
+    otherSettings: '與目前不同的設定',
+    listCut: '只列出前 {count} 首歌曲。',
+    recheck: {
+      title: '重新檢查沒有 slskd 副本的歌曲',
+      hint: '依照你目前的設定，再次在 Soulseek 上尋找先前沒有足夠好副本的歌曲。在你按下按鈕之前，不會重新檢查任何內容。',
+      all: '全部',
+      before: '在某個日期之前嘗試過',
+      different: '用與目前不同的設定嘗試過',
+      unknown: {
+        one: '{count} 首歌曲是在 Castify 儲存設定之前嘗試的，因此不在此選項中。',
+        other:
+          '{count} 首歌曲是在 Castify 儲存設定之前嘗試的，因此不在此選項中。',
+      },
+      whatCounts:
+        '這裡計入的是：避免的格式和時長容差。無論 slskd 的最低位元率如何設定，此工作一律要求至少 256 kbps。',
+      button: {
+        one: '重新檢查 {count} 首歌曲',
+        other: '重新檢查 {count} 首歌曲',
+      },
+      dateLabel: '嘗試日期早於',
+      running: '正在進行重新檢查。',
+      queued: '一次重新檢查正在排隊等候。',
+    },
+    errors: {
+      slskd_off:
+        'Soulseek（slskd）已關閉或尚未設定。請在 設定 → 音訊來源 中開啟。',
+      trash_off: '此伺服器上的音樂垃圾桶已關閉。',
+      library_only: '僅限媒體庫模式已開啟，因此無法下載任何內容。',
+      not_ready: 'Castify 仍在啟動。請稍後再試。',
+      bad_date: '請先選擇日期。',
+      nothing_to_recheck: '沒有歌曲符合此選擇，因此未啟動任何工作。',
+      recheck_running: '已有重新檢查正在執行。',
       failed: '發生了問題。',
     },
   },

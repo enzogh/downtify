@@ -1,4 +1,22 @@
 export default {
+  radioSettings: {
+    title: 'Радио',
+    description: 'Свържете Castify със станция SUB/WAVE.',
+    connection: 'Адрес на API на SUB/WAVE',
+    noEndpoint: 'Задайте DOWNTIFY_SUBWAVE_URL на сървъра на Castify.',
+    check: 'Проверка на връзката',
+    enable: 'Включване на радиото',
+    enableHint: 'Разрешава слушане и избор на програми в Castify.',
+    transition: 'Вид на прехода',
+    transitionHint: 'Прилага се преди слушане, когато няма слушатели.',
+    station: 'Настройки на станцията',
+    short: 'Кратък преход · 4 сек',
+    steady: 'Равномерен преход · 10 сек',
+    long: 'Дълъг преход · 16 сек',
+    pending: 'Преходът чака прилагане.',
+    connected: 'API на SUB/WAVE и достъпът са проверени.',
+    failed: 'Настройките на SUB/WAVE не можаха да се проверят или запазят.',
+  },
   artistSuggestions: {
     title: 'Изпълнители за следване',
     listening: 'Според слушанията ти',
@@ -7,9 +25,18 @@ export default {
       'Изпълнителите, които слушаш най-много. Скорошните слушания тежат повече: тежестта на всяко слушане намалява наполовина на всеки {days} дни.',
     libraryHelp:
       'Изпълнителите с най-много песни, после албуми, в библиотеката ти.',
-    listens: { one: '{count} слушане', other: '{count} слушания' },
-    tracks: { one: '{count} песен', other: '{count} песни' },
-    albums: { one: '{count} албум', other: '{count} албума' },
+    listens: {
+      one: '{count} слушане',
+      other: '{count} слушания',
+    },
+    tracks: {
+      one: '{count} песен',
+      other: '{count} песни',
+    },
+    albums: {
+      one: '{count} албум',
+      other: '{count} албума',
+    },
     follow: 'Следвай',
     more: 'Покажи още',
     loading: 'Предложенията се зареждат…',
@@ -163,7 +190,9 @@ export default {
     budgetHelp:
       'Automatically suspend a track after this cumulative attempt time. Time between attempts is excluded. 0 disables the limit.',
   },
-  playlistNames: { restore: 'Restore source name' },
+  playlistNames: {
+    restore: 'Restore source name',
+  },
   libraryOnly: {
     title: 'Library-only mode',
     active: 'Only music in your server library is available.',
@@ -213,7 +242,10 @@ export default {
     title: 'Преливане между песните',
     hint: 'Заглушава песента в последните ѝ секунди и усилва следващата. Запазва се на това устройство.',
     length: 'Продължителност',
-    seconds: { one: '{count} секунда', other: '{count} секунди' },
+    seconds: {
+      one: '{count} секунда',
+      other: '{count} секунди',
+    },
     off: 'Изключено',
     gapless: 'Възпроизвеждане без паузи',
     gaplessHint:
@@ -308,13 +340,13 @@ export default {
     noMatchHint: 'Опитайте с други думи или друг филтър.',
   },
   whatsNew: {
-    title: 'Какво ново в Downtify {version}',
-    intro: 'Downtify е обновен до {version}. Ето какво се промени:',
+    title: 'Какво ново в Castify {version}',
+    intro: 'Castify е обновен до {version}. Ето какво се промени:',
     noHighlights:
-      'Downtify е обновен до {version}. Пълният списък с промени е в GitHub.',
+      'Castify е обновен до {version}. Пълният списък с промени е в GitHub.',
     changelog: 'Пълен списък с промени',
     gotIt: 'Разбрах',
-    star: 'Харесва ли ви Downtify? Дайте му звезда в GitHub',
+    star: 'Харесва ли ви Castify? Дайте му звезда в GitHub',
     reopen: 'Какво ново',
     reopenHint:
       'Акцентите на тази версия и връзка към пълния списък с промени.',
@@ -333,11 +365,194 @@ export default {
     hide: 'Скрий',
     undo: 'Отмяна',
     unknownArtist: 'Неизвестен изпълнител',
-    tracks: { one: '{count} песен', other: '{count} песни' },
-    albums: { one: '{count} албум', other: '{count} албума' },
-    artists: { one: '{count} изпълнител', other: '{count} изпълнители' },
+    tracks: {
+      one: '{count} песен',
+      other: '{count} песни',
+    },
+    albums: {
+      one: '{count} албум',
+      other: '{count} албума',
+    },
+    artists: {
+      one: '{count} изпълнител',
+      other: '{count} изпълнители',
+    },
     lengthMinutes: '{minutes} мин',
     lengthHours: '{hours} ч {minutes} мин',
+  },
+  covers: {
+    hint: 'Запазените картинки на плейлисти и обложки на албуми (cover.jpg) може да са по-малки от това, което източникът им има сега. Проверките на наблюдаваните плейлисти сами подобряват картинките им, а cover.jpg на албум следва по-голяма обложка на песен. Това проверява всички наведнъж.',
+    settingsLabel: 'Подобряване на обложките на плейлисти и албуми',
+    doctorTitle: 'Малки обложки на плейлисти и албуми',
+    check: 'Проверка на обложките',
+    upgrade: 'Подобряване на обложките',
+    upgradeThese: {
+      one: 'Подобряване на {count} обложка',
+      other: 'Подобряване на {count} обложки',
+    },
+    listing: 'Изброяване на плейлисти и папки на албуми…',
+    progress: '{done} от {total} · {phase}',
+    phasePlaylists: 'Наблюдавани плейлисти',
+    phaseAlbums: 'Папки на албуми',
+    stop: 'Спиране',
+    canUpgrade: {
+      one: '{count} обложка може да е по-голяма.',
+      other: '{count} обложки може да са по-големи.',
+    },
+    allBest: 'Всяка обложка вече е най-голямата налична.',
+    upgraded: {
+      one: '{count} обложка е подобрена.',
+      other: '{count} обложки са подобрени.',
+    },
+    nothingUpgraded: 'Нямаше обложка за подобряване.',
+    otherCounts: '{best} вече са най-големи, {none} без с какво да се сравнят.',
+    failedCount: {
+      one: '{count} не можа да се изтегли.',
+      other: '{count} не можаха да се изтеглят.',
+    },
+    stoppedNote: 'Спряно преди края.',
+    failed: 'Проверката спря с грешка. Вижте дневника.',
+    startFailed: 'Проверката на обложките не можа да започне.',
+    listLabel: 'Обложки, които може да са по-големи',
+    kindPlaylist: 'Плейлист',
+    kindAlbum: 'Албум',
+    size: '{before} → {after} px',
+    itemFailed: 'Не е изтеглена',
+    showMore: 'Покажи още',
+    badgeRunning: 'Проверява се…',
+    badgeCanUpgrade: {
+      one: '{count} може да е по-голяма',
+      other: '{count} може да са по-големи',
+    },
+    badgeFine: 'Актуални',
+  },
+  maintenance: {
+    title: 'Поддръжка',
+    subtitle: 'Големите задачи с библиотеката и паметта, която споделят.',
+    adminOnly: 'Само за администратори',
+    adminOnlyHint: 'Помолете администратор да се погрижи за тези задачи.',
+    loadFailed: 'Страницата не може да се зареди. Опитваме пак.',
+    underMinute: 'под минута',
+    aboutMinutes: 'около {m} мин',
+    aboutHours: 'около {h} ч {m} мин',
+    waitingToast: 'На опашка (№{n}) — вижте Поддръжка',
+    open: 'Отвори',
+    memoryTitle: 'Памет',
+    memoryOf: '{used} от {budget} бюджет',
+    limitOf: 'лимит {limit}',
+    unreadable: 'Тук не може да се прочете използваната памет.',
+    sourceContainer: 'Прочетено от паметта на контейнера.',
+    sourceProcess:
+      'Прочетено от паметта на самия Castify. Не е намерен лимит на контейнера.',
+    levelCareful: 'Паметта се пълни. Само по една голяма задача наведнъж.',
+    levelHold: 'Паметта е почти пълна. Големите задачи чакат.',
+    modeAuto: 'Автоматично',
+    modeManual: 'Задаване ръчно',
+    budgetLabel: 'Бюджет на паметта в GB',
+    autoHint: 'Castify избира бюджета според лимита на контейнера.',
+    save: 'Запази',
+    saved: 'Бюджетът на паметта е запазен',
+    saveFailed: 'Бюджетът на паметта не можа да се запази',
+    recommended: 'Препоръчан лимит на контейнера: {gb} GB',
+    why: 'Защо?',
+    part_base: 'Около {gb} GB за самия Castify',
+    part_library: 'Около {gb} GB за размера на библиотеката ви',
+    part_downloads: 'Около {gb} GB за едновременни изтегляния',
+    part_headroom: 'Около {gb} GB резерв за една голяма задача',
+    runningTitle: 'Работи сега',
+    details: 'Подробности',
+    pauseStop: 'Пауза или спиране',
+    waitingTitle: 'На опашка',
+    remove: 'Премахни',
+    removeFailed: 'Не можа да се премахне',
+    interruptedTitle: 'Спрени от рестарт',
+    interruptedHint: 'Те работеха или чакаха, когато Castify се рестартира.',
+    startAgain: 'Старт отново',
+    startTitle: 'Стартирай задача',
+    ratingsHint:
+      'Дава на песните ви в Navidrome от 0 до 5 звезди според популярността им в Deezer, като dztnr. Звездите принадлежат на акаунта в Navidrome от Настройки.',
+    ratingsNeedNavidrome:
+      'Включете Navidrome в Настройки, за да давате звезди на песните си.',
+    ratingsSaveFailed: 'Опциите за оценки не можаха да се запазят',
+    start: 'Старт',
+    started: 'Стартирано',
+    startFailed: 'Задачата не можа да се стартира',
+    doctorBusy: 'Doctor е зает. Опитайте пак след малко.',
+    recentTitle: 'Скорошни',
+    nothingRecent: 'Още няма задачи.',
+    stateDone: 'Готово',
+    stateFailed: 'Неуспешно',
+    stateStopped: 'Спряно',
+    boardTitle: 'Опашка',
+    pauseQueue: 'Пауза на опашката',
+    resumeQueue: 'Продължи опашката',
+    pausedHint:
+      'Опашката е на пауза. Текущата задача приключва, после нищо ново не започва, докато не продължите.',
+    heldLowMemory:
+      'Задържано: малко памет. Опашката продължава, когато паметта позволи.',
+    nothingQueued: 'Нищо не работи и нищо не чака.',
+    next: 'Следваща',
+    moveUp: 'Премести нагоре',
+    moveDown: 'Премести надолу',
+    moveFailed: 'Не можа да се премести. Може вече да е започнала.',
+    pauseFailed: 'Опашката не можа да се промени',
+    focusTitle: 'Режим „Фокус“',
+    focusHint:
+      'Поставя на пауза обикновените изтегляния и проверките на следенето и дава всички слотове за изтегляне на текущата задача. Изключва се сам, когато опашката се изпразни.',
+    focusOn:
+      'Обикновените изтегляния и проверките на следенето чакат. „Фокус“ се изключва, когато опашката се изпразни.',
+    focusNoJob:
+      'Изтеглянията чакат. Добавете задача в опашката, за да започне, или изключете „Фокус“.',
+    focusStaysPaused: 'След това изтеглянията остават на пауза, както бяха.',
+    focusFailed: 'Режим „Фокус“ не можа да се промени',
+    queuedAfter: 'На опашка: започва след {title}',
+    skippedBecause: 'Не е изпълнена: {reason}',
+    stateSkipped: 'Пропусната',
+    stateInterrupted: 'Спряна от рестарт',
+    alsoRunning: 'Работят и извън опашката',
+    causeFailed: '„{title}“ се провали',
+    causeStopped: '„{title}“ беше спряна',
+    startRunning: 'Изпълнява се',
+    startWaiting: 'Чака',
+    sectionRunning: 'Изпълнява се {percent}%',
+    sectionPaused: 'На пауза {percent}%',
+    sectionPausedShort: 'На пауза',
+    sectionQueued: 'На опашката, №{position}',
+    sectionLoudness: 'Сила на звука',
+    sectionRatings: 'Оценки от Deezer',
+    sectionArtistPictures: 'Снимки на изпълнители',
+    sharpenHint:
+      'Заменя малки, празни или с грешна форма снимки и банери на изпълнители с ясно по-рязки, когато някоя от услугите на изпълнителя има такива. Снимки, които сте избрали или качили сами, никога не се пипат.',
+    sharpenLast: 'Последно изпълнение: {when} · {state}',
+    sharpenNever: 'Няма изпълнение в списъка с последните.',
+    sharpenNow: 'Изостри сега',
+    sharpenDaily: 'Изпълнява се само веднъж на ден.',
+    settingOn: 'Включено',
+    settingOff: 'Изключено',
+    sectionAiHelper: 'AI помощник',
+    sectionsNav: 'Секции за поддръжка',
+    sectionBusy: 'Работи или чака',
+    sectionUpgradeCount: {
+      one: '{count} песен може да се подобри',
+      other: '{count} песни могат да се подобрят',
+    },
+    sectionYoutubeCount: {
+      one: '{count} без копие от slskd',
+      other: '{count} без копие от slskd',
+    },
+    sectionLowBitrateCount: {
+      one: '{count} песен с нисък битрейт',
+      other: '{count} песни с нисък битрейт',
+    },
+    sectionDoctorCount: {
+      one: '{count} открит проблем',
+      other: '{count} открити проблема',
+    },
+    doctorAiWaiting: {
+      one: 'AI помощникът има {count} предложение',
+      other: 'AI помощникът има {count} предложения',
+    },
+    editInSettings: 'Промяна в Настройки',
   },
   admin: {
     title: 'Администрация',
@@ -347,17 +562,35 @@ export default {
       'Източници, файлове, потребители, активност и състояние на сървъра.',
     period: 'Период',
     periodHint: 'Слушания от всички акаунти и устройства.',
-    days: { one: '{count} ден', other: '{count} дни' },
+    days: {
+      one: '{count} ден',
+      other: '{count} дни',
+    },
     tilePlays: 'Слушания',
     tileListeners: 'Слушатели',
     tileLibrary: 'Песни на сървъра',
     tileQueue: 'Текущи изтегляния',
-    accounts: { one: '{count} акаунт', other: '{count} акаунта' },
-    artists: { one: '{count} изпълнител', other: '{count} изпълнители' },
-    failed: { one: '{count} неуспешно', other: '{count} неуспешни' },
+    accounts: {
+      one: '{count} акаунт',
+      other: '{count} акаунта',
+    },
+    artists: {
+      one: '{count} изпълнител',
+      other: '{count} изпълнители',
+    },
+    failed: {
+      one: '{count} неуспешно',
+      other: '{count} неуспешни',
+    },
     noFailures: 'Няма неуспешни',
-    plays: { one: '{count} слушане', other: '{count} слушания' },
-    listeners: { one: '{count} слушател', other: '{count} слушатели' },
+    plays: {
+      one: '{count} слушане',
+      other: '{count} слушания',
+    },
+    listeners: {
+      one: '{count} слушател',
+      other: '{count} слушатели',
+    },
     minutes: '{count} мин',
     hours: '{count} ч',
     chartTitle: 'Слушания на ден',
@@ -399,6 +632,7 @@ export default {
     search: 'Търсене',
     library: 'Библиотека',
     queue: 'Опашка',
+    maintenance: 'Поддръжка',
     monitor: 'Наблюдение',
     discover: 'Откриване',
     stats: 'Статистика',
@@ -410,6 +644,8 @@ export default {
     forward: 'Напред',
     collapse: 'Свий страничната лента',
     expand: 'Разгъни страничната лента',
+    resize: 'Преоразмери страничната лента',
+    resizeHint: 'Плъзнете, за да преоразмерите · двоен клик за нулиране',
     updateAvailable: 'Налична е версия {version}',
     signOut: 'Изход',
     signOutAs: 'Изход ({name})',
@@ -467,7 +703,10 @@ export default {
     hintSoundcloud: 'Песни от SoundCloud',
     hintCsv: 'Импортирай CSV (Soundiiz, Exportify…)',
     downloading: 'Изтегля се сега',
-    waiting: { one: 'Още {count} чака', other: 'Още {count} чакат' },
+    waiting: {
+      one: 'Още {count} чака',
+      other: 'Още {count} чакат',
+    },
     openQueue: 'Отвори опашката',
     yourLibrary: 'Твоята библиотека',
     openLibrary: 'Отвори библиотеката',
@@ -521,6 +760,30 @@ export default {
     showAllSongs: 'Покажи всички {count} песни',
     recent: 'Скорошни търсения',
     inLibrary: 'В библиотеката',
+    videos: 'Видеоклипове',
+    showAllVideos: 'Покажи всички {count} видеоклипа',
+    videoOfficial: 'Официален',
+    videoViews: '{views} гледания',
+    videoPreview: 'Гледай {name}',
+    videoPreviewLoading: 'Подготвяне на прегледа…',
+    videoPreviewFailed: 'Прегледът не се зареди',
+    videoSave: 'Запази видеоклипа',
+    videoSaveHint:
+      'Запазва се до „{title}“ в библиотеката и се показва в „Сега звучи“, докато песента върви.',
+    videoReplace: 'Замени видеоклипа',
+    videoReplaceHint: '„{title}“ вече има видеоклип: този заема мястото му.',
+    videoDownloadSong: 'Изтегли песен + видео',
+    videoDownloadSongHint:
+      'Тази песен още не е в библиотеката: Castify я изтегля, след това запазва този видеоклип до нея.',
+    videoSaved: 'Видеоклипът е запазен',
+    videoSavedHint: 'Това е видеоклипът, запазен с „{title}“.',
+    videoTaken: 'Има видеоклип',
+    videoTakenHint:
+      '„{title}“ вече има видеоклип. Само администратор може да го замени.',
+    videoQueued: 'В опашката',
+    videoQueuedHint:
+      'Песента е в опашката за изтегляне; този видеоклип се запазва до нея, щом тя пристигне.',
+    videoSaving: 'Запазване на видеоклипа…',
     legendOnServer: 'На сървъра ви',
     legendLive: 'Останалите звучат на живо от YouTube',
     explicit: 'Нецензурно',
@@ -611,9 +874,18 @@ export default {
       playlist: 'Плейлист',
       artist: 'Изпълнител',
     },
-    releases: { one: '{count} издание', other: '{count} издания' },
-    downloadAll: { one: 'Изтегли', other: 'Изтегли всички {count}' },
-    downloadNew: { one: 'Изтегли {count} нова', other: 'Изтегли {count} нови' },
+    releases: {
+      one: '{count} издание',
+      other: '{count} издания',
+    },
+    downloadAll: {
+      one: 'Изтегли',
+      other: 'Изтегли всички {count}',
+    },
+    downloadNew: {
+      one: 'Изтегли {count} нова',
+      other: 'Изтегли {count} нови',
+    },
     redownloadAll: 'Изтегли всички отново',
     downloadAsAlbum: 'Изтегли като албум',
     downloadAsAlbumHint:
@@ -775,9 +1047,18 @@ export default {
     tabFailed: 'Неуспешни',
     tabMissing: 'Все още липсват',
     tabAll: 'Всички',
-    countActive: { one: '{count} се изтегля', other: '{count} се изтеглят' },
-    countQueued: { one: '{count} чака', other: '{count} чакат' },
-    countFailed: { one: '{count} неуспешно', other: '{count} неуспешни' },
+    countActive: {
+      one: '{count} се изтегля',
+      other: '{count} се изтеглят',
+    },
+    countQueued: {
+      one: '{count} чака',
+      other: '{count} чакат',
+    },
+    countFailed: {
+      one: '{count} неуспешно',
+      other: '{count} неуспешни',
+    },
     retryFailed: 'Повтори неуспешните ({count})',
     clearDone: 'Изчисти готовите ({count})',
     requestedBy: 'Поискано от {name}',
@@ -801,6 +1082,10 @@ export default {
     pausedBody: 'Няма да започват нови изтегляния, докато не продължиш.',
     pausedKept:
       'Чакащите песни остават в опашката, дори ако Castify се рестартира или обнови.',
+    focusTitle: 'Режим „Фокус“ е включен',
+    focusBody:
+      'Изтеглянията и проверките на следенето чакат, докато опашката за поддръжка се изпразни. Нищо не се губи.',
+    focusResume: 'Изключи „Фокус“ и продължи',
     emptyTitle: 'Опашката е празна',
     emptyBody:
       'Потърси музика или постави линк — изтеглянията се показват тук.',
@@ -847,6 +1132,21 @@ export default {
     sources: 'Изтеглено от',
     fromWatch: 'От {name}',
     fromWatchTitle: 'Мониторът изтегля това за {name}. Отваря наблюдението.',
+    queuedBy: {
+      title: 'Какво добави тази песен в опашката',
+      song: 'Единична песен',
+      playlist: 'Плейлист: {name}',
+      playlistAny: 'Изтегляне на плейлист',
+      album: 'Албум: {name}',
+      albumAny: 'Изтегляне на албум',
+      csv: 'Импорт от CSV: {name}',
+      csvAny: 'Импорт от CSV',
+      doctor: 'Doctor: допълване на албуми',
+      backup: 'Възстановяване от резервно копие',
+      replace: 'Замяна на аудиото',
+      low_bitrate: 'Отчет за нисък битрейт',
+      app: 'Поискано от музикално приложение',
+    },
     watches: 'Изтегляне за наблюдения',
     watchesHint:
       'Наблюденията в Монитор, от които идват песните в опашката. Отворете някое, за да го спрете на пауза или да спрете наблюдението.',
@@ -865,7 +1165,10 @@ export default {
     bySourceTitle: 'Неуспешни, по източник',
     bySourceHint:
       'Всяка песен се брои веднъж за всеки опитан източник. Източник, който се проваля почти за всяка песен, сочи проблем в източника, а не в песните.',
-    bySourceSongs: { one: '{count} песен', other: '{count} песни' },
+    bySourceSongs: {
+      one: '{count} песен',
+      other: '{count} песни',
+    },
     sourcesTried: 'Опитани източници',
     sourceNothing: 'Нищо не е намерено',
     sourceNothingBecause: 'Нищо използваемо не е намерено',
@@ -887,6 +1190,7 @@ export default {
     noPlaylistsBody: 'Съберете любимите си песни на едно място.',
     title: 'Библиотека',
     tracks: 'Песни',
+    videos: 'Видео',
     albums: 'Албуми',
     artists: 'Изпълнители',
     playlists: 'Плейлисти',
@@ -932,7 +1236,10 @@ export default {
     selectTrack: 'Избери {title}',
     select: 'Избери',
     deselect: 'Отмени избора',
-    selectedCount: { one: '{count} избрана', other: '{count} избрани' },
+    selectedCount: {
+      one: '{count} избрана',
+      other: '{count} избрани',
+    },
     clearSelection: 'Изчисти избора',
     downloadZip: 'Изтегли като ZIP',
     saveToDevice: 'Запази на това устройство',
@@ -989,7 +1296,10 @@ export default {
     scanning: 'Сканиране на библиотеката',
     scanProgress: '{done} от {total} парчета проверени',
     scanResult: 'Резултат от сканирането',
-    libraryCount: { one: '{count} парче', other: '{count} парчета' },
+    libraryCount: {
+      one: '{count} парче',
+      other: '{count} парчета',
+    },
     librarySize: 'Размер на библиотеката',
     nothingTitle: 'Няма какво да се подобри',
     nothingBody:
@@ -1012,7 +1322,10 @@ export default {
     metadata: 'Обнови етикетите',
     metadataHint:
       'Попълва албум, изпълнител на албума, дата на издаване и номер на парчето от Spotify. Само за парчета, чието парче в Spotify Castify още познава.',
-    tracksAffected: { one: '{count} парче', other: '{count} парчета' },
+    tracksAffected: {
+      one: '{count} парче',
+      other: '{count} парчета',
+    },
     options: 'Настройки',
     artworkMin: 'Подобри обложките под',
     artworkMinHint:
@@ -1025,7 +1338,10 @@ export default {
     recheck: 'Не проверявай парче отново за',
     recheckHint:
       'Наскоро проверено парче се пропуска при следващото сканиране. По-нов Castify винаги проверява всичко отначало.',
-    recheckDays: { one: '{count} ден', other: '{count} дни' },
+    recheckDays: {
+      one: '{count} ден',
+      other: '{count} дни',
+    },
     recheckNever: 'Винаги проверявай всички парчета',
     start: 'Започни',
     startCount: {
@@ -1050,7 +1366,7 @@ export default {
       'Добавя ISRC на записа към файлове без такъв, само когато Deezer го потвърди без съмнение.',
     isrcQuickTitle: 'ISRC за по-стари песни',
     isrcQuickHint:
-      'Песните, изтеглени преди Downtify да записва ISRC, нямат такъв. ISRC е собственият код на записа: с него Downtify открива дубликати, а музикалното кошче разпознава файла. Добавят се само кодове, които Deezer потвърждава без съмнение (същият изпълнител и заглавие, дължина с разлика до 3 секунди); всички други файлове остават точно както са. Първо ги потърсете, за да видите списъка.',
+      'Песните, изтеглени преди Castify да записва ISRC, нямат такъв. ISRC е собственият код на записа: с него Castify открива дубликати, а музикалното кошче разпознава файла. Добавят се само кодове, които Deezer потвърждава без съмнение (същият изпълнител и заглавие, дължина с разлика до 3 секунди); всички други файлове остават точно както са. Първо ги потърсете, за да видите списъка.',
     isrcLookupButton: 'Търсене на ISRC (не записва нищо)',
     isrcAddButton: 'Добавяне на ISRC',
     acoustid: 'Добави ISRC по звук',
@@ -1104,7 +1420,7 @@ export default {
     loadFailed: 'Статистиката ви не можа да се зареди.',
     startsNowTitle: 'Статистиката ви за слушане започва сега',
     startsNowBody:
-      'Досега Downtify не пазеше кои песни сте пускали, затова пусканията се броят от сега нататък: една песен се брои, след като половината ѝ (или четири минути) е изсвирена. Изтеглянията ви се броят от самото начало.',
+      'Досега Castify не пазеше кои песни сте пускали, затова пусканията се броят от сега нататък: една песен се брои, след като половината ѝ (или четири минути) е изсвирена. Изтеглянията ви се броят от самото начало.',
     tilePlays: 'Пускания',
     tileTime: 'Време за слушане',
     tileSongs: 'Песни',
@@ -1126,7 +1442,10 @@ export default {
     genresTitle: 'Жанрове',
     genresHint: 'Пусканията ви според жанра на всяка песен.',
     noGenres: 'Никоя от пусканите песни няма жанр в таговете си.',
-    otherGenres: { one: 'още {count} жанр', other: 'още {count} жанра' },
+    otherGenres: {
+      one: 'още {count} жанр',
+      other: 'още {count} жанра',
+    },
     noGenre: {
       one: '{count} пускане без жанр',
       other: '{count} пускания без жанр',
@@ -1135,8 +1454,14 @@ export default {
     downloadsHint:
       'Песни, изтеглени от вас през този период, които все още са в библиотеката, по изпълнител.',
     noDownloads: 'Нищо не е изтеглено през този период.',
-    plays: { one: '{count} пускане', other: '{count} пускания' },
-    songs: { one: '{count} песен', other: '{count} песни' },
+    plays: {
+      one: '{count} пускане',
+      other: '{count} пускания',
+    },
+    songs: {
+      one: '{count} песен',
+      other: '{count} песни',
+    },
     trackedSince:
       'Пусканията се броят от {date}. Само вие виждате статистиката си.',
     clear: 'Изчистване на статистиката',
@@ -1145,6 +1470,58 @@ export default {
       'Пуснатите от вас песни се забравят и статистиката ви за слушане започва отново от нула. Изтеглянията ви и историята на слушане в Откриване остават както са.',
     cleared: 'Статистиката е изчистена',
     clearFailed: 'Статистиката ви не можа да се изчисти.',
+  },
+  yearRecap: {
+    title: 'Вашата година в музика',
+    cardTitle: 'Вашата {year} година в музика',
+    cardBody:
+      'Най-слушаните ви изпълнители, песни и жанрове и колко сте слушали.',
+    subtitle: 'Пусканията ви от {from} до {to}.',
+    year: 'Година',
+    share: 'Споделяне',
+    loading: 'Зареждане на годината ви в музика',
+    loadFailed: 'Годината ви в музика не можа да се зареди.',
+    since: 'От {date}',
+    sinceBody:
+      'Castify започна да брои песните, които пускате, на {date}, затова годината ви започва оттам.',
+    emptyTitle: 'Няма пускания през {year}',
+    emptyBody:
+      'Една песен се брои, след като половината от нея (или четири минути) е изсвирена.',
+    minutesListened: 'Изслушани минути',
+    listeningTime: '{time} музика',
+    tileAlbums: 'Албуми',
+    topArtist: 'Най-слушан изпълнител',
+    topGenre: 'Най-слушан жанр',
+    topGenres: 'Най-слушани жанрове',
+    monthsTitle: 'Месец по месец',
+    biggestMonth: 'Най-активен месец',
+    busiestDay: 'Най-активен ден',
+    firstSong: 'Първа песен за годината',
+    streak: 'Най-дълга поредица',
+    streakDays: {
+      one: '{count} ден подред',
+      other: '{count} дни подред',
+    },
+    newArtists: 'Нови за вас',
+    newArtistsBody: {
+      one: 'изпълнител, когото слушахте за първи път',
+      other: 'изпълнители, които слушахте за първи път',
+    },
+    noNewArtists: 'Тази година нямаше нов за вас изпълнител.',
+    privateNote:
+      'Само вие виждате тази страница. Изображението за споделяне се създава във вашия браузър.',
+    shareTitle: 'Споделете годината си',
+    shareBody:
+      'Изображението се създава тук, във вашия браузър: нищо не се изпраща никъде, освен ако не го споделите.',
+    formatStory: 'История',
+    formatSquare: 'Квадрат',
+    saveImage: 'Запазване на изображението',
+    making: 'Създаване на изображението',
+    makeFailed: 'Изображението не можа да се създаде.',
+    shareFailed: 'Изображението не можа да се сподели.',
+    cardHeading: 'Моята {year} година в музика',
+    cardMinutes: 'изслушани минути',
+    imageAlt: 'Вашата {year} година в музика като изображение',
   },
   usage: {
     title: 'Хранилище и използване',
@@ -1287,13 +1664,28 @@ export default {
           'Засега има само {count} дни история, така че това е груба оценка.',
       },
       span: {
-        day: { one: '{count} ден', other: '{count} дни' },
-        week: { one: '{count} седмица', other: '{count} седмици' },
-        month: { one: '{count} месец', other: '{count} месеца' },
-        year: { one: '{count} година', other: '{count} години' },
+        day: {
+          one: '{count} ден',
+          other: '{count} дни',
+        },
+        week: {
+          one: '{count} седмица',
+          other: '{count} седмици',
+        },
+        month: {
+          one: '{count} месец',
+          other: '{count} месеца',
+        },
+        year: {
+          one: '{count} година',
+          other: '{count} години',
+        },
       },
       usualPace: 'Обичайно темпо',
-      recentPace: { one: 'Последният ден', other: 'Последните {count} дни' },
+      recentPace: {
+        one: 'Последният ден',
+        other: 'Последните {count} дни',
+      },
       stillTitle: 'Още за изтегляне',
       stillHint:
         '{songs} песни, около {size} при {each} на песен, се изваждат първо от свободното място.',
@@ -1325,6 +1717,26 @@ export default {
     unmarkedCompilation: 'Албумът вече не е Различни изпълнители',
     compilationPartial: 'Някои песни не можаха да бъдат променени',
     compilationFailed: 'Албумът не можа да бъде променен',
+  },
+  completeAlbum: {
+    menu: 'Допълни албума',
+    title: 'Допълни албума',
+    body: 'Изтегли песните, които липсват в този албум. Нищо не се изтегля, преди да потвърдиш.',
+    loading: 'Търсене на албума…',
+    owned: '{owned} от {total} са в библиотеката ти',
+    edition: 'Издание',
+    complete: 'Вече е пълен: имаш всички песни от това издание.',
+    partial:
+      'Някои издания не можаха да бъдат прочетени. Опитай пак по-късно, за да видиш всички.',
+    inLibrary: 'В библиотеката ти',
+    download: {
+      one: 'Изтегли {count} песен',
+      other: 'Изтегли {count} песни',
+    },
+    notFound: 'Castify не намери този албум',
+    notFoundBody:
+      'Нито Deezer, нито YouTube Music има {album} на {artist}. Все пак можеш да потърсиш песните му в YouTube Music.',
+    failed: 'Албумът не можа да бъде потърсен',
   },
   artist: {
     guest: 'Участие',
@@ -1435,7 +1847,10 @@ export default {
     },
     notFound: 'Плейлистът не е намерен',
     progress: '{have} от {total} изтеглени',
-    missingShort: { one: 'липсва {count}', other: 'липсват {count}' },
+    missingShort: {
+      one: 'липсва {count}',
+      other: 'липсват {count}',
+    },
     missingTitle: {
       one: '{count} песен още не е изтеглена',
       other: '{count} песни още не са изтеглени',
@@ -1462,7 +1877,10 @@ export default {
       one: 'Изтегли {count} липсваща',
       other: 'Изтегли {count} липсващи',
     },
-    downloading: { one: '{count} се изтегля', other: '{count} се изтеглят' },
+    downloading: {
+      one: '{count} се изтегля',
+      other: '{count} се изтеглят',
+    },
     complete: 'Пълен',
     watch: 'Следи за нови песни',
     openSource: 'Отвори оригиналния плейлист',
@@ -1557,8 +1975,8 @@ export default {
     karaoke: 'Караоке',
     karaokeWindow: 'Отваряне в нов прозорец',
     karaokeWindowBlocked:
-      'Браузърът блокира новия прозорец. Разрешете изскачащите прозорци за Downtify и опитайте отново.',
-    karaokeWaiting: 'Изчакване на песен от главния прозорец на Downtify',
+      'Браузърът блокира новия прозорец. Разрешете изскачащите прозорци за Castify и опитайте отново.',
+    karaokeWaiting: 'Изчакване на песен от главния прозорец на Castify',
     fullscreen: 'Цял екран',
     details: 'Подробности',
     playing: 'Звучи',
@@ -1580,7 +1998,6 @@ export default {
       artist: 'Звучи от изпълнител',
       library: 'Звучи от библиотеката ти',
       search: 'Звучи от търсене',
-
       podcast: 'Звучи от подкаст',
     },
     goToAlbum: 'Албум',
@@ -1609,7 +2026,10 @@ export default {
     loadingSong: 'Зареждане…',
     stillLoading: 'Все още се зарежда…',
     sleepTimer: 'Таймер за сън',
-    sleepMinutes: { one: 'След {count} минута', other: 'След {count} минути' },
+    sleepMinutes: {
+      one: 'След {count} минута',
+      other: 'След {count} минути',
+    },
     sleepEndOfTrack: 'В края на песента',
     sleepEndOfTrackShort: 'Край на песента',
     sleepOff: 'Изключи таймера',
@@ -1649,7 +2069,10 @@ export default {
     selectDone: 'Готово',
     selectAllShown: 'Избери всички показани',
     selectWatch: 'Избери {name}',
-    selectedCount: { one: '{count} избран', other: '{count} избрани' },
+    selectedCount: {
+      one: '{count} избран',
+      other: '{count} избрани',
+    },
     selectRangeHint: 'Shift+клик избира диапазон',
     bulkInterval: 'Промени проверките на…',
     bulkUpdated: {
@@ -1668,7 +2091,11 @@ export default {
     resetTableColumns: 'Нулиране на колоните',
     releaseTypes: 'Изтегляне',
     releaseTypesAtLeastOne: 'Оставете поне един вид издание',
-    release: { album: 'Албуми', single: 'Сингли', ep: 'EP' },
+    release: {
+      album: 'Албуми',
+      single: 'Сингли',
+      ep: 'EP',
+    },
     newOnly: 'Само нови издания',
     newOnlyHint:
       'Пропуска всичко, което изпълнителят вече е издал; изтегля се само излязлото, след като започнете да го следите.',
@@ -1690,8 +2117,14 @@ export default {
     filterArtists: 'Изпълнители',
     filterWanted: 'Търсени',
     wantedSummary: 'Липсват: {songs} в {releases}',
-    wantedSongs: { one: '{count} песен', other: '{count} песни' },
-    wantedReleases: { one: '{count} издание', other: '{count} издания' },
+    wantedSongs: {
+      one: '{count} песен',
+      other: '{count} песни',
+    },
+    wantedReleases: {
+      one: '{count} издание',
+      other: '{count} издания',
+    },
     wantedUpcoming: '{count} обявени',
     wantedUnchecked: {
       one: '{count} издание още не е проверено',
@@ -1717,14 +2150,23 @@ export default {
       one: 'Готово: {count} изпълнител',
       other: 'Готово: {count} изпълнители',
     },
-    wantedFailed: { one: '{count} неуспешен', other: '{count} неуспешни' },
-    wantedSkipped: { one: '{count} пропуснат', other: '{count} пропуснати' },
+    wantedFailed: {
+      one: '{count} неуспешен',
+      other: '{count} неуспешни',
+    },
+    wantedSkipped: {
+      one: '{count} пропуснат',
+      other: '{count} пропуснати',
+    },
     wantedStopped: 'Спряно',
     wantedStoppingDownload: 'Спиране след {name}…',
     wantedStoppingCheck: 'Спиране…',
     wantedBusy: 'Вече върви „Провери всички“ или „Изтегли всички“.',
     wantedNotChecked: 'Още не са проверени: {names}',
-    wantedMore: { one: 'и още {count}', other: 'и още {count}' },
+    wantedMore: {
+      one: 'и още {count}',
+      other: 'и още {count}',
+    },
     wantedUncheckedBadge: 'Още не е проверено',
     wantedEmpty: 'Нищо не липсва: всеки изпълнител, който следиш, е пълен.',
     wantedSearch: 'Търси изпълнители или издания',
@@ -1745,24 +2187,42 @@ export default {
     kindPlaylist: 'Плейлист',
     kindArtist: 'Изпълнител',
     never: 'Още не е проверено',
-    releases: { one: '{count} издание', other: '{count} издания' },
+    releases: {
+      one: '{count} издание',
+      other: '{count} издания',
+    },
     pause: 'Пауза',
     resume: 'Продължи',
     stop: 'Спри наблюдението',
     watched: 'Наблюдава се',
     personalMixTitle: 'Spotify микс, направен за един слушател',
     personalMixBody:
-      'Daily Mix, Discover Weekly, Release Radar и другите плейлисти „направено за теб“ в Spotify показват песните ви само на вас, когато сте влезли в профила си. Downtify чете Spotify без профил, затова получава версията, която Spotify показва на невлезли потребители, често с напълно различни песни. За да запазите своята версия, копирайте песните в свой плейлист в Spotify и използвайте него.',
+      'Daily Mix, Discover Weekly, Release Radar и другите плейлисти „направено за теб“ в Spotify показват песните ви само на вас, когато сте влезли в профила си. Castify чете Spotify без профил, затова получава версията, която Spotify показва на невлезли потребители, често с напълно различни песни. За да запазите своята версия, копирайте песните в свой плейлист в Spotify и използвайте него.',
     personalMixWatch: 'Наблюдавай въпреки това',
     personalMixBadge: 'Личен микс',
     companionQueued:
       'Spotify спътникът ще прочете „{name}“ следващ, после ще бъде проверен',
     openSource: 'Отвори оригинала',
-    everyMinutes: { one: 'Всяка минута', other: 'На всеки {count} минути' },
-    everyHours: { one: 'Всеки час', other: 'На всеки {count} часа' },
-    everyDays: { one: 'Всеки ден', other: 'На всеки {count} дни' },
-    everyWeeks: { one: 'Всяка седмица', other: 'На всеки {count} седмици' },
-    everyMonths: { one: 'Всеки месец', other: 'На всеки {count} месеца' },
+    everyMinutes: {
+      one: 'Всяка минута',
+      other: 'На всеки {count} минути',
+    },
+    everyHours: {
+      one: 'Всеки час',
+      other: 'На всеки {count} часа',
+    },
+    everyDays: {
+      one: 'Всеки ден',
+      other: 'На всеки {count} дни',
+    },
+    everyWeeks: {
+      one: 'Всяка седмица',
+      other: 'На всеки {count} седмици',
+    },
+    everyMonths: {
+      one: 'Всеки месец',
+      other: 'На всеки {count} месеца',
+    },
     urlLabelPlaylist: 'Линк към плейлиста',
     urlLabelArtist: 'Линк към изпълнителя',
     urlPlaceholderPlaylist:
@@ -1774,7 +2234,7 @@ export default {
       'Проверете снимката и отворете профила, ако не сте сигурни, после следвайте правилния.',
     userLinkTitle: 'Това е линк към потребител в Spotify, не към изпълнител',
     userLinkBody:
-      'open.spotify.com/user/… е акаунт на слушател: плейлистите, които някой е създал, а не музиката на изпълнител. Downtify не може да го следи. Издания на изпълнителя са на страницата му, open.spotify.com/artist/…, която има всеки изпълнител с музика в Spotify.',
+      'open.spotify.com/user/… е акаунт на слушател: плейлистите, които някой е създал, а не музиката на изпълнител. Castify не може да го следи. Издания на изпълнителя са на страницата му, open.spotify.com/artist/…, която има всеки изпълнител с музика в Spotify.',
     userLinkYours: 'Вашият линк',
     userLinkArtist: 'Линк към изпълнител',
     userLinkHint: 'Потърсете името на изпълнителя и го изберете по снимката.',
@@ -1912,12 +2372,60 @@ export default {
       not_own: 'Гостуване или бутлег',
     },
   },
+  reconcile: {
+    heldTitle: '{count} изтеглени песни липсват в папките на библиотеката',
+    heldBody:
+      'Това е голяма част от {checked} песни, изтеглени от наблюденията, затова Castify не ги е забравил: някоя папка с музика може да не е монтирана или достъпна. Нищо не се изтегля отново, докато не решите. Ако папката се върне, това изчезва при следващата ежечасна проверка.',
+    heldSample: 'Покажи първите {count}',
+    forget: 'Забрави ги',
+    forgetTitle: 'Да се забравят ли {count} липсващи песни?',
+    forgetBody:
+      'Наблюденията им ще ги изтеглят отново при следващата проверка. Направете го само ако файловете наистина са изчезнали, а не ако папката просто е офлайн.',
+    forgotten: 'Забравени: {count}. Наблюденията им ще ги изтеглят отново.',
+    failed: 'Не се получи. Достъпен ли е още Castify?',
+    removedTitle: 'Песни, забравени, защото файлът им липсва ({count})',
+    removedBody:
+      'Веднъж на час Castify проверява песните, изтеглени от наблюденията. Песен, чийто файл липсва във всички папки на библиотеката, се забравя и наблюдението я изтегля отново при следващата проверка.',
+    clear: 'Изчисти списъка',
+  },
+  watchProgress: {
+    title: 'Напредък на изтеглянето',
+    titleArtists: 'Следени изпълнители: напредък',
+    titlePlaylists: 'Следени плейлисти: напредък',
+    colProgress: 'Напредък',
+    done: 'Изтеглени',
+    toGo: 'Остават',
+    failed: 'Неуспешни',
+    summary:
+      '{done} от {total} песни изтеглени · {complete} от {watches} следения завършени',
+    tooltip:
+      '{done} от {total} песни изтеглени · {toGo} остават · {failed} неуспешни',
+    failedShort: '{count} неуспешни',
+    failedHint:
+      'Никой източник все още няма тези песни. Следенията ще опитат отново по-късно; отворете списъка „Все още липсват“ в опашката, за да опитате сега.',
+    unread: 'Издания, които още не са преброени: {count}',
+    unreadHint:
+      'Списъците им с песни още не са прочетени, така че общият брой може да нарасне. „Провери всички изпълнители“ в раздела „Търсени“ ги прочита, без да изтегля.',
+    repeats: 'Песни, изтеглени повече от веднъж: {count}',
+    repeatsHint:
+      'Няколко е нормално (изтрит и отново изтеглен файл). Много в едно следене може да означава, че изтегля едни и същи песни отново и отново.',
+    filterFailing: 'Неуспешни песни',
+    sortProgress: 'Напредък',
+    sortFailed: 'Неуспешни песни',
+    loadFailed: 'Напредъкът не можа да се зареди.',
+  },
   watchStats: {
     colActivity: 'Активност',
     colStorage: 'Място',
     period: 'Период',
-    days: { one: '{count} ден', other: '{count} дни' },
-    totalNew: { one: 'Нови за последния ден', other: 'Нови за {count} дни' },
+    days: {
+      one: '{count} ден',
+      other: '{count} дни',
+    },
+    totalNew: {
+      one: 'Нови за последния ден',
+      other: 'Нови за {count} дни',
+    },
     totalSongs: 'Песни от наблюдения',
     totalSize: 'На диска',
     totalShared: 'В повече от едно наблюдение',
@@ -1996,14 +2504,20 @@ export default {
     failuresClear: 'Изчистване',
     failuresClearHint:
       'Изчистването започва списъка отначало след промяна на настройка; песните, които още не успяват, се връщат при следващата проверка.',
-    attempts: { one: '{count} опит', other: '{count} опита' },
+    attempts: {
+      one: '{count} опит',
+      other: '{count} опита',
+    },
     lastTried: 'последен опит {when}',
     songsTitle: 'Песни от това наблюдение',
     songsHint:
       'Най-новите първо, включително песни, които вече са излезли от плейлиста. Изберете някои, за да ги пуснете, добавите в плейлист или изтриете.',
     filter: {
       all: 'Всички',
-      recent: { one: 'Последния ден', other: 'Последните {count} дни' },
+      recent: {
+        one: 'Последния ден',
+        other: 'Последните {count} дни',
+      },
       downloaded: 'Изтеглени от него',
       linked: 'Вече в библиотеката',
       unknown: 'Преди записването',
@@ -2013,6 +2527,90 @@ export default {
       'Появяват се тук, щом проверка ги изтегли или ги намери в библиотеката ви.',
     nextTry: 'следващ опит {when}',
     nextTryNextCheck: 'нов опит при следващата проверка',
+  },
+  songDetails: {
+    menu: 'Подробности за песента',
+    title: 'Подробности за песента',
+    body: 'Какво е запазил Castify за този файл и как съвпада в Navidrome.',
+    failed: 'Подробностите не се заредиха. Достъпен ли е още Castify?',
+    fileTitle: 'Файл',
+    stored: 'Запазен като',
+    onDisk: 'На сървъра',
+    missing: 'Файлът липсва',
+    size: 'Размер',
+    modified: 'Променен',
+    tagsTitle: 'Тагове във файла',
+    tag: {
+      title: 'Заглавие',
+      artists: 'Изпълнители',
+      album: 'Албум',
+      album_artist: 'Изпълнител на албума',
+      track_number: 'Песен №',
+      year: 'Година',
+      duration: 'Дължина',
+      isrc: 'ISRC',
+    },
+    savedTitle: 'Запазено от Castify',
+    spotify: 'Песен в Spotify',
+    provider: 'Изтеглено от',
+    watches: 'Наблюдения',
+    watchCount: {
+      one: 'В {count} наблюдение',
+      other: 'В {count} наблюдения',
+    },
+    contentKey: 'Ключ на съдържанието',
+    none: 'Няма',
+    unknown: 'Неизвестно',
+    navidromeTitle: 'Navidrome',
+    navidromeOff:
+      'Navidrome не е настроен или синхронизирането на плейлисти към него е изключено.',
+    savedId: 'Запазен идентификатор:',
+    noSavedId:
+      'Все още няма запазен идентификатор на песен в Navidrome за този файл.',
+    savedBy: {
+      content_key: 'намерен по съдържанието на файла',
+      filename: 'намерен по името на файла',
+      spotify_id: 'намерен по Spotify идентификатор',
+      earlier: 'намерен по-рано',
+    },
+    check: 'Провери в Navidrome сега',
+    unreachable:
+      'Няма връзка с Navidrome. Проверете адреса и данните за вход в Настройки.',
+    savedFound:
+      'Запазеният идентификатор все още е песен в Navidrome: {title}.',
+    savedGone:
+      'Запазеният идентификатор вече не е в Navidrome (повторно сканиране или преместен файл променят идентификаторите).',
+    verdict: {
+      matched:
+        'Navidrome има тази песен, така че плейлистите могат да я включат.',
+      moved:
+        'Navidrome има тази песен, но с различен идентификатор от запазения.',
+      savedGone: 'Navidrome няма песен, която съвпада с този файл.',
+      noMatch:
+        'Navidrome намери песни, но нито една не мина проверките по-долу.',
+      noResults:
+        'Търсенето в Navidrome не намери нищо за тази песен. Сканирал ли е Navidrome папката си?',
+    },
+    method: {
+      path: 'съвпадение по път на файла',
+      tags: 'съвпадение по тагове и дължина',
+      title_artist: 'съвпадение по заглавие, изпълнител и дължина',
+      title: 'съвпадение по заглавие и дължина',
+      any: 'съвпадение',
+    },
+    searches: 'Търсения на Castify',
+    found: {
+      one: '{count} намерена',
+      other: '{count} намерени',
+    },
+    fallback: 'резервно',
+    offered: 'Песни, предложени от Navidrome',
+    checks: {
+      path: 'път',
+      title: 'заглавие',
+      artist: 'изпълнител',
+      length: 'дължина',
+    },
   },
   origin: {
     menu: 'Откъде е дошла',
@@ -2145,6 +2743,11 @@ export default {
     musicVideoFormatHint:
       'MP4 се възпроизвежда навсякъде. Изберете MKV, ако медийният ви сървър показва MP4 видеата като песни.',
     searchGroup: 'Търсене',
+    searchPlaceholder: 'Търсене в настройките',
+    searchLabel: 'Търсене в настройките',
+    searchClear: 'Изчисти търсенето',
+    searchLoading: 'Търсене…',
+    searchNothing: 'Нищо в настройките не отговаря на „{query}“',
     playlistsGroup: 'Плейлисти',
     showPublicPlaylists: 'Показвай публичните плейлисти',
     showPublicPlaylistsHint:
@@ -2160,7 +2763,10 @@ export default {
       'Потребителите могат да споделят връзка към песен, която всеки може да слуша без вход. Когато е изключено, никоя връзка не работи, докато не я включите отново.',
     perUserLibrary: 'Всеки потребител има собствена библиотека',
     perUserLibraryHint:
-      'Потребителите виждат само песните, които са изтеглили, плюс тези от плейлистите, които могат да отворят. Администраторите продължават да виждат всичко. Песни, които никой не е изтеглил чрез Downtify (добавени ръчно в папката), тогава се показват само на администраторите.',
+      'Потребителите виждат само песните, които са изтеглили, плюс тези от плейлистите, които могат да отворят. Администраторите продължават да виждат всичко. Песни, които никой не е изтеглил чрез Castify (добавени ръчно в папката), тогава се показват само на администраторите.',
+    userFolders: 'Отделна папка за всеки потребител',
+    userFoldersHint:
+      'Новите изтегляния на всеки потребител се записват в собствена папка с неговото име в папката с музика, така че други приложения (например отделна библиотека в Navidrome за всеки) да четат музиката на всеки поотделно. Песен, която някой друг вече има, се свързва в папката, вместо да се изтегля отново. Песните, които вече са в библиотеката, остават където са.',
     searchAlbums: 'Показвай албуми в резултатите',
     searchAlbumsHint:
       'Търси и албуми, с възможност за изтегляне на целия албум.',
@@ -2187,13 +2793,13 @@ export default {
     sourceNeedsSlskd:
       'slskd: собствен slskd сървър, свързан с безплатната мрежа Soulseek. Без абонамент; качеството е каквото споделят хората, често FLAC или MP3 320.',
     sourceNeedsDeemix:
-      'Deemix: собствен Deemix сървър и собствен акаунт в Deezer. Безплатният акаунт дава само MP3 128 kbps; MP3 320 и FLAC изискват платен план на Deezer. Downtify не предоставя и не заобикаля такъв.',
+      'Deemix: собствен Deemix сървър и собствен акаунт в Deezer. Безплатният акаунт дава само MP3 128 kbps; MP3 320 и FLAC изискват платен план на Deezer. Castify не предоставя и не заобикаля такъв.',
     sourceNeedsYoutube:
       'YouTube Music и YouTube: нищо за настройване. Звукът е със загуби (около 128–160 kbps).',
     sourceNeedsSoundcloud:
       'SoundCloud: нищо за настройване, без акаунт. Потоците обикновено са 128–160 kbps.',
     sourceNeedsCover:
-      'Независимо от източника, вградената обложка е тази, която Downtify изтегля за песента (Настройки → Изтегляния → Размер на обложката).',
+      'Независимо от източника, вградената обложка е тази, която Castify изтегля за песента (Настройки → Изтегляния → Размер на обложката).',
     deemixTitle: 'Deemix',
     deemixHint:
       'Download from your own Deemix server. Requested quality requires the matching Deezer entitlement.',
@@ -2262,7 +2868,7 @@ export default {
       'Включено: файловете се маркират на място и се запазват. Изключено: копират се в папката за изтегляния, а източникът се премахва само след успешен импорт. При грешка източникът се запазва.',
     slskdKeepCover: 'Запазване на обложката на файла, когато е по-голяма',
     slskdKeepCoverHint:
-      'Споделените файлове често носят обложката на албума в пълен размер. Вкл.: файл от slskd запазва своята обложка, ако е по-голяма от изтеглената от Downtify (Spotify, YouTube Music). Изкл.: изтеглената обложка винаги я заменя.',
+      'Споделените файлове често носят обложката на албума в пълен размер. Вкл.: файл от slskd запазва своята обложка, ако е по-голяма от изтеглената от Castify (Spotify, YouTube Music). Изкл.: изтеглената обложка винаги я заменя.',
     youtubeTitle: 'YouTube',
     cookies: 'Бисквитки за YouTube',
     cookiesHint:
@@ -2287,7 +2893,7 @@ export default {
     cookiesSignedOutHint:
       'YouTube вече не приема тези бисквитки. Влезте в YouTube в частен прозорец, експортирайте нов cookies.txt, затворете прозореца и качете файла тук.',
     cookiesKeepAliveHint:
-      'Downtify поддържа тези бисквитки активни, като ги обновява на всеки няколко минути. Експортирайте ги от частен прозорец и после го затворете: оставен отворен раздел ги сменя и изкарва това копие от акаунта.',
+      'Castify поддържа тези бисквитки активни, като ги обновява на всеки няколко минути. Експортирайте ги от частен прозорец и после го затворете: оставен отворен раздел ги сменя и изкарва това копие от акаунта.',
     audioGroup: 'Аудио',
     format: 'Формат',
     formatHint: 'Файловете от YouTube се конвертират в този формат.',
@@ -2347,6 +2953,10 @@ export default {
     pacingGroup: 'Темпо',
     parallel: 'Едновременни изтегляния',
     parallelHint: 'Колко песни се изтеглят или синхронизират едновременно.',
+    maintenanceSlots: 'Слотове за поддръжка',
+    maintenanceSlotsHint:
+      'Допълнителни слотове за изтегляне само за задачите по поддръжка: Замяна при нисък битрейт и Надграждане на изтеглянията от YouTube. Обикновените изтегляния никога не ги ползват, а поддръжката никога не ползва техните. Изкл.: споделят Едновременни изтегляния.',
+    maintenanceSlotsOff: 'Изкл. (споделени)',
     delay: 'Пауза между изтеглянията',
     delayHint:
       'Изчаква между песните, за да прилича по-малко на бот при големи плейлисти.',
@@ -2381,6 +2991,8 @@ export default {
     acoustidTest: 'Тествай ключа',
     acoustidRemoveKey: 'Премахни ключа',
     acoustidKeyWorks: 'AcoustID прие ключа.',
+    acoustidKeyRefused:
+      'AcoustID отказа ключа. Използвайте API ключа на приложение (acoustid.org → Your applications), а не потребителския API ключ от страницата на профила си.',
     acoustidSaveFailed: 'Няма връзка със сървъра',
     acoustidToolFpcalc: 'Отпечатъците се правят с fpcalc.',
     acoustidToolFfmpeg: 'Отпечатъците се правят с Chromaprint на FFmpeg.',
@@ -2404,10 +3016,10 @@ export default {
     coverSizeRaisedShort: 'Повишено до {px} px от минималния размер',
     artistCover: 'Автоматично получаване на снимки на изпълнители',
     artistCoverHint:
-      'Изтегля снимката на изпълнителя в .metadata/ArtistImage; може да се използва и в услуги като Navidrome.',
+      'Запазва най-ясната намерена снимка на изпълнителя (Apple Music, Spotify, YouTube Music или Deezer) в .metadata/ArtistImage; може да се използва и в услуги като Navidrome. Малките снимки, запазени по-рано, се заменят с по-ясни веднъж на ден.',
     artistCoverBanner: 'Автоматично получаване на банери на изпълнители',
     artistCoverBannerHint:
-      'Изтегля hero банера на изпълнителя за по-богат външен вид, запазен в .metadata/ArtistBannerImage.',
+      'Запазва най-ясния намерен широк банер (Spotify, YouTube Music или Apple Music) в .metadata/ArtistBannerImage. Малките или празни банери, запазени по-рано, се заменят с по-ясни веднъж на ден.',
     lyricsGroup: 'Текстове',
     lyrics: 'Изтегляне на текстове',
     lyricsHint:
@@ -2431,8 +3043,16 @@ export default {
     lyricsSyncedOnlyHint:
       'Пропуска текстове без времеви маркери и пита следващия доставчик. Тогава „Подобряване на библиотеката“ брои песни само с обикновен текст като липсващи. Синхронизираният текст ги заменя, и в таговете на самия файл.',
     ratingsGroup: 'Оценки от Deezer',
-    ratingsHint:
-      'Дава на песните ти в Navidrome от 0 до 5 звезди според популярността им в Deezer, като dztnr. Звездите принадлежат на акаунта в Navidrome по-горе.',
+    ratingsMoved: 'Преместено в Поддръжка',
+    ratingsMovedHint:
+      'Оценяването на песните от Deezer вече има собствен панел на страницата Поддръжка, до другите задачи с библиотеката.',
+    ratingsOpenMaintenance: 'Отвори Поддръжка',
+    loudnessMoved: 'Преместено в Поддръжка',
+    loudnessMovedHint:
+      'Измерването на силата на звука в библиотеката ви вече има собствена секция на страницата Поддръжка, до другите задачи за библиотеката.',
+    doctorMoved: 'Преместено в Поддръжка',
+    doctorMovedHint:
+      'Проверката на библиотеката за проблеми (дубликати, остатъци, повредени песни) вече е в секцията Доктор на страницата Поддръжка, до другите задачи за библиотеката.',
     ratingsRepeat: 'Повтаряне',
     ratingsRepeatOff: 'Изключено',
     ratingsRepeatDaily: 'Всеки ден',
@@ -2488,7 +3108,6 @@ export default {
       connection_not_deemix: 'The server is not a compatible Deemix instance.',
       quality_unavailable:
         'The Deezer account cannot stream the requested quality.',
-
       button: 'Провери връзката',
       testing: 'Проверка…',
       needFields: 'Първо попълнете полетата по-горе.',
@@ -2524,22 +3143,25 @@ export default {
         'Този акаунт не може да стартира сканиране на библиотеката — Navidrome го позволява само на администратори. Попълнете потребителското име и паролата на администратора, за да се показват новите песни по-рано.',
       scan_not_admin_separate:
         'Зададеният администраторски акаунт не е администратор, затова не може да стартира сканиране на библиотеката.',
+      paths_real:
+        'Navidrome казва на Castify къде са файловете му, така че песните се съпоставят по файл.',
+      paths_generated:
+        'Navidrome скрива къде са файловете му, така че някои песни може да липсват в плейлистите. В Navidrome отворете Players, редактирайте „{detail}“ и включете Report Real Path.',
       scan_bad_admin:
         'Navidrome отхвърли потребителското име или паролата на администратора.',
     },
     navidromeSync: 'Създавай плейлисти в Navidrome',
     navidromeSyncHint:
       'След изтегляния на плейлисти и проверки поддържа плейлист със същото име в Navidrome.',
-    doctor: 'Доктор',
     navidromeM3uImport: 'Navidrome да импортира M3U плейлистите',
     navidromeM3uImportHint:
-      'Navidrome превръща всеки M3U, записан от Downtify, в плейлист с обложка. Когато е включено, Downtify не създава втори през API.',
+      'Navidrome превръща всеки M3U, записан от Castify, в плейлист с обложка. Когато е включено, Castify не създава втори през API.',
     discoverNavidromePlays: 'Използвай слушанията от Navidrome в Откриване',
     discoverNavidromePlaysHint:
       'Каквото този акаунт в Navidrome слуша и отбелязва със звезда, се взема предвид в предложенията на Откриване, за администраторите (Navidrome казва само слушанията на собствения акаунт).',
     navidromeScanWhenIdle: 'Сканиране, когато никой не слуша',
     navidromeScanWhenIdleHint:
-      'Докато някое приложение на Navidrome възпроизвежда, сканирането, което Downtify пуска след изтегляния, изчаква (проверка всяка минута), за да не прекъсва възпроизвеждането. Новите песни се появяват в Navidrome, щом възпроизвеждането спре.',
+      'Докато някое приложение на Navidrome възпроизвежда, сканирането, което Castify пуска след изтегляния, изчаква (проверка всяка минута), за да не прекъсва възпроизвеждането. Новите песни се появяват в Navidrome, щом възпроизвеждането спре.',
     navidromePublic: 'Направи плейлистите в Navidrome публични',
     primaryLibrary: 'Primary library folder',
     primaryLibraryHint:
@@ -2618,6 +3240,10 @@ export default {
     externalLibraryLogNoteNoLyrics: 'текстът не е намерен',
     version: 'Версия {version}',
     upToDate: 'Актуално',
+    diagnostics: 'Експорт на диагностика',
+    diagnosticsHint:
+      'Текстов файл с последните логове и настройките ви – за доклад за грешка или за AI чат. Паролите, ключовете, токените и имейл адресите се премахват; прегледайте го, преди да го публикувате.',
+    diagnosticsDownload: 'Изтегляне',
     users: 'Потребители',
     activity: 'Активност',
     personalHint:
@@ -2643,16 +3269,16 @@ export default {
     ytdlpChecked: 'проверено {when}',
     ytdlpAuto: 'Обновявай yt-dlp автоматично',
     ytdlpAutoHint:
-      'Веднъж дневно Downtify търси по-нов yt-dlp, изтегля го от PyPI, проверява го спрямо публикуваната контролна сума и го тества с видео от YouTube. Използва се само версия, която мине теста; предишната се запазва.',
+      'Веднъж дневно Castify търси по-нов yt-dlp, изтегля го от PyPI, проверява го спрямо публикуваната контролна сума и го тества с видео от YouTube. Използва се само версия, която мине теста; предишната се запазва.',
     ytdlpAutoRestart: 'Рестартирай, когато е спокойно',
     ytdlpAutoRestartHint:
-      'Нов yt-dlp се зарежда при стартиране на Downtify. С тази опция Downtify се рестартира сам, щом нищо не се тегли и не работи.',
+      'Нов yt-dlp се зарежда при стартиране на Castify. С тази опция Castify се рестартира сам, щом нищо не се тегли и не работи.',
     ytdlpCheck: 'Провери сега',
     ytdlpChecking: 'Проверка…',
     ytdlpDownloading: 'Изтегляне…',
     ytdlpTesting: 'Тестване…',
     ytdlpRestart: 'Рестартирай сега',
-    ytdlpRestarting: 'Downtify се рестартира…',
+    ytdlpRestarting: 'Castify се рестартира…',
     ytdlpPending:
       'yt-dlp {version} е готов и ще се зареди при следващото рестартиране.',
     ytdlpPendingImage:
@@ -2660,12 +3286,25 @@ export default {
     ytdlpUsePrevious: 'Върни се към {version}',
     ytdlpUseImage: 'Използвай вградената версия',
     ytdlpUseImageConfirm:
-      'Да се върне ли yt-dlp, който идва с Downtify? Автоматичното обновяване също се изключва.',
+      'Да се върне ли yt-dlp, който идва с Castify? Автоматичното обновяване също се изключва.',
     ytdlpUpdateOut:
-      'Излезе yt-dlp {version}. Включи автоматичното обновяване, за да го използваш преди следващата версия на Downtify.',
+      'Излезе yt-dlp {version}. Включи автоматичното обновяване, за да го използваш преди следващата версия на Castify.',
     ytdlpFailing:
       'Изтеглянията от YouTube продължават да се провалят ({count} подред). Последна грешка: {error}',
     ytdlpBootError: 'Обновеният yt-dlp не се зареди: {error}',
+    ytdlpNightly: 'нощна версия',
+    ytdlpRepair: 'Поправи сега',
+    ytdlpRepairing: 'Поправяне…',
+    ytdlpInstallingDeno: 'Инсталиране на Deno…',
+    ytdlpRepairHint:
+      'Когато изтеглянията от YouTube продължават да се провалят, Castify ги поправя сам: изчиства кеша на yt-dlp и пробва собствените клиенти на yt-dlp; при включено обновяване — и най-новото издание на yt-dlp, после нощната му версия и по-нов Deno. „Поправи сега“ прави същото веднага.',
+    ytdlpRepaired: 'Последна поправка {when}: {text}',
+    ytdlpNotRepaired: 'Последната поправка {when} не помогна: {text}',
+    ytdlpDeno: 'Deno {version}',
+    ytdlpDenoMissing: 'Deno не е намерен',
+    ytdlpClientsYtdlp:
+      'Изтеглянията използват собствените клиенти на yt-dlp, защото списъкът на Castify спря да работи.',
+    ytdlpUseOwnClients: 'Използвай клиентите на Castify',
     ytdlpNotify:
       'Настройки > Известия може да ти каже, когато изтеглянията от YouTube продължават да се провалят, когато yt-dlp се обнови и когато бисквитките излязат от профила.',
     diskSpaceGroup: 'Дисково пространство',
@@ -2673,9 +3312,6 @@ export default {
     minFreeSpaceHint:
       'Проверява се на всеки 30 секунди за папките за изтегляне и данни. Изтеглянията продължават сами, щом има 1 GB повече от това. 0 изключва това.',
     themeGrey: 'Сива',
-    slskdOutagePause: 'Пауза на изтеглянията, когато slskd не работи',
-    slskdOutagePauseHint:
-      'След толкова песни подред, които slskd не успя да потърси (офлайн или откъснат от мрежата Soulseek), опашката спира на пауза, вместо да ги тегли от YouTube, и каналите за известия научават за това. Продължава сама, щом slskd се върне. 0 изключва това.',
   },
   shortcuts: {
     title: 'Клавишни комбинации',
@@ -2723,7 +3359,7 @@ export default {
   },
   companion: {
     title: 'Spotify спътник',
-    hint: 'Позволява на наблюденията да следват вашата версия на личните миксове на Spotify (Daily Mix, Discover Weekly, миксове по настроение…), а не общата, която Downtify вижда без вход. Спътникът е разширение за браузър, което ги чете в браузър, в който сте влезли в Spotify: на вашия компютър или в контейнер с браузър на сървъра. Входът ви в Spotify остава в този браузър.',
+    hint: 'Позволява на наблюденията да следват вашата версия на личните миксове на Spotify (Daily Mix, Discover Weekly, миксове по настроение…), а не общата, която Castify вижда без вход. Спътникът е разширение за браузър, което ги чете в браузър, в който сте влезли в Spotify: на вашия компютър или в контейнер с браузър на сървъра. Входът ви в Spotify остава в този браузър.',
     enable: 'Чети личните миксове чрез спътника',
     enableHint:
       'Докато е включено, личните миксове никога не се четат без вход: ако спътникът не може да ги прочете, те чакат.',
@@ -2793,18 +3429,132 @@ export default {
   },
   aurral: {
     title: 'Aurral',
-    hint: 'Позволете на Aurral да изтегля музика чрез Downtify. По избор: нищо не се променя, докато не го включите.',
-    enable: 'Aurral да изтегля чрез Downtify',
+    hint: 'Позволете на Aurral да изтегля музика чрез Castify. По избор: нищо не се променя, докато не го включите.',
+    enable: 'Aurral да изтегля чрез Castify',
     enableHint:
-      'Тогава приставката Downtify на Aurral може да търси тук и да взема песни и албуми. Изтеглянията ѝ отиват в отделна папка, не във вашата библиотека, и се изтриват, щом Aurral ги вземе.',
+      'Тогава приставката Castify на Aurral може да търси тук и да взема песни и албуми. Изтеглянията ѝ отиват в отделна папка, не във вашата библиотека, и се изтриват, щом Aurral ги вземе.',
     key: 'Ключ за Aurral',
     keyHint:
-      'Поставете го в настройките на приставката Downtify в Aurral заедно с адреса на този сървър. Той се показва в Сдвоени приложения, където можете да го отмените.',
+      'Поставете го в настройките на приставката Castify в Aurral заедно с адреса на този сървър. Той се показва в Сдвоени приложения, където можете да го отмените.',
     makeKey: 'Създай ключ',
     plugin: 'Приставката за Aurral',
     keyOnce: 'Копирайте го сега: няма да бъде показан отново.',
     copy: 'Копирай',
     copied: 'Копирано',
+  },
+  subsonic: {
+    title: 'Приложения Subsonic',
+    hint: 'Слушайте библиотеката си в приложения Subsonic и OpenSubsonic, като Symfonium, Feishin, DSub или Substreamer.',
+    enable: 'Subsonic API',
+    enableHint:
+      'Приложенията Subsonic влизат с парола за приложение, създадена по-долу. Изключено: никое приложение Subsonic не работи.',
+    online: 'Търсене и в YouTube Music',
+    onlineHint:
+      'Търсене в приложение Subsonic показва и песни, които още не са изтеглени. Пускат се веднага, а отбелязването на една със звезда я изтегля.',
+    off: 'Администратор е изключил Subsonic API на този сървър.',
+    connect: 'Свързване на приложение',
+    connectHint:
+      'В приложението добавете сървър Subsonic (или OpenSubsonic) с този адрес, вашето потребителско име и парола за приложение.',
+    server: 'Адрес на сървъра',
+    username: 'Потребителско име',
+    appName: 'Име на приложението',
+    appNamePlaceholder: 'Symfonium на телефона ми',
+    make: 'Създай парола за приложение',
+    password: 'Парола за приложение',
+    passwordOnce:
+      'Копирайте я сега: няма да се покаже отново. Паролата ви за Castify не работи в приложения Subsonic.',
+    copy: 'Копирай',
+    copied: 'Копирано',
+    listed:
+      'Всяка парола за приложение е в „Сдвоени приложения“, където можете да я премахнете.',
+  },
+  listenbrainz: {
+    title: 'ListenBrainz',
+    hint: 'Изпращай песните, които слушаш, към профила си в ListenBrainz: в Castify, приложенията му и Subsonic приложенията, свързани с Castify. Само твоите слушания, с твоя собствен токен.',
+    navidrome: 'Navidrome вече изпраща ли слушанията ти към ListenBrainz?',
+    navidromeHint:
+      'Включи това, ако си включил скробълването към ListenBrainz в Navidrome. Тогава Castify не изпраща нищо и оставя това на Navidrome.',
+    navidromeOn:
+      'Castify няма да изпраща слушанията ти. Navidrome изпраща само това, което слушаш в приложения, свързани с Navidrome: песните, пуснати в Castify, приложенията на Castify или Subsonic приложения, свързани с Castify, не минават през Navidrome и затова няма да стигнат до ListenBrainz. Изключи това, за да ги изпраща и Castify; нищо не се брои два пъти.',
+    enable: 'Изпращай слушанията ми към ListenBrainz',
+    enableHint:
+      'Песента се брои, щом половината от нея (или четири минути) е изсвирена, както на страницата Статистика.',
+    enableNoToken:
+      'Първо запази по-долу потребителския си токен за ListenBrainz.',
+    enableNavidrome: 'Изключено, докато Navidrome изпраща слушанията ти.',
+    token: 'Потребителски токен',
+    tokenHint:
+      'Пази се на този сървър само за твоя акаунт и не се показва отново.',
+    tokenWhere: 'Копирай потребителския си токен от',
+    tokenPlaceholder: 'Постави потребителския си токен',
+    save: 'Провери и запази',
+    remove: 'Премахни',
+    server: 'Адрес на сървъра (по желание)',
+    serverHint:
+      'Остави празно за listenbrainz.org. Попълни само за собствен сървър с API на ListenBrainz.',
+    connected: 'Свързан като {name}.',
+    sent: {
+      one: '{count} изпратено слушане, последното {when}.',
+      other: '{count} изпратени слушания, последното {when}.',
+    },
+    pending: {
+      one: '{count} слушане чака да бъде изпратено.',
+      other: '{count} слушания чакат да бъдат изпратени.',
+    },
+    retrying:
+      'Последния път ListenBrainz не беше достъпен. Чакащите слушания се пазят и ще бъдат изпратени по-късно.',
+    refused:
+      'ListenBrainz отказа токена ти, затова нищо не се изпраща. Запази текущия си токен отново.',
+    tokenRefused:
+      'ListenBrainz отказа този токен. Провери дали си го копирал целия.',
+    tokenBad: 'Това не прилича на потребителски токен за ListenBrainz.',
+    serverBad: 'Адресът на сървъра трябва да започва с http:// или https://.',
+    unreachable:
+      'ListenBrainz не е достъпен за проверка на токена. Опитай по-късно.',
+    discovery: {
+      title: 'Седмични плейлисти',
+      hint: 'ListenBrainz прави плейлисти за теб според това, което слушаш. Следи един и Castify изтегля песните му, после следва всеки нов плейлист, щом излезе.',
+      needToken:
+        'Първо запази по-горе потребителския си токен за ListenBrainz: Castify намира плейлистите ти по името ти в ListenBrainz.',
+      watch: 'Следи',
+      open: 'Отвори следенето',
+      oldSongs: 'Песни, които напускат плейлиста',
+      weeks: 'Седмици до изчистване',
+      counts:
+        'Напуснали плейлиста: {out} чакат, {kept} запазени, {trashed} преместени в музикалното кошче.',
+      kinds: {
+        weeklyExploration: 'Weekly Exploration',
+        weeklyJams: 'Weekly Jams',
+        dailyJams: 'Daily Jams',
+      },
+      kindHints: {
+        weeklyExploration:
+          'Песни, които още не си слушал, избрани според вкуса ти. Нов всеки понеделник.',
+        weeklyJams:
+          'Песни, които вече познаваш и харесваш. Нов всеки понеделник.',
+        dailyJams: 'Ежедневен микс от песни, които познаваш. Нов всеки ден.',
+      },
+      modes: {
+        keep: 'Запази ги',
+        unless_kept: 'Изчисти, освен ако съм я запазил',
+        unless_played: 'Изчисти, освен ако съм я слушал',
+      },
+      modeHints: {
+        keep: 'Всяка песен остава в библиотеката ти, след като напусне плейлиста. Нищо не се премахва.',
+        unless_kept:
+          '{weeks} седмици след като песен напусне плейлиста, тя отива в музикалното кошче, освен ако си я харесал, отбелязал със звезда или оценил, слушал поне {plays} пъти, или друг плейлист, следене или акаунт я има.',
+        unless_played:
+          'Същото, но едно слушане стига: {weeks} седмици след като песен напусне плейлиста, тя отива в музикалното кошче само ако никога не си я слушал, харесвал, отбелязвал със звезда или оценявал и нищо друго не я има.',
+      },
+      notes: {
+        trashOff:
+          'Музикалното кошче не е включено на този сървър, затова нищо не се премахва. Администраторът на сървъра го включва (виж Музикално кошче в документацията); песните в него могат да се възстановят в рамките на 30 дни.',
+        notAdmin:
+          'Само следенията на администратор изчистват песни, затова от това нищо не се премахва.',
+        noNavidrome:
+          'Navidrome не е настроен в Настройки, затова се броят само слушанията в Castify. Ако слушаш през Navidrome (например в Symfonium), настрой Настройки → Navidrome със същия акаунт в Navidrome, за да се броят и тези слушания, звезди и оценки.',
+      },
+    },
   },
   apps: {
     serverGroup: 'Този сървър',
@@ -2935,7 +3685,7 @@ export default {
     restore: 'Възстановяване',
     fromFile: 'Възстановяване от файл',
     fromFileHint:
-      'Заредете копие от този или друг Downtify, например в нова инсталация. Следенията, които вече съществуват тук, не се променят.',
+      'Заредете копие от този или друг Castify, например в нова инсталация. Следенията, които вече съществуват тук, не се променят.',
     part_settings: 'Настройки',
     part_watches: 'Следения',
     part_songs: 'Повторно изтегляне на липсващите песни',
@@ -2969,7 +3719,7 @@ export default {
     channel_webhookHint:
       'JSON POST към произволен адрес. Адрес /notify на Apprise API работи директно.',
     channelOn: 'Използвай този канал',
-    discordMode: 'Как се свързва Downtify',
+    discordMode: 'Как се свързва Castify',
     discordModeHint:
       'Webhook: само изпращане. Бот: изпращане и отговор на команди; нужен е бот от Discord Developer Portal, поканен във вашия сървър.',
     modeWebhook: 'Webhook (само изпращане)',
@@ -2985,7 +3735,7 @@ export default {
       'Къде ботът публикува и отговаря. В Discord включете режима за разработчици, после десен клик върху канала → Копирай ID.',
     commands: 'Отговаряй на команди',
     commandsHint:
-      'Командите само четат: никой в Discord не може да пуска, спира или променя нищо в Downtify.',
+      'Командите само четат: никой в Discord не може да пуска, спира или променя нищо в Castify.',
     allowedUsers: 'Разрешени потребители',
     allowedUsersHint:
       'ID на потребители в Discord, които могат да ползват командите, разделени с интервал. Празно: всички в канала.',
@@ -3017,6 +3767,10 @@ export default {
     task_ratings: 'Звездни оценки',
     task_wanted: 'Наваксване на търсените',
     task_backup: 'Резервни копия',
+    task_loudness: 'Измерване на силата на звука',
+    task_low_bitrate: 'Отчет за нисък битрейт: търсене на по-добри копия',
+    task_youtube_upgrade: 'Подобри изтеглянията от YouTube',
+    task_covers: 'Подобряване на обложките на плейлисти и албуми',
     phase_start: 'Започната',
     phase_progress: 'Напредък',
     phase_finish: 'Завършена',
@@ -3027,7 +3781,8 @@ export default {
     event_watch_done: 'Изтегляния от следенията',
     event_spotify_companion:
       'Spotify спътник: излязъл, друг акаунт, без връзка или обратно',
-    event_youtube_cookies: 'Бисквитки за YouTube: излезли или отново влезли',
+    event_youtube_cookies:
+      'Бисквитките за YouTube излязоха от профила или се иска вход',
     test: 'Проба',
     testHint:
       'Изпраща едно съобщение сега с попълненото по-горе, записано или не.',
@@ -3044,11 +3799,12 @@ export default {
       'slskd извън Soulseek: изтеглянията на пауза или продължени',
     event_ytdlp:
       'yt-dlp: изтеглянията от YouTube се провалят или работят отново, обновен, излезе нова версия',
-    event_youtube_cookies:
-      'Бисквитките за YouTube излязоха от профила или се иска вход',
     event_watch_failing: 'Следене не може да се прочете или работи отново',
     event_disk_space:
       'Дискът е почти пълен: изтеглянията на пауза или продължени',
+    event_memory: 'Паметта е почти пълна: тежките задачи чакат',
+    event_maintenance:
+      'Поддръжка: задача чака реда си, не може да започне или е спряна от рестарт',
     event_spotify: 'Spotify промени плейъра си: поправено само или счупено',
   },
   port: {
@@ -3161,9 +3917,19 @@ export default {
     lastSignIn: 'влязъл {when}',
     neverSignedIn: 'никога не е влизал',
     defaultPassword: 'парола по подразбиране',
-    tracksStat: { one: '{count} песен', other: '{count} песни' },
-    likesStat: { one: '{count} харесване', other: '{count} харесвания' },
-    playlistsStat: { one: '{count} плейлист', other: '{count} плейлиста' },
+    folder: 'папка {folder}',
+    tracksStat: {
+      one: '{count} песен',
+      other: '{count} песни',
+    },
+    likesStat: {
+      one: '{count} харесване',
+      other: '{count} харесвания',
+    },
+    playlistsStat: {
+      one: '{count} плейлист',
+      other: '{count} плейлиста',
+    },
     trafficStat: 'входящ {down} · изходящ {up}',
     usageTotal: 'Общо',
     deleteTitle: 'Изтриване на {name}?',
@@ -3305,7 +4071,7 @@ export default {
       'Файловете се изтриват от диска. Плейлистите, които ги съдържат, се обновяват.',
     deletePlaylistTitle: 'Изтриване на плейлиста „{name}“?',
     deletePlaylistBody:
-      'Песните му се изтриват от диска — включително тези, ползвани от други плейлисти — заедно с M3U файла.',
+      'M3U файлът и несподелените аудиофайлове се изтриват от диска. Песните, използвани в друг плейлист или при следене на изпълнител, се запазват.',
     deleteManualPlaylistBody:
       'Плейлистът се премахва. Песните остават в библиотеката ти.',
     clearQueueTitle: 'Изчистване на опашката?',
@@ -3318,13 +4084,58 @@ export default {
     removeArtistArtBody:
       'Това само премахва запазения файл с изображение — нищо друго не се засяга.',
   },
+  videos: {
+    watch: 'Гледай {name}',
+    watchedShare: 'Изгледано',
+    listen: 'Слушай песента',
+    goToAlbum: 'Към албума',
+    goToArtist: 'Към изпълнителя',
+    play: 'Пусни',
+    resumeFrom: 'Продължи от {time}',
+    shuffleAll: 'Разбъркано',
+    scrollBack: 'Назад',
+    scrollOn: 'Напред',
+    loading: 'Зареждане…',
+    failed: 'Този видеоклип не се пусна',
+    next: 'Следващ видеоклип',
+    previous: 'Предишен видеоклип',
+    close: 'Назад',
+    resumedAt: 'Продължава от {time}',
+    startOver: 'Отначало',
+    upNextIn: 'Следва след {seconds} с',
+    upNext: 'Следва',
+    seek: 'Позиция',
+    fullscreen: 'Цял екран',
+    exitFullscreen: 'Изход от цял екран',
+    loadFailed: 'Видеоклиповете не се заредиха',
+    emptyTitle: 'Все още няма видеоклипове',
+    emptyBody:
+      'Запази видеоклипа на песен от резултатите от търсенето или нека всяко изтегляне носи и видеоклипа си.',
+    emptySearch: 'Търсене',
+    emptySettings: 'Настройки за видеоклипове',
+    latest: 'Най-нов видеоклип',
+    continueWatching: 'Продължи гледането',
+    all: 'Всички видеоклипове',
+    filter: 'Филтрирай видеоклиповете',
+    unknownArtist: 'Неизвестен изпълнител',
+  },
   toast: {
-    playingNext: { one: 'Ще звучи следваща', other: '{count} песни следват' },
+    musicVideoSaved: 'Видеоклипът е запазен с „{title}“',
+    musicVideoSongQueued: '„{title}“ е в опашката — видеоклипът следва',
+    musicVideoNoSong:
+      'Песента на този видеоклип не бе намерена в YouTube Music',
+    playingNext: {
+      one: 'Ще звучи следваща',
+      other: '{count} песни следват',
+    },
     addedToQueue: {
       one: 'Добавена към опашката',
       other: '{count} песни са добавени към опашката',
     },
-    deleted: { one: 'Песента е изтрита', other: '{count} песни са изтрити' },
+    deleted: {
+      one: 'Песента е изтрита',
+      other: '{count} песни са изтрити',
+    },
     releasedShared: {
       one: '{count} песен остава в общата библиотека (изтеглена е и от някой друг)',
       other:
@@ -3364,7 +4175,10 @@ export default {
     qrLabel: 'QR код за присъединяване към този Jam',
     invite: 'Покани',
     inviteText: 'Присъедини се към моя Jam в Castify с кода {code}',
-    people: { one: '{count} човек', other: '{count} души' },
+    people: {
+      one: '{count} човек',
+      other: '{count} души',
+    },
     openJam: 'Отвори Jam',
     stripTitle: 'Jam',
     pickerHint: 'Слушайте заедно, всеки на своето устройство',
@@ -3457,8 +4271,8 @@ export default {
     androidConfirm: 'Потвърдете с „Инсталиране“',
     androidConfirmHint: 'Castify се отваря от иконата си.',
   },
-  subsonic: {
-    title: 'Достъп чрез Subsonic',
+  subsonicAccess: {
+    title: 'Достъп чрез Subsonic (Navidrome)',
     hint: 'Слушайте с всяко Subsonic приложение (Symfonium, Amperfy, Feishin…). Там са вашите плейлисти и харесани песни, и само вашите.',
     server: 'Сървър',
     username: 'Потребителско име',
@@ -3512,7 +4326,10 @@ export default {
     remove: 'Премахни от устройството',
     removed: '„{name}“ е премахнат от това устройство',
     storage: 'Хранилище',
-    used: { one: '{size} · {count} песен', other: '{size} · {count} песни' },
+    used: {
+      one: '{size} · {count} песен',
+      other: '{size} · {count} песни',
+    },
     room: 'Още {size} на разположение за Castify',
     persisted: 'Браузърът пази тези песни, докато не ги премахнеш.',
     notPersisted:
@@ -3555,6 +4372,8 @@ export default {
       'Като MP3 {bitrate}k: около {size}, спестява около {saved}.',
     formatsDuplicatesFirst:
       'Първо слейте дублираните песни, за да се преобразува всяка само веднъж.',
+    formatsLeftovers:
+      'Още {count} файла {formats} ({size}) стоят в папката за изтегляния на slskd. Страницата „Библиотека“ ги брои, но те са остатъци от slskd, а не песни от библиотеката: разделът „Остатъци от slskd“ премахва тези, които библиотеката вече има.',
     formatsListLabel: 'Файлове за преобразуване',
     formatsAbout: 'около {size}',
     formatsConvert: 'Преобразувай в MP3 {bitrate}k ({count})',
@@ -3575,9 +4394,13 @@ export default {
       none: 'Няма повредени песни.',
       found: 'Повредени песни: {count}.',
       unknownNote:
-        'Downtify не може да каже кои песни са (няма запис, тагове или име „Изпълнител - Заглавие“), затова не могат да се изтеглят отново: {count}.',
+        'Castify не може да каже кои песни са (няма запис, тагове или име „Изпълнител - Заглавие“), затова не могат да се изтеглят отново: {count}.',
       reasonEmpty: 'празен файл',
       reasonUnreadable: 'не се чете като аудио',
+      reasonDamaged: 'възпроизвежда се повредена',
+      thorough: 'Щателна проверка: декодиране на всяка песен веднъж',
+      thoroughHint:
+        'Намира и песни, които се четат, но се възпроизвеждат повредени (много по-кратки от посоченото или пълни с грешки при декодиране), както понякога пристига Premium Opus потокът на YouTube. Бавно: декодирането на цяла библиотека може да отнеме часове на малък сървър. Не е нужно всеки път; пускайте я след серия лоши изтегляния от YouTube или от време на време.',
       unknown: 'неизвестна песен',
       listLabel: 'Повредени песни',
       again: 'Изтегли отново ({count})',
@@ -3600,8 +4423,78 @@ export default {
       error: {
         missing: 'файлът го няма',
         broken_plays: 'вече се възпроизвежда',
-        broken_unknown: 'Downtify не може да каже коя песен е',
+        broken_unknown: 'Castify не може да каже коя песен е',
         broken_download_failed: 'никой от източниците ви я нямаше',
+      },
+    },
+    albums: {
+      title: 'Непълни албуми',
+      hint: 'Албуми, от които имате само някои песни, каквито оставя импортирането на плейлисти. Всеки албум се търси така, както прави „Допълни албума“ (Deezer, иначе YouTube Music), и една песен се брои само ако я имате в този албум. Намереното от всяко търсене се пази няколко седмици, така че повторната проверка е бърза.',
+      scope: 'Албуми за проверка',
+      scopeEvery: 'Всички албуми',
+      scopeAtLeast: 'Поне {count} песни',
+      compilations: 'Включи компилациите (Various Artists)',
+      scopeHint:
+        'Първата проверка търси всеки албум с темпото, което Deezer позволява, така че голяма библиотека отнема време; можете да я спрете по всяко време. Следващите проверки търсят само новите албуми.',
+      check: 'Провери албумите',
+      checked: {
+        one: 'Проверен {count} албум · {when}',
+        other: 'Проверени {count} албума · {when}',
+      },
+      count: {
+        incomplete: 'Непълни: {count}',
+        complete: 'Пълни: {count}',
+        not_found: 'Не са намерени: {count}',
+        failed: 'Непроверени: {count}',
+        ignored: 'Без интерес: {count}',
+      },
+      lookups: 'Потърсени сега: {looked} · От предишни проверки: {kept}',
+      stopped: 'Спряно. Непроверени: {count}.',
+      failedHint:
+        'Не можаха да бъдат потърсени (Deezer не отговори, а YouTube Music нямаше нищо); проверете отново по-късно: {names}',
+      capped:
+        'Показани са {count}-те най-близо до пълни. Изтеглете или отложете някои, после проверете отново за останалите.',
+      none: 'Няма непълни албуми.',
+      selectAll: 'Избери всички ({count})',
+      selectHint:
+        'Отметнете албуми, за да изтеглите липсващото, или прегледайте един, за да изберете песни или друго издание.',
+      selectAlbum: 'Избери {title}',
+      listLabel: 'Непълни албуми',
+      owned: '{owned} от {total}',
+      missing: {
+        one: 'липсва {count}',
+        other: 'липсват {count}',
+      },
+      queued: {
+        one: '{count} песен в опашката',
+        other: '{count} песни в опашката',
+      },
+      review: 'Преглед',
+      ignore: 'Не ме интересува',
+      ignoredToast: '{album} няма да се показва повече.',
+      ignored: 'Без интерес: {count} (не се показват)',
+      listAgain: 'Покажи ги отново',
+      selected: {
+        one: '{count} албум · липсващи песни: {songs}',
+        other: '{count} албума · липсващи песни: {songs}',
+      },
+      download: {
+        one: 'Изтегли {count} липсваща песен',
+        other: 'Изтегли {count} липсващи песни',
+      },
+      downloadTitle: 'Да се изтеглят ли липсващите песни?',
+      downloadBody:
+        'Песни за изтегляне: {songs}, от албуми: {count}. Те се изтеглят от вашите източници във вашия ред и влизат в своя албум (и в папката му), както прави „Допълни албума“. Песните, появили се в библиотеката след проверката, се пропускат.',
+      downloadConfirm: 'Изтегли',
+      queuedToast: 'Песни в опашката: {count} (албуми: {albums}).',
+      skippedOwned: 'Вече в библиотеката след проверката: {count}.',
+      failedAlbums: 'Не са добавени в опашката: {names}.',
+      badge: '{count} непълни',
+      error: {
+        albums_not_listed: 'не е в последната проверка',
+        albums_not_in_library: 'вече не е в библиотеката',
+        albums_check_again: 'първо проверете отново',
+        albums_edition_unknown: 'това издание не е намерено',
       },
     },
     convertError: {
@@ -3612,13 +4505,18 @@ export default {
       convert_no_ffmpeg: 'ffmpeg не е инсталиран',
       convert_trash: 'музикалното кошче не покрива папката му',
       convert_remove: 'оригиналът не можа да се премахне, запазени са и двата',
+      convert_playing: 'беше пусната, затова е оставена както е',
+      convert_busy:
+        '„Подобри библиотеката“ работеше, затова е оставена както е; преобразувай отново, когато свърши',
+      convert_error:
+        'стана нещо неочаквано; подробностите са в лога на сървъра',
       dedupe_missing: 'файлът липсва',
       dedupe_invalid: 'не е файл от библиотеката',
       dedupe_replacement_pending: '„Замяна на аудио“ още работи по него',
     },
     title: 'Доктор',
     intro:
-      'Новите версии на Downtify поправят проблемите оттук нататък, но файловете и плейлистите от по-стара версия остават същите. Доктор намира тези остатъци и поправя това, за което може да докаже, че е безопасно.',
+      'Новите версии на Castify поправят проблемите оттук нататък, но файловете и плейлистите от по-стара версия остават същите. Доктор намира тези остатъци и поправя това, за което може да докаже, че е безопасно.',
     checkup: 'Проверка',
     checkupHint:
       'Преглежда остатъци от slskd, дублирани песни и плейлисти и какво показва Navidrome. Нищо не променя.',
@@ -3630,8 +4528,11 @@ export default {
       convert_publish: 'Обновяване на библиотеката…',
       broken_list: 'Изброяване на файловете в библиотеката…',
       broken_read: 'Проверка на всяка песен…',
+      broken_decode: 'Декодиране на всяка песен…',
       redownload: 'Повторно изтегляне на песни…',
       leftovers_clean: 'Премахване на остатъците…',
+      albums_list: 'Четене на библиотеката…',
+      albums_check: 'Търсене на албумите…',
       starting: 'Започва…',
       library: 'Четене на библиотеката…',
       playlists: 'Четене на плейлистите…',
@@ -3646,6 +4547,8 @@ export default {
       dedupe_check: 'Проверяват се копията…',
       dedupe_relink: 'Преместват се плейлисти, харесвания и наблюдения…',
       dedupe_remove: 'Премахват се другите копия…',
+      dedupe_group: 'Сливане на дублирани песни…',
+      dedupe_publish: 'Обновяване на библиотеката…',
       merging: 'Обединяване на плейлисти…',
     },
     slskdTitle: 'Остатъци от slskd',
@@ -3699,19 +4602,16 @@ export default {
     hasCover: 'Има обложка',
     keeps: 'Запазва се',
     ai: {
-      title: 'AI помощник',
-      hint: 'Оставете AI асистент като Claude да прегледа с вас откритото от Doctor. Кажете му с прости думи какво искате: той обяснява всяка група и предлага какво да се направи, а вие решавате.',
-      helper: 'AI помощник',
+      hint: 'Нека AI асистент като Claude или ChatGPT се грижи за библиотеката заедно с теб: находките на Doctor, изтеглянията, наблюденията, преобразуванията и подобренията. Кажи му с прости думи какво искаш: той обяснява, предлага какво да се направи, а ти решаваш.',
+      status: 'Състояние',
       offHint:
-        'Изключен. Пуснете го, когато искате помощ. Спира сам след 2 часа без използване и при рестарт на Downtify.',
+        'Изключен. Пуснете го, когато искате помощ. Спира сам след 2 часа без използване и при рестарт на Castify.',
       connected:
         'Включен · {client} е свързан · спира след {minutes} мин без използване',
       waitingForAi:
         'Включен · чака асистент да се свърже · спира след {minutes} мин без използване',
       start: 'Пусни AI помощника',
       stop: 'Спри',
-      on: 'Включен',
-      waitingBadge: '{count} за преглед',
       whoTitle: 'Кои AI приложения могат да се свържат',
       whoCode:
         'Claude Code (в терминал или в настолното приложение Claude) на компютър, който достига този сървър — в домашната мрежа или през Tailscale.',
@@ -3722,7 +4622,7 @@ export default {
       whoChatgpt:
         'ChatGPT: нужен е режимът за разработчици (не във всеки план) и същият достъп от интернет.',
       scope:
-        'Работи във всички раздели на Doctor: дублирани плейлисти, дублирани песни (включително ремикси и други версии, които проверката не групира), песни, изтеглени отново с ново Spotify ID, остатъци от slskd и Navidrome. Той гледа и предлага; нищо не се променя, докато предложение не бъде приложено.',
+        'Работи с всеки раздел на Doctor (дублирани плейлисти и песни, повторения с ново Spotify ID, остатъци от slskd, Navidrome) и с останалата част от библиотеката: опашката за изтегляне и неуспешните песни, наблюденията и какво им липсва, намиране на песни за преобразуване, повторно изтегляне, допълване или подобряване, плейлистите и музикалното кошче. Може да разглежда и да пуска проверки по всяко време; нищо не се променя, докато не приложиш предложение.',
       connectTitle: 'Свържете асистента си',
       clientCode: 'Claude Code',
       clientDesktop: 'Claude Desktop',
@@ -3734,7 +4634,7 @@ export default {
       otherHint:
         'Всяко приложение, което говори MCP през HTTP: дайте му този адрес и тази заглавка.',
       keyHint:
-        'Ключът се сменя при всяко пускане на помощника и спира да работи, когато го спрете. Пазете го: докато помощникът работи, всеки с ключа може да променя плейлистите ви.',
+        'Ключът се сменя при всяко пускане на помощника и спира да работи, когато го спреш. Пази го за себе си: докато помощникът работи, всеки, който го има, може да ползва библиотеката ти като администратор.',
       copy: 'Копирай',
       copied: 'Копирано',
       copyFailed: 'Не се копира. Маркирайте текста и го копирайте ръчно.',
@@ -3742,10 +4642,11 @@ export default {
       firstHint:
         'Поставете това за начало, после кажете какво искате със свои думи.',
       firstMessage:
-        'Използвай инструментите на downtify-doctor, за да ми помогнеш да подредя библиотеката си в Downtify. Започни с get_overview (пусни проверка, ако е стара), после ми кажи с прости думи какво е открил Doctor във всеки раздел. Минавай раздел по раздел: за всяка находка обясни какво има в нея, какво се различава и какво препоръчваш. Не прилагай нищо: дай предложения, за да ги прегледам в Downtify.',
-      canApply: 'Асистентът да прилага това, което одобрите в чата',
+        'Използвай инструментите на downtify, за да ми помогнеш да се грижа за библиотеката си в Castify. Започни с get_overview и get_tasks (пусни проверка, ако е стара), после ми кажи с прости думи какво е открил Doctor и какво още иска внимание: неуспешни изтегляния, песни за преобразуване, повредени песни, непълни албуми. Минавай едно по едно: обясни какво си открил и какво препоръчваш. Не прилагай нищо: дай предложения, за да ги прегледам в Castify.',
+      canApply:
+        'Позволи на асистента да прави промените, с които се съгласиш в чата',
       canApplyHint:
-        'Изключено: вие натискате „Приложи“ тук. Включено: щом кажете „да“ в чата, асистентът може сам да приложи тези предложения. Изключва се отново при всяко пускане на помощника.',
+        'Изключено: ти натискаш „Приложи“ тук. Включено: щом кажеш „да“ в чата, асистентът може сам да направи тези промени (изтегляния, преобразувания, подобрения, поправки). Изключва се отново при всяко пускане на помощника.',
       suggestionsTitle: 'Предложения на асистента',
       none: 'Още няма предложения.',
       decisionMerge: 'Обедини',
@@ -3775,7 +4676,7 @@ export default {
       andMore: 'и още {count}',
       ndRemoved: 'Премахва се',
       ndImport:
-        'Включва и „Navidrome да импортира M3U плейлистите“, за да спре Downtify да създава второ копие.',
+        'Включва и „Navidrome да импортира M3U плейлистите“, за да спре Castify да създава второ копие.',
       lockedHint:
         'Поправка промени този раздел. Пуснете проверката отново, преди да ги приложите.',
       section: {
@@ -3783,10 +4684,30 @@ export default {
         songs: 'Дублирани песни',
         slskd: 'Остатъци от slskd',
         navidrome: 'Navidrome',
+        actions: 'Задачи за библиотеката',
+      },
+      action: {
+        download: 'Изтегли песни ({count})',
+        playlist_missing: 'Изтегли липсващото в плейлист',
+        wanted: 'Изтегли липсващото от наблюдаваните изпълнители',
+        watch: 'Наблюдавай плейлист или изпълнител',
+        check_watch: 'Провери наблюденията сега ({count})',
+        convert: 'Преобразувай в MP3 ({count})',
+        redownload: 'Изтегли отново повредените песни ({count})',
+        complete_albums: 'Допълни албуми ({count})',
+        library_upgrade: 'Подобри обложки, текстове и тагове',
+        youtube_upgrade: 'Подобри изтеглянията от YouTube',
+        low_bitrate: 'Замени файловете с нисък битрейт ({count})',
+        loudness: 'Измери силата на звука',
+        ratings: 'Запиши оценките в Navidrome',
+        restore: 'Възстанови от музикалното кошче ({count})',
+        create_playlist: 'Създай плейлист',
+        edit_playlist: 'Промени плейлист ({count})',
+        rename_playlist: 'Преименувай плейлист',
       },
       ndKind: {
         import: 'Импортиран от M3U',
-        downtify: 'Копие на Downtify',
+        downtify: 'Копие на Castify',
         other: 'Друг',
       },
     },
@@ -3822,14 +4743,14 @@ export default {
       leftover: 'Остатъци',
       leftoverHint:
         'Копия, които проверката на slskd по-горе сравнява с библиотеката.',
-      unlisted_audio: 'Аудио, което Downtify не познава',
+      unlisted_audio: 'Аудио, което Castify не познава',
       unlisted_audioHint:
         'Никога не е внесено или е запазено след неуспешно внасяне. Не е в библиотеката и не се брои никъде другаде.',
       other: 'Други файлове',
       otherHint: 'Обложки, текстове и всичко, което не е песен.',
       otherKinds: 'Други файлове по вид:',
       unlisted_audioList:
-        'Най-големите аудио файлове, които Downtify не познава',
+        'Най-големите аудио файлове, които Castify не познава',
       otherList: 'Най-големите други файлове',
       units:
         'Размерите броят 1 GB като 1024³ байта; някои файлови мениджъри броят 1000³, затова там същата папка може да изглежда по-голяма.',
@@ -3879,11 +4800,11 @@ export default {
     navidromeFixBody:
       'Плейлистите, отбелязани с „ще бъде премахнат“, се изтриват ({count}), после Navidrome сканира отново.',
     navidromeFixImport:
-      'Downtify спира и да създава собствено копие на плейлистите, които Navidrome импортира.',
+      'Castify спира и да създава собствено копие на плейлистите, които Navidrome импортира.',
     navidromeSuggestImport:
-      'Navidrome импортира M3U файловете на Downtify (с обложки), а Downtify създава същите плейлисти и през API, затова всеки се появява два пъти.',
+      'Navidrome импортира M3U файловете на Castify (с обложки), а Castify създава същите плейлисти и през API, затова всеки се появява два пъти.',
     reason: {
-      m3u_and_api: 'Импортиран M3U и копие от Downtify',
+      m3u_and_api: 'Импортиран M3U и копие от Castify',
       imports: 'Импортиран два пъти',
       api: 'Създаден два пъти',
       name: 'Същото име',
@@ -3891,7 +4812,7 @@ export default {
     },
     kind: {
       import: 'Импортиран от M3U',
-      downtify: 'Създаден от Downtify',
+      downtify: 'Създаден от Castify',
       other: 'Друг',
     },
     willRemove: 'ще бъде премахнат',
@@ -3931,6 +4852,31 @@ export default {
     dupeListAgain: 'Покажи ги отново',
     dupeKeptAllDone:
       'Всички са запазени. Не се показват отново, освен ако не се появи още едно копие.',
+    dupeSelectAll: 'Избери всички ({count})',
+    dupeSelectHint:
+      'Слейте избраните групи наведнъж. Всяка запазва избраното си копие.',
+    dupeSelectGroup: 'Избери {title}',
+    dupeSelected: {
+      one: '{count} избрана група · копия за премахване: {copies}',
+      other: '{count} избрани групи · копия за премахване: {copies}',
+    },
+    dupeSelectNone: 'Изчисти избраното',
+    dupeMergeMany: {
+      one: 'Слей {count} група',
+      other: 'Слей {count} групи',
+    },
+    dupeMergeManyTitle: {
+      one: 'Да се слее ли {count} група?',
+      other: 'Да се слеят ли {count} групи?',
+    },
+    dupeMergeManyBody:
+      'Всяка група запазва избраното копие: това, което сте избрали, или предложеното. Другите копия ({copies}) се премахват {where}. Всеки плейлист, харесване и наблюдение, което ги е използвало, вече използва запазеното, така че нищо не се изтегля отново.',
+    dupeMergedMany: 'Слети групи: {count} · премахнати копия: {copies}',
+    dupeStopped: {
+      one: 'Спряно. {count} група остана непроменена.',
+      other: 'Спряно. {count} групи останаха непроменени.',
+    },
+    dupeNotMerged: 'Неслети: {count}',
     relinkedTitle: 'Изтеглена отново с нов Spotify ID',
     relinkedHint:
       'Понякога Spotify заменя песен в плейлист със същата песен с нов ID. Тогава следеният плейлист я изтегля отново.',
@@ -3941,7 +4887,11 @@ export default {
       convert_no_ffmpeg:
         'ffmpeg не е инсталиран на сървъра, затова нищо не може да се преобразува.',
       ai_not_running: 'AI помощникът е изключен. Първо го пуснете.',
+      albums_unreachable:
+        'Нито Deezer, нито YouTube Music са достъпни: няколко поредни албума не можаха да бъдат потърсени. Проверете връзката на сървъра и опитайте отново.',
       doctor_busy: 'Доктор вече работи.',
+      broken_no_ffmpeg:
+        'ffmpeg не е инсталиран на сървъра, затова песните не могат да бъдат декодирани. Пуснете проверката без щателната опция.',
       rescan_first:
         'Поправка другаде промени този раздел. Първо го проверете отново.',
       m3u_twice:
@@ -3963,7 +4913,11 @@ export default {
         'Музикалното кошче не може да приеме едно от копията (папката му не е покрита или се възпроизвежда). Нищо не е променено.',
       dedupe_replacement_pending:
         'Замяната на аудио още работи по един от тези файлове.',
-      doctor_not_ready: 'Downtify още се стартира. Опитайте пак след малко.',
+      dedupe_twice:
+        'Една песен е в две от групите за сливане. Пуснете проверката отново.',
+      dedupe_remove:
+        'Другите копия не можаха да се премахнат, затова остават всички. Техните плейлисти, харесвания и наблюдения вече използват запазеното копие.',
+      doctor_not_ready: 'Castify още се стартира. Опитайте пак след малко.',
       navidrome_off: 'Navidrome не е настроен.',
     },
   },
@@ -4030,7 +4984,6 @@ export default {
     title: 'Отчет за нисък битрейт',
     subtitle:
       'Файлове под даден битрейт и по-добри копия от Soulseek, с които да ги замените.',
-    backToUpgrade: 'Подобри библиотеката',
     adminOnly: 'Само администратори могат да виждат това',
     howItWorks:
       'Нищо не се променя, докато не одобрите копие. Намери търси в Soulseek (slskd) и не записва нищо. Замени изтегля избраното копие, дава му таговете, обложката и текста на стария файл, прехвърля върху него всички плейлисти, харесвания и оценки и слага стария файл в музикалното кошче, откъдето можете да го възстановите.',
@@ -4138,6 +5091,197 @@ export default {
       dedupe_replacement_pending: 'Друга замяна на този файл не е завършила.',
       dedupe_missing: 'Липсва файл от замяната.',
       dedupe_invalid: 'Замяната не е валидна.',
+      failed: 'Нещо се обърка.',
+    },
+  },
+  youtubeUpgrade: {
+    title: 'Подобри изтеглянията от YouTube',
+    subtitle:
+      'Замени песните, дошли от YouTube, с копия с истинско качество от Soulseek.',
+    adminOnly: 'Само администратори могат да виждат това',
+    trueQualityTitle: 'Какво всъщност дава YouTube',
+    trueQuality:
+      'YouTube и YouTube Music дават звук от около 128–160 kbps. Castify го записва в избрания от вас формат, например MP3 320, но етикетът не може да върне това, което източникът не е имал. Истински копия с 320 kbps идват от Soulseek.',
+    howItWorks:
+      'Castify намира песните, дошли от YouTube, и проверява звука на по-старите песни без известен източник. За всяка търси в Soulseek (slskd). Когато копие мине всички проверки, той сам заменя песента, а старият файл отива в музикалното кошче, откъдето можете да го възстановите. Когато в Soulseek няма сигурно копие, песента остава копието от YouTube. Работи по една песен, изчаква вашите собствени изтегляния да приключат и прави паузи между песните, за да не претоварва slskd.',
+    slskdOff:
+      'Soulseek (slskd) не е настроен, така че нищо не може да се подобри. Включете го в Настройки → Аудио източници.',
+    trashOff:
+      'Музикалното кошче е изключено на този сървър. Подобряването се нуждае от него, за да може всяка замяна да се отмени.',
+    analysisOff:
+      'Този сървър не може да проверява звука на файловете (липсва ffmpeg), затова се подобряват само песните, за които Castify знае, че са от YouTube.',
+    start: 'Старт',
+    stop: 'Спри',
+    stopping: 'Спира. Песен, която още се изтегля, изчаква следващото пускане.',
+    nightly: 'Продължавай всяка нощ',
+    nightlyHint: 'Всяка нощ в 3:00 обработва до 200 от оставащите песни.',
+    running: 'Работи…',
+    idle: 'Не работи',
+    current: 'Сега: {file}',
+    waitingForDownloads: 'Изчаква изтеглянията ви да приключат',
+    queuePaused: 'Изчакване: опашката ви за изтегляне е на пауза',
+    openQueue: 'Отвори опашката',
+    analysing: 'Проверка на песни без известен източник: {done} от {total}',
+    confirmTitle: 'Да започне ли подобряването?',
+    confirmBody:
+      'Песните се заменят без питане, когато копие мине всички проверки. Всеки стар файл отива в музикалното кошче, така че можете да го възстановите.',
+    counts: {
+      found: 'Намерени',
+      waiting: 'Чакащи',
+      upgraded: 'Подобрени',
+      failed: 'Оставени като копие от YouTube',
+      fine: 'Вече са добри',
+      missing: 'Вече не са в библиотеката',
+    },
+    empty: 'Още нищо не е намерено',
+    emptyHint:
+      'Натиснете Старт: Castify първо преглежда библиотеката, после започва да подобрява.',
+    stopped: {
+      unreachable:
+        'Спряно: Castify не успя да се свърже със slskd. Проверете дали работи и натиснете Старт.',
+      offline:
+        'Спряно: slskd не е свързан с мрежата Soulseek. Свързва се отново сам; натиснете Старт по-късно.',
+      not_configured:
+        'Спряно: slskd не е настроен. Попълнете го в Настройки → Аудио източници и натиснете Старт.',
+    },
+    failedTitle: 'Оставени като копие от YouTube',
+    failedHint:
+      'В Soulseek нямаше достатъчно добро или сигурно копие на тези песни, затова те остават копия от YouTube. Не се опитват отново сами: натиснете Опитай отново, когато искате да потърсите пак. Групирани по причина, с това, което може да помогне.',
+    tryAgain: 'Опитай отново',
+    tryAgainAll: 'Опитай всички отново',
+    noRetry:
+      'Опитай всички отново пропуска тази причина: само нов опит няма да помогне.',
+    retried: {
+      one: '{count} песен ще бъде опитана отново при следващото пускане.',
+      other: '{count} песни ще бъдат опитани отново при следващото пускане.',
+    },
+    songs: {
+      one: '{count} песен',
+      other: '{count} песни',
+    },
+    showSongs: 'Покажи песните',
+    hideSongs: 'Скрий песните',
+    upgradedTitle: 'Наскоро подобрени',
+    upgradedHint:
+      'Старите файлове са в музикалното кошче. Възстановете файл там, за да отмените подобрението му.',
+    nowFile: 'сега {file}',
+    openTrash: 'Отвори кошчето',
+    panelTitle: 'Подобри изтеглянията от YouTube',
+    panelHint:
+      'Песните от YouTube всъщност са около 128–160 kbps, дори записани като MP3 320. Заменете ги автоматично с истински копия от Soulseek.',
+    open: 'Отвори',
+    queueTitle: 'Подобряване на изтеглянията от YouTube',
+    queueLeft: 'Остават {left} от {total}',
+    queueNightly:
+      'Подобряването на изтеглянията от YouTube се пуска всяка нощ в 3:00',
+    reasons: {
+      no_results: 'Никой не я споделяше',
+      no_match: 'Никое копие не съвпадна',
+      weak_match: 'Само слаби съвпадения',
+      low_confidence: 'Съвпадението не е достатъчно близко',
+      quality_filtered: 'Няма достатъчно добро копие',
+      not_better: 'Няма копие, по-добро от вашето',
+      search_failed: 'Търсенето не проработи',
+      no_tags: 'Няма заглавие или изпълнител',
+      transfer_failed: 'Изтеглянето не завърши',
+      tag_mismatch: 'Грешна песен в копието',
+      length_mismatch: 'Различна дължина',
+      unreadable: 'Нечетим звук',
+      copy_is_transcode: 'Копието също беше с ниско качество',
+      trash_off: 'Музикалното кошче е изключено',
+      trash_refused: 'Музикалното кошче я отказа',
+      merge_refused: 'Плейлистите и харесванията не се преместиха',
+      target_exists: 'Новото име беше заето',
+      write_failed: 'Копието не можа да се запише',
+      dedupe_missing: 'Липсваше файл',
+      dedupe_invalid: 'Замяната не беше валидна',
+      dedupe_replacement_pending: 'Вървеше друга замяна',
+      failed: 'Нещо се обърка',
+    },
+    hints: {
+      no_results:
+        'Никой в Soulseek не споделяше тази песен при търсенето. Редките песни често ги няма там, а нов опит по-късно може да ги намери. По-дълго Общо време за изчакване (Настройки → Аудио източници → Фина настройка на качеството и съвпадението) дава повече време на търсенето.',
+      no_match:
+        'Дойдоха копия, но никое не съвпадна достатъчно със заглавието, изпълнителя и дължината. Проверете таговете на песента в библиотеката; никоя настройка не променя това. Копията, които са друга версия (mix, edit, live, remix…), се пропускат нарочно, за да не замени никога грешна версия вашата песен.',
+      weak_match:
+        'Намерени са само неточно наименувани копия (например без изпълнител в името на файла), затова песента е оставена както е, вместо да се рискува грешна версия. Нов опит по-късно може да намери по-добре наименувано копие.',
+      low_confidence:
+        'Появи се близко копие, но не съвпадна достатъчно, за да е сигурно (може да е ремикс или версия на живо). Никоя настройка не променя това; нов опит по-късно може да намери копие с по-добро име.',
+      quality_filtered:
+        'Намериха се съвпадащи копия, но никое не беше файл със загуби от 256 kbps или повече извън Формати за избягване (Настройки → Изтегляния и файлове). Копия без загуби (FLAC) не се използват тук.',
+      not_better:
+        'Никое намерено копие не беше по-добро от истинското качество на песента ви. Промяна на настройките няма да помогне.',
+      search_failed:
+        'slskd не изпълни търсенето или времето изтече, често докато slskd още се свързва със Soulseek. Опитайте отново; по-дълго Общо време за изчакване (Настройки → Аудио източници → Фина настройка на качеството и съвпадението) може да помогне.',
+      no_tags:
+        'Песента няма заглавие или изпълнител за търсене. Добавете ги във файла, после натиснете Опитай отново за тази група. Промяна на настройките няма да помогне.',
+      transfer_failed:
+        'Другият потребител отказа изтеглянето или то не пристигна цяло (хората излизат офлайн, опашките са дълги). Опитайте по-късно; по-дълго Общо време за изчакване или Време за изчакване в опашка (Настройки → Аудио източници → Фина настройка на качеството и съвпадението) може да помогне.',
+      tag_mismatch:
+        'Таговете на изтегленото копие назоваваха друга песен, затова не беше използвано. Нов опит може да избере друго копие.',
+      length_mismatch:
+        'Изтегленото копие имаше различна дължина от песента ви (често друга версия), затова не беше използвано. Нов опит може да избере друго копие.',
+      unreadable:
+        'Изтегленото копие не беше четим звук. Нов опит може да избере друго копие.',
+      copy_is_transcode:
+        'Копието твърдеше 320 kbps, но звукът му показа, че също е направено от звук с ниско качество, затова не беше използвано. Нов опит може да намери истинско.',
+      trash_off:
+        'Музикалното кошче беше изключено. Включете го на сървъра, после натиснете Опитай отново.',
+      trash_refused:
+        'Музикалното кошче не може да приеме тази песен: нужни са заглавие, изпълнител и албум или ID. Поправете таговете, после натиснете Опитай отново.',
+      merge_refused:
+        'Преместването на плейлисти, харесвания и оценки към новото копие не успя, затова файлът ви беше запазен. Натиснете Опитай отново; ако продължава, пуснете Доктор.',
+      target_exists:
+        'Вече имаше файл с името на новото копие, затова файлът ви беше запазен. Преместете онзи файл, после натиснете Опитай отново.',
+      write_failed:
+        'Новото копие не можа да се запише (дискът може да е пълен или папката само за четене). Проверете музикалната папка, после натиснете Опитай отново.',
+      dedupe_missing:
+        'Един от файловете го нямаше към момента на замяната. Натиснете Опитай отново.',
+      dedupe_invalid: 'Замяната не беше валидна. Натиснете Опитай отново.',
+      dedupe_replacement_pending:
+        'Друга замяна на тази песен не беше завършила. Натиснете Опитай отново, когато завърши.',
+      failed:
+        'Нещо неочаквано се обърка. Натиснете Опитай отново; подробностите са в дневника на сървъра.',
+    },
+    rechecking: 'Проверява се отново…',
+    tried:
+      'Няма копие в slskd, опитано на {date} със: {formats} от {kbps} kbps, дължина в рамките на {seconds} s или {percent}% (миксове {mix}%)',
+    triedNoSettings:
+      'Няма копие в slskd, опитано на {date}. Тогава настройките не са се запазвали.',
+    otherSettings: 'Други настройки от сегашните',
+    listCut: 'Показани са само първите {count} песни.',
+    recheck: {
+      title: 'Повторна проверка на песни без копие в slskd',
+      hint: 'Търси отново в Soulseek песните, за които не е имало достатъчно добро копие, с настройките ти такива, каквито са сега. Нищо не се проверява отново, докато не натиснеш бутона.',
+      all: 'Всички',
+      before: 'Опитани преди дата',
+      different: 'Опитани с други настройки от сегашните',
+      unknown: {
+        one: '{count} песен е опитана, преди Castify да запазва настройки, затова не влиза в този избор.',
+        other:
+          '{count} песни са опитани, преди Castify да запазва настройки, затова не влизат в този избор.',
+      },
+      whatCounts:
+        'Какво се отчита тук: Формати за избягване и допустимите отклонения в дължината. Тази задача винаги изисква поне 256 kbps, каквото и да е минималният битрейт на slskd.',
+      button: {
+        one: 'Провери отново {count} песен',
+        other: 'Провери отново {count} песни',
+      },
+      dateLabel: 'Опитани преди',
+      running: 'Тече повторна проверка.',
+      queued: 'Повторна проверка чака реда си.',
+    },
+    errors: {
+      slskd_off:
+        'Soulseek (slskd) е изключен или не е настроен. Включете го в Настройки → Аудио източници.',
+      trash_off: 'Музикалното кошче е изключено на този сървър.',
+      library_only:
+        'Режимът само библиотека е включен, така че нищо не може да се изтегли.',
+      not_ready: 'Castify още стартира. Опитайте отново след малко.',
+      bad_date: 'Първо избери дата.',
+      nothing_to_recheck:
+        'Никоя песен не съвпада с този избор, затова нищо не е стартирано.',
+      recheck_running: 'Проверка вече върви.',
       failed: 'Нещо се обърка.',
     },
   },

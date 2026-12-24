@@ -55,6 +55,8 @@ from downtify.library.external import (
 from downtify.library.paths_cache import (
     invalidate_library_paths_cache,
 )
+from downtify.maintenance import memory
+from downtify.maintenance import slots as maintenance_slots
 from downtify.metadata import musicbrainz
 from downtify.player import stream_plays
 from downtify.services import activity as activity_service
@@ -241,6 +243,11 @@ async def update_settings_endpoint(
     if isinstance(payload, dict):
         # Validated up front so a rejected save changes nothing.
         pending = {**state.settings, **payload}
+        if 'memory_budget_gb' in payload:
+            try:
+                memory.parse_budget_gb(payload['memory_budget_gb'])
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from None
         slskd_cfg = app_settings.effective_slskd_settings(pending)
         navidrome_cfg = _effective_navidrome_settings(pending)
         deemix_cfg = app_settings.effective_deemix_settings(pending)
@@ -271,8 +278,12 @@ async def update_settings_endpoint(
                 state.settings[key] = app_settings.clamp_parallel_downloads(
                     raw_value
                 )
+            elif key == 'maintenance_download_slots':
+                state.settings[key] = maintenance_slots.clamp(raw_value)
             elif key == 'min_free_space_gb':
                 state.settings[key] = disk_guard.min_free_gb({key: raw_value})
+            elif key == 'memory_budget_gb':
+                state.settings[key] = memory.parse_budget_gb(raw_value)
             elif key == 'download_retry_budget_minutes':
                 state.settings[key] = app_settings.clamp_retry_budget(
                     raw_value
@@ -315,7 +326,10 @@ async def update_settings_endpoint(
                 'artist_watch_musicbrainz',
                 'artist_watch_complete_albums',
                 'aurral_enabled',
+                'subsonic_enabled',
+                'subsonic_online_search',
                 'per_user_library',
+                'user_folders',
                 'discover_navidrome_plays',
             }:
                 state.settings[key] = raw_value is True
@@ -390,6 +404,7 @@ async def update_settings_endpoint(
                 'slskd',
                 'deemix',
                 'max_parallel_downloads',
+                'maintenance_download_slots',
                 'avoid_formats',
                 'format',
             } & set(payload):
@@ -484,6 +499,25 @@ async def update_settings_endpoint(
             reset_slskd_parallelism(
                 app_settings.effective_slskd_settings(state.settings)
             )
+        if 'maintenance_download_slots' in payload and (
+            maintenance_slots.dedicated(state.settings)
+            != maintenance_slots.dedicated(previous)
+        ):
+            # A new pool: maintenance downloads already running keep the
+            # slot they hold in the old one.
+            state.maintenance_semaphore = maintenance_slots.build(
+                state.settings
+            )
+            reset_slskd_parallelism(
+                app_settings.effective_slskd_settings(state.settings)
+            )
+        if (
+            'max_parallel_downloads' in payload
+            or 'maintenance_download_slots' in payload
+        ):
+            # The maintenance downloads still waiting move to the new
+            # slots, and Focus gets its new number of them.
+            maintenance_slots.refresh()
         if 'cover_resolution' in payload:
             providers.set_cover_resolution(state.settings['cover_resolution'])
         if 'cover_min_resolution' in payload:

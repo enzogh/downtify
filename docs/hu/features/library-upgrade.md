@@ -6,7 +6,7 @@ icon: lucide/wand-sparkles
 
 Az idők során felépült könyvtár azt hordozza, amit a Castify adott verziója egy szám letöltésekor tudott: a legkisebb borítót, amelyet egy forrás kínált, dalszöveg nélkül, album vagy év nélküli címkékkel. A **Könyvtár feljavítása** megnézi, mi van már a lemezen, és csak azt javítja, ami le van maradva — újbóli letöltés nélkül, és kézzel rendezendő semmivel.
 
-Nyisd meg a **Könyvtár → Könyvtár feljavítása** oldalról.
+Itt nyisd meg: **Karbantartás → Könyvtár feljavítása**.
 
 ::: info Az alapértelmezett feljavítások csak címkéket írnak újra
 Az alapértelmezett mód **borítókat, dalszövegeket és címkéket** ír újra. Az opcionális [Deemix-csere](#deemix-recording-replacement) külön beolvasási mód, alapértelmezetten kikapcsolva. A [Hang cseréje](replace-audio.md) használatával kézzel választhatsz másik verziót.
@@ -113,6 +113,8 @@ Ez eltér a [meglévő mappák gazdagításától](external-library.md), amely a
 ## Miért nem cseréli a hangot
 
 A szokásos címkefeljavítások nem cserélik a hangot. Az alábbi külön mód pontos felvétel-metaadatot és megjelenési hivatkozást követel; a bizonytalan verziók kézi átvizsgálásra maradnak.
+
+A YouTube-ról letöltött dalok valójában kb. 128–160 kbps-osak, akkor is, ha MP3 320-ként vannak mentve: a [YouTube-letöltések feljavítása](youtube-upgrade.md) valódi Soulseek-másolatokra cseréli őket.
 
 ## Felvételek cseréje Deemixszel
 

@@ -74,7 +74,7 @@
             :class="dragOver === position ? 'bg-white/12' : ''"
             :draggable="!player.shuffle.value"
             @dragstart="onDragStart($event, item.index)"
-            @dragover.prevent="dragOver = position"
+            @dragover="onDragOver($event, position)"
             @dragleave="dragOver = -1"
             @drop.prevent="onDrop(item.index)"
             @dragend="dragOver = -1"
@@ -229,6 +229,7 @@ import { useAutoplay } from '/src/model/autoplay'
 import { libraryOnly } from '/src/model/musicPolicy'
 import UiSwitch from '../ui/UiSwitch.vue'
 import { formatDuration, splitLength } from '/src/lib/format'
+import { isSongDrag } from '/src/lib/dragSongs'
 import { useI18n } from '/src/i18n'
 
 const player = usePlayer()
@@ -270,6 +271,13 @@ const summary = computed(() => {
 function onDragStart(event, index) {
   dragFrom = index
   event.dataTransfer.effectAllowed = 'move'
+}
+
+// Songs dragged towards a playlist (lib/dragSongs.js) aren't a move.
+function onDragOver(event, position) {
+  if (isSongDrag(event)) return
+  event.preventDefault()
+  dragOver.value = position
 }
 
 function onDrop(index) {

@@ -6,7 +6,7 @@ icon: lucide/wand-sparkles
 
 Uma biblioteca formada ao longo do tempo carrega o que cada versão do Castify conseguia fazer quando uma faixa foi baixada: a menor capa que uma fonte oferecia, nenhuma letra, tags sem álbum ou ano. **Melhorar biblioteca** olha o que já está no disco e repara só o que está atrasado — sem baixar de novo e sem nada para resolver à mão.
 
-Abra em **Biblioteca → Melhorar biblioteca**.
+Abra em **Manutenção → Melhorar biblioteca**.
 
 ::: info Os upgrades padrão só reescrevem tags
 O modo padrão reescreve **capas, letras e tags**. A [substituição por Deemix](#deemix-recording-replacement) opcional é um modo de varredura separado, desligado por padrão. Use [Substituir áudio](replace-audio.md) para escolher manualmente outra versão.
@@ -113,6 +113,8 @@ Isso difere do [enriquecimento de pastas existentes](external-library.md), que p
 ## Por que o áudio não é substituído
 
 Melhorias comuns de tags não substituem o áudio. O modo separado abaixo exige metadados exatos da gravação e referência de publicação; versões incertas ficam para revisão manual.
+
+Músicas baixadas do YouTube têm na verdade cerca de 128–160 kbps, mesmo salvas como MP3 320: [Melhorar downloads do YouTube](youtube-upgrade.md) as substitui por cópias reais do Soulseek.
 
 ## Substituição de gravações por Deemix
 

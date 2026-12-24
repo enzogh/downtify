@@ -6,7 +6,7 @@ icon: lucide/wand-sparkles
 
 Zamanla oluşmuş bir kitaplık, bir parça indirildiğinde her Castify sürümünün yapabildiğini taşır: bir kaynağın sunduğu en küçük kapak, söz yok, albümü ya da yılı olmayan etiketler. **Kitaplığı iyileştir** diskte zaten olana bakar ve yalnızca geride kalanı onarır — yeniden indirme yok, elle halledilecek bir şey yok.
 
-**Kitaplık → Kitaplığı iyileştir** üzerinden açın.
+**Bakım → Kitaplığı iyileştir** üzerinden açın.
 
 ::: info Varsayılan iyileştirmeler yalnızca etiketleri yeniden yazar
 Varsayılan mod **kapakları, sözleri ve etiketleri** yeniden yazar. İsteğe bağlı [Deemix değiştirme](#deemix-recording-replacement) ayrı bir tarama modudur ve varsayılan olarak kapalıdır. Farklı bir sürümü elle seçmek için [Sesi değiştir](replace-audio.md) sayfasını kullanın.
@@ -113,6 +113,8 @@ Bu, korumalı ses dosyalarını yeniden yazmadan kapakları ve sözleri Castify�
 ## Ses neden değiştirilmez
 
 Sıradan etiket iyileştirmeleri sesi değiştirmez. Aşağıdaki ayrı mod tam kayıt üst verisi ve yayın referansı gerektirir; belirsiz sürümler elle inceleme için kalır.
+
+YouTube’dan indirilen şarkılar MP3 320 olarak kaydedilse bile aslında yaklaşık 128–160 kbps’tir: [YouTube indirmelerini iyileştir](youtube-upgrade.md) onları Soulseek’ten gerçek kopyalarla değiştirir.
 
 ## Deemix ile kayıt değiştirme
 

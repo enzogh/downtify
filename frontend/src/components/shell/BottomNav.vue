@@ -28,7 +28,13 @@
           :class="
             queuePaused ? 'bg-surface-2 text-muted' : 'bg-accent text-on-accent'
           "
-          :title="queuePaused ? t('queue.pausedTitle') : undefined"
+          :title="
+            queueFocus
+              ? t('queue.focusTitle')
+              : queuePaused
+                ? t('queue.pausedTitle')
+                : undefined
+          "
           >{{ pending }}</span
         >
       </RouterLink>
@@ -84,7 +90,7 @@
               <AppIcon name="arrow-up-right" :size="16" class="ml-auto" />
             </a>
             <RouterLink
-              v-for="link in moreLinks"
+              v-for="link in visibleMoreLinks"
               :key="link.name"
               :to="{ name: link.name }"
               class="flex h-14 items-center gap-4 rounded-control px-2 text-[15px] font-medium"
@@ -96,6 +102,11 @@
                 <AppIcon :name="link.icon" :size="18" />
               </span>
               {{ t(link.label) }}
+              <span
+                v-if="link.name === 'Maintenance' && maintenanceBadge"
+                class="tabular flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-on-accent"
+                >{{ maintenanceBadge }}</span
+              >
               <AppIcon
                 name="chevron-right"
                 :size="18"
@@ -151,6 +162,7 @@ import { useRoute } from 'vue-router'
 import AppIcon from '../ui/AppIcon.vue'
 import { useI18n } from '/src/i18n'
 import { useAuth } from '/src/model/auth'
+import { useMaintenance } from '/src/model/maintenance'
 import { useQueuePause } from '/src/model/queuePause'
 import { useTheme } from '/src/model/theme'
 import { useUpdateCheck } from '/src/model/updateCheck'
@@ -163,7 +175,8 @@ const jamSheet = useJamSheet()
 const theme = useTheme()
 const auth = useAuth()
 const pending = usePendingCount()
-const queuePaused = useQueuePause().paused
+const maintenanceBadge = useMaintenance().badge
+const { paused: queuePaused, focus: queueFocus } = useQueuePause()
 const sheet = ref(false)
 const sheetDuration = useMotionDuration(420, 300)
 const update = useUpdateCheck().status
@@ -192,7 +205,12 @@ const baseLinks = [
     label: 'nav.discover',
     match: ['FinderBrowse'],
   },
-  { name: 'Stats', icon: 'chart-column', label: 'nav.stats' },
+  {
+    name: 'Stats',
+    icon: 'chart-column',
+    label: 'nav.stats',
+    match: ['StatsYear'],
+  },
   {
     name: 'Monitor',
     icon: 'radar',
@@ -201,6 +219,7 @@ const baseLinks = [
   },
   { name: 'Charts', icon: 'trending', label: 'nav.charts' },
   { name: 'Jam', icon: 'users', label: 'nav.jam' },
+  { name: 'Maintenance', icon: 'gauge', label: 'nav.maintenance', admin: true },
   { name: 'Settings', icon: 'settings', label: 'nav.settings' },
 ]
 // Admins also get their panel, right after Settings.
@@ -208,6 +227,11 @@ const moreLinks = computed(() =>
   auth.isAdmin.value
     ? [...baseLinks, { name: 'Admin', icon: 'shield', label: 'nav.admin' }]
     : baseLinks
+)
+
+// Maintenance is the admins' page.
+const visibleMoreLinks = computed(() =>
+  moreLinks.value.filter((link) => !link.admin || auth.isAdmin.value)
 )
 
 function isActive(item) {

@@ -6,6 +6,8 @@ icon: lucide/sliders-horizontal
 
 Nyisd meg a **Beállítások** oldalt az oldalsávról (telefonon: **Továbbiak → Beállítások**). Az oldal szakaszokra oszlik — Általános, Hangforrások, Letöltések és fájlok, Címkék és dalszövegek, Navidrome, Könyvtár és Névjegy. A módosítások addig függőben maradnak, amíg meg nem nyomod a lent megjelenő sávban a **Változások mentése** gombot; mentetlen módosításokkal az oldalt elhagyva előbb rákérdez. A beállítások lemezre mentődnek, és túlélik a konténer újraindításait.
 
+Egy beállítás megtalálásához írj be néhány szót a nevéből — vagy abból, amit csinál — az oldal tetején lévő **Keresés a beállításokban** mezőbe, például *borító*, *Discord* vagy *diagnosztika*. A találatok beállításokat, gombokat (például a **Diagnosztika exportálása** gombot) és teljes szakaszokat mutatnak, mindegyiknél azzal a szakasszal, ahol található. Válassz egyet (vagy nyomj **Enter**-t az elsőhöz), és az oldal megnyitja azt a szakaszt, odagörget, és egy pillanatra kiemeli. Csak azokban a szakaszokban keres, amelyeket megnyithatsz.
+
 ## Formátum
 
 | Formátum | Kiterjesztés | Megjegyzések |
@@ -97,6 +99,17 @@ A korlát minden kötegelt letöltésre vonatkozik — lejátszási lista-/album
 A helyek igazságosan oszlanak meg a fiókok között. Minden szabad hely ahhoz a fiókhoz kerül, amelyiknek éppen a legkevesebb dala töltődik, így egy valaki által sorba állított hosszú lejátszási lista nem tartja fel a más által később kért dalt: az a következő szabad helyen indul. Minden fiók dalai megtartják a sorrendjüket. Egyetlen fiókos (vagy bejelentkezés nélküli) szerveren a sor egyszerűen sorban halad. Az érték csökkentése hagyja befejeződni a már futó letöltéseket; semmi sem szakad meg.
 
 Lejátszási listában vagy albumban a letöltések közben a Castify már megkeresi a következő néhány dalt (a teljes adataikat és a YouTube Music-találatukat), hogy minden dal azonnal indulhasson, amint helyet kap. Ez csak akkor történik, ha a YouTube Music (vagy a YouTube) az első [hangforrás](#audio-provider); a Soulseek, a Deezer és a SoundCloud továbbra is akkor keres, amikor a dal sorra kerül. Soha nem keres előre több mint *Párhuzamos letöltések* + 2 dalt, és ha közben megváltoznak a hangforrások, a dalt újra keresi.
+
+## Helyek a karbantartásnak
+
+Csak a karbantartási feladatok által használt letöltési helyek: dalok cseréje az [alacsony bitráta jelentésből](low-bitrate-report.md) és a [YouTube-letöltések javítása](youtube-upgrade.md). A Könyvtár **Hang cseréje** funkciója kézi javítás, ezért továbbra is a normál helyeket használja. Válaszd a **Ki (közös)** alapértéket, vagy **1–8** közötti számot.
+
+- **Ki**: ezek a feladatok a **Párhuzamos letöltések** helyein osztoznak minden más letöltéssel, ahogy eddig.
+- **1–8**: ennyi saját helyet kapnak a **Párhuzamos letöltések** mellé. A normál letöltések soha nem használják őket, és a karbantartási feladatok sem a normálokat, így egy hosszú javítás nem vár a letöltéseidre, és a letöltéseid sem várnak rá. 8 párhuzamos letöltéssel és 2 karbantartási hellyel egyszerre legfeljebb 10 dal töltődik le.
+
+A **YouTube-letöltések javítása** ilyenkor annyi dalon dolgozik egyszerre, ahány hely van, és nem várja meg, hogy a saját letöltéseid befejeződjenek (a szüneteltetett letöltési sor továbbra is megállítja). Ezeknek a feladatoknak az slskd-keresései és -átvitelei ugyanezeket a helyeket használják. A [Karbantartás](maintenance.md) oldal ajánlott konténerkorlátja letöltésként számolja ezeket a helyeket. A változás újraindítás nélkül érvényes.
+
+Amíg a [Fókusz mód](maintenance.md#focus-mode) be van kapcsolva, ezek a feladatok és a **Hang cseréje** az összes helyet együtt használják.
 
 ## Szünet a letöltések között
 

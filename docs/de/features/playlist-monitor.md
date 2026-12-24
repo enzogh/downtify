@@ -28,7 +28,7 @@ Castify lässt eine Hintergrundaufgabe laufen, die alle 60 Sekunden ausgeführt 
 3. Lädt neue Titel mit derselben Pipeline wie ein manueller Download herunter
 4. Aktualisiert die M3U-Datei der Playlist (wenn die M3U-Erzeugung aktiviert ist)
 
-Die erste Prüfung, die startet, sobald du die Beobachtung hinzufügst, lädt alles herunter, was schon in der Playlist ist; spätere Prüfungen laden nur herunter, was seitdem hinzukam. „Schon heruntergeladen“ wird in einer kleinen SQLite-Datenbank (`downtify_monitor.db` unter `/data`) festgehalten, nicht durch Prüfen des Download-Ordners — das Verschieben einer heruntergeladenen Datei an eine andere Stelle auf der Festplatte (in deine eigene Bibliotheksstruktur, auf ein anderes Laufwerk, wohin auch immer) lässt Castify also **nicht** glauben, sie fehle, und lädt sie bei der nächsten Prüfung nicht erneut herunter.
+Die erste Prüfung, die startet, sobald du die Beobachtung hinzufügst, lädt alles herunter, was schon in der Playlist ist; spätere Prüfungen laden nur herunter, was seitdem hinzukam. „Schon heruntergeladen“ wird in einer kleinen SQLite-Datenbank (`downtify_monitor.db` unter `/data`; mit PostgreSQL in der PostgreSQL-Datenbank) festgehalten, nicht durch Prüfen des Download-Ordners — das Verschieben einer heruntergeladenen Datei an eine andere Stelle auf der Festplatte (in deine eigene Bibliotheksstruktur, auf ein anderes Laufwerk, wohin auch immer) lässt Castify also **nicht** glauben, sie fehle, und lädt sie bei der nächsten Prüfung nicht erneut herunter.
 
 Ein separater Durchlauf läuft jede Stunde und prüft, ob die Datei jedes heruntergeladenen Titels noch da ist. Wirklich gelöschte Dateien (im Gegensatz zu verschobenen) werden dann vergessen, sodass der Titel wieder zum Download infrage kommt — bei der nächsten Prüfung der Beobachtung nach diesem stündlichen Durchlauf, nicht sofort.
 
@@ -65,6 +65,10 @@ Castify erkennt diese Playlists an ihrer ID und:
 Um deine Version zu behalten, kopiere die Songs in eine eigene Playlist auf Spotify (alle auswählen, **Zur Playlist hinzufügen**) und überwache diese: Eine selbst erstellte Playlist ist für alle gleich. Redaktionelle Playlists wie Today's Top Hits oder „This Is …“ sind ebenfalls für alle gleich und werden nicht markiert.
 
 Oder lass den [Spotify-Begleiter](spotify-companion.md) deine eigene Version lesen: eine optionale Browser-Erweiterung, die dort läuft, wo du bei Spotify angemeldet bist, sodass deine Spotify-Anmeldung nie bei Castify landet.
+
+### Private Spotify-Playlists
+
+Spotify zeigt eine private Playlist nur angemeldeten Personen, die sie sehen dürfen; abgemeldet sieht ihr Link aus wie der einer gelöschten Playlist. Castify sagt das, wenn du eine solche einfügst oder überwachst. Mach die Playlist in Spotify öffentlich (**…** → **Öffentlich machen**) oder schalte den [Spotify-Begleiter](spotify-companion.md#private-playlists) ein, der sie aus einem Browser liest, in dem du angemeldet bist.
 
 Wurde ein Mix bereits überwacht, listet seine Seite **Aktivität und Titel** (siehe [unten](#activity-and-storage-per-watch)) die Songs auf, die er hinzugefügt hat, damit du die unpassenden findest und löschst.
 
@@ -149,23 +153,23 @@ Die Seite eines Künstlers in der Bibliothek (`/library/artist`) hat eine Schalt
 
 Sobald der Server die Beobachtung hinzugefügt hat, wird die Schaltfläche zu einem Link zur **Überwachung**, wo du Intervall und Optionen änderst; eine Ablehnung (etwa weil der Künstler schon beobachtet wird) erscheint stattdessen im Dialog. Im [Nur-Bibliothek-Modus](library-only.md) und auf der Seite **Various Artists** wird sie nicht angezeigt.
 
-## Check intervals
+## Prüfintervalle
 
-| Label          | Minutes      | Best for                            |
-| -------------- | ------------ | ----------------------------------- |
-| Every 15 min   | 15           | Frequently updated playlists        |
-| Every 30 min   | 30           |                                     |
-| Every hour     | 60 (default) | Most playlists                      |
-| Every 3 hours  | 180          |                                     |
-| Every 6 hours  | 360          |                                     |
-| Every 12 hours | 720          |                                     |
-| Every day      | 1 440        | Slowly changing playlists           |
-| Every 3 days   | 4 320        |                                     |
-| Every week     | 10 080       | Playlists updated weekly            |
-| Every 2 weeks  | 20 160       |                                     |
-| Every month    | 43 200       | Archive or rarely updated playlists |
+| Bezeichnung | Minuten | Am besten für |
+|-------|---------|----------|
+| Alle 15 Min. | 15 | Häufig aktualisierte Playlists |
+| Alle 30 Min. | 30 | |
+| Jede Stunde | 60 (Standard) | Die meisten Playlists |
+| Alle 3 Stunden | 180 | |
+| Alle 6 Stunden | 360 | |
+| Alle 12 Stunden | 720 | |
+| Jeden Tag | 1 440 | Sich langsam ändernde Playlists |
+| Alle 3 Tage | 4 320 | |
+| Jede Woche | 10 080 | Wöchentlich aktualisierte Playlists |
+| Alle 2 Wochen | 20 160 | |
+| Jeden Monat | 43 200 | Archiv oder selten aktualisierte Playlists |
 
-You can change the interval of an existing playlist at any time from the monitor card without removing and re-adding it.
+Du kannst das Intervall einer bestehenden Playlist jederzeit auf der Überwachungskarte ändern, ohne sie zu entfernen und neu hinzuzufügen. Oder für viele Überwachungen auf einmal: siehe [Viele Überwachungen auf einmal ändern](#changing-many-watches-at-once).
 
 ## Überwachte Playlists verwalten
 
@@ -187,6 +191,17 @@ In jeder Zeile:
 - **⋯** — **Aktivität und Titel** (die eigene Seite der Beobachtung), pausieren/fortsetzen, den Link kopieren, das Original öffnen oder **Überwachung beenden** (der Eintrag wird gelöscht; heruntergeladene Dateien bleiben)
 
 **Aktivität** und **Speicher** sind Spalten wie die anderen: Unter **Spalten** blendest du sie aus oder änderst ihre Breite.
+
+### Viele Überwachungen auf einmal ändern
+
+Klicke über der Liste auf **Auswählen**, dann erhält jede Zeile ein Kästchen. Hake die Überwachungen an (mit **Umschalt**-Klick alle zwischen zwei Klicks) oder nutze **Alle angezeigten auswählen**, das die Suche und den Filter **Alle / Pausiert** berücksichtigt. Die Leiste über der Liste wendet dann eine Änderung auf alle angehakten an:
+
+- **Prüfintervall ändern auf…** — dasselbe Intervall für alle
+- **Pause** / **Fortsetzen**
+- **Jetzt prüfen** — die aktiven sofort prüfen
+- **Nicht mehr überwachen** — nach einer Bestätigung; heruntergeladene Dateien bleiben
+
+Das funktioniert auf den Tabs **Playlists** und **Künstler** gleich. Angehakte bleiben angehakt, wenn du die Suche änderst. **Fertig** (oder **Esc**) beendet die Auswahl; ein Tab-Wechsel leert sie.
 
 ### Eine Beobachtung bearbeiten
 
@@ -228,6 +243,8 @@ Das Steuerelement **Sortieren nach** über der Liste ordnet den aktuellen Tab na
 | Speicherzuwachs | Platz der neuen Titel des Zeitraums |
 | Eigener Speicher | Platz der Titel, die keine andere Beobachtung hat |
 | Heruntergeladene Titel | Titel auf dem Datenträger, die die Beobachtung selbst heruntergeladen hat |
+| Fortschritt            | Anteil der heruntergeladenen Titel                                        |
+| Fehlgeschlagene Titel  | Die meisten fehlgeschlagenen Titel zuerst                                 |
 
 Die Schaltfläche daneben wechselt zwischen auf- und absteigender Reihenfolge. Die Wahl wird im Browser gemerkt und ändert nur die Liste — nicht die Prüfreihenfolge oder die Planung.
 
@@ -286,11 +303,11 @@ Um einen ungewollten Titel aus der Playlist zu nehmen und ihn bei jeder Prüfung
 **Überwachung beenden** (im ⋯-Menü der Beobachtung) vergisst nur die Beobachtung: Auf der Festplatte ändert sich nichts. **Löschen** bei einer Playlist auf der **Bibliothek**-Seite ist die zerstörerische Aktion — es entfernt die Titel dieser Playlist, ihre M3U und ihren Katalogeintrag.
 :::
 
-Verschwindet eine Datei tatsächlich — du hast sie aus dem Download-Ordner genommen oder von Hand gelöscht —, bemerkt das ein stündlicher Durchlauf und vergisst Castifys Eintrag dazu, sodass die nächste Prüfung einer Beobachtung, die den Titel noch listet, ihn erneut herunterlädt. Eine Datei, die nur innerhalb des Download-Ordners *verschoben* wurde, wird weiterhin gefunden und nicht erneut heruntergeladen.
+Verschwindet eine Datei tatsächlich — du hast sie aus dem Download-Ordner genommen oder von Hand gelöscht —, bemerkt das ein stündlicher Durchlauf und vergisst Downtifys Eintrag dazu, sodass die nächste Prüfung einer Beobachtung, die den Titel noch listet, ihn erneut herunterlädt. Eine Datei, die nur innerhalb des Download-Ordners *verschoben* wurde, wird weiterhin gefunden und nicht erneut heruntergeladen.
 
 ## Speicherung
 
-Der Zustand der Überwachung wird in einer SQLite-Datenbank unter `/data/downtify_monitor.db` gespeichert. Die Datenbank hält fest:
+Der Zustand der Überwachung wird in einer SQLite-Datenbank unter `/data/downtify_monitor.db` gespeichert, dem Standard-Backend. Mit PostgreSQL ([Datenbank](../database.md)) werden dieselben Einträge in der PostgreSQL-Datenbank gehalten. Die Datenbank hält fest:
 
 - Jede Beobachtung (Art, Spotify- oder YouTube-Music-Playlist-ID oder YouTube-Music-Kanal-ID, Name, URL, Intervall, aktiviert, Zeitpunkt der letzten Prüfung). Ob eine Beobachtung Spotify oder YouTube Music ist, wird aus ihrer gespeicherten URL gelesen, sodass keine zusätzliche Spalte nötig ist.
 - Jeden erfolgreich heruntergeladenen Titel pro Beobachtung, einschließlich des Dateinamens auf der Festplatte
@@ -299,6 +316,20 @@ Der Zustand der Überwachung wird in einer SQLite-Datenbank unter `/data/downtif
 - Die Titel, die eine Beobachtung immer wieder nicht herunterladen kann (`watch_failures`), bis einer klappt, die Playlist verlässt oder die Beobachtung umgestellt wird
 
 Vor der Künstlerbeobachtung angelegte Datenbanken werden beim Start automatisch migriert; bestehende Zeilen funktionieren weiter als Playlist-Beobachtungen. Titel, die erfasst wurden, bevor Castify den obigen Verlauf führte, werden ihm einmalig beim ersten Start mit unbekanntem Ergebnis hinzugefügt (**Vor der Erfassung**) — die vom ersten Tag einer Beobachtung zählen als ihre erste Prüfung.
+
+## Download-Fortschritt
+
+Jeder Tab der Monitor-Seite beginnt mit einem Ring, der zeigt, wie weit seine Beobachtungen zusammen sind, und jede Beobachtung hat einen kleineren in der Spalte **Fortschritt**:
+
+- **Grün — Heruntergeladen**: Titel, die die Beobachtung will und die in deiner Bibliothek sind
+- **Gelb — Noch offen**: Titel, die noch nicht versucht wurden und warten
+- **Rot — Fehlgeschlagen**: Titel, die beim Versuch keine Quelle hatte (YouTube ging nicht, nicht auf Soulseek…). Die Beobachtung versucht sie später von selbst erneut; die rote Zahl öffnet in der Warteschlange die Liste **Fehlt noch**, wo du sie sofort erneut versuchen kannst
+
+Der Prozentwert wird abgerundet: **100 %** heißt, es ist nichts mehr offen. Bei einer Künstler-Beobachtung zählen die Titel der Veröffentlichungen, die sie herunterlädt (ihre Typen und Arten und die eingeschalteten Veröffentlichungen) und die schon erschienen sind: eine angekündigte zählt ab ihrem Erscheinungstag, und Titel, die du schon vor der Beobachtung hattest, zählen als heruntergeladen. Eine Veröffentlichung, deren Titelliste noch nicht gelesen wurde, kann nicht gezählt werden; der Ring nennt deshalb ihre Anzahl, und die Gesamtzahl kann noch steigen — **Alle Künstler prüfen** im Tab **Gesucht** liest sie, ohne etwas herunterzuladen. Bei einer Playlist zählen ihre Titel bei der letzten Prüfung.
+
+**Mehr als einmal heruntergeladene Titel** (ein gelbes ↻ neben einer Beobachtung) zählt Titel, die eine Beobachtung erneut geladen hat, statt sie in der Bibliothek zu finden. Ein paar sind normal — eine gelöschte und neu geladene Datei —, viele bei einer Beobachtung deuten darauf hin, dass sie immer wieder dieselben Titel lädt.
+
+Der Filter **Fehlschlagende Titel** zeigt nur die Beobachtungen mit fehlgeschlagenen Titeln, und **Sortieren nach** kann nach **Fortschritt** oder **Fehlgeschlagene Titel** ordnen. Die Ringe werden alle zwei Minuten aktualisiert, solange die Seite offen ist.
 
 ## Aktivität und Speicher je Beobachtung
 

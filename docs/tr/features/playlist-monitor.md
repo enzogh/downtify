@@ -28,7 +28,7 @@ Castify, 60 saniyede bir çalışan bir arka plan görevi tutar. Her taramada, e
 3. Yeni parçaları elle indirmeyle aynı işlem hattıyla indirir
 4. Çalma listesinin M3U dosyasını günceller (M3U üretimi etkinse)
 
-İzlemeyi eklediğiniz anda başlayan ilk denetim, çalma listesinde zaten olan her şeyi indirir; sonraki denetimler yalnızca o zamandan beri eklenenleri indirir. “Zaten indirilmiş” olan, indirme klasörüne bakılarak değil, küçük bir SQLite veritabanında (`/data` altındaki `downtify_monitor.db`) izlenir — bu yüzden indirilen bir dosyayı diskte başka bir yere (kendi kitaplık düzeninize, başka bir sürücüye, nereye olursa) taşımak, Castify’ın onun eksik olduğunu düşünüp sonraki denetimde yeniden indirmesine **neden olmaz**.
+İzlemeyi eklediğiniz anda başlayan ilk denetim, çalma listesinde zaten olan her şeyi indirir; sonraki denetimler yalnızca o zamandan beri eklenenleri indirir. “Zaten indirilmiş” olan, indirme klasörüne bakılarak değil, küçük bir SQLite veritabanında (`/data` altındaki `downtify_monitor.db`; PostgreSQL ile PostgreSQL veritabanında) izlenir — bu yüzden indirilen bir dosyayı diskte başka bir yere (kendi kitaplık düzeninize, başka bir sürücüye, nereye olursa) taşımak, Castify’ın onun eksik olduğunu düşünüp sonraki denetimde yeniden indirmesine **neden olmaz**.
 
 Ayrı bir tarama her saat çalışır ve indirilmiş her parçanın dosyasının hâlâ orada olup olmadığına bakar. Gerçekten silinen dosyalar (taşınanların aksine) o anda unutulur; böylece parça yeniden indirilmeye uygun hale gelir — anında değil, o saatlik taramadan sonraki izleme denetiminde.
 
@@ -65,6 +65,10 @@ Castify bu çalma listelerini kimliklerinden tanır ve:
 Kendi sürümünü korumak için şarkıları Spotify'da kendi çalma listene kopyala (hepsini seç, **Çalma listesine ekle**) ve onu izle: senin oluşturduğun bir çalma listesi herkes için aynıdır. Today's Top Hits veya "This Is …" gibi editoryal listeler de herkes için aynıdır ve işaretlenmez.
 
 Ya da kendi sürümünü [Spotify yardımcısı](spotify-companion.md) okusun: Spotify'a giriş yaptığın tarayıcıda çalışan isteğe bağlı bir tarayıcı uzantısıdır, böylece Spotify girişin hiçbir zaman Castify'a ulaşmaz.
+
+### Gizli Spotify çalma listeleri
+
+Spotify gizli bir çalma listesini yalnızca giriş yapmış ve onu görebilen kişilere gösterir; giriş yapmadan bağlantısı silinmiş bir listeninki gibi görünür. Böyle bir listeyi yapıştırdığında veya izlediğinde Castify bunu söyler. Listeyi Spotify'da herkese açık yap (**…** → **Herkese açık yap**) ya da [Spotify yardımcısını](spotify-companion.md#private-playlists) aç; giriş yaptığın bir tarayıcıdan listeyi okur.
 
 Bir mix daha önce izlendiyse, **Etkinlik ve şarkılar** sayfası ([aşağıya](#activity-and-storage-per-watch) bak) getirdiği şarkıları listeler; yerinde olmayanları bulup silebilirsin.
 
@@ -149,23 +153,23 @@ Kitaplıkta bir sanatçının sayfasında (`/library/artist`) bir **Sanatçıyı
 
 Sunucu izlemeyi ekledikten sonra düğme, aralığı ve seçenekleri değiştirebileceğiniz **İzleyici**’ye giden bir bağlantıya dönüşür; bir ret (örneğin sanatçı zaten izleniyorsa) pencerede gösterilir. Düğme [yalnızca kitaplık modunda](library-only.md) ve **Various Artists** sayfasında gösterilmez.
 
-## Check intervals
+## Denetim aralıkları
 
-| Label          | Minutes      | Best for                            |
-| -------------- | ------------ | ----------------------------------- |
-| Every 15 min   | 15           | Frequently updated playlists        |
-| Every 30 min   | 30           |                                     |
-| Every hour     | 60 (default) | Most playlists                      |
-| Every 3 hours  | 180          |                                     |
-| Every 6 hours  | 360          |                                     |
-| Every 12 hours | 720          |                                     |
-| Every day      | 1 440        | Slowly changing playlists           |
-| Every 3 days   | 4 320        |                                     |
-| Every week     | 10 080       | Playlists updated weekly            |
-| Every 2 weeks  | 20 160       |                                     |
-| Every month    | 43 200       | Archive or rarely updated playlists |
+| Etiket | Dakika | En uygun |
+|-------|---------|----------|
+| Her 15 dk | 15 | Sık güncellenen çalma listeleri |
+| Her 30 dk | 30 | |
+| Her saat | 60 (varsayılan) | Çoğu çalma listesi |
+| Her 3 saat | 180 | |
+| Her 6 saat | 360 | |
+| Her 12 saat | 720 | |
+| Her gün | 1 440 | Yavaş değişen çalma listeleri |
+| 3 günde bir | 4 320 | |
+| Her hafta | 10 080 | Haftalık güncellenen çalma listeleri |
+| Her 2 haftada | 20 160 | |
+| Her ay | 43 200 | Arşiv veya nadiren güncellenen çalma listeleri |
 
-You can change the interval of an existing playlist at any time from the monitor card without removing and re-adding it.
+Var olan bir çalma listesinin aralığını, kaldırıp yeniden eklemeden, izleyici kartından istediğiniz zaman değiştirebilirsiniz. Ya da birçok takibi tek seferde değiştirin: bkz. [Birçok takibi tek seferde değiştirme](#changing-many-watches-at-once).
 
 ## İzlenen çalma listelerini yönetme
 
@@ -187,6 +191,17 @@ Her satırda:
 - **⋯** — **Etkinlik ve şarkılar** (izlemenin kendi sayfası), duraklat/sürdür, bağlantıyı kopyala, orijinali aç veya **İzlemeyi bırak** (kayıt silinir; indirilen dosyalar korunur)
 
 **Etkinlik** ve **Depolama** diğerleri gibi birer sütundur: **Sütunlar** menüsünden gizleyebilir ya da genişliklerini değiştirebilirsin.
+
+### Birçok takibi tek seferde değiştirme
+
+Listenin üstündeki **Seç** düğmesine tıklayınca her satırda bir kutu çıkar. Takipleri işaretleyin (**Shift**+tıklama iki tıklama arasındakilerin hepsini işaretler) ya da arama ve **Tümü / Duraklatılan** filtresine uyan **Gösterilenlerin tümünü seç** seçeneğini kullanın. Listenin üstündeki çubuk tek bir değişikliği işaretlenen tüm takiplere uygular:
+
+- **Kontrol sıklığını değiştir…** — hepsine aynı aralık
+- **Duraklat** / **Sürdür**
+- **Şimdi kontrol et** — etkin olanları hemen kontrol eder
+- **Takibi bırak** — onaydan sonra; indirilen dosyalar kalır
+
+**Çalma listeleri** ve **Sanatçılar** sekmelerinde aynı şekilde çalışır. Arama değişince işaretli takipler işaretli kalır. **Bitti** (veya **Esc**) seçimden çıkar; sekme değiştirmek seçimi temizler.
 
 ### Bir izlemeyi düzenleme
 
@@ -228,6 +243,8 @@ Listenin üstündeki **Sırala** denetimi geçerli sekmeyi şuna göre sıralar:
 | Depolama artışı | Dönemin yeni şarkılarının kapladığı alan |
 | Kendine ait depolama | Başka hiçbir izlemenin tutmadığı şarkıların alanı |
 | İndirilen şarkılar | İzlemenin kendisinin indirdiği, diskteki şarkılar |
+| İlerleme           | İndirilen şarkıların oranı                        |
+| Başarısız şarkılar | En çok başarısız şarkısı olan önce                |
 
 Yanındaki düğme artan ve azalan sıra arasında geçiş yapar. Seçim tarayıcıda hatırlanır ve yalnızca listeyi değiştirir — denetim sırasını ya da zamanlamayı değil.
 
@@ -290,7 +307,7 @@ Bir dosya gerçekten kaybolursa — indirme klasöründen çıkardınız ya da e
 
 ## Depolama
 
-İzleyici durumu `/data/downtify_monitor.db` konumundaki bir SQLite veritabanında saklanır. Veritabanı şunları kaydeder:
+İzleyici durumu `/data/downtify_monitor.db` konumundaki bir SQLite veritabanında saklanır; bu varsayılan arka uçtur. PostgreSQL ([Veritabanı](../database.md)) ile aynı kayıtlar PostgreSQL veritabanında tutulur. Veritabanı şunları kaydeder:
 
 - Her izleme (tür, Spotify veya YouTube Music çalma listesi kimliği ya da YouTube Music kanal kimliği, ad, URL, aralık, etkin durumu, son denetim zamanı). Bir izlemenin Spotify mı YouTube Music mi olduğu saklanan URL’sinden okunur, bu yüzden ek bir sütun gerekmez.
 - İzleme başına başarıyla indirilen her parça, diskteki dosya adı dahil
@@ -299,6 +316,20 @@ Bir dosya gerçekten kaybolursa — indirme klasöründen çıkardınız ya da e
 - Her izlemenin indirmekte başarısız olmaya devam ettiği parçalar (`watch_failures`); biri başarılı olana, listeden çıkana ya da izleme başka bir hedefe yöneltilene kadar
 
 Sanatçı İzleme’den önce oluşturulan veritabanları başlangıçta otomatik taşınır; mevcut satırlar çalma listesi izlemeleri olarak çalışmaya devam eder. Castify yukarıdaki geçmişi tutmaya başlamadan önce kaydedilen parçalar, ilk açılışta bir kez bilinmeyen sonuçla (**Kayıttan önce**) eklenir — bir izlemenin ilk gününden olanlar onun ilk kontrolü sayılır.
+
+## İndirme ilerlemesi
+
+Monitor sayfasının her sekmesi, izlemelerinin hep birlikte ne kadar ilerlediğini gösteren bir halkayla başlar; her izlemenin de **İlerleme** sütununda daha küçük bir halkası vardır:
+
+- **Yeşil — İndirildi**: izlemenin istediği ve kitaplığınızda olan şarkılar
+- **Sarı — Kalan**: henüz denenmemiş, sırasını bekleyen şarkılar
+- **Kırmızı — Başarısız**: denendiğinde hiçbir kaynakta olmayan şarkılar (YouTube çalışmıyordu, Soulseek'te yoktu…). İzleme bunları daha sonra kendiliğinden yeniden dener; kırmızı sayı kuyruktaki **Hâlâ eksik** listesini açar, orada hemen yeniden deneyebilirsiniz
+
+Yüzde aşağı yuvarlanır; **%100** hiçbir şey kalmadığı anlamına gelir. Bir sanatçı izlemesinde, indirdiği (türleri ve çeşitleri ile açtığınız yayınlar) ve çıkmış yayınların parçaları sayılır: duyurulmuş bir yayın çıkış gününden itibaren sayılır ve izlemeden önce sahip olduğunuz şarkılar indirilmiş sayılır. Parça listesi henüz okunmamış bir yayın sayılamaz; halka bunlardan kaç tane olduğunu söyler ve toplam hâlâ artabilir — **Aranan** sekmesindeki **Tüm sanatçıları kontrol et** bunları hiçbir şey indirmeden okur. Bir çalma listesinde, son kontroldeki parçaları sayılır.
+
+**Birden fazla kez indirilen şarkılar** (bir izlemenin yanında sarı ↻) bir izlemenin kitaplıkta bulmak yerine yeniden indirdiği şarkıları sayar. Birkaç tane normaldir (silinip yeniden indirilen bir dosya); tek bir izlemede çok sayıda olması aynı şarkıları tekrar tekrar indirdiğini düşündürür.
+
+**Başarısız şarkılar** filtresi yalnızca başarısız şarkısı olan izlemeleri gösterir ve **Sırala** listeyi **İlerleme** ya da **Başarısız şarkılar** ölçütüne göre sıralayabilir. Halkalar sayfa açıkken iki dakikada bir yenilenir.
 
 ## İzleme başına etkinlik ve depolama
 

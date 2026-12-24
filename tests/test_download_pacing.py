@@ -19,9 +19,9 @@ from downtify.downloads.downloader import (
     is_rate_limited_error,
     note_rate_limited,
     request_pacing_seconds,
-    yt_extractor_args,
 )
 from downtify.sources.ytdlp import ip_rotation
+from downtify.sources.ytdlp import runtime as ytdlp_runtime
 from downtify.sources.ytdlp.ip_rotation import MAX_ROTATIONS_PER_ATTEMPT
 
 _SONG = {'name': 'Urus', 'artists': ['Favé']}
@@ -157,7 +157,7 @@ def test_a_bot_check_retries_once_paced(tmp_path, fake_ydl):
 def test_extractor_args_use_the_po_token_server_when_set(monkeypatch):
     monkeypatch.setenv('DOWNTIFY_POT_PROVIDER_URL', 'http://bgutil:4416')
     monkeypatch.setenv('DOWNTIFY_YT_PO_TOKEN', 'mweb.gvs+ABC')
-    args = yt_extractor_args()
+    args = ytdlp_runtime.extractor_args()
     assert args['youtubepot-bgutilhttp'] == {
         'base_url': ['http://bgutil:4416']
     }
@@ -168,7 +168,7 @@ def test_extractor_args_use_the_po_token_server_when_set(monkeypatch):
 def test_extractor_args_skip_the_po_token_server_by_default(monkeypatch):
     monkeypatch.delenv('DOWNTIFY_POT_PROVIDER_URL', raising=False)
     monkeypatch.delenv('DOWNTIFY_YT_PO_TOKEN', raising=False)
-    args = yt_extractor_args()
+    args = ytdlp_runtime.extractor_args()
     assert set(args) == {'youtube'}
     assert 'po_token' not in args['youtube']
 

@@ -597,9 +597,9 @@ def test_ones_own_devices_and_commands(client, monkeypatch):
     )
 
     # Every page and app of the account hears about it at once.
-    assert sent[-1][0] == maria['id']
-    assert sent[-1][1]['type'] == 'now_playing'
-    assert sent[-1][1]['players'][0]['player'] == 'app'
+    lists = [item for item in sent if item[1]['type'] == 'now_playing']
+    assert lists[-1][0] == maria['id']
+    assert lists[-1][1]['players'][0]['player'] == 'app'
 
     devices = client.get('/api/activity/devices', headers=phone).json()
     assert [row['player'] for row in devices] == ['app']

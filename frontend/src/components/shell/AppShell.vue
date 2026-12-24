@@ -51,6 +51,7 @@
     <BuyLinksDialog />
     <ShareCardDialog />
     <TrackOriginDialog />
+    <SongDetailsDialog v-if="auth.isAdmin.value" />
   </div>
 </template>
 
@@ -95,6 +96,7 @@ import EditTagsDialog from '../library/EditTagsDialog.vue'
 import BuyLinksDialog from '../library/BuyLinksDialog.vue'
 import ShareCardDialog from '../library/ShareCardDialog.vue'
 import TrackOriginDialog from '../monitor/TrackOriginDialog.vue'
+import SongDetailsDialog from '../library/SongDetailsDialog.vue'
 import API from '/src/model/api'
 import { useAccount } from '/src/model/account'
 import { useAuth } from '/src/model/auth'

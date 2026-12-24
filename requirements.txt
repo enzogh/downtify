@@ -31,13 +31,13 @@ click==8.5.1
     # via uvicorn
 colorama==0.4.6 ; sys_platform == 'win32'
     # via loguru
-cryptography==51.0.0
+cryptography==51.0.1
     # via joserfc
-fastapi==0.165.0
+fastapi==0.168.4
     # via downtify
 feedparser==6.0.14
     # via downtify
-feedparser-sgmllib==2.1.0
+feedparser-sgmllib==2.2.0
     # via feedparser
 h11==0.16.0
     # via
@@ -47,7 +47,7 @@ httpcore==1.0.9
     # via httpx
 httpx==0.29.0
     # via downtify
-idna==3.20
+idna==3.22
     # via
     #   anyio
     #   httpx
@@ -64,13 +64,13 @@ mutagen==1.48.1
     # via
     #   downtify
     #   yt-dlp
-opentelemetry-api==1.45.3
+opentelemetry-api==1.46.2
     # via fastapi
-psycopg==3.3.9
+psycopg==3.3.11
     # via downtify
-psycopg-binary==3.3.9 ; implementation_name != 'pypy'
+psycopg-binary==3.3.11 ; implementation_name != 'pypy'
     # via psycopg
-psycopg-pool==3.3.3
+psycopg-pool==3.3.4
     # via psycopg
 pycparser==3.12 ; (implementation_name != 'PyPy' and implementation_name != 'cpython') or (implementation_name == 'cpython' and platform_python_implementation != 'PyPy')
     # via cffi
@@ -91,7 +91,7 @@ requests==2.34.2
     #   ytmusicapi
 socksio==1.0.0
     # via httpx
-starlette==1.10.0
+starlette==1.11.2
     # via fastapi
 typing-extensions==4.16.0
     # via
@@ -110,11 +110,11 @@ typing-inspection==0.4.5
     #   pydantic
 tzdata==2026.6 ; sys_platform == 'win32'
     # via psycopg
-urllib3==2.8.0
+urllib3==2.8.1
     # via
     #   requests
     #   yt-dlp
-uvicorn==0.55.0
+uvicorn==0.58.0
     # via downtify
 websockets==17.4
     # via
@@ -122,11 +122,11 @@ websockets==17.4
     #   yt-dlp
 win32-setctime==1.2.1 ; sys_platform == 'win32'
     # via loguru
-yt-dlp==2026.11.23
+yt-dlp==2026.12.12
     # via downtify
-yt-dlp-ejs==0.8.0
+yt-dlp-ejs==0.9.0
     # via yt-dlp
-ytmusicapi==1.12.4
+ytmusicapi==1.12.5
     # via downtify
-zeroconf==0.154.0
+zeroconf==0.154.1
     # via downtify

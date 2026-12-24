@@ -71,6 +71,17 @@ class FairSlots:
     async def __aexit__(self, *_exc: object) -> None:
         self._release(0)
 
+    async def acquire(self) -> bool:
+        """Take one slot for no account in particular (owner ``0``), as
+        :meth:`asyncio.Semaphore.acquire`; :meth:`release` gives it back
+        (:mod:`downtify.maintenance.slots` waits for them this way)."""
+        await self._acquire(0)
+        return True
+
+    def release(self) -> None:
+        """Give back a slot taken with :meth:`acquire`."""
+        self._release(0)
+
     @contextlib.asynccontextmanager
     async def slot(self, owner: Hashable = 0) -> AsyncIterator[None]:
         """Hold one slot for *owner* for the duration of the block."""

@@ -6,6 +6,8 @@ icon: lucide/sliders-horizontal
 
 Abre **Ajustes** en la barra lateral (en el móvil: **Más → Ajustes**). La página se divide en secciones — General, Fuentes de audio, Descargas y archivos, Etiquetas y letras, Navidrome, Biblioteca y Acerca de. Los cambios quedan pendientes hasta que pulses **Guardar cambios** en la barra que aparece abajo; salir de la página con cambios sin guardar pregunta antes. Los ajustes se guardan en disco y sobreviven a los reinicios del contenedor.
 
+Para encontrar un ajuste, escribe unas palabras de su nombre —o de lo que hace— en **Buscar en ajustes**, arriba de la página; por ejemplo *portada*, *Discord* o *diagnóstico*. Los resultados muestran ajustes, botones como **Exportar diagnóstico** y secciones enteras, cada uno con la sección donde está. Elige uno (o pulsa **Enter** para el primero) y la página abre esa sección, se desplaza hasta él y lo resalta un momento. Solo se buscan las secciones que puedes abrir.
+
 ## Formato
 
 | Formato | Extensión | Notas |
@@ -97,6 +99,17 @@ El límite se aplica a toda descarga por lotes — descargas de playlists/álbum
 Los espacios se reparten de forma justa entre las cuentas. Cada espacio libre va a la cuenta con menos canciones descargándose en ese momento, así que una playlist larga puesta en cola por una persona no retiene una canción que otra pida después: empieza en el siguiente espacio libre. Las canciones de cada cuenta mantienen su orden. En un servidor con una sola cuenta (o sin inicio de sesión), la cola simplemente avanza en orden. Bajar el valor deja terminar las descargas en curso; no se corta nada.
 
 En una playlist o un álbum, mientras se descargan canciones, Castify ya busca las siguientes (sus datos completos y su coincidencia en YouTube Music), para que cada canción pueda empezar a descargarse en cuanto consiga un espacio. Solo ocurre cuando YouTube Music (o YouTube) es la primera [fuente de audio](#audio-provider); Soulseek, Deezer y SoundCloud siguen buscando cuando llega el turno de la canción. Nunca busca más de *Descargas en paralelo* + 2 canciones por adelantado, y cambiar las fuentes de audio mientras tanto hace que una canción se busque de nuevo.
+
+## Espacios para mantenimiento
+
+Espacios de descarga solo para las tareas de mantenimiento: reemplazar canciones del [informe de bitrate bajo](low-bitrate-report.md) y [Mejorar descargas de YouTube](youtube-upgrade.md). **Reemplazar audio** en la Biblioteca es un arreglo a mano, así que sigue usando los espacios normales. Elige **Desactivado (compartidos)**, el valor por defecto, o **de 1 a 8**.
+
+- **Desactivado**: estas tareas comparten los espacios de **Descargas simultáneas** con todas las demás descargas, como antes.
+- **De 1 a 8**: reciben ese número de espacios propios, además de **Descargas simultáneas**. Las descargas normales nunca los usan, y las tareas de mantenimiento nunca usan los normales, así que una mejora larga no espera a tus descargas y tus descargas nunca la esperan. Con 8 descargas simultáneas y 2 espacios para mantenimiento, se descargan hasta 10 canciones a la vez.
+
+**Mejorar descargas de YouTube** trabaja entonces en tantas canciones a la vez como espacios haya, y ya no espera a que terminen tus descargas (una cola en pausa la sigue deteniendo). Las búsquedas y transferencias de slskd de estas tareas usan los mismos espacios. El límite de contenedor recomendado en la página [Mantenimiento](maintenance.md) cuenta estos espacios como descargas. Un cambio se aplica sin reiniciar.
+
+Mientras el [Modo de enfoque](maintenance.md#focus-mode) está activado, estas tareas y **Reemplazar audio** usan todos los espacios juntos.
 
 ## Pausa entre descargas
 

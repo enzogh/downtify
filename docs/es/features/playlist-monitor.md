@@ -28,7 +28,7 @@ Castify mantiene una tarea en segundo plano que se ejecuta cada 60 segundos. En 
 3. Descarga las canciones nuevas con el mismo pipeline que una descarga manual
 4. Actualiza el archivo M3U de la playlist (si la generación de M3U está activada)
 
-La primera comprobación, que empieza en cuanto añades la vigilancia, descarga todo lo que ya hay en la playlist; las siguientes descargan solo lo añadido desde entonces. Lo «ya descargado» se registra en una pequeña base de datos SQLite (`downtify_monitor.db` en `/data`), no mirando la carpeta de descargas — así que mover un archivo descargado a otro sitio del disco (a tu propia organización de biblioteca, otra unidad, donde sea) **no** hace que Castify crea que falta y lo vuelva a descargar en la siguiente comprobación.
+La primera comprobación, que empieza en cuanto añades la vigilancia, descarga todo lo que ya hay en la playlist; las siguientes descargan solo lo añadido desde entonces. Lo «ya descargado» se registra en una pequeña base de datos SQLite (`downtify_monitor.db` en `/data`; con PostgreSQL, en la base de datos PostgreSQL), no mirando la carpeta de descargas — así que mover un archivo descargado a otro sitio del disco (a tu propia organización de biblioteca, otra unidad, donde sea) **no** hace que Castify crea que falta y lo vuelva a descargar en la siguiente comprobación.
 
 Un barrido aparte se ejecuta cada hora y comprueba si el archivo de cada canción descargada sigue ahí. Los archivos realmente borrados (a diferencia de los movidos) se olvidan en ese momento, así que la canción vuelve a poder descargarse — en la siguiente comprobación de la vigilancia tras ese barrido horario, no al instante.
 
@@ -65,6 +65,10 @@ Castify reconoce estas listas por su id y:
 Para quedarte con tu versión, copia sus canciones a una lista tuya en Spotify (selecciona todas, **Añadir a playlist**) y vigila esa lista: una lista creada por ti es igual para todos. Las listas editoriales como Today's Top Hits o "This Is …" también son iguales para todos y no se marcan.
 
 O deja que el [Compañero de Spotify](spotify-companion.md) lea tu propia versión: una extensión opcional del navegador que funciona donde tienes la sesión de Spotify iniciada, así tu sesión de Spotify nunca llega a Castify.
+
+### Playlists privadas de Spotify
+
+Spotify solo muestra una playlist privada a quien tiene la sesión iniciada y puede verla; sin sesión, su enlace parece el de una playlist borrada. Castify lo indica cuando pegas o vigilas una. Haz pública la playlist en Spotify (**…** → **Hacer pública**) o activa el [Compañero de Spotify](spotify-companion.md#private-playlists), que la lee desde un navegador donde tienes la sesión iniciada.
 
 Si ya vigilabas un mix, su página **Actividad y canciones** (ver [abajo](#activity-and-storage-per-watch)) lista las canciones que trajo, para que encuentres y borres las que no corresponden.
 
@@ -149,23 +153,23 @@ La página de un artista en la Biblioteca (`/library/artist`) tiene un botón **
 
 Cuando el servidor ha añadido la vigilancia, el botón pasa a ser un enlace a **Monitor**, donde cambias el intervalo y las opciones; un rechazo (por ejemplo, que el artista ya se vigila) se muestra en el diálogo. No aparece en el [modo solo biblioteca](library-only.md) ni en la página **Various Artists**.
 
-## Check intervals
+## Intervalos de comprobación
 
-| Label          | Minutes      | Best for                            |
-| -------------- | ------------ | ----------------------------------- |
-| Every 15 min   | 15           | Frequently updated playlists        |
-| Every 30 min   | 30           |                                     |
-| Every hour     | 60 (default) | Most playlists                      |
-| Every 3 hours  | 180          |                                     |
-| Every 6 hours  | 360          |                                     |
-| Every 12 hours | 720          |                                     |
-| Every day      | 1 440        | Slowly changing playlists           |
-| Every 3 days   | 4 320        |                                     |
-| Every week     | 10 080       | Playlists updated weekly            |
-| Every 2 weeks  | 20 160       |                                     |
-| Every month    | 43 200       | Archive or rarely updated playlists |
+| Etiqueta | Minutos | Ideal para |
+|-------|---------|----------|
+| Cada 15 min | 15 | Playlists que se actualizan a menudo |
+| Cada 30 min | 30 | |
+| Cada hora | 60 (por defecto) | La mayoría de las playlists |
+| Cada 3 horas | 180 | |
+| Cada 6 horas | 360 | |
+| Cada 12 horas | 720 | |
+| Cada día | 1 440 | Playlists que cambian despacio |
+| Cada 3 días | 4 320 | |
+| Cada semana | 10 080 | Playlists actualizadas semanalmente |
+| Cada 2 semanas | 20 160 | |
+| Cada mes | 43 200 | Archivo o playlists que rara vez se actualizan |
 
-You can change the interval of an existing playlist at any time from the monitor card without removing and re-adding it.
+Puedes cambiar el intervalo de una playlist existente en cualquier momento desde la tarjeta del monitor, sin quitarla y volver a añadirla. O para muchos seguimientos a la vez: consulta [Cambiar muchos seguimientos a la vez](#changing-many-watches-at-once).
 
 ## Gestionar las playlists vigiladas
 
@@ -187,6 +191,17 @@ En cada fila:
 - **⋯** — **Actividad y canciones** (la página de la vigilancia), pausar/reanudar, copiar el enlace, abrir el original o **Dejar de vigilar** (se borra el registro; los archivos descargados se conservan)
 
 **Actividad** y **Almacenamiento** son columnas como las demás: ocúltalas o cambia su ancho desde **Columnas**.
+
+### Cambiar muchos seguimientos a la vez
+
+Pulsa **Seleccionar** sobre la lista y cada fila tendrá una casilla. Marca los seguimientos (con **Mayús**+clic se marcan todos entre dos clics) o usa **Seleccionar todo lo mostrado**, que respeta la búsqueda y el filtro **Todos / En pausa**. La barra sobre la lista aplica un mismo cambio a todos los marcados:
+
+- **Cambiar comprobaciones a…** — el mismo intervalo para todos
+- **Pausar** / **Reanudar**
+- **Comprobar ahora** — comprueba los activos de inmediato
+- **Dejar de seguir** — tras una confirmación; los archivos descargados se conservan
+
+Funciona igual en las pestañas **Listas** y **Artistas**. Los marcados siguen marcados al cambiar la búsqueda. **Listo** (o **Esc**) sale de la selección; cambiar de pestaña la vacía.
 
 ### Editar una vigilancia
 
@@ -228,6 +243,8 @@ El control **Ordenar por** sobre la lista ordena la pestaña actual por:
 | Crecimiento del almacenamiento | Espacio de las canciones nuevas del periodo |
 | Almacenamiento solo suyo | Espacio de las canciones que ninguna otra vigilancia tiene |
 | Canciones descargadas | Canciones en disco que descargó la propia vigilancia |
+| Progreso              | Parte de sus canciones descargada                    |
+| Canciones fallidas    | Primero las que más fallidas tienen                  |
 
 El botón de al lado alterna entre orden ascendente y descendente. La elección se recuerda en el navegador y solo cambia la lista — no el orden de comprobación ni el calendario.
 
@@ -290,7 +307,7 @@ Si un archivo desaparece de verdad — lo sacaste de la carpeta de descargas, o 
 
 ## Almacenamiento
 
-El estado del monitor se guarda en una base de datos SQLite en `/data/downtify_monitor.db`. La base de datos registra:
+El estado del monitor se guarda en una base de datos SQLite en `/data/downtify_monitor.db`, el backend predeterminado. Con PostgreSQL ([Base de datos](../database.md)), los mismos registros se guardan en la base de datos PostgreSQL. La base de datos registra:
 
 - Cada vigilancia (tipo, id de playlist de Spotify o YouTube Music o id de canal de YouTube Music, nombre, URL, intervalo, estado activo, hora de la última comprobación). Si una vigilancia es de Spotify o de YouTube Music se lee de su URL guardada, así que no hace falta una columna extra.
 - Cada canción descargada con éxito por vigilancia, incluido el nombre del archivo en disco
@@ -299,6 +316,20 @@ El estado del monitor se guarda en una base de datos SQLite en `/data/downtify_m
 - Las pistas que cada vigilancia sigue sin poder descargar (`watch_failures`), hasta que una funciona, sale de la playlist o la vigilancia se redirige
 
 Las bases de datos creadas antes de la Vigilancia de artistas se migran automáticamente al iniciar; las filas existentes siguen funcionando como vigilancias de playlists. Las pistas registradas antes de que Castify guardara el historial anterior se añaden a él una vez, en el primer arranque, con un resultado desconocido (**Antes del registro**) — las del primer día de una vigilancia cuentan como su primera comprobación.
+
+## Progreso de descarga
+
+Cada pestaña de la página Monitor empieza con un anillo que muestra cuánto han avanzado sus vigilancias en conjunto, y cada vigilancia tiene uno más pequeño en su columna **Progreso**:
+
+- **Verde — Descargadas**: canciones que la vigilancia quiere y que están en tu biblioteca
+- **Amarillo — Pendientes**: canciones aún sin intentar, esperando su turno
+- **Rojo — Fallidas**: canciones que ninguna fuente tenía cuando se intentaron (YouTube no funcionaba, no estaban en Soulseek…). La vigilancia las vuelve a intentar más tarde por sí sola; el número rojo abre la lista **Aún faltan** de la cola, donde puedes volver a intentarlas ya
+
+El porcentaje se redondea hacia abajo, así que **100 %** significa que no queda nada. En una vigilancia de artista cuentan las pistas de los lanzamientos que descarga (sus tipos y clases, y los lanzamientos activados) que ya han salido: uno anunciado cuenta desde su día de lanzamiento, y las canciones que tenías antes de la vigilancia cuentan como descargadas. Un lanzamiento cuya lista de pistas aún no se ha leído no se puede contar; el anillo dice cuántos hay y el total aún puede crecer: **Comprobar todos los artistas**, en la pestaña **Buscados**, los lee sin descargar nada. En una playlist cuentan sus pistas en la última comprobación.
+
+**Canciones descargadas más de una vez** (un ↻ amarillo junto a una vigilancia) cuenta las canciones que una vigilancia volvió a descargar en lugar de encontrarlas en la biblioteca. Unas pocas es normal (un archivo borrado y descargado de nuevo); muchas en una misma vigilancia sugieren que descarga las mismas canciones una y otra vez.
+
+El filtro **Canciones fallidas** muestra solo las vigilancias con canciones fallidas, y **Ordenar por** puede ordenar por **Progreso** o **Canciones fallidas**. Los anillos se actualizan cada dos minutos mientras la página está abierta.
 
 ## Actividad y almacenamiento por vigilancia
 

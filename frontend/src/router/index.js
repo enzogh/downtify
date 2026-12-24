@@ -3,10 +3,11 @@ import config from '/src/config'
 import { useJamSheet } from '/src/model/jamSheet'
 import { ADMIN_SECTIONS } from '/src/lib/auth'
 
-const LIBRARY_TABS = 'tracks|albums|artists|playlists'
+const LIBRARY_TABS = 'tracks|albums|artists|playlists|videos'
 const CHARTS_TABS = 'tracks|albums|artists|playlists'
 
-const routes = [
+// Exported for tests; the app uses the router below.
+export const routes = [
   {
     // Lazy like the rest: importing it starts the signed-in app's data,
     // which a public page (a shared song) must never load.
@@ -51,22 +52,36 @@ const routes = [
     component: () => import('/src/views/QueueView.vue'),
   },
   {
+    // Heavy library jobs: what runs, what waits, and the memory they
+    // share (admins).
+    path: '/maintenance',
+    name: 'Maintenance',
+    component: () => import('/src/views/MaintenanceView.vue'),
+  },
+  {
+    // The old maintenance pages, now sections of Maintenance: each opens
+    // its own section (here the Library upgrade). Kept above the Library
+    // route, names unchanged.
+    path: '/library/upgrade',
+    name: 'Upgrade',
+    redirect: { name: 'Maintenance', hash: '#library-upgrade' },
+  },
+  {
+    // The Low-bitrate report's section.
+    path: '/library/low-bitrate',
+    name: 'LowBitrate',
+    redirect: { name: 'Maintenance', hash: '#low-bitrate' },
+  },
+  {
+    // The YouTube upgrade's section.
+    path: '/library/youtube-upgrade',
+    name: 'YoutubeUpgrade',
+    redirect: { name: 'Maintenance', hash: '#youtube-upgrade' },
+  },
+  {
     path: `/library/:tab(${LIBRARY_TABS})?`,
     name: 'Library',
     component: () => import('/src/views/LibraryView.vue'),
-  },
-  {
-    // Library maintenance: scan what's on disk and repair it.
-    path: '/library/upgrade',
-    name: 'Upgrade',
-    component: () => import('/src/views/UpgradeView.vue'),
-  },
-  {
-    // Library files under a bitrate (admins), and better copies from
-    // Soulseek to replace them with, one approval at a time.
-    path: '/library/low-bitrate',
-    name: 'LowBitrate',
-    component: () => import('/src/views/LowBitrateView.vue'),
   },
   {
     // Library storage and usage (admins): size, growth, downloads and
@@ -141,11 +156,27 @@ const routes = [
     component: () => import('/src/views/StatsView.vue'),
   },
   {
+    // Your year in music: one calendar year of the account's plays, with
+    // a share image. Opened from the cards on Stats.
+    path: '/stats/year/:year',
+    name: 'StatsYear',
+    component: () => import('/src/views/YearRecapView.vue'),
+  },
+  {
     // Deezer's own "what's trending" chart: tracks, albums, artists and
     // playlists, one tab each.
     path: `/charts/:tab(${CHARTS_TABS})?`,
     name: 'Charts',
     component: () => import('/src/views/ChartsView.vue'),
+  },
+  {
+    // The Doctor moved from Settings to its Maintenance section.
+    path: '/settings/doctor',
+    redirect: { name: 'Maintenance', hash: '#doctor' },
+  },
+  {
+    path: '/admin/doctor',
+    redirect: { name: 'Maintenance', hash: '#doctor' },
   },
   {
     path: '/settings/:section?',

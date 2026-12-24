@@ -7,6 +7,7 @@ import asyncio
 import os
 import sys
 from pathlib import Path
+from typing import Optional
 
 from loguru import logger
 from uvicorn import Config, Server
@@ -18,7 +19,7 @@ import downtify.sources.ytdlp.boot  # noqa: F401
 from downtify import __version__
 from downtify.core import paths
 from downtify.core.db import runtime as db_runtime
-from downtify.core.db.config import DbConfig
+from downtify.core.db.config import DbConfig, resolve_database_url
 from downtify.core.db.core import Database
 from downtify.core.db.migrate_sqlite import (
     MigrationError,
@@ -80,9 +81,9 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument('--web-use-output-dir', action='store_true')
     # db-migrate only: copy an SQLite install into PostgreSQL.
     parser.add_argument('--from-sqlite', default=str(paths.DATABASE_DIR))
-    parser.add_argument(
-        '--to', default=os.getenv('DATABASE_URL') or '', metavar='URL'
-    )
+    # Unset: the URL the server would use (DATABASE_URL, DATABASE_URL_FILE
+    # or POSTGRES_HOST and friends), resolved in _db_migrate.
+    parser.add_argument('--to', default='', metavar='URL')
     parser.add_argument('--force', action='store_true')
     args, _ = parser.parse_known_args()
     return args
@@ -107,18 +108,24 @@ def _db_migrate(args: argparse.Namespace) -> int:
     copy an SQLite install into the PostgreSQL database at URL. Returns the
     exit status: 0 when every table checks out, 1 otherwise."""
 
-    url = (args.to or '').strip()
-    if not url:
-        logger.error(
-            'db-migrate needs a PostgreSQL URL: pass --to or set DATABASE_URL.'
-        )
-        return 1
-    data_dir = Path(args.from_sqlite)
     try:
-        cfg = DbConfig.from_env({**os.environ, 'DATABASE_URL': url})
+        url = (args.to or '').strip() or resolve_database_url() or ''
+        if not url:
+            logger.error(
+                'db-migrate needs a PostgreSQL URL: pass --to, or set '
+                'DATABASE_URL (or POSTGRES_HOST and friends).'
+            )
+            return 1
+        # --to wins over whatever the environment points to.
+        cfg = DbConfig.from_env({
+            **os.environ,
+            'DATABASE_URL': url,
+            'DATABASE_URL_FILE': '',
+        })
     except ValueError as exc:
         logger.error('db-migrate: {}', exc)
         return 1
+    data_dir = Path(args.from_sqlite)
     db = Database.for_group(cfg, 'library')
     try:
         report = migrate(data_dir, db, force=args.force)
@@ -133,16 +140,29 @@ def _db_migrate(args: argparse.Namespace) -> int:
         logger.error('db-migrate: verification failed, see the report above')
         return 1
     logger.info(
-        'db-migrate done. Set DATABASE_URL to use PostgreSQL; the SQLite '
+        'db-migrate done. Set DATABASE_URL (or POSTGRES_HOST and friends) '
+        'to use PostgreSQL; the SQLite '
         'files in {} are left as they were.',
         data_dir,
     )
     return 0
 
 
+#: One-off commands, often run with ``docker exec`` while the server is
+#: up: they log to the terminal only, so two processes never rotate the
+#: same log file.
+ONE_OFF_MODES = frozenset({'auth-reset', 'db-migrate'})
+
+
+def log_dir_for(mode: str) -> Optional[Path]:
+    """Where *mode* keeps its log file; None for the one-off commands."""
+
+    return None if mode in ONE_OFF_MODES else paths.DATABASE_DIR
+
+
 def main() -> None:
     args = _parse_args()
-    setup_logging(args.log_level)
+    setup_logging(args.log_level, log_dir_for(args.mode))
     if args.mode == 'auth-reset':
         _auth_reset()
         return None

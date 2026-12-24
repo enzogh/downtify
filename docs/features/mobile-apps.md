@@ -9,7 +9,7 @@ Castify can serve apps on your phone: they browse and stream the library straigh
 ::: warning The app is still in development
 **Settings → Apps** is marked *Experimental*. The server side described on this page is finished and working, but **no version of the Android app has been published yet**, so there is nothing to install for now, and details of pairing and streaming may still change between Castify versions.
 
-The app is built in the open at [henriquesebastiao/downtify-android](https://github.com/henriquesebastiao/downtify-android). Anything else can be built against the same API — see the [mobile client contract](../mobile-client-contract.md).
+The app is built in the open at [henriquesebastiao/downtify-android](https://github.com/henriquesebastiao/downtify-android). The iPhone and iPad app, made by the community, is at [michaelmoskie/Downtify-IOS-Client](https://github.com/michaelmoskie/Downtify-IOS-Client). Anything else can be built against the same API — see the [mobile client contract](../mobile-client-contract.md).
 :::
 
 ## Signing in from the app

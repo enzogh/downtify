@@ -4,12 +4,17 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import threading
 import time
-from collections.abc import Hashable
+from collections import Counter
+from collections.abc import Awaitable, Hashable
+from contextvars import ContextVar
 from pathlib import Path
 from typing import (
     Any,
+    Callable,
     Collection,
+    NamedTuple,
     Optional,
 )
 
@@ -22,7 +27,7 @@ from downtify.auth.storage_quota import (
     QuotaExceededError,
 )
 from downtify.discovery import artist_profile
-from downtify.downloads import history, music_video
+from downtify.downloads import disk_guard, history, music_video
 from downtify.downloads.downloader import (
     DOWNLOAD_EXECUTOR,
     NoAudioMatchError,
@@ -48,6 +53,7 @@ from downtify.library import library_only
 from downtify.library.catalog import (
     merge_library_listing_file,
     resolve_library_file,
+    resolve_library_video,
 )
 from downtify.library.paths import (
     library_stored_path,
@@ -69,6 +75,8 @@ from downtify.services import activity as activity_service
 from downtify.services import artists as artist_service
 from downtify.services import ownership, playlist_sync, quota
 from downtify.services import state as app_state
+from downtify.services import user_folders as user_folder_service
+from downtify.services.settings import clamp_parallel_downloads
 from downtify.services.state import state
 from downtify.sources import providers, slskd_outage
 from downtify.sources.slskd import (
@@ -203,8 +211,9 @@ async def _pause_for_slskd_outage() -> None:
     watch = slskd_outage.watch
     count = watch.streak
     why = slskd_outage.reason_text(watch.last_reason)
-    await set_queue_paused(True)
+    # Before the pause: nobody may take it for the user's own.
     watch.paused_by_outage = True
+    await set_queue_paused(True)
     logger.warning(
         'slskd: {} downloads in a row could not use slskd ({}); '
         'download queue paused until slskd is back',
@@ -255,10 +264,12 @@ async def watch_slskd_outage() -> None:
         watch.reset()
         await set_queue_paused(False)
         logger.info('slskd: back on the Soulseek network; queue resumed')
+        focused = queue_pause.focused
         notifications.emit(
             'slskd_outage',
-            'downloads resumed',
-            'slskd is logged in to Soulseek again.',
+            'slskd is back' if focused else 'downloads resumed',
+            'slskd is logged in to Soulseek again.'
+            + (f' {FOCUS_HOLDS}' if focused else ''),
         )
         return
 
@@ -472,6 +483,42 @@ def _forget_history(song_ids: Optional[Collection[str]] = None) -> None:
 #: once share one download instead of writing one file twice.
 _download_locks: dict[str, asyncio.Lock] = {}
 
+#: Song key saying what put a job in the queue (#394, item 8):
+#: ``{kind, name?, url?}``. Kept on the song itself, so every job event,
+#: ``GET /api/queue``, the saved pending and failed copies and a
+#: restart all carry it without a field of their own. Monitor's songs
+#: say it with ``watch`` instead (see ``monitor.with_watch``).
+QUEUED_BY = 'queued_by'
+
+#: The kinds the queue knows how to name.
+QUEUED_BY_KINDS = frozenset({
+    'song',  # one song (a link, search, Discover, Retry)
+    'playlist',  # a playlist download
+    'album',  # an album download
+    'csv',  # a CSV import
+    'doctor',  # Doctor → Complete albums
+    'backup',  # songs missing after a backup restore
+    'replace',  # Replace audio
+    'low_bitrate',  # Low-bitrate report → Replace
+    'app',  # a music app, through the Subsonic API
+})
+
+
+def mark_queued_by(
+    song: dict[str, Any], kind: str, name: str = '', url: str = ''
+) -> dict[str, Any]:
+    """Say on *song* what queued it, unless it already says: a retried
+    song keeps what first queued it. Returns *song*."""
+
+    if kind in QUEUED_BY_KINDS and not isinstance(song.get(QUEUED_BY), dict):
+        origin: dict[str, str] = {'kind': kind}
+        if str(name or '').strip():
+            origin['name'] = str(name).strip()[:200]
+        if str(url or '').startswith('https://'):
+            origin['url'] = str(url)[:500]
+        song[QUEUED_BY] = origin
+    return song
+
 
 def register_job(
     song: dict[str, Any], status: str = 'queued', user_id: int = 0
@@ -526,16 +573,28 @@ def job_users(job: dict[str, Any]) -> set[int]:
     return set()
 
 
-def _note_download_owner(stored_path: str, user_id: int) -> None:
-    """Record *user_id* as an owner of an on-disk download (best effort).
+def _note_download_owner(
+    stored_path: str,
+    user_id: int,
+    song: Optional[dict[str, Any]] = None,
+    subdir: Optional[str] = None,
+) -> str:
+    """Record *user_id* as an owner of an on-disk download (best effort)
+    and return the file as theirs.
 
     Called for fresh downloads and for dedup hits alike, so two users
-    asking for the same track share the one file with one row each.
-    Never fails the download it runs next to.
+    asking for the same track share the one file with one row each -
+    or, with a folder of their own for each account, each gets the file
+    linked into their folder (:mod:`downtify.services.user_folders`) and
+    owns that copy. Never fails the download it runs next to.
     """
 
+    if user_id:
+        stored_path = user_folder_service.place_for(
+            stored_path, user_id, song, subdir
+        )
     if not user_id or state.track_owners is None or state.downloader is None:
-        return
+        return stored_path
     try:
         full = locate_library_file(
             stored_path,
@@ -557,14 +616,23 @@ def _note_download_owner(stored_path: str, user_id: int) -> None:
         logger.opt(exception=True).debug(
             'Could not record owner for {}', stored_path
         )
+    return stored_path
 
 
-def _note_download_owners(stored_path: str, user_ids: Collection[int]) -> None:
-    """Claim one finished file for every account waiting on its job."""
+def _note_download_owners(
+    stored_path: str,
+    user_ids: Collection[int],
+    song: Optional[dict[str, Any]] = None,
+    subdir: Optional[str] = None,
+) -> dict[int, str]:
+    """Claim one finished file for every account waiting on its job:
+    ``{user id: the file as theirs}``."""
 
-    for waiter in sorted(set(user_ids)):
-        if waiter:
-            _note_download_owner(stored_path, waiter)
+    return {
+        waiter: _note_download_owner(stored_path, waiter, song, subdir)
+        for waiter in sorted(set(user_ids))
+        if waiter
+    }
 
 
 def pending_download(
@@ -713,9 +781,16 @@ queue_pause.on_drained = _broadcast_queue_state
 
 
 async def queue_turn(
-    song_id: str, job: dict[str, Any], song: dict[str, Any]
+    song_id: str,
+    job: dict[str, Any],
+    song: dict[str, Any],
+    *,
+    maintenance: bool = False,
 ) -> bool:
     """Wait while the queue is paused; whether the job should still run.
+
+    Focus holds a job like a pause does, except a *maintenance* one,
+    which waits only for the ordinary pause.
 
     The paused job keeps its concurrency slot and shows as waiting again
     (every job waits as ``queued`` until it has a slot). A job taken off
@@ -723,7 +798,7 @@ async def queue_turn(
     instead of started.
     """
 
-    if queue_pause.paused:
+    if queue_pause.paused if maintenance else queue_pause.blocked:
         if job.get('status') != 'queued':
             job['status'] = 'queued'
             await state.connections.broadcast_job(
@@ -735,7 +810,7 @@ async def queue_turn(
                     'status': 'queued',
                 },
             )
-        await queue_pause.wait()
+    await queue_pause.wait_for_start(maintenance=maintenance)
     if state.download_jobs.get(song_id) is job:
         return True
     logger.info('Skipping download (removed from the queue): {}', song_id)
@@ -758,8 +833,7 @@ async def run_download(
     """Run a single download to completion, updating jobs state and broadcasting WS events.
 
     The concurrency slot is acquired before the existing-file check and
-    before the ``downloading`` broadcast, so a batch that starts every
-    row at once cannot announce or look up all of them together. When
+    before the ``downloading`` broadcast, including for batch rows. When
     *delay_seconds* is positive, that same slot stays held for that long
     after a successful download, so the next row can't start until the
     delay has elapsed. This is only meant for multi-song orchestration
@@ -788,9 +862,15 @@ async def run_download(
         raise HTTPException(status_code=409, detail=library_only.DETAIL)
     if state.downloader is None:
         raise RuntimeError('Downloader not ready')
-
     loop = state.loop or asyncio.get_running_loop()
     job = state.download_jobs.get(song_id)
+    if pending_saved and job is None:
+        # A deferred batch row was removed before a worker reached it.
+        return None
+    # Resolve the folder only after capturing the job that was queued.
+    song = await asyncio.to_thread(user_folder_service.for_user, song, user_id)
+    if pending_saved and state.download_jobs.get(song_id) is not job:
+        return None
     if job is None:
         song_id = register_job(song, status='downloading', user_id=user_id)
         job = state.download_jobs[song_id]
@@ -828,13 +908,16 @@ async def run_download(
         async with lock:
             if job.get('status') == 'done' and job.get('filename'):
                 sharers = job_users(job)
+                placed: dict[int, str] = {}
                 if sharers:
-                    await asyncio.to_thread(
+                    placed = await asyncio.to_thread(
                         _note_download_owners,
                         job['filename'],
                         sharers,
+                        song,
+                        subdir,
                     )
-                return job['filename']
+                return placed.get(user_id) or job['filename']
             # YouTube's passing blocks get the song queued again for a
             # later try instead of an error the user has to retry.
             later = list(DEFERRED_RETRY_DELAYS_SECONDS)
@@ -872,6 +955,8 @@ async def run_download(
                             'status': 'queued',
                         },
                     )
+                    # The rest of the batch goes on meanwhile.
+                    _leave_queue_worker()
                     await _sleep_before_retry(wait)
     except asyncio.CancelledError:
         # Shutting down mid-queue: the saved job stays, so the next
@@ -881,7 +966,9 @@ async def run_download(
     finally:
         if not lock.locked():
             _download_locks.pop(song_id, None)
-        if not keep_pending:
+        # Clear completed can hide a finished job during its delay.
+        # Only a replacement job still needs the saved row.
+        if not keep_pending and state.download_jobs.get(song_id, job) is job:
             await _forget_pending([song_id])
             await _remember_finished(song_id, job)
 
@@ -902,10 +989,14 @@ async def _sleep_before_retry(seconds: float) -> None:
 
 
 async def _finish_with_existing(
-    song: dict[str, Any], job: dict[str, Any], subdir: Optional[str]
+    song: dict[str, Any],
+    job: dict[str, Any],
+    subdir: Optional[str],
+    user_id: int = 0,
 ) -> Optional[str]:
     """With *Overwrite existing files* off, end *job* with the song's
-    copy already in the library - its stored path, or ``None``."""
+    copy already in the library - its stored path (as *user_id* has it,
+    linked into their own folder when they have one), or ``None``."""
 
     if getattr(state.downloader, 'overwrite_existing_files', True):
         return None
@@ -936,10 +1027,15 @@ async def _finish_with_existing(
         message=skip_message,
     )
     sharers = job_users(job)
+    placed: dict[int, str] = {}
     if sharers:
         # The file is shared, the ownership isn't: everyone waiting on
         # this job asked for it too.
-        await asyncio.to_thread(_note_download_owners, existing, sharers)
+        placed = await asyncio.to_thread(
+            _note_download_owners, existing, sharers, song, subdir
+        )
+    existing = placed.get(user_id) or existing
+    job['filename'] = existing
     await _claim_pending_playlist_songs(song, existing)
     await state.connections.broadcast_job(
         job_users(job),
@@ -1001,7 +1097,9 @@ async def _run_download_locked(
             if not await queue_turn(song_id, job, song):
                 return None
             async with queue_pause.running():
-                existing = await _finish_with_existing(song, job, subdir)
+                existing = await _finish_with_existing(
+                    song, job, subdir, user_id
+                )
                 if existing:
                     return existing
                 # Checked as it starts, not only when it was asked for:
@@ -1076,7 +1174,11 @@ async def _run_download_locked(
                         # _record_finished_download; everyone else waiting
                         # on the shared job claims the same file too.
                         await asyncio.to_thread(
-                            _note_download_owners, filename, others
+                            _note_download_owners,
+                            filename,
+                            others,
+                            song,
+                            subdir,
                         )
                 invalidate_library_paths_cache()
                 await state.connections.broadcast_job(
@@ -1229,6 +1331,9 @@ def _fetch_music_video(song: dict[str, Any], stored: str) -> Optional[str]:
         )
         if full is None:
             return None
+        chosen = music_video.valid_video_id(song.get('music_video_id'))
+        if chosen:
+            return _fetch_chosen_video(song, stored, full, chosen)
         return music_video.fetch_for_track(
             song=song,
             stored=stored,
@@ -1245,42 +1350,211 @@ def _fetch_music_video(song: dict[str, Any], stored: str) -> Optional[str]:
         return None
 
 
-def schedule_music_video(song: dict[str, Any], stored: str) -> bool:
-    """With *Download music videos* on, queue the music video of the
-    song just saved at *stored* (one at a time, apart from the download
-    queue). Whether one was queued."""
+def _fetch_chosen_video(
+    song: dict[str, Any], stored: str, full: Path, video_id: str
+) -> Optional[str]:
+    """Blocking: save the hand-picked video *video_id* as the music
+    video of the library song *stored* (at *full*)."""
 
-    if not state.settings.get('download_music_videos') or not stored:
+    ctx = app_state.library_context()
+    return music_video.fetch_chosen(
+        video_id=video_id,
+        song=song,
+        stored=stored,
+        full=full,
+        downloader=state.downloader,
+        store=state.music_videos,
+        settings=state.settings,
+        stored_of=lambda path: library_stored_path(
+            path, ctx.download_dir, ctx.slskd_dir, ctx.extra_dirs
+        ),
+        resolve_video=lambda video: resolve_library_video(video, ctx),
+    )
+
+
+def schedule_music_video(song: dict[str, Any], stored: str) -> bool:
+    """Queue the music video of the song just saved at *stored* (one at
+    a time, apart from the download queue): the video picked on the
+    search page when the song row names one (``music_video_id``), else
+    the one looked up with *Download music videos* on. Whether one was
+    queued."""
+
+    if not stored or state.music_videos is None or 'replace' in song:
         return False
-    if state.music_videos is None or 'replace' in song:
+    chosen = music_video.valid_video_id(song.get('music_video_id'))
+    if not chosen and not state.settings.get('download_music_videos'):
         return False
     music_video.executor().submit(_fetch_music_video, dict(song), stored)
     return True
 
 
+async def save_chosen_music_video(
+    entry: dict[str, Any], video_id: str
+) -> Optional[str]:
+    """Save the video *video_id* as the music video of the library song
+    *entry* (a listing row) and wait for it: the video's library path,
+    ``None`` when YouTube gave no file. Raises what the download raised
+    (yt-dlp errors) and :class:`LookupError` when the song's file is
+    gone."""
+
+    stored = str(entry.get('file') or '').replace('\\', '/')
+    if state.downloader is None or state.music_videos is None:
+        raise LookupError('Music videos are not ready yet')
+    ctx = app_state.library_context()
+    full = locate_library_file(
+        stored, ctx.download_dir, ctx.slskd_dir, ctx.extra_dirs
+    )
+    if full is None:
+        raise LookupError('Song not found in the library')
+    song = {
+        'name': entry.get('title') or '',
+        'artist': entry.get('artist') or '',
+        'album': entry.get('album') or '',
+        'track_number': entry.get('track_number') or '',
+    }
+    future = music_video.submit_chosen(
+        stored,
+        video_id,
+        lambda: _fetch_chosen_video(song, stored, full, video_id),
+    )
+    return await asyncio.wrap_future(future)
+
+
 def global_queue_status() -> dict[str, Any]:
+    """The pause switch's status, with a library upgrade still finishing
+    its track counted as running. Only an ordinary pause stops that one:
+    Focus lets it go on, so there it isn't waited for."""
+
     status = queue_pause.status()
     runner = state.upgrade_runner
-    if status['paused'] and runner is not None and runner.busy():
+    if queue_pause.paused and runner is not None and runner.busy():
         status['active'] += 1
         status['state'] = 'pausing'
     return status
 
 
+class _PauseOwner(NamedTuple):
+    holding: Callable[[], bool]
+    let_go: Callable[[], None]
+
+
+_pause_owners: dict[str, _PauseOwner] = {}
+
+
+def register_pause_owner(
+    name: str, holding: Callable[[], bool], let_go: Callable[[], None]
+) -> None:
+    """A feature that pauses the queue by itself. *holding*: the pause is
+    its own. *let_go*: it will not resume the queue any more."""
+
+    _pause_owners[name] = _PauseOwner(holding, let_go)
+
+
+def paused_by_feature() -> bool:
+    """Whether a feature, not the user, holds the queue's pause."""
+
+    return any(owner.holding() for owner in _pause_owners.values())
+
+
+def admin_took_over() -> None:
+    """The pause is the user's from now on: no feature lifts it."""
+
+    for owner in _pause_owners.values():
+        owner.let_go()
+
+
+def _disk_guard_lets_go() -> None:
+    disk_guard.guard.admin_took_over()
+
+
+def _slskd_outage_lets_go() -> None:
+    slskd_outage.watch.admin_took_over()
+
+
+register_pause_owner(
+    'disk_guard', lambda: disk_guard.guard.holding, _disk_guard_lets_go
+)
+register_pause_owner(
+    'slskd_outage',
+    lambda: slskd_outage.watch.paused_by_outage,
+    _slskd_outage_lets_go,
+)
+
+#: Added to what a guard says when it lets go of the queue while Focus
+#: mode (downtify/maintenance/focus.py) still holds normal downloads.
+FOCUS_HOLDS = 'Downloads resume when Focus mode ends, unless you paused them.'
+
+
+class FailureLog:
+    """A save that is tried again and again: the first failure is logged
+    in full, the next ones at debug level, until one works."""
+
+    def __init__(self, message: str) -> None:
+        self._message = message
+        self._failing = False
+
+    def failed(self, exc: Exception) -> None:
+        if self._failing:
+            logger.debug('{}, still: {}', self._message, exc)
+            return
+        self._failing = True
+        logger.opt(exception=exc).error(self._message)
+
+    def worked(self) -> None:
+        self._failing = False
+
+
+_pause_save_lock = threading.Lock()
+_pause_save_log = FailureLog('Could not save the queue pause')
+
+
+def _save_pause(store: PendingDownloads) -> None:
+    # The switch as it is now, one write at a time: two quick changes
+    # never leave the older one in the database.
+    with _pause_save_lock:
+        store.set_paused(queue_pause.paused)
+
+
+async def save_pause() -> bool:
+    """Save the ordinary pause as it is now; whether that worked."""
+
+    store = state.pending_downloads
+    if store is None:
+        return True
+    try:
+        await asyncio.to_thread(_save_pause, store)
+    except Exception as exc:
+        _pause_save_log.failed(exc)
+        return False
+    _pause_save_log.worked()
+    return True
+
+
 async def set_queue_paused(paused: bool) -> dict[str, Any]:
+    """Set the ordinary pause, save it and tell everyone. Pausing also
+    pauses a running Library upgrade."""
+
     if paused:
         queue_pause.pause()
-        if state.upgrade_runner is not None and state.upgrade_runner.busy():
-            state.upgrade_runner.pause()
+        runner = state.upgrade_runner
+        if runner is not None and runner.busy():
+            runner.pause()
     else:
-        queue_pause.resume()
-    store = state.pending_downloads
-    if store is not None:
-        try:
-            await asyncio.to_thread(store.set_paused, paused)
-        except Exception:
-            logger.exception('Could not save the queue pause')
-    logger.info('Download queue {}', 'paused' if paused else 'resumed')
+        queue_pause.resume(
+            slots=clamp_parallel_downloads(
+                state.settings.get('max_parallel_downloads')
+            )
+        )
+    return await queue_pause_changed()
+
+
+async def queue_pause_changed() -> dict[str, Any]:
+    """Save the ordinary pause as it is now and tell everyone."""
+
+    await save_pause()
+    logger.info(
+        'Download queue {}', 'paused' if queue_pause.paused else 'resumed'
+    )
     await _broadcast_queue_state()
     return global_queue_status()
 
@@ -1382,7 +1656,8 @@ async def restore_download_queue() -> int:
         len(rows),
         ' (paused)' if queue_pause.paused else '',
     )
-    app_state.spawn_task(_run_restored_queue(rows), name='queue-restore')
+    jobs = [state.download_jobs.get(row.song_id) for row in rows]
+    app_state.spawn_task(_run_restored_queue(rows, jobs), name='queue-restore')
     return len(rows)
 
 
@@ -1423,23 +1698,76 @@ async def _restore_failed_jobs(
     return restored
 
 
-async def _run_restored_queue(rows: list[PendingDownload]) -> None:
-    groups: dict[str, list[PendingDownload]] = {}
-    for row in rows:
-        name = str(row.options.get('playlist_name') or '')
-        groups.setdefault(name, []).append(row)
-    await asyncio.gather(
-        *(_run_restored_group(name, group) for name, group in groups.items())
-    )
+#: Set while a queue worker runs a row: frees that worker for the next row.
+_free_worker: ContextVar[Optional[Callable[[], None]]] = ContextVar(
+    'free_queue_worker', default=None
+)
 
 
-async def _run_restored_group(
-    playlist_name: str, rows: list[PendingDownload]
+def _leave_queue_worker() -> None:
+    """The song now waits minutes for its next try: its queue worker (if
+    any) moves on to the next row, and the song finishes on its own."""
+
+    free = _free_worker.get()
+    if free is not None:
+        free()
+
+
+async def run_queue_workers(
+    count: int, work: Callable[[int], Awaitable[None]]
 ) -> None:
-    async def _one(row: PendingDownload) -> Optional[str]:
+    """Take rows in order without creating a task and a lock per song.
+
+    The shared download slots still limit simultaneous batches, watches
+    and single downloads together. A row waiting for a later try
+    (:func:`_leave_queue_worker`) hands the rows after it to a new
+    worker; this returns once every row has ended.
+    """
+    await queue_pause.wait()
+    limit = clamp_parallel_downloads(
+        state.settings.get('max_parallel_downloads')
+    )
+    indices = iter(range(count))
+
+    async def worker() -> None:
+        replaced = False
+
+        def leave() -> None:
+            nonlocal replaced
+            if not replaced:
+                replaced = True
+                group.create_task(worker())
+
+        _free_worker.set(leave)
+        for index in indices:
+            await queue_pause.wait()
+            await work(index)
+            if replaced:
+                return
+
+    async with asyncio.TaskGroup() as group:
+        for _ in range(min(count, limit)):
+            group.create_task(worker())
+
+
+async def _run_restored_queue(
+    rows: list[PendingDownload], jobs: list[Optional[dict[str, Any]]]
+) -> None:
+    # One pool for the entire saved queue, even with thousands of playlists.
+    def name(row: PendingDownload) -> str:
+        return str(row.options.get('playlist_name') or '')
+
+    remaining = Counter(map(name, rows))
+    changed: set[str] = set()
+
+    async def _one(index: int) -> None:
+        row = rows[index]
+        playlist_name = name(row)
         options = row.options
         try:
-            return await run_download(
+            if state.download_jobs.get(row.song_id) is not jobs[index]:
+                return
+            filename = await run_download(
                 row.song,
                 row.song_id,
                 subdir=options.get('subdir') or None,
@@ -1451,15 +1779,19 @@ async def _run_restored_group(
                 user_id=row.user_ids[0] if row.user_ids else 0,
                 pending_saved=True,
             )
+            if filename and playlist_name:
+                changed.add(playlist_name)
         except Exception:
             # Already marked failed on the queue (and logged).
-            return None
+            pass
+        finally:
+            remaining[playlist_name] -= 1
+            if not remaining[playlist_name] and playlist_name in changed:
+                await playlist_sync.schedule_playlist_refresh_after_download(
+                    {playlist_name}, wait=True
+                )
 
-    results = await asyncio.gather(*(_one(row) for row in rows))
-    if playlist_name and any(results):
-        await playlist_sync.schedule_playlist_refresh_after_download({
-            playlist_name
-        })
+    await run_queue_workers(len(rows), _one)
 
 
 async def _claim_pending_playlist_songs(

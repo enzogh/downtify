@@ -6,6 +6,8 @@ icon: lucide/sliders-horizontal
 
 Abra **Configurações** na barra lateral (no celular: **Mais → Configurações**). A página é dividida em seções — Geral, Fontes de áudio, Downloads e arquivos, Tags e letras, Navidrome, Biblioteca e Sobre. As alterações ficam pendentes até você pressionar **Salvar alterações** na barra que aparece na parte de baixo; sair da página com alterações não salvas pergunta antes. As configurações são gravadas em disco e sobrevivem a reinícios do contêiner.
 
+Para encontrar uma configuração, digite algumas palavras do nome dela — ou do que ela faz — em **Buscar nas configurações**, no topo da página, por exemplo *capa*, *Discord* ou *diagnóstico*. Os resultados mostram configurações, botões como **Exportar diagnóstico** e seções inteiras, cada um com a seção onde fica. Escolha um (ou pressione **Enter** para o primeiro) e a página abre essa seção, rola até ele e o destaca por um instante. Só são pesquisadas as seções que você pode abrir.
+
 ## Formato
 
 | Formato | Extensão | Observações |
@@ -97,6 +99,17 @@ O limite vale para todo download em lote — downloads de playlists/álbuns, o e
 As vagas são divididas de forma justa entre as contas. Cada vaga livre vai para a conta com menos músicas baixando naquele momento, então uma playlist longa colocada na fila por uma pessoa não segura uma música pedida depois por outra: ela começa na próxima vaga livre. As músicas de cada conta mantêm a ordem. Num servidor com uma só conta (ou sem login), a fila simplesmente segue em ordem. Diminuir o valor deixa os downloads em andamento terminarem; nada é interrompido.
 
 Numa playlist ou num álbum, enquanto as músicas baixam, o Castify já procura as próximas (seus dados completos e a correspondência no YouTube Music), para que cada música comece a baixar assim que conseguir uma vaga. Isso só acontece quando o YouTube Music (ou o YouTube) é a primeira [fonte de áudio](#audio-provider); Soulseek, Deezer e SoundCloud continuam buscando quando chega a vez da música. Nunca busca mais de *Downloads paralelos* + 2 músicas à frente, e mudar as fontes de áudio nesse meio-tempo faz uma música ser buscada de novo.
+
+## Vagas para manutenção
+
+Vagas de download só para as tarefas de manutenção: substituir músicas do [relatório de bitrate baixo](low-bitrate-report.md) e [Melhorar downloads do YouTube](youtube-upgrade.md). **Substituir áudio** na Biblioteca é um ajuste feito à mão, então continua usando as vagas normais. Escolha **Desligado (compartilhadas)**, o padrão, ou **de 1 a 8**.
+
+- **Desligado**: essas tarefas compartilham as vagas de **Downloads simultâneos** com todos os outros downloads, como antes.
+- **De 1 a 8**: elas ganham esse número de vagas próprias, além dos **Downloads simultâneos**. Os downloads normais nunca as usam, e as tarefas de manutenção nunca usam as normais, então uma melhoria longa não espera seus downloads e seus downloads nunca esperam por ela. Com 8 downloads simultâneos e 2 vagas para manutenção, até 10 músicas baixam ao mesmo tempo.
+
+**Melhorar downloads do YouTube** passa a trabalhar em tantas músicas ao mesmo tempo quantas forem as vagas, e não espera mais seus próprios downloads terminarem (uma fila pausada continua segurando). As buscas e transferências do slskd dessas tarefas usam as mesmas vagas. O limite de contêiner recomendado na página [Manutenção](maintenance.md) conta essas vagas como downloads. Uma mudança vale sem reiniciar.
+
+Enquanto o [Modo foco](maintenance.md#focus-mode) está ligado, essas tarefas e **Substituir áudio** usam todas as vagas juntas.
 
 ## Pausa entre downloads
 

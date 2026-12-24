@@ -1,4 +1,22 @@
 export default {
+  radioSettings: {
+    title: '라디오',
+    description: 'Castify를 SUB/WAVE 방송국에 연결합니다.',
+    connection: 'SUB/WAVE API 주소',
+    noEndpoint: 'Castify 서버에 DOWNTIFY_SUBWAVE_URL을 설정하세요.',
+    check: '연결 확인',
+    enable: '라디오 사용',
+    enableHint: 'Castify에서 라디오를 듣고 프로그램을 선택할 수 있습니다.',
+    transition: '전환 방식',
+    transitionHint: '청취자가 없을 때 재생 전에 적용됩니다.',
+    station: '방송국 설정',
+    short: '짧은 페이드 · 4초',
+    steady: '균형 페이드 · 10초',
+    long: '긴 페이드 · 16초',
+    pending: '전환 설정 적용을 기다리는 중입니다.',
+    connected: 'SUB/WAVE API와 인증을 확인했습니다.',
+    failed: 'SUB/WAVE 설정을 확인하거나 저장할 수 없습니다.',
+  },
   artistSuggestions: {
     title: '팔로우할 아티스트',
     listening: '감상 기록 기반',
@@ -7,9 +25,18 @@ export default {
       '가장 많이 듣는 아티스트입니다. 최근 재생일수록 더 크게 반영되며, 재생의 가중치는 {days}일마다 절반으로 줄어듭니다.',
     libraryHelp:
       '라이브러리에서 트랙이 가장 많은 아티스트, 그다음 앨범이 많은 순입니다.',
-    listens: { one: '재생 {count}회', other: '재생 {count}회' },
-    tracks: { one: '트랙 {count}개', other: '트랙 {count}개' },
-    albums: { one: '앨범 {count}개', other: '앨범 {count}개' },
+    listens: {
+      one: '재생 {count}회',
+      other: '재생 {count}회',
+    },
+    tracks: {
+      one: '트랙 {count}개',
+      other: '트랙 {count}개',
+    },
+    albums: {
+      one: '앨범 {count}개',
+      other: '앨범 {count}개',
+    },
     follow: '팔로우',
     more: '더 보기',
     loading: '추천을 불러오는 중…',
@@ -161,7 +188,9 @@ export default {
     budgetHelp:
       'Automatically suspend a track after this cumulative attempt time. Time between attempts is excluded. 0 disables the limit.',
   },
-  playlistNames: { restore: 'Restore source name' },
+  playlistNames: {
+    restore: 'Restore source name',
+  },
   libraryOnly: {
     title: 'Library-only mode',
     active: 'Only music in your server library is available.',
@@ -211,7 +240,10 @@ export default {
     title: '곡 사이 페이드',
     hint: '곡의 마지막 몇 초 동안 소리를 줄이고 다음 곡을 키웁니다. 이 기기에 저장됩니다.',
     length: '페이드 길이',
-    seconds: { one: '{count}초', other: '{count}초' },
+    seconds: {
+      one: '{count}초',
+      other: '{count}초',
+    },
     off: '끔',
     gapless: '끊김 없는 재생',
     gaplessHint:
@@ -306,13 +338,13 @@ export default {
     noMatchHint: '다른 단어나 다른 필터를 사용해 보세요.',
   },
   whatsNew: {
-    title: 'Downtify {version}의 새로운 기능',
-    intro: 'Downtify가 {version}(으)로 업데이트되었습니다. 변경 사항:',
+    title: 'Castify {version}의 새로운 기능',
+    intro: 'Castify가 {version}(으)로 업데이트되었습니다. 변경 사항:',
     noHighlights:
-      'Downtify가 {version}(으)로 업데이트되었습니다. 전체 변경 사항은 GitHub에 있습니다.',
+      'Castify가 {version}(으)로 업데이트되었습니다. 전체 변경 사항은 GitHub에 있습니다.',
     changelog: '전체 변경 로그',
     gotIt: '확인',
-    star: 'Downtify가 마음에 드시나요? GitHub에서 별을 눌러 주세요',
+    star: 'Castify가 마음에 드시나요? GitHub에서 별을 눌러 주세요',
     reopen: '새로운 기능',
     reopenHint: '이 버전의 주요 변경 사항과 전체 변경 로그 링크입니다.',
   },
@@ -330,11 +362,194 @@ export default {
     hide: '숨기기',
     undo: '실행 취소',
     unknownArtist: '알 수 없는 아티스트',
-    tracks: { one: '트랙 {count}개', other: '트랙 {count}개' },
-    albums: { one: '앨범 {count}개', other: '앨범 {count}개' },
-    artists: { one: '아티스트 {count}명', other: '아티스트 {count}명' },
+    tracks: {
+      one: '트랙 {count}개',
+      other: '트랙 {count}개',
+    },
+    albums: {
+      one: '앨범 {count}개',
+      other: '앨범 {count}개',
+    },
+    artists: {
+      one: '아티스트 {count}명',
+      other: '아티스트 {count}명',
+    },
     lengthMinutes: '{minutes}분',
     lengthHours: '{hours}시간 {minutes}분',
+  },
+  covers: {
+    hint: '저장된 재생목록 이미지와 앨범 커버(cover.jpg)는 지금 소스에 있는 것보다 작을 수 있습니다. 감시 확인은 재생목록 이미지를 스스로 개선하고, 앨범의 cover.jpg는 더 큰 곡 커버를 따라갑니다. 여기서 한 번에 모두 확인합니다.',
+    settingsLabel: '재생목록 및 앨범 커버 개선',
+    doctorTitle: '작은 재생목록 및 앨범 커버',
+    check: '커버 확인',
+    upgrade: '커버 개선',
+    upgradeThese: {
+      one: '커버 {count}개 개선',
+      other: '커버 {count}개 개선',
+    },
+    listing: '재생목록와 앨범 폴더 목록을 만드는 중…',
+    progress: '{total}개 중 {done}개 · {phase}',
+    phasePlaylists: '감시 중인 재생목록',
+    phaseAlbums: '앨범 폴더',
+    stop: '중지',
+    canUpgrade: {
+      one: '커버 {count}개를 더 크게 할 수 있습니다.',
+      other: '커버 {count}개를 더 크게 할 수 있습니다.',
+    },
+    allBest: '모든 커버가 이미 가장 큰 크기입니다.',
+    upgraded: {
+      one: '커버 {count}개를 개선했습니다.',
+      other: '커버 {count}개를 개선했습니다.',
+    },
+    nothingUpgraded: '개선할 커버가 없었습니다.',
+    otherCounts: '이미 최대 크기 {best}개, 비교할 대상 없음 {none}개.',
+    failedCount: {
+      one: '{count}개를 가져오지 못했습니다.',
+      other: '{count}개를 가져오지 못했습니다.',
+    },
+    stoppedNote: '끝나기 전에 중지했습니다.',
+    failed: '확인이 오류로 중지되었습니다. 로그를 확인하세요.',
+    startFailed: '커버 확인을 시작할 수 없습니다.',
+    listLabel: '더 크게 할 수 있는 커버',
+    kindPlaylist: '재생목록',
+    kindAlbum: '앨범',
+    size: '{before} → {after} px',
+    itemFailed: '가져오지 못함',
+    showMore: '더 보기',
+    badgeRunning: '확인 중…',
+    badgeCanUpgrade: {
+      one: '{count}개 개선 가능',
+      other: '{count}개 개선 가능',
+    },
+    badgeFine: '최신',
+  },
+  maintenance: {
+    title: '유지 관리',
+    subtitle: '라이브러리의 큰 작업과 그 작업들이 함께 쓰는 메모리예요.',
+    adminOnly: '관리자 전용',
+    adminOnlyHint: '관리자에게 이 작업을 맡겨 달라고 요청하세요.',
+    loadFailed: '페이지를 불러오지 못했어요. 다시 시도하는 중이에요.',
+    underMinute: '1분 미만',
+    aboutMinutes: '약 {m}분',
+    aboutHours: '약 {h}시간 {m}분',
+    waitingToast: '대기 중(#{n}) — 유지 관리에서 확인하세요',
+    open: '열기',
+    memoryTitle: '메모리',
+    memoryOf: '예산 {budget} 중 {used}',
+    limitOf: '한도 {limit}',
+    unreadable: '여기서는 메모리 사용량을 읽을 수 없어요.',
+    sourceContainer: '컨테이너의 메모리에서 읽었어요.',
+    sourceProcess:
+      'Castify 자체 메모리에서 읽었어요. 컨테이너 한도를 찾지 못했어요.',
+    levelCareful: '메모리가 차고 있어요. 큰 작업은 한 번에 하나만 해요.',
+    levelHold: '메모리가 거의 찼어요. 큰 작업은 대기해요.',
+    modeAuto: '자동',
+    modeManual: '직접 설정',
+    budgetLabel: '메모리 예산(GB)',
+    autoHint: 'Castify가 컨테이너 한도에 맞춰 예산을 정해요.',
+    save: '저장',
+    saved: '메모리 예산을 저장했어요',
+    saveFailed: '메모리 예산을 저장하지 못했어요',
+    recommended: '권장 컨테이너 한도: {gb}GB',
+    why: '왜 그런가요?',
+    part_base: 'Castify 자체에 약 {gb}GB',
+    part_library: '라이브러리 크기에 약 {gb}GB',
+    part_downloads: '동시 다운로드에 약 {gb}GB',
+    part_headroom: '큰 작업 하나를 위한 여유 약 {gb}GB',
+    runningTitle: '지금 실행 중',
+    details: '자세히',
+    pauseStop: '일시 중지 또는 중지',
+    waitingTitle: '대기 중',
+    remove: '제거',
+    removeFailed: '제거하지 못했어요',
+    interruptedTitle: '재시작으로 멈춘 작업',
+    interruptedHint:
+      'Castify가 재시작될 때 실행 중이거나 대기 중이던 작업이에요.',
+    startAgain: '다시 시작',
+    startTitle: '작업 시작',
+    ratingsHint:
+      'dztnr처럼 Deezer 인기도에 따라 Navidrome의 노래에 별 0–5개를 줍니다. 별점은 설정의 Navidrome 계정에 저장됩니다.',
+    ratingsNeedNavidrome: '노래에 별점을 주려면 설정에서 Navidrome을 켜세요.',
+    ratingsSaveFailed: '별점 옵션을 저장하지 못했습니다',
+    start: '시작',
+    started: '시작했어요',
+    startFailed: '작업을 시작하지 못했어요',
+    doctorBusy: 'Doctor가 바빠요. 잠시 후 다시 시도하세요.',
+    recentTitle: '최근',
+    nothingRecent: '아직 작업이 없어요.',
+    stateDone: '완료',
+    stateFailed: '실패',
+    stateStopped: '중지됨',
+    boardTitle: '대기열',
+    pauseQueue: '대기열 일시 중지',
+    resumeQueue: '대기열 다시 시작',
+    pausedHint:
+      '대기열이 일시 중지됐어요. 실행 중인 작업은 끝나고, 다시 시작할 때까지 새 작업은 시작하지 않아요.',
+    heldLowMemory:
+      '보류: 메모리 부족. 메모리에 여유가 생기면 대기열이 이어져요.',
+    nothingQueued: '실행 중이거나 대기 중인 작업이 없어요.',
+    next: '다음',
+    moveUp: '위로 이동',
+    moveDown: '아래로 이동',
+    moveFailed: '옮기지 못했어요. 이미 시작됐을 수 있어요.',
+    pauseFailed: '대기열을 바꾸지 못했어요',
+    focusTitle: '집중 모드',
+    focusHint:
+      '일반 다운로드와 모니터링 확인을 일시 중지하고 모든 다운로드 슬롯을 실행 중인 작업에 줘요. 대기열이 비면 저절로 꺼져요.',
+    focusOn:
+      '일반 다운로드와 모니터링 확인이 기다리고 있어요. 대기열이 비면 집중 모드가 꺼져요.',
+    focusNoJob:
+      '다운로드가 기다리고 있어요. 대기열에 작업을 추가해 시작하거나 집중 모드를 끄세요.',
+    focusStaysPaused: '그 뒤에도 다운로드는 전처럼 일시 중지된 상태로 남아요.',
+    focusFailed: '집중 모드를 바꾸지 못했어요',
+    queuedAfter: '대기 중: {title} 다음에 실행돼요',
+    skippedBecause: '실행되지 않음: {reason}',
+    stateSkipped: '건너뜀',
+    stateInterrupted: '재시작으로 멈춤',
+    alsoRunning: '대기열 밖에서도 실행 중',
+    causeFailed: '"{title}" 작업이 실패했어요',
+    causeStopped: '"{title}" 작업이 중지됐어요',
+    startRunning: '실행 중',
+    startWaiting: '대기 중',
+    sectionRunning: '실행 중 {percent}%',
+    sectionPaused: '일시 중지됨 {percent}%',
+    sectionPausedShort: '일시 중지됨',
+    sectionQueued: '대기 중, {position}번째',
+    sectionLoudness: '음량',
+    sectionRatings: 'Deezer 별점',
+    sectionArtistPictures: '아티스트 사진',
+    sharpenHint:
+      '아티스트의 서비스에 훨씬 선명한 사진이 있으면, 작거나 비어 있거나 모양이 맞지 않는 아티스트 사진과 배너를 그것으로 바꿉니다. 직접 고르거나 올린 이미지는 건드리지 않습니다.',
+    sharpenLast: '마지막 실행: {when} · {state}',
+    sharpenNever: '최근 목록에 실행 기록이 없습니다.',
+    sharpenNow: '지금 선명하게',
+    sharpenDaily: '하루에 한 번 자동으로 실행됩니다.',
+    settingOn: '켬',
+    settingOff: '끔',
+    sectionAiHelper: 'AI 도우미',
+    sectionsNav: '유지 관리 섹션',
+    sectionBusy: '실행 중 또는 대기 중',
+    sectionUpgradeCount: {
+      one: '개선할 수 있는 노래 {count}곡',
+      other: '개선할 수 있는 노래 {count}곡',
+    },
+    sectionYoutubeCount: {
+      one: 'slskd 사본 없음 {count}곡',
+      other: 'slskd 사본 없음 {count}곡',
+    },
+    sectionLowBitrateCount: {
+      one: '저비트레이트 노래 {count}곡',
+      other: '저비트레이트 노래 {count}곡',
+    },
+    sectionDoctorCount: {
+      one: '문제 {count}개 발견',
+      other: '문제 {count}개 발견',
+    },
+    doctorAiWaiting: {
+      one: 'AI 도우미의 제안 {count}개',
+      other: 'AI 도우미의 제안 {count}개',
+    },
+    editInSettings: '설정에서 편집',
   },
   admin: {
     title: '관리',
@@ -343,17 +558,35 @@ export default {
     cardHint: '소스, 파일, 사용자, 활동, 서버 상태.',
     period: '기간',
     periodHint: '모든 계정과 기기의 재생.',
-    days: { one: '{count}일', other: '{count}일' },
+    days: {
+      one: '{count}일',
+      other: '{count}일',
+    },
     tilePlays: '재생',
     tileListeners: '청취자',
     tileLibrary: '서버의 곡',
     tileQueue: '진행 중인 다운로드',
-    accounts: { one: '계정 {count}개', other: '계정 {count}개' },
-    artists: { one: '아티스트 {count}명', other: '아티스트 {count}명' },
-    failed: { one: '{count}개 실패', other: '{count}개 실패' },
+    accounts: {
+      one: '계정 {count}개',
+      other: '계정 {count}개',
+    },
+    artists: {
+      one: '아티스트 {count}명',
+      other: '아티스트 {count}명',
+    },
+    failed: {
+      one: '{count}개 실패',
+      other: '{count}개 실패',
+    },
     noFailures: '실패 없음',
-    plays: { one: '{count}회 재생', other: '{count}회 재생' },
-    listeners: { one: '청취자 {count}명', other: '청취자 {count}명' },
+    plays: {
+      one: '{count}회 재생',
+      other: '{count}회 재생',
+    },
+    listeners: {
+      one: '청취자 {count}명',
+      other: '청취자 {count}명',
+    },
     minutes: '{count}분',
     hours: '{count}시간',
     chartTitle: '일별 재생',
@@ -395,6 +628,7 @@ export default {
     search: '검색',
     library: '라이브러리',
     queue: '대기열',
+    maintenance: '유지 관리',
     monitor: '모니터링',
     discover: '둘러보기',
     stats: '통계',
@@ -406,6 +640,8 @@ export default {
     forward: '앞으로',
     collapse: '사이드바 접기',
     expand: '사이드바 펼치기',
+    resize: '사이드바 크기 조절',
+    resizeHint: '드래그하여 크기 조절 · 더블클릭하여 초기화',
     updateAvailable: '{version} 업데이트 사용 가능',
     signOut: '로그아웃',
     signOutAs: '로그아웃 ({name})',
@@ -462,7 +698,10 @@ export default {
     hintSoundcloud: 'SoundCloud 트랙',
     hintCsv: 'CSV 가져오기 (Soundiiz, Exportify…)',
     downloading: '현재 다운로드 중',
-    waiting: { one: '{count}개 대기 중', other: '{count}개 대기 중' },
+    waiting: {
+      one: '{count}개 대기 중',
+      other: '{count}개 대기 중',
+    },
     openQueue: '대기열 열기',
     yourLibrary: '내 라이브러리',
     openLibrary: '라이브러리 열기',
@@ -517,6 +756,31 @@ export default {
     showAllSongs: '곡 {count}개 모두 보기',
     recent: '최근 검색어',
     inLibrary: '라이브러리에 있음',
+    videos: '뮤직비디오',
+    showAllVideos: '동영상 {count}개 모두 보기',
+    videoOfficial: '공식',
+    videoViews: '조회수 {views}',
+    videoPreview: '{name} 보기',
+    videoPreviewLoading: '미리보기 준비 중…',
+    videoPreviewFailed: '미리보기를 불러오지 못했습니다',
+    videoSave: '동영상 저장',
+    videoSaveHint:
+      '라이브러리의 “{title}” 옆에 저장되며, 재생 중에는 지금 재생 중 화면에 표시됩니다.',
+    videoReplace: '동영상 교체',
+    videoReplaceHint:
+      '“{title}”에는 이미 뮤직비디오가 있습니다. 이 동영상으로 바뀝니다.',
+    videoDownloadSong: '곡 + 동영상 다운로드',
+    videoDownloadSongHint:
+      '이 곡은 아직 라이브러리에 없습니다. Castify가 곡을 다운로드한 뒤 이 동영상을 옆에 저장합니다.',
+    videoSaved: '동영상 저장됨',
+    videoSavedHint: '“{title}”과 함께 저장된 뮤직비디오입니다.',
+    videoTaken: '동영상 있음',
+    videoTakenHint:
+      '“{title}”에는 이미 뮤직비디오가 있습니다. 관리자만 교체할 수 있습니다.',
+    videoQueued: '대기 중',
+    videoQueuedHint:
+      '곡이 다운로드 대기열에 있습니다. 곡이 들어오면 이 동영상이 옆에 저장됩니다.',
+    videoSaving: '동영상 저장 중…',
     legendOnServer: '서버에 있음',
     legendLive: '나머지는 YouTube에서 라이브로 재생됩니다',
     explicit: '선정적 콘텐츠 (Explicit)',
@@ -608,8 +872,14 @@ export default {
       playlist: '재생목록',
       artist: '아티스트',
     },
-    releases: { one: '발매작 {count}개', other: '발매작 {count}개' },
-    downloadAll: { one: '다운로드', other: '전체 다운로드 ({count}개)' },
+    releases: {
+      one: '발매작 {count}개',
+      other: '발매작 {count}개',
+    },
+    downloadAll: {
+      one: '다운로드',
+      other: '전체 다운로드 ({count}개)',
+    },
     downloadNew: {
       one: '신규 {count}개 다운로드',
       other: '신규 {count}개 다운로드',
@@ -777,8 +1047,14 @@ export default {
       one: '{count}개 다운로드 중',
       other: '{count}개 다운로드 중',
     },
-    countQueued: { one: '{count}개 대기 중', other: '{count}개 대기 중' },
-    countFailed: { one: '{count}개 실패', other: '{count}개 실패' },
+    countQueued: {
+      one: '{count}개 대기 중',
+      other: '{count}개 대기 중',
+    },
+    countFailed: {
+      one: '{count}개 실패',
+      other: '{count}개 실패',
+    },
     retryFailed: '실패 항목 다시 시도 ({count})',
     clearDone: '완료 항목 지우기 ({count})',
     requestedBy: '{name} 님이 요청',
@@ -802,6 +1078,10 @@ export default {
     pausedBody: '재개할 때까지 새 다운로드가 시작되지 않습니다.',
     pausedKept:
       'Castify를 다시 시작하거나 업데이트해도 대기 중인 곡은 대기열에 남아 있습니다.',
+    focusTitle: '집중 모드가 켜져 있습니다',
+    focusBody:
+      '유지 관리 대기열이 빌 때까지 다운로드와 모니터링 확인이 기다립니다. 사라지는 것은 없습니다.',
+    focusResume: '집중 모드 끄고 재개',
     emptyTitle: '대기열이 비어 있습니다',
     emptyBody:
       '음악을 검색하거나 링크를 붙여넣으면 다운로드 항목이 여기에 표시됩니다.',
@@ -849,6 +1129,21 @@ export default {
     sources: '다운로드 출처',
     fromWatch: '{name}에서',
     fromWatchTitle: '모니터가 {name} 때문에 내려받고 있습니다. 감시를 엽니다.',
+    queuedBy: {
+      title: '이 곡을 대기열에 넣은 것',
+      song: '단일 곡',
+      playlist: '재생목록: {name}',
+      playlistAny: '재생목록 다운로드',
+      album: '앨범: {name}',
+      albumAny: '앨범 다운로드',
+      csv: 'CSV 가져오기: {name}',
+      csvAny: 'CSV 가져오기',
+      doctor: 'Doctor: 앨범 채우기',
+      backup: '백업 복원',
+      replace: '오디오 교체',
+      low_bitrate: '낮은 비트레이트 보고서',
+      app: '음악 앱이 요청함',
+    },
     watches: '감시별 다운로드',
     watchesHint:
       '이 대기열의 노래가 어느 모니터 감시에서 왔는지 보여 줍니다. 열어서 일시 중지하거나 감시를 멈추세요.',
@@ -867,7 +1162,10 @@ export default {
     bySourceTitle: '소스별 실패',
     bySourceHint:
       '각 곡은 시도한 소스마다 한 번씩 셉니다. 거의 모든 곡에서 실패하는 소스가 있다면 곡이 아니라 그 소스에 문제가 있는 것입니다.',
-    bySourceSongs: { one: '{count}곡', other: '{count}곡' },
+    bySourceSongs: {
+      one: '{count}곡',
+      other: '{count}곡',
+    },
     sourcesTried: '시도한 소스',
     sourceNothing: '찾은 것 없음',
     sourceNothingBecause: '쓸 만한 것을 찾지 못함',
@@ -889,6 +1187,7 @@ export default {
     noPlaylistsBody: '좋아하는 곡을 한곳에 모아 보세요.',
     title: '라이브러리',
     tracks: '트랙',
+    videos: '동영상',
     albums: '앨범',
     artists: '아티스트',
     playlists: '재생목록',
@@ -934,7 +1233,10 @@ export default {
     selectTrack: '{title} 선택',
     select: '선택',
     deselect: '선택 해제',
-    selectedCount: { one: '{count}개 선택됨', other: '{count}개 선택됨' },
+    selectedCount: {
+      one: '{count}개 선택됨',
+      other: '{count}개 선택됨',
+    },
     clearSelection: '선택 해제',
     downloadZip: 'ZIP으로 다운로드',
     saveToDevice: '이 기기에 저장',
@@ -991,7 +1293,10 @@ export default {
     scanning: '라이브러리 확인 중',
     scanProgress: '총 {total}개 트랙 중 {done}개 확인 완료',
     scanResult: '검사 결과',
-    libraryCount: { one: '트랙 {count}개', other: '트랙 {count}개' },
+    libraryCount: {
+      one: '트랙 {count}개',
+      other: '트랙 {count}개',
+    },
     librarySize: '라이브러리 크기',
     nothingTitle: '업그레이드할 항목 없음',
     nothingBody:
@@ -1014,7 +1319,10 @@ export default {
     metadata: '태그 새로고침',
     metadataHint:
       'Spotify에서 앨범명, 앨범 아티스트, 발매일, 트랙 번호를 가져와 채웁니다. Castify가 Spotify 트랙 정보를 보관하고 있는 곡에만 적용됩니다.',
-    tracksAffected: { one: '트랙 {count}개', other: '트랙 {count}개' },
+    tracksAffected: {
+      one: '트랙 {count}개',
+      other: '트랙 {count}개',
+    },
     options: '옵션',
     artworkMin: '다음 크기 미만의 커버 아트 업그레이드',
     artworkMinHint:
@@ -1027,7 +1335,10 @@ export default {
     recheck: '다음 기간 동안 재검사 건너뛰기',
     recheckHint:
       '방금 확인한 트랙은 다음 검사 시 건너뜁니다. Castify 새 버전으로 업데이트되면 항상 모든 항목을 다시 검사합니다.',
-    recheckDays: { one: '{count}일', other: '{count}일' },
+    recheckDays: {
+      one: '{count}일',
+      other: '{count}일',
+    },
     recheckNever: '항상 모든 트랙 검사',
     start: '업그레이드 시작',
     startCount: {
@@ -1052,7 +1363,7 @@ export default {
       'ISRC가 없는 파일에 녹음의 ISRC를 추가합니다. Deezer가 확실히 확인한 경우에만 추가합니다.',
     isrcQuickTitle: '오래된 노래의 ISRC',
     isrcQuickHint:
-      'Downtify가 ISRC를 기록하기 전에 받은 노래에는 ISRC가 없습니다. ISRC는 녹음 고유의 코드로, Downtify가 중복을 찾고 음악 휴지통이 파일을 알아보는 데 쓰입니다. Deezer가 확실히 확인한 코드만 추가하며(같은 아티스트와 제목, 길이 차이 3초 이내), 나머지 파일은 그대로 둡니다. 먼저 조회해서 목록을 확인하세요.',
+      'Castify가 ISRC를 기록하기 전에 받은 노래에는 ISRC가 없습니다. ISRC는 녹음 고유의 코드로, Castify가 중복을 찾고 음악 휴지통이 파일을 알아보는 데 쓰입니다. Deezer가 확실히 확인한 코드만 추가하며(같은 아티스트와 제목, 길이 차이 3초 이내), 나머지 파일은 그대로 둡니다. 먼저 조회해서 목록을 확인하세요.',
     isrcLookupButton: 'ISRC 조회 (아무것도 기록하지 않음)',
     isrcAddButton: 'ISRC 추가',
     acoustid: '소리로 ISRC 추가',
@@ -1106,7 +1417,7 @@ export default {
     loadFailed: '통계를 불러오지 못했습니다.',
     startsNowTitle: '청취 통계는 지금부터 시작됩니다',
     startsNowBody:
-      '이전에는 Downtify가 어떤 곡을 재생했는지 저장하지 않았으므로 재생은 지금부터 집계됩니다. 곡의 절반(또는 4분)이 재생되면 한 번으로 집계됩니다. 다운로드는 처음부터 집계됩니다.',
+      '이전에는 Castify가 어떤 곡을 재생했는지 저장하지 않았으므로 재생은 지금부터 집계됩니다. 곡의 절반(또는 4분)이 재생되면 한 번으로 집계됩니다. 다운로드는 처음부터 집계됩니다.',
     tilePlays: '재생',
     tileTime: '청취 시간',
     tileSongs: '곡',
@@ -1128,7 +1439,10 @@ export default {
     genresTitle: '장르',
     genresHint: '각 곡의 장르 태그별 재생 횟수입니다.',
     noGenres: '재생한 곡 중 장르 태그가 있는 곡이 없습니다.',
-    otherGenres: { one: '장르 {count}개 더', other: '장르 {count}개 더' },
+    otherGenres: {
+      one: '장르 {count}개 더',
+      other: '장르 {count}개 더',
+    },
     noGenre: {
       one: '장르 없는 재생 {count}회',
       other: '장르 없는 재생 {count}회',
@@ -1137,8 +1451,14 @@ export default {
     downloadsHint:
       '이 기간에 다운로드했고 아직 라이브러리에 있는 곡을 아티스트별로 보여줍니다.',
     noDownloads: '이 기간에 다운로드한 곡이 없습니다.',
-    plays: { one: '{count}회 재생', other: '{count}회 재생' },
-    songs: { one: '{count}곡', other: '{count}곡' },
+    plays: {
+      one: '{count}회 재생',
+      other: '{count}회 재생',
+    },
+    songs: {
+      one: '{count}곡',
+      other: '{count}곡',
+    },
     trackedSince:
       '{date}부터 재생을 집계했습니다. 통계는 본인만 볼 수 있습니다.',
     clear: '통계 지우기',
@@ -1147,6 +1467,56 @@ export default {
       '재생한 곡 기록이 삭제되고 청취 통계가 0부터 다시 시작됩니다. 다운로드와 둘러보기의 청취 기록은 그대로 유지됩니다.',
     cleared: '통계를 지웠습니다',
     clearFailed: '통계를 지우지 못했습니다.',
+  },
+  yearRecap: {
+    title: '나의 한 해 음악',
+    cardTitle: '나의 {year}년 음악',
+    cardBody: '가장 많이 들은 아티스트, 곡, 장르와 들은 시간을 확인하세요.',
+    subtitle: '{from}부터 {to}까지의 재생 기록입니다.',
+    year: '연도',
+    share: '공유',
+    loading: '한 해 음악을 불러오는 중',
+    loadFailed: '한 해 음악을 불러오지 못했습니다.',
+    since: '{date}부터',
+    sinceBody:
+      'Castify가 {date}부터 재생한 곡을 집계하기 시작해서 그날부터 계산됩니다.',
+    emptyTitle: '{year}년에는 재생 기록이 없습니다',
+    emptyBody: '곡의 절반(또는 4분)이 재생되면 집계됩니다.',
+    minutesListened: '들은 시간(분)',
+    listeningTime: '음악 {time}',
+    tileAlbums: '앨범',
+    topArtist: '가장 많이 들은 아티스트',
+    topGenre: '가장 많이 들은 장르',
+    topGenres: '많이 들은 장르',
+    monthsTitle: '월별',
+    biggestMonth: '가장 많이 들은 달',
+    busiestDay: '가장 많이 들은 날',
+    firstSong: '올해의 첫 곡',
+    streak: '최장 연속 기록',
+    streakDays: {
+      one: '{count}일 연속',
+      other: '{count}일 연속',
+    },
+    newArtists: '새로 만난 아티스트',
+    newArtistsBody: {
+      one: '명의 아티스트를 처음 들었습니다',
+      other: '명의 아티스트를 처음 들었습니다',
+    },
+    noNewArtists: '올해 새로 들은 아티스트가 없습니다.',
+    privateNote:
+      '이 페이지는 본인만 볼 수 있습니다. 공유 이미지는 브라우저에서 만들어집니다.',
+    shareTitle: '한 해 공유하기',
+    shareBody:
+      '이미지는 여기 브라우저에서 만들어집니다. 직접 공유하지 않는 한 어디에도 전송되지 않습니다.',
+    formatStory: '스토리',
+    formatSquare: '정사각형',
+    saveImage: '이미지 저장',
+    making: '이미지를 만드는 중',
+    makeFailed: '이미지를 만들지 못했습니다.',
+    shareFailed: '이미지를 공유하지 못했습니다.',
+    cardHeading: '나의 {year}년 음악',
+    cardMinutes: '분 감상',
+    imageAlt: '나의 {year}년 음악 이미지',
   },
   usage: {
     title: '저장 공간 및 사용량',
@@ -1285,13 +1655,28 @@ export default {
         other: '아직 {count}일치 기록뿐이라 대략적인 추정입니다.',
       },
       span: {
-        day: { one: '{count}일', other: '{count}일' },
-        week: { one: '{count}주', other: '{count}주' },
-        month: { one: '{count}개월', other: '{count}개월' },
-        year: { one: '{count}년', other: '{count}년' },
+        day: {
+          one: '{count}일',
+          other: '{count}일',
+        },
+        week: {
+          one: '{count}주',
+          other: '{count}주',
+        },
+        month: {
+          one: '{count}개월',
+          other: '{count}개월',
+        },
+        year: {
+          one: '{count}년',
+          other: '{count}년',
+        },
       },
       usualPace: '평소 속도',
-      recentPace: { one: '최근 하루', other: '최근 {count}일' },
+      recentPace: {
+        one: '최근 하루',
+        other: '최근 {count}일',
+      },
       stillTitle: '아직 받을 것',
       stillHint:
         '{songs}곡, 곡당 {each}로 약 {size}를 먼저 여유 공간에서 뺍니다.',
@@ -1323,6 +1708,26 @@ export default {
     unmarkedCompilation: '이 앨범은 더 이상 Various Artists가 아닙니다',
     compilationPartial: '일부 트랙을 변경하지 못했습니다',
     compilationFailed: '앨범을 변경하지 못했습니다',
+  },
+  completeAlbum: {
+    menu: '앨범 완성하기',
+    title: '앨범 완성하기',
+    body: '이 앨범에서 빠진 곡을 다운로드합니다. 확인하기 전에는 아무것도 다운로드되지 않습니다.',
+    loading: '앨범을 찾는 중…',
+    owned: '라이브러리에 {total}곡 중 {owned}곡 있음',
+    edition: '에디션',
+    complete: '이미 완성됨: 이 에디션의 모든 곡이 있습니다.',
+    partial:
+      '일부 에디션을 읽지 못했습니다. 모두 보려면 나중에 다시 시도하세요.',
+    inLibrary: '라이브러리에 있음',
+    download: {
+      one: '{count}곡 다운로드',
+      other: '{count}곡 다운로드',
+    },
+    notFound: 'Castify가 이 앨범을 찾지 못했습니다',
+    notFoundBody:
+      'Deezer와 YouTube Music 모두 {artist}의 {album}을(를) 제공하지 않습니다. YouTube Music에서 수록곡을 직접 검색할 수는 있습니다.',
+    failed: '이 앨범을 조회하지 못했습니다',
   },
   artist: {
     guest: '게스트',
@@ -1431,7 +1836,10 @@ export default {
     },
     notFound: '재생목록을 찾을 수 없습니다',
     progress: '총 {total}개 중 {have}개 다운로드됨',
-    missingShort: { one: '{count}개 누락', other: '{count}개 누락' },
+    missingShort: {
+      one: '{count}개 누락',
+      other: '{count}개 누락',
+    },
     missingTitle: {
       one: '아직 다운로드되지 않은 트랙 {count}개',
       other: '아직 다운로드되지 않은 트랙 {count}개',
@@ -1555,8 +1963,8 @@ export default {
     karaoke: '노래방',
     karaokeWindow: '새 창에서 열기',
     karaokeWindowBlocked:
-      '브라우저가 새 창을 차단했습니다. Downtify의 팝업을 허용한 후 다시 시도하세요.',
-    karaokeWaiting: 'Downtify 기본 창에서 노래를 기다리는 중',
+      '브라우저가 새 창을 차단했습니다. Castify의 팝업을 허용한 후 다시 시도하세요.',
+    karaokeWaiting: 'Castify 기본 창에서 노래를 기다리는 중',
     fullscreen: '전체 화면',
     details: '세부정보',
     playing: '재생 중',
@@ -1606,7 +2014,10 @@ export default {
     loadingSong: '불러오는 중…',
     stillLoading: '아직 불러오는 중…',
     sleepTimer: '수면 타이머',
-    sleepMinutes: { one: '{count}분 후', other: '{count}분 후' },
+    sleepMinutes: {
+      one: '{count}분 후',
+      other: '{count}분 후',
+    },
     sleepEndOfTrack: '현재 곡이 끝나면',
     sleepEndOfTrackShort: '곡 종료 시',
     sleepOff: '타이머 끄기',
@@ -1647,7 +2058,10 @@ export default {
     selectDone: '완료',
     selectAllShown: '표시된 항목 모두 선택',
     selectWatch: '{name} 선택',
-    selectedCount: { one: '{count}개 선택됨', other: '{count}개 선택됨' },
+    selectedCount: {
+      one: '{count}개 선택됨',
+      other: '{count}개 선택됨',
+    },
     selectRangeHint: 'Shift+클릭으로 범위 선택',
     bulkInterval: '확인 주기 변경…',
     bulkUpdated: {
@@ -1666,7 +2080,11 @@ export default {
     resetTableColumns: '열 초기화',
     releaseTypes: '다운로드할 종류',
     releaseTypesAtLeastOne: '발매작 종류를 최소 하나 이상 유지해야 합니다',
-    release: { album: '앨범', single: '싱글', ep: 'EP' },
+    release: {
+      album: '앨범',
+      single: '싱글',
+      ep: 'EP',
+    },
     newOnly: '새 발매작만',
     newOnlyHint:
       '아티스트가 이미 발매한 기존 곡은 건너뛰고, 모니터링을 시작한 이후 발매되는 곡만 다운로드합니다.',
@@ -1689,8 +2107,14 @@ export default {
     filterArtists: '아티스트',
     filterWanted: '필요한 곡',
     wantedSummary: '{releases}에서 {songs} 없음',
-    wantedSongs: { one: '{count}곡', other: '{count}곡' },
-    wantedReleases: { one: '발매작 {count}개', other: '발매작 {count}개' },
+    wantedSongs: {
+      one: '{count}곡',
+      other: '{count}곡',
+    },
+    wantedReleases: {
+      one: '발매작 {count}개',
+      other: '발매작 {count}개',
+    },
     wantedUpcoming: '발매 예정 {count}개',
     wantedUnchecked: {
       one: '아직 확인 안 된 발매작 {count}개',
@@ -1716,14 +2140,23 @@ export default {
       one: '완료: 아티스트 {count}명',
       other: '완료: 아티스트 {count}명',
     },
-    wantedFailed: { one: '{count}개 실패', other: '{count}개 실패' },
-    wantedSkipped: { one: '{count}개 건너뜀', other: '{count}개 건너뜀' },
+    wantedFailed: {
+      one: '{count}개 실패',
+      other: '{count}개 실패',
+    },
+    wantedSkipped: {
+      one: '{count}개 건너뜀',
+      other: '{count}개 건너뜀',
+    },
     wantedStopped: '중지됨',
     wantedStoppingDownload: '{name} 이후 중지하는 중…',
     wantedStoppingCheck: '중지하는 중…',
     wantedBusy: '전체 확인 또는 전체 다운로드가 이미 실행 중입니다.',
     wantedNotChecked: '아직 확인 안 됨: {names}',
-    wantedMore: { one: '외 {count}명', other: '외 {count}명' },
+    wantedMore: {
+      one: '외 {count}명',
+      other: '외 {count}명',
+    },
     wantedUncheckedBadge: '아직 확인 안 됨',
     wantedEmpty: '빠진 곡이 없습니다: 팔로우 중인 모든 아티스트가 완전합니다.',
     wantedSearch: '아티스트 또는 발매작 검색',
@@ -1744,24 +2177,42 @@ export default {
     kindPlaylist: '재생목록',
     kindArtist: '아티스트',
     never: '아직 확인 안 됨',
-    releases: { one: '발매작 {count}개', other: '발매작 {count}개' },
+    releases: {
+      one: '발매작 {count}개',
+      other: '발매작 {count}개',
+    },
     pause: '일시정지',
     resume: '재개',
     stop: '모니터링 중지',
     watched: '모니터링 중',
     personalMixTitle: '한 사람을 위해 만든 Spotify 믹스',
     personalMixBody:
-      '데일리 믹스, 위클리 디스커버리, 릴리즈 레이더 등 Spotify의 ‘회원님을 위한’ 플레이리스트는 로그인한 본인에게만 그 곡들을 보여 줍니다. Downtify는 계정 없이 Spotify를 읽기 때문에 로그인하지 않은 사람에게 보이는 버전을 받으며, 곡이 완전히 다른 경우가 많습니다. 내 버전을 유지하려면 Spotify에서 곡들을 내 플레이리스트로 복사한 뒤 그 플레이리스트를 사용하세요.',
+      '데일리 믹스, 위클리 디스커버리, 릴리즈 레이더 등 Spotify의 ‘회원님을 위한’ 플레이리스트는 로그인한 본인에게만 그 곡들을 보여 줍니다. Castify는 계정 없이 Spotify를 읽기 때문에 로그인하지 않은 사람에게 보이는 버전을 받으며, 곡이 완전히 다른 경우가 많습니다. 내 버전을 유지하려면 Spotify에서 곡들을 내 플레이리스트로 복사한 뒤 그 플레이리스트를 사용하세요.',
     personalMixWatch: '그래도 모니터링',
     personalMixBadge: '개인 믹스',
     companionQueued:
       'Spotify 동반 확장이 다음으로 "{name}"을(를) 읽은 뒤 확인합니다',
     openSource: '원본 링크 열기',
-    everyMinutes: { one: '매분', other: '{count}분마다' },
-    everyHours: { one: '매시간', other: '{count}시간마다' },
-    everyDays: { one: '매일', other: '{count}일마다' },
-    everyWeeks: { one: '매주', other: '{count}주마다' },
-    everyMonths: { one: '매달', other: '{count}개월마다' },
+    everyMinutes: {
+      one: '매분',
+      other: '{count}분마다',
+    },
+    everyHours: {
+      one: '매시간',
+      other: '{count}시간마다',
+    },
+    everyDays: {
+      one: '매일',
+      other: '{count}일마다',
+    },
+    everyWeeks: {
+      one: '매주',
+      other: '{count}주마다',
+    },
+    everyMonths: {
+      one: '매달',
+      other: '{count}개월마다',
+    },
     urlLabelPlaylist: '재생목록 링크',
     urlLabelArtist: '아티스트 링크',
     urlPlaceholderPlaylist:
@@ -1773,7 +2224,7 @@ export default {
       '사진을 확인하고 확실하지 않으면 프로필을 열어 본 뒤 맞는 아티스트를 팔로우하세요.',
     userLinkTitle: 'Spotify 사용자 링크이며 아티스트 링크가 아닙니다',
     userLinkBody:
-      'open.spotify.com/user/…는 청취자 계정으로, 누군가 만든 플레이리스트이지 아티스트의 음악이 아닙니다. Downtify는 이를 감시할 수 없습니다. 아티스트의 발매작은 Spotify에 음악이 있는 모든 아티스트가 가진 아티스트 페이지(open.spotify.com/artist/…)에 있습니다.',
+      'open.spotify.com/user/…는 청취자 계정으로, 누군가 만든 플레이리스트이지 아티스트의 음악이 아닙니다. Castify는 이를 감시할 수 없습니다. 아티스트의 발매작은 Spotify에 음악이 있는 모든 아티스트가 가진 아티스트 페이지(open.spotify.com/artist/…)에 있습니다.',
     userLinkYours: '입력한 링크',
     userLinkArtist: '아티스트 링크',
     userLinkHint: '대신 아티스트 이름을 검색해 사진으로 골라 보세요.',
@@ -1910,12 +2361,59 @@ export default {
       not_own: '피처링 또는 부틀렉',
     },
   },
+  reconcile: {
+    heldTitle: '다운로드한 곡 {count}개가 라이브러리 폴더에 없습니다',
+    heldBody:
+      '감시가 다운로드한 곡 {checked}개 중 상당 부분이라 Castify는 잊지 않았습니다. 음악 폴더가 마운트되지 않았거나 연결되지 않았을 수 있습니다. 결정하기 전까지 아무것도 다시 다운로드하지 않습니다. 폴더가 돌아오면 다음 매시간 검사에서 사라집니다.',
+    heldSample: '처음 {count}개 보기',
+    forget: '잊기',
+    forgetTitle: '없는 곡 {count}개를 잊을까요?',
+    forgetBody:
+      '각 감시가 다음 검사 때 다시 다운로드합니다. 폴더가 잠시 오프라인인 경우가 아니라 파일이 정말 사라진 경우에만 하세요.',
+    forgotten: '잊음: {count}개. 감시가 다시 다운로드합니다.',
+    failed: '실패했습니다. Castify에 아직 연결할 수 있나요?',
+    removedTitle: '파일이 사라져 잊은 곡 ({count})',
+    removedBody:
+      'Castify는 한 시간마다 감시가 다운로드한 곡을 확인합니다. 어떤 라이브러리 폴더에도 파일이 없는 곡은 잊히고, 해당 감시가 다음 검사 때 다시 다운로드합니다.',
+    clear: '목록 비우기',
+  },
+  watchProgress: {
+    title: '다운로드 진행 상황',
+    titleArtists: '지켜보는 아티스트: 다운로드 진행 상황',
+    titlePlaylists: '지켜보는 플레이리스트: 다운로드 진행 상황',
+    colProgress: '진행',
+    done: '다운로드됨',
+    toGo: '남음',
+    failed: '실패',
+    summary:
+      '{total}곡 중 {done}곡 다운로드 · 지켜보기 {watches}개 중 {complete}개 완료',
+    tooltip: '{total}곡 중 {done}곡 다운로드 · {toGo}곡 남음 · {failed}곡 실패',
+    failedShort: '{count}곡 실패',
+    failedHint:
+      '아직 어느 소스에도 이 곡들이 없었습니다. 지켜보기가 나중에 다시 시도합니다. 지금 시도하려면 대기열의 아직 없음 목록을 여세요.',
+    unread: '아직 세지 않은 발매: {count}',
+    unreadHint:
+      '트랙 목록을 아직 읽지 않아 전체 수가 늘어날 수 있습니다. 필요한 곡 탭의 모든 아티스트 확인은 다운로드 없이 목록을 읽습니다.',
+    repeats: '두 번 이상 다운로드한 곡: {count}',
+    repeatsHint:
+      '몇 곡은 정상입니다(삭제 후 다시 받은 파일). 한 지켜보기에 많다면 같은 곡을 계속 다시 받고 있을 수 있습니다.',
+    filterFailing: '실패 중인 곡',
+    sortProgress: '진행',
+    sortFailed: '실패한 곡',
+    loadFailed: '진행 상황을 불러오지 못했습니다.',
+  },
   watchStats: {
     colActivity: '활동',
     colStorage: '저장 공간',
     period: '기간',
-    days: { one: '{count}일', other: '{count}일' },
-    totalNew: { one: '지난 하루 동안 새 곡', other: '{count}일 동안 새 곡' },
+    days: {
+      one: '{count}일',
+      other: '{count}일',
+    },
+    totalNew: {
+      one: '지난 하루 동안 새 곡',
+      other: '{count}일 동안 새 곡',
+    },
     totalSongs: '모니터링에서 온 곡',
     totalSize: '디스크 사용량',
     totalShared: '여러 모니터링에 있음',
@@ -1958,7 +2456,10 @@ export default {
     activityTitle: '활동',
     activityHint:
       '이 모니터링이 추가한 새 곡입니다. 이미 라이브러리에 있던 곡과 첫 확인에서 받은 곡은 제외합니다.',
-    newSongsLabel: { one: '곡이 새로 추가됨', other: '곡이 새로 추가됨' },
+    newSongsLabel: {
+      one: '곡이 새로 추가됨',
+      other: '곡이 새로 추가됨',
+    },
     rateDay: '하루',
     rateWeek: '일주일',
     rateMonth: '한 달',
@@ -1990,14 +2491,20 @@ export default {
     failuresClear: '지우기',
     failuresClearHint:
       '설정을 바꾼 뒤 지우기로 목록을 새로 시작하세요. 계속 실패하는 곡은 다음 확인 때 다시 나타납니다.',
-    attempts: { one: '{count}회 시도', other: '{count}회 시도' },
+    attempts: {
+      one: '{count}회 시도',
+      other: '{count}회 시도',
+    },
     lastTried: '마지막 시도 {when}',
     songsTitle: '이 모니터링의 곡',
     songsHint:
       '최신순이며, 이미 재생목록에서 빠진 곡도 포함합니다. 곡을 선택해 재생하거나 재생목록에 추가하거나 삭제할 수 있습니다.',
     filter: {
       all: '전체',
-      recent: { one: '지난 하루', other: '최근 {count}일' },
+      recent: {
+        one: '지난 하루',
+        other: '최근 {count}일',
+      },
       downloaded: '직접 다운로드함',
       linked: '이미 라이브러리에 있음',
       unknown: '기록 이전',
@@ -2007,6 +2514,85 @@ export default {
       '확인 과정에서 곡을 다운로드하거나 라이브러리에서 찾으면 여기에 표시됩니다.',
     nextTry: '다음 시도 {when}',
     nextTryNextCheck: '다음 확인 때 다시 시도',
+  },
+  songDetails: {
+    menu: '곡 세부 정보',
+    title: '곡 세부 정보',
+    body: 'Castify가 이 파일에 대해 저장한 내용과 Navidrome에서 어떻게 일치하는지 보여 줍니다.',
+    failed: '세부 정보를 불러오지 못했습니다. Castify에 아직 연결할 수 있나요?',
+    fileTitle: '파일',
+    stored: '저장된 이름',
+    onDisk: '서버 위치',
+    missing: '파일 없음',
+    size: '크기',
+    modified: '변경됨',
+    tagsTitle: '파일의 태그',
+    tag: {
+      title: '제목',
+      artists: '아티스트',
+      album: '앨범',
+      album_artist: '앨범 아티스트',
+      track_number: '트랙',
+      year: '연도',
+      duration: '길이',
+      isrc: 'ISRC',
+    },
+    savedTitle: 'Castify가 저장한 정보',
+    spotify: 'Spotify 트랙',
+    provider: '다운로드 출처',
+    watches: '모니터링',
+    watchCount: {
+      one: '모니터링 {count}개에 있음',
+      other: '모니터링 {count}개에 있음',
+    },
+    contentKey: '콘텐츠 키',
+    none: '없음',
+    unknown: '알 수 없음',
+    navidromeTitle: 'Navidrome',
+    navidromeOff:
+      'Navidrome이 설정되지 않았거나 재생목록 동기화가 꺼져 있습니다.',
+    savedId: '저장된 곡 ID:',
+    noSavedId: '이 파일에 저장된 Navidrome 곡 ID가 아직 없습니다.',
+    savedBy: {
+      content_key: '파일 내용으로 찾음',
+      filename: '파일 이름으로 찾음',
+      spotify_id: 'Spotify ID로 찾음',
+      earlier: '이전에 찾음',
+    },
+    check: '지금 Navidrome에서 확인',
+    unreachable:
+      'Navidrome에 연결할 수 없습니다. 설정에서 주소와 로그인을 확인하세요.',
+    savedFound: '저장된 ID는 여전히 Navidrome의 곡입니다: {title}.',
+    savedGone:
+      '저장된 ID가 더 이상 Navidrome에 없습니다(다시 스캔하거나 파일을 옮기면 ID가 바뀝니다).',
+    verdict: {
+      matched: 'Navidrome에 이 곡이 있어 재생목록에 넣을 수 있습니다.',
+      moved: 'Navidrome에 이 곡이 있지만 저장된 것과 다른 ID입니다.',
+      savedGone: 'Navidrome에 이 파일과 일치하는 곡이 없습니다.',
+      noMatch: 'Navidrome이 곡을 찾았지만 아래 검사를 통과한 곡이 없습니다.',
+      noResults:
+        'Navidrome 검색에서 이 곡에 대한 결과가 없습니다. Navidrome이 폴더를 스캔했나요?',
+    },
+    method: {
+      path: '파일 경로로 일치',
+      tags: '태그와 길이로 일치',
+      title_artist: '제목, 아티스트, 길이로 일치',
+      title: '제목과 길이로 일치',
+      any: '일치',
+    },
+    searches: 'Castify가 한 검색',
+    found: {
+      one: '{count}개 찾음',
+      other: '{count}개 찾음',
+    },
+    fallback: '대체 검색',
+    offered: 'Navidrome이 제시한 곡',
+    checks: {
+      path: '경로',
+      title: '제목',
+      artist: '아티스트',
+      length: '길이',
+    },
   },
   origin: {
     menu: '출처 보기',
@@ -2139,6 +2725,11 @@ export default {
     musicVideoFormatHint:
       'MP4는 어디서나 재생됩니다. 미디어 서버가 MP4 비디오를 곡으로 표시하면 MKV를 고르세요.',
     searchGroup: '검색',
+    searchPlaceholder: '설정 검색',
+    searchLabel: '설정 검색',
+    searchClear: '검색 지우기',
+    searchLoading: '찾는 중…',
+    searchNothing: '설정에서 “{query}”와 일치하는 항목이 없습니다',
     playlistsGroup: '재생목록',
     showPublicPlaylists: '공개 재생목록 표시',
     showPublicPlaylistsHint:
@@ -2154,7 +2745,10 @@ export default {
       '사용자가 로그인 없이 누구나 들을 수 있는 노래 링크를 공유할 수 있어요. 끄면 다시 켤 때까지 모든 링크가 작동하지 않아요.',
     perUserLibrary: '사용자마다 자신만의 라이브러리',
     perUserLibraryHint:
-      '사용자는 자신이 다운로드한 곡과 열 수 있는 플레이리스트의 곡만 봅니다. 관리자는 계속 모든 곡을 봅니다. 아무도 Downtify로 다운로드하지 않은 곡(폴더에 직접 넣은 곡)은 이때 관리자에게만 보입니다.',
+      '사용자는 자신이 다운로드한 곡과 열 수 있는 플레이리스트의 곡만 봅니다. 관리자는 계속 모든 곡을 봅니다. 아무도 Castify로 다운로드하지 않은 곡(폴더에 직접 넣은 곡)은 이때 관리자에게만 보입니다.',
+    userFolders: '사용자마다 별도 폴더',
+    userFoldersHint:
+      '각 사용자의 새 다운로드는 음악 폴더 안에 그 사용자의 이름으로 된 전용 폴더에 저장되어, 다른 앱(예: 사람마다 하나씩인 Navidrome 라이브러리)이 각자의 음악을 따로 읽을 수 있습니다. 다른 사람이 이미 가진 곡은 다시 다운로드하지 않고 폴더에 연결합니다. 이미 라이브러리에 있는 곡은 그대로 둡니다.',
     searchAlbums: '검색 결과에 앨범 표시',
     searchAlbumsHint:
       '검색 시 앨범도 함께 검색하며 전체 앨범 다운로드 옵션을 제공합니다.',
@@ -2181,13 +2775,13 @@ export default {
     sourceNeedsSlskd:
       'slskd: 무료 Soulseek 네트워크에 연결된 자신의 slskd 서버. 구독 없음. 음질은 사람들이 공유한 그대로이며 FLAC나 MP3 320인 경우가 많습니다.',
     sourceNeedsDeemix:
-      'Deemix: 자신의 Deemix 서버와 자신의 Deezer 계정. 무료 계정은 MP3 128kbps만 받습니다. MP3 320과 FLAC는 유료 Deezer 요금제가 필요합니다. Downtify는 요금제를 제공하거나 우회하지 않습니다.',
+      'Deemix: 자신의 Deemix 서버와 자신의 Deezer 계정. 무료 계정은 MP3 128kbps만 받습니다. MP3 320과 FLAC는 유료 Deezer 요금제가 필요합니다. Castify는 요금제를 제공하거나 우회하지 않습니다.',
     sourceNeedsYoutube:
       'YouTube Music과 YouTube: 설정할 것 없음. 오디오는 손실 압축입니다(약 128–160kbps).',
     sourceNeedsSoundcloud:
       'SoundCloud: 설정할 것도, 계정도 필요 없습니다. 스트림은 보통 128–160kbps입니다.',
     sourceNeedsCover:
-      '어느 소스든 파일에 넣는 커버는 Downtify가 곡을 위해 가져온 것입니다(설정 → 다운로드 → 커버 크기).',
+      '어느 소스든 파일에 넣는 커버는 Castify가 곡을 위해 가져온 것입니다(설정 → 다운로드 → 커버 크기).',
     deemixTitle: 'Deemix',
     deemixHint:
       'Download from your own Deemix server. Requested quality requires the matching Deezer entitlement.',
@@ -2257,7 +2851,7 @@ export default {
       '켜짐: 원래 위치에서 태그를 작성하고 파일을 유지합니다. 꺼짐: 다운로드 폴더로 복사하고 태그를 작성한 뒤 가져오기가 성공해야 원본을 삭제합니다. 실패하면 원본을 유지합니다.',
     slskdKeepCover: '파일 자체 커버가 더 크면 유지',
     slskdKeepCoverHint:
-      '공유 파일에는 앨범의 원본 크기 커버가 들어 있는 경우가 많습니다. 켜면: slskd 파일의 자체 커버가 Downtify가 가져온 커버(Spotify, YouTube Music)보다 크면 그대로 둡니다. 끄면: 가져온 커버로 항상 바꿉니다.',
+      '공유 파일에는 앨범의 원본 크기 커버가 들어 있는 경우가 많습니다. 켜면: slskd 파일의 자체 커버가 Castify가 가져온 커버(Spotify, YouTube Music)보다 크면 그대로 둡니다. 끄면: 가져온 커버로 항상 바꿉니다.',
     youtubeTitle: 'YouTube',
     cookies: 'YouTube 쿠키',
     cookiesHint:
@@ -2282,7 +2876,7 @@ export default {
     cookiesSignedOutHint:
       'YouTube가 더 이상 이 쿠키를 받지 않습니다. 시크릿 창에서 YouTube에 로그인해 새 cookies.txt를 내보내고, 창을 닫은 뒤 여기에 파일을 업로드하세요.',
     cookiesKeepAliveHint:
-      'Downtify는 몇 분마다 이 쿠키를 갱신해 로그인 상태를 유지합니다. 시크릿 창에서 내보낸 뒤 창을 닫으세요. 브라우저 탭을 열어 두면 쿠키가 교체되어 이 사본이 로그아웃됩니다.',
+      'Castify는 몇 분마다 이 쿠키를 갱신해 로그인 상태를 유지합니다. 시크릿 창에서 내보낸 뒤 창을 닫으세요. 브라우저 탭을 열어 두면 쿠키가 교체되어 이 사본이 로그아웃됩니다.',
     audioGroup: '오디오',
     format: '포맷',
     formatHint: 'YouTube에서 다운로드한 파일은 이 포맷으로 변환됩니다.',
@@ -2340,6 +2934,10 @@ export default {
     pacingGroup: '다운로드 속도 조절',
     parallel: '동시 다운로드 수',
     parallelHint: '동시에 다운로드하거나 동기화할 곡의 수입니다.',
+    maintenanceSlots: '유지 관리 전용 슬롯',
+    maintenanceSlotsHint:
+      '유지 관리 작업만 쓰는 추가 다운로드 슬롯: 낮은 비트레이트 교체와 YouTube 다운로드 업그레이드. 일반 다운로드는 이 슬롯을 쓰지 않고, 유지 관리도 일반 슬롯을 쓰지 않습니다. 끄기: 동시 다운로드 수를 함께 씁니다.',
+    maintenanceSlotsOff: '끄기 (공유)',
     delay: '다운로드 간격',
     delayHint:
       '대규모 재생목록 처리 시 봇 감지를 방지하기 위해 각 곡 다운로드 사이에 대기할 시간입니다.',
@@ -2374,6 +2972,8 @@ export default {
     acoustidTest: '키 테스트',
     acoustidRemoveKey: '키 삭제',
     acoustidKeyWorks: 'AcoustID가 키를 받아들였습니다.',
+    acoustidKeyRefused:
+      'AcoustID가 키를 거부했습니다. 계정 페이지의 사용자 API 키가 아니라 애플리케이션의 API 키(acoustid.org → Your applications)를 사용하세요.',
     acoustidSaveFailed: '서버에 연결할 수 없습니다',
     acoustidToolFpcalc: 'fpcalc로 지문을 만듭니다.',
     acoustidToolFfmpeg: 'FFmpeg의 Chromaprint로 지문을 만듭니다.',
@@ -2398,10 +2998,10 @@ export default {
     coverSizeRaisedShort: '최소 커버 크기 때문에 {px}px로 올라감',
     artistCover: '아티스트 사진 자동 다운로드',
     artistCoverHint:
-      '아티스트 사진을 .metadata/ArtistImage 경로에 다운로드하며, Navidrome 같은 서비스에서도 활용할 수 있습니다.',
+      '찾은 아티스트 사진 중 가장 선명한 것(Apple Music, Spotify, YouTube Music 또는 Deezer)을 .metadata/ArtistImage 경로에 저장하며, Navidrome 같은 서비스에서도 활용할 수 있습니다. 이전에 저장된 작은 사진은 하루에 한 번 더 선명한 사진으로 바뀝니다.',
     artistCoverBanner: '아티스트 배너 자동 다운로드',
     artistCoverBannerHint:
-      '더 풍성한 화면 구성을 위해 아티스트 상단 배너 이미지를 다운로드하여 .metadata/ArtistBannerImage 경로에 저장합니다.',
+      '찾은 가로형 배너 중 가장 선명한 것(Spotify, YouTube Music 또는 Apple Music)을 .metadata/ArtistBannerImage 경로에 저장합니다. 이전에 저장된 작거나 빈 배너는 하루에 한 번 더 선명한 배너로 바뀝니다.',
     lyricsGroup: '가사',
     lyrics: '가사 다운로드',
     lyricsHint:
@@ -2426,8 +3026,16 @@ export default {
     lyricsSyncedOnlyHint:
       '타임스탬프가 없는 가사는 건너뛰고 다음 제공자에게 묻습니다. 라이브러리 업그레이드도 일반 가사만 있는 곡을 가사 없음으로 셉니다. 그런 곡은 동기화 가사로 바뀌며, 파일 자체의 태그에도 들어갑니다.',
     ratingsGroup: 'Deezer 기반 별점',
-    ratingsHint:
-      'Deezer에서의 인기도에 따라 Navidrome의 곡에 0~5개의 별을 매깁니다. dztnr과 같은 방식입니다. 별점은 위의 Navidrome 계정에 저장됩니다.',
+    ratingsMoved: '유지 관리로 옮겨짐',
+    ratingsMovedHint:
+      'Deezer로 노래에 별점 주기는 이제 다른 라이브러리 작업과 함께 유지 관리 페이지에 자체 패널이 있습니다.',
+    ratingsOpenMaintenance: '유지 관리 열기',
+    loudnessMoved: '유지 관리로 옮겨짐',
+    loudnessMovedHint:
+      '라이브러리 음량 측정은 이제 유지 관리 페이지에서 다른 라이브러리 작업 옆에 자체 섹션이 있습니다.',
+    doctorMoved: '유지 관리로 옮겨짐',
+    doctorMovedHint:
+      '라이브러리 문제 점검(중복, 남은 파일, 손상된 곡)은 이제 유지 관리 페이지의 닥터 섹션에서 다른 라이브러리 작업 옆에 있습니다.',
     ratingsRepeat: '반복',
     ratingsRepeatOff: '끔',
     ratingsRepeatDaily: '매일',
@@ -2483,7 +3091,6 @@ export default {
       connection_not_deemix: 'The server is not a compatible Deemix instance.',
       quality_unavailable:
         'The Deezer account cannot stream the requested quality.',
-
       button: '연결 테스트',
       testing: '테스트 중…',
       needFields: '위 필드를 먼저 입력하세요.',
@@ -2519,22 +3126,25 @@ export default {
         '이 계정으로는 라이브러리 검사를 시작할 수 없습니다. Navidrome은 관리자 계정만 검사를 허용합니다. 새 곡이 빠르게 반영되도록 관리자 정보를 입력하세요.',
       scan_not_admin_separate:
         '입력한 관리자 계정에 관리자 권한이 없어 라이브러리 검사를 시작할 수 없습니다.',
+      paths_real:
+        'Navidrome이 파일 위치를 Castify에 알려 주므로 곡을 파일로 맞춥니다.',
+      paths_generated:
+        'Navidrome이 파일 위치를 숨기고 있어 일부 곡이 재생목록에서 빠질 수 있습니다. Navidrome에서 Players를 열고 “{detail}”을(를) 편집해 Report Real Path를 켜세요.',
       scan_bad_admin:
         'Navidrome에서 관리자 사용자 이름 또는 비밀번호를 거부했습니다.',
     },
     navidromeSync: 'Navidrome에 재생목록 생성',
     navidromeSyncHint:
       '재생목록 다운로드 및 모니터링 확인 후, Navidrome에 동일한 이름의 재생목록을 동기화합니다.',
-    doctor: '닥터',
     navidromeM3uImport: 'Navidrome이 M3U 재생목록을 가져오게 하기',
     navidromeM3uImportHint:
-      'Navidrome은 Downtify가 쓰는 각 M3U를 커버가 있는 재생목록으로 만듭니다. 켜면 Downtify가 API로 두 번째 재생목록을 만들지 않습니다.',
+      'Navidrome은 Castify가 쓰는 각 M3U를 커버가 있는 재생목록으로 만듭니다. 켜면 Castify가 API로 두 번째 재생목록을 만들지 않습니다.',
     discoverNavidromePlays: '둘러보기에 Navidrome 재생 기록 사용',
     discoverNavidromePlaysHint:
       '이 Navidrome 계정이 재생하고 별표한 곡이 관리자의 둘러보기 추천에 반영됩니다(Navidrome은 계정 자신의 재생 기록만 알려 줍니다).',
     navidromeScanWhenIdle: '아무도 듣지 않을 때까지 스캔 대기',
     navidromeScanWhenIdleHint:
-      'Navidrome 앱에서 재생 중이면 Downtify가 다운로드 뒤에 시작하는 스캔이 기다립니다(1분마다 확인). 재생이 끊기지 않으며, 새 노래는 재생이 멈추면 Navidrome에 나타납니다.',
+      'Navidrome 앱에서 재생 중이면 Castify가 다운로드 뒤에 시작하는 스캔이 기다립니다(1분마다 확인). 재생이 끊기지 않으며, 새 노래는 재생이 멈추면 Navidrome에 나타납니다.',
     navidromePublic: 'Navidrome 재생목록 공개 설정',
     primaryLibrary: 'Primary library folder',
     primaryLibraryHint:
@@ -2613,6 +3223,10 @@ export default {
     externalLibraryLogNoteNoLyrics: '가사 없음',
     version: '버전 {version}',
     upToDate: '최신 버전',
+    diagnostics: '진단 정보 내보내기',
+    diagnosticsHint:
+      '최근 로그(logs)와 설정이 담긴 텍스트 파일로, 버그 신고나 AI 채팅에 씁니다. 비밀번호, 키, 토큰, 이메일 주소는 제거됩니다. 공개하기 전에 확인하세요.',
+    diagnosticsDownload: '다운로드',
     users: '사용자 관리',
     activity: '활동 로그',
     personalHint:
@@ -2637,28 +3251,41 @@ export default {
     ytdlpChecked: '{when} 확인',
     ytdlpAuto: 'yt-dlp 자동 업데이트',
     ytdlpAutoHint:
-      '하루에 한 번 Downtify가 더 새로운 yt-dlp를 찾아 PyPI에서 받고, 게시된 체크섬으로 확인한 뒤 YouTube 동영상으로 테스트합니다. 테스트를 통과한 버전만 사용하며, 이전 버전은 보관합니다.',
+      '하루에 한 번 Castify가 더 새로운 yt-dlp를 찾아 PyPI에서 받고, 게시된 체크섬으로 확인한 뒤 YouTube 동영상으로 테스트합니다. 테스트를 통과한 버전만 사용하며, 이전 버전은 보관합니다.',
     ytdlpAutoRestart: '한가할 때 다시 시작',
     ytdlpAutoRestartHint:
-      '새 yt-dlp는 Downtify가 시작될 때 불러옵니다. 이 옵션을 켜면 다운로드나 실행 중인 작업이 없을 때 Downtify가 스스로 다시 시작합니다.',
+      '새 yt-dlp는 Castify가 시작될 때 불러옵니다. 이 옵션을 켜면 다운로드나 실행 중인 작업이 없을 때 Castify가 스스로 다시 시작합니다.',
     ytdlpCheck: '지금 확인',
     ytdlpChecking: '확인 중…',
     ytdlpDownloading: '다운로드 중…',
     ytdlpTesting: '테스트 중…',
     ytdlpRestart: '지금 다시 시작',
-    ytdlpRestarting: 'Downtify 다시 시작 중…',
+    ytdlpRestarting: 'Castify 다시 시작 중…',
     ytdlpPending:
       'yt-dlp {version}이(가) 준비되었으며 다음에 다시 시작할 때 불러옵니다.',
     ytdlpPendingImage: '다음에 다시 시작할 때 내장 yt-dlp를 다시 불러옵니다.',
     ytdlpUsePrevious: '{version}(으)로 되돌리기',
     ytdlpUseImage: '내장 버전 사용',
     ytdlpUseImageConfirm:
-      'Downtify에 포함된 yt-dlp로 되돌릴까요? 자동 업데이트도 꺼집니다.',
+      'Castify에 포함된 yt-dlp로 되돌릴까요? 자동 업데이트도 꺼집니다.',
     ytdlpUpdateOut:
-      'yt-dlp {version}이(가) 나왔습니다. 다음 Downtify 릴리스 전에 사용하려면 자동 업데이트를 켜세요.',
+      'yt-dlp {version}이(가) 나왔습니다. 다음 Castify 릴리스 전에 사용하려면 자동 업데이트를 켜세요.',
     ytdlpFailing:
       'YouTube 다운로드가 계속 실패하고 있습니다(연속 {count}회). 마지막 오류: {error}',
     ytdlpBootError: '업데이트된 yt-dlp를 불러오지 못했습니다: {error}',
+    ytdlpNightly: '나이틀리 빌드',
+    ytdlpRepair: '지금 복구',
+    ytdlpRepairing: '복구 중…',
+    ytdlpInstallingDeno: 'Deno 설치 중…',
+    ytdlpRepairHint:
+      "YouTube 다운로드가 계속 실패하면 Castify가 스스로 복구합니다. yt-dlp 캐시를 비우고 yt-dlp 자체 플레이어 클라이언트를 시도하며, 자동 업데이트가 켜져 있으면 최신 yt-dlp 릴리스, 그다음 나이틀리 빌드, 더 새로운 Deno도 시도합니다. '지금 복구'는 같은 작업을 바로 실행합니다.",
+    ytdlpRepaired: '마지막 복구 {when}: {text}',
+    ytdlpNotRepaired: '{when}의 마지막 복구로 해결되지 않음: {text}',
+    ytdlpDeno: 'Deno {version}',
+    ytdlpDenoMissing: 'Deno를 찾을 수 없음',
+    ytdlpClientsYtdlp:
+      'Castify의 목록이 작동하지 않아 다운로드에 yt-dlp 자체 플레이어 클라이언트를 사용합니다.',
+    ytdlpUseOwnClients: 'Castify 클라이언트 사용',
     ytdlpNotify:
       '설정 > 알림에서 YouTube 다운로드가 계속 실패할 때, yt-dlp가 업데이트될 때, 쿠키가 로그아웃될 때 알림을 받을 수 있습니다.',
     diskSpaceGroup: '디스크 공간',
@@ -2666,9 +3293,6 @@ export default {
     minFreeSpaceHint:
       '다운로드 폴더와 데이터 폴더를 30초마다 확인합니다. 여유 공간이 이보다 1GB 더 생기면 다운로드가 스스로 다시 시작합니다. 0이면 끕니다.',
     themeGrey: '회색',
-    slskdOutagePause: 'slskd가 작동하지 않으면 다운로드 일시 중지',
-    slskdOutagePauseHint:
-      'slskd가 검색하지 못한 곡(오프라인이거나 Soulseek 네트워크에서 끊김)이 이만큼 연달아 나오면, YouTube에서 받는 대신 대기열이 일시 중지되고 알림 채널에 알립니다. slskd가 돌아오면 스스로 다시 시작합니다. 0이면 끕니다.',
   },
   shortcuts: {
     title: '키보드 단축키',
@@ -2715,7 +3339,7 @@ export default {
   },
   companion: {
     title: 'Spotify 동반 확장',
-    hint: 'Downtify가 로그인 없이 보는 일반 버전이 아니라, Spotify 개인 믹스(Daily Mix, Discover Weekly, 기분 믹스…)의 내 버전을 모니터링이 따라가게 합니다. 동반 확장은 Spotify에 로그인한 브라우저(내 컴퓨터 또는 서버의 브라우저 컨테이너)에서 믹스를 읽는 브라우저 확장입니다. Spotify 로그인은 그 브라우저에만 남습니다.',
+    hint: 'Castify가 로그인 없이 보는 일반 버전이 아니라, Spotify 개인 믹스(Daily Mix, Discover Weekly, 기분 믹스…)의 내 버전을 모니터링이 따라가게 합니다. 동반 확장은 Spotify에 로그인한 브라우저(내 컴퓨터 또는 서버의 브라우저 컨테이너)에서 믹스를 읽는 브라우저 확장입니다. Spotify 로그인은 그 브라우저에만 남습니다.',
     enable: '동반 확장으로 개인 믹스 읽기',
     enableHint:
       '켜져 있는 동안 개인 믹스는 절대 로그인 없이 읽지 않습니다. 동반 확장이 읽을 수 없으면 기다립니다.',
@@ -2785,18 +3409,129 @@ export default {
   },
   aurral: {
     title: 'Aurral',
-    hint: 'Aurral이 Downtify를 통해 음악을 받게 합니다. 선택 사항: 켜기 전에는 아무것도 바뀌지 않습니다.',
-    enable: 'Aurral이 Downtify로 다운로드하도록 허용',
+    hint: 'Aurral이 Castify를 통해 음악을 받게 합니다. 선택 사항: 켜기 전에는 아무것도 바뀌지 않습니다.',
+    enable: 'Aurral이 Castify로 다운로드하도록 허용',
     enableHint:
-      '그러면 Aurral의 Downtify 플러그인이 여기서 검색하고 곡과 앨범을 받을 수 있습니다. 다운로드는 라이브러리가 아닌 별도 폴더에 저장되고, Aurral이 가져가면 삭제됩니다.',
+      '그러면 Aurral의 Castify 플러그인이 여기서 검색하고 곡과 앨범을 받을 수 있습니다. 다운로드는 라이브러리가 아닌 별도 폴더에 저장되고, Aurral이 가져가면 삭제됩니다.',
     key: 'Aurral용 키',
     keyHint:
-      'Aurral의 Downtify 플러그인 설정에 이 서버 주소와 함께 붙여 넣으세요. 연결된 앱 목록에 표시되며 거기서 해제할 수 있습니다.',
+      'Aurral의 Castify 플러그인 설정에 이 서버 주소와 함께 붙여 넣으세요. 연결된 앱 목록에 표시되며 거기서 해제할 수 있습니다.',
     makeKey: '키 만들기',
     plugin: 'Aurral 플러그인',
     keyOnce: '지금 복사하세요. 다시 표시되지 않습니다.',
     copy: '복사',
     copied: '복사됨',
+  },
+  subsonic: {
+    title: 'Subsonic 앱',
+    hint: 'Symfonium, Feishin, DSub, Substreamer 같은 Subsonic 및 OpenSubsonic 앱에서 라이브러리를 재생하세요.',
+    enable: 'Subsonic API',
+    enableHint:
+      'Subsonic 앱은 아래에서 만든 앱 비밀번호로 로그인합니다. 끄면 모든 Subsonic 앱이 작동하지 않습니다.',
+    online: 'YouTube Music도 검색',
+    onlineHint:
+      'Subsonic 앱에서 검색하면 아직 다운로드하지 않은 노래도 표시됩니다. 바로 재생되며, 별표를 누르면 다운로드됩니다.',
+    off: '관리자가 이 서버의 Subsonic API를 껐습니다.',
+    connect: '앱 연결',
+    connectHint:
+      '앱에서 이 주소, 사용자 이름, 앱 비밀번호로 Subsonic(또는 OpenSubsonic) 서버를 추가하세요.',
+    server: '서버 주소',
+    username: '사용자 이름',
+    appName: '앱 이름',
+    appNamePlaceholder: '내 휴대폰의 Symfonium',
+    make: '앱 비밀번호 만들기',
+    password: '앱 비밀번호',
+    passwordOnce:
+      '지금 복사하세요. 다시 표시되지 않습니다. Castify 비밀번호는 Subsonic 앱에서 작동하지 않습니다.',
+    copy: '복사',
+    copied: '복사됨',
+    listed:
+      '각 앱 비밀번호는 연결된 앱 기기에 표시되며, 거기서 연결을 해제할 수 있습니다.',
+  },
+  listenbrainz: {
+    title: 'ListenBrainz',
+    hint: '재생한 노래를 내 ListenBrainz 프로필로 보냅니다: Castify, Castify 앱, Castify에 연결된 Subsonic 앱에서 재생한 노래. 내 토큰으로 내 재생만 보냅니다.',
+    navidrome: 'Navidrome이 이미 재생 기록을 ListenBrainz로 보내고 있나요?',
+    navidromeHint:
+      'Navidrome에서 ListenBrainz 스크로블을 켰다면 이것을 켜세요. 그러면 Castify는 아무것도 보내지 않고 Navidrome에 맡깁니다.',
+    navidromeOn:
+      'Castify는 재생 기록을 보내지 않습니다. Navidrome은 Navidrome에 연결된 앱에서 재생한 것만 보냅니다. Castify, Castify 앱, Castify에 연결된 Subsonic 앱에서 재생한 노래는 Navidrome을 거치지 않으므로 ListenBrainz에 도착하지 않습니다. Castify가 이것들도 보내게 하려면 끄세요. 두 번 집계되는 것은 없습니다.',
+    enable: '내 재생 기록을 ListenBrainz로 보내기',
+    enableHint:
+      '노래의 절반(또는 4분)이 재생되면 집계됩니다. 통계 페이지와 같습니다.',
+    enableNoToken: '먼저 아래에 ListenBrainz 사용자 토큰을 저장하세요.',
+    enableNavidrome: 'Navidrome이 재생 기록을 보내는 동안 꺼져 있습니다.',
+    token: '사용자 토큰',
+    tokenHint: '이 서버에 내 계정용으로만 보관되며 다시 표시되지 않습니다.',
+    tokenWhere: '사용자 토큰 복사 위치:',
+    tokenPlaceholder: '사용자 토큰 붙여넣기',
+    save: '확인 후 저장',
+    remove: '삭제',
+    server: '서버 주소 (선택)',
+    serverHint:
+      'listenbrainz.org를 쓰려면 비워 두세요. ListenBrainz API를 지원하는 자체 호스팅 서버일 때만 입력하세요.',
+    connected: '{name}(으)로 연결됨.',
+    sent: {
+      one: '재생 {count}회 보냄, 마지막 {when}.',
+      other: '재생 {count}회 보냄, 마지막 {when}.',
+    },
+    pending: {
+      one: '재생 {count}회가 전송 대기 중입니다.',
+      other: '재생 {count}회가 전송 대기 중입니다.',
+    },
+    retrying:
+      '지난번에 ListenBrainz에 연결할 수 없었습니다. 대기 중인 재생 기록은 보관되었다가 나중에 전송됩니다.',
+    refused:
+      'ListenBrainz가 토큰을 거부해 아무것도 보내지 않습니다. 현재 토큰을 다시 저장하세요.',
+    tokenRefused:
+      'ListenBrainz가 이 토큰을 거부했습니다. 전부 복사했는지 확인하세요.',
+    tokenBad: 'ListenBrainz 사용자 토큰처럼 보이지 않습니다.',
+    serverBad: '서버 주소는 http:// 또는 https://로 시작해야 합니다.',
+    unreachable:
+      '토큰을 확인하려고 ListenBrainz에 연결할 수 없었습니다. 나중에 다시 시도하세요.',
+    discovery: {
+      title: '주간 플레이리스트',
+      hint: 'ListenBrainz는 듣는 음악을 바탕으로 플레이리스트를 만들어 줍니다. 하나를 지켜보면 Castify가 노래를 다운로드하고, 새 플레이리스트가 나올 때마다 따라갑니다.',
+      needToken:
+        '먼저 위에서 ListenBrainz 사용자 토큰을 저장하세요. Castify는 ListenBrainz 이름으로 플레이리스트를 찾습니다.',
+      watch: '지켜보기',
+      open: '지켜보기 열기',
+      oldSongs: '플레이리스트에서 빠진 노래',
+      weeks: '정리하기 전 주 수',
+      counts:
+        '플레이리스트에서 빠짐: 대기 {out}곡, 유지 {kept}곡, 음악 휴지통으로 이동 {trashed}곡.',
+      kinds: {
+        weeklyExploration: 'Weekly Exploration',
+        weeklyJams: 'Weekly Jams',
+        dailyJams: 'Daily Jams',
+      },
+      kindHints: {
+        weeklyExploration:
+          '아직 듣지 않은 노래를 취향에 맞춰 골랐습니다. 매주 월요일 새로 나옵니다.',
+        weeklyJams: '이미 알고 좋아하는 노래. 매주 월요일 새로 나옵니다.',
+        dailyJams: '아는 노래로 만든 매일의 믹스. 매일 새로 나옵니다.',
+      },
+      modes: {
+        keep: '유지하기',
+        unless_kept: '내가 남긴 노래가 아니면 정리',
+        unless_played: '내가 들은 노래가 아니면 정리',
+      },
+      modeHints: {
+        keep: '플레이리스트에서 빠진 뒤에도 모든 노래가 라이브러리에 남습니다. 아무것도 삭제되지 않습니다.',
+        unless_kept:
+          '노래가 플레이리스트에서 빠지고 {weeks}주가 지나면 음악 휴지통으로 옮겨집니다. 단, 좋아요·별표·평점을 주었거나, {plays}번 이상 들었거나, 다른 플레이리스트·지켜보기·계정에 있으면 남습니다.',
+        unless_played:
+          '같지만 한 번만 들어도 남습니다. 노래가 플레이리스트에서 빠지고 {weeks}주가 지났을 때, 한 번도 듣지 않았고 좋아요·별표·평점도 없으며 다른 곳에도 없을 때만 음악 휴지통으로 옮겨집니다.',
+      },
+      notes: {
+        trashOff:
+          '이 서버에는 음악 휴지통이 켜져 있지 않아 아무것도 삭제되지 않습니다. 서버 관리자가 켭니다(문서의 음악 휴지통 참고). 휴지통의 노래는 30일 동안 복원할 수 있습니다.',
+        notAdmin:
+          '관리자의 지켜보기만 노래를 정리하므로 여기서는 아무것도 삭제되지 않습니다.',
+        noNavidrome:
+          '설정에 Navidrome이 설정되어 있지 않아 Castify에서 재생한 것만 셉니다. Navidrome(예: Symfonium)으로 듣는다면 설정 → Navidrome에 같은 Navidrome 계정을 설정해 그 재생·별표·평점도 세도록 하세요.',
+      },
+    },
   },
   apps: {
     serverGroup: '현재 서버',
@@ -2810,7 +3545,10 @@ export default {
     devicesGroup: '연결된 앱 기기',
     devicesGroupHint:
       '내 라이브러리를 재생할 수 있는 스마트폰 및 기타 기기 목록입니다.',
-    deviceCount: { one: '앱 {count}개 연결됨', other: '앱 {count}개 연결됨' },
+    deviceCount: {
+      one: '앱 {count}개 연결됨',
+      other: '앱 {count}개 연결됨',
+    },
     pair: '스마트폰 연결',
     revoke: '연결 해제',
     revokeTitle: '{name}의 연결을 해제하시겠습니까?',
@@ -2924,7 +3662,7 @@ export default {
     restore: '복원',
     fromFile: '백업 파일 복원',
     fromFileHint:
-      '이 Downtify나 다른 Downtify의 백업을 불러옵니다(예: 새로 설치한 곳). 이미 있는 감시는 그대로 둡니다.',
+      '이 Castify나 다른 Castify의 백업을 불러옵니다(예: 새로 설치한 곳). 이미 있는 감시는 그대로 둡니다.',
     part_settings: '설정',
     part_watches: '감시',
     part_songs: '라이브러리에 없는 곡 다시 다운로드',
@@ -2957,7 +3695,7 @@ export default {
     channel_webhookHint:
       '아무 주소로나 JSON POST를 보냅니다. Apprise API의 /notify 주소는 그대로 쓸 수 있습니다.',
     channelOn: '이 채널 사용',
-    discordMode: 'Downtify 연결 방식',
+    discordMode: 'Castify 연결 방식',
     discordModeHint:
       '웹훅: 보내기만. 봇: 보내기와 명령 응답. Discord Developer Portal에서 만든 봇을 서버에 초대해야 합니다.',
     modeWebhook: '웹훅 (보내기만)',
@@ -2973,7 +3711,7 @@ export default {
       '봇이 글을 올리고 답하는 곳입니다. Discord에서 개발자 모드를 켜고 채널을 오른쪽 클릭 → 채널 ID 복사.',
     commands: '명령에 답하기',
     commandsHint:
-      '명령은 읽기만 합니다. Discord에서 누구도 Downtify의 작업을 시작, 중지, 변경할 수 없습니다.',
+      '명령은 읽기만 합니다. Discord에서 누구도 Castify의 작업을 시작, 중지, 변경할 수 없습니다.',
     allowedUsers: '허용된 사용자',
     allowedUsersHint:
       '명령을 쓸 수 있는 Discord 사용자 ID를 공백으로 구분해 적습니다. 비워 두면 채널의 모두가 쓸 수 있습니다.',
@@ -3005,6 +3743,10 @@ export default {
     task_ratings: '별점',
     task_wanted: '원하는 항목 따라잡기',
     task_backup: '백업',
+    task_loudness: '라우드니스 측정',
+    task_low_bitrate: '낮은 비트레이트 보고서: 더 좋은 사본 찾기',
+    task_youtube_upgrade: 'YouTube 다운로드 업그레이드',
+    task_covers: '재생목록 및 앨범 커버 개선',
     phase_start: '시작됨',
     phase_progress: '진행 상황',
     phase_finish: '완료됨',
@@ -3015,7 +3757,7 @@ export default {
     event_watch_done: '감시 항목 다운로드',
     event_spotify_companion:
       'Spotify 동반 확장: 로그아웃, 다른 계정, 연락 없음 또는 복귀',
-    event_youtube_cookies: 'YouTube 쿠키: 로그아웃 또는 다시 로그인',
+    event_youtube_cookies: 'YouTube 쿠키 로그아웃 또는 로그인 필요',
     test: '테스트',
     testHint:
       '위에 입력된 내용으로 지금 메시지 하나를 보냅니다. 저장 여부와 상관없습니다.',
@@ -3032,9 +3774,11 @@ export default {
       'slskd가 Soulseek에서 끊김: 다운로드 일시 중지 또는 재개',
     event_ytdlp:
       'yt-dlp: YouTube 다운로드 실패 또는 복구, 업데이트됨, 새 버전 출시',
-    event_youtube_cookies: 'YouTube 쿠키 로그아웃 또는 로그인 필요',
     event_watch_failing: '감시 항목을 읽을 수 없거나 다시 작동함',
     event_disk_space: '디스크가 거의 가득 참: 다운로드 일시 중지 또는 재개',
+    event_memory: '메모리가 부족해요: 무거운 작업은 대기해요',
+    event_maintenance:
+      '유지 관리: 작업이 차례를 기다리거나, 시작하지 못하거나, 재시작으로 멈췄어요',
     event_spotify: 'Spotify 플레이어 변경: 스스로 복구 또는 고장',
   },
   port: {
@@ -3146,9 +3890,19 @@ export default {
     lastSignIn: '최근 로그인: {when}',
     neverSignedIn: '로그인 기록 없음',
     defaultPassword: '기본 비밀번호',
-    tracksStat: { one: '트랙 {count}개', other: '트랙 {count}개' },
-    likesStat: { one: '좋아요 {count}개', other: '좋아요 {count}개' },
-    playlistsStat: { one: '재생목록 {count}개', other: '재생목록 {count}개' },
+    folder: '폴더 {folder}',
+    tracksStat: {
+      one: '트랙 {count}개',
+      other: '트랙 {count}개',
+    },
+    likesStat: {
+      one: '좋아요 {count}개',
+      other: '좋아요 {count}개',
+    },
+    playlistsStat: {
+      one: '재생목록 {count}개',
+      other: '재생목록 {count}개',
+    },
     trafficStat: '수신 {down} · 발신 {up}',
     usageTotal: '라이브러리 전체 통계',
     deleteTitle: '{name} 사용자를 삭제하시겠습니까?',
@@ -3288,7 +4042,7 @@ export default {
       '파일이 디스크에서 영구 삭제되며 해당 트랙이 포함된 재생목록도 업데이트됩니다.',
     deletePlaylistTitle: '“{name}” 재생목록을 삭제하시겠습니까?',
     deletePlaylistBody:
-      '다른 재생목록과 공유 중인 곡을 포함하여 이 재생목록의 모든 수록곡 파일과 .m3u 파일이 디스크에서 삭제됩니다.',
+      'M3U 파일과 공유되지 않은 오디오 파일이 디스크에서 삭제됩니다. 다른 재생목록이나 아티스트 모니터링에 사용되는 곡은 유지됩니다.',
     deleteManualPlaylistBody:
       '재생목록만 삭제되며 수록곡 파일은 라이브러리에 그대로 유지됩니다.',
     clearQueueTitle: '대기열을 비우시겠습니까?',
@@ -3301,7 +4055,46 @@ export default {
     removeArtistArtBody:
       '저장된 이미지 파일만 삭제되며 다른 데이터에는 영향을 주지 않습니다.',
   },
+  videos: {
+    watch: '{name} 보기',
+    watchedShare: '시청함',
+    listen: '노래 듣기',
+    goToAlbum: '앨범으로 이동',
+    goToArtist: '아티스트로 이동',
+    play: '재생',
+    resumeFrom: '{time}부터 이어 보기',
+    shuffleAll: '셔플',
+    scrollBack: '뒤로 스크롤',
+    scrollOn: '앞으로 스크롤',
+    loading: '불러오는 중…',
+    failed: '이 동영상을 재생하지 못했습니다',
+    next: '다음 동영상',
+    previous: '이전 동영상',
+    close: '뒤로',
+    resumedAt: '{time}부터 이어서 재생',
+    startOver: '처음부터',
+    upNextIn: '{seconds}초 후 다음 동영상',
+    upNext: '다음 동영상',
+    seek: '탐색',
+    fullscreen: '전체 화면',
+    exitFullscreen: '전체 화면 종료',
+    loadFailed: '동영상을 불러오지 못했습니다',
+    emptyTitle: '아직 뮤직비디오가 없습니다',
+    emptyBody:
+      '검색 결과에서 곡의 뮤직비디오를 저장하거나, 다운로드할 때마다 동영상도 함께 받도록 설정하세요.',
+    emptySearch: '검색',
+    emptySettings: '뮤직비디오 설정',
+    latest: '최신 동영상',
+    continueWatching: '이어서 보기',
+    all: '모든 동영상',
+    filter: '동영상 필터',
+    unknownArtist: '알 수 없는 아티스트',
+  },
   toast: {
+    musicVideoSaved: '“{title}”과 함께 뮤직비디오를 저장했습니다',
+    musicVideoSongQueued:
+      '“{title}” 대기열에 추가됨 — 뮤직비디오가 이어서 저장됩니다',
+    musicVideoNoSong: 'YouTube Music에서 이 동영상의 곡을 찾지 못했습니다',
     playingNext: {
       one: '다음 곡으로 재생',
       other: '{count}개 트랙을 다음 곡으로 재생',
@@ -3310,7 +4103,10 @@ export default {
       one: '대기열에 추가됨',
       other: '{count}개 트랙을 대기열에 추가함',
     },
-    deleted: { one: '트랙 삭제됨', other: '{count}개 트랙 삭제됨' },
+    deleted: {
+      one: '트랙 삭제됨',
+      other: '{count}개 트랙 삭제됨',
+    },
     releasedShared: {
       one: '곡 {count}개는 공유 보관함에 남습니다 (다른 사람도 다운로드함)',
       other: '곡 {count}개는 공유 보관함에 남습니다 (다른 사람도 다운로드함)',
@@ -3349,7 +4145,10 @@ export default {
     qrLabel: '이 잼에 참여하는 QR 코드',
     invite: '초대하기',
     inviteText: '코드 {code}로 Castify에서 내 잼에 참여하세요',
-    people: { one: '{count}명', other: '{count}명' },
+    people: {
+      one: '{count}명',
+      other: '{count}명',
+    },
     openJam: '잼 열기',
     stripTitle: '잼',
     pickerHint: '각자의 기기에서 함께 듣기',
@@ -3437,8 +4236,8 @@ export default {
     androidConfirm: '‘설치’로 확인하세요',
     androidConfirmHint: '이제 아이콘으로 Castify가 열려요.',
   },
-  subsonic: {
-    title: 'Subsonic 접속',
+  subsonicAccess: {
+    title: 'Subsonic 접속 (Navidrome)',
     hint: 'Subsonic 앱(Symfonium, Amperfy, Feishin 등)으로 들으세요. 내 재생목록과 좋아요한 곡이, 내 것만 그곳에 있습니다.',
     server: '서버',
     username: '사용자 이름',
@@ -3491,7 +4290,10 @@ export default {
     remove: '기기에서 삭제',
     removed: '“{name}”을(를) 이 기기에서 삭제했어요',
     storage: '저장 공간',
-    used: { one: '{size} · {count}곡', other: '{size} · {count}곡' },
+    used: {
+      one: '{size} · {count}곡',
+      other: '{size} · {count}곡',
+    },
     room: 'Castify가 아직 {size}를 더 쓸 수 있어요',
     persisted: '삭제할 때까지 브라우저가 이 곡들을 보관해요.',
     notPersisted:
@@ -3531,6 +4333,8 @@ export default {
     formatsEstimate: 'MP3 {bitrate}k로: 약 {size}, 약 {saved} 절약.',
     formatsDuplicatesFirst:
       '각 곡이 한 번만 변환되도록 중복 곡을 먼저 병합하세요.',
+    formatsLeftovers:
+      '{formats} 파일 {count}개({size})가 slskd 다운로드 폴더에 더 있습니다. 라이브러리 페이지는 이 파일들도 세지만, 라이브러리 곡이 아니라 slskd 잔여 파일입니다. 「slskd 잔여 파일」 섹션에서 라이브러리에 이미 있는 파일을 지웁니다.',
     formatsListLabel: '변환할 파일',
     formatsAbout: '약 {size}',
     formatsConvert: 'MP3 {bitrate}k로 변환 ({count})',
@@ -3550,9 +4354,13 @@ export default {
       none: '손상된 곡이 없습니다.',
       found: '손상된 곡: {count}.',
       unknownNote:
-        '어떤 곡인지 Downtify가 알 수 없어(기록, 태그, "아티스트 - 제목" 이름 없음) 다시 다운로드할 수 없는 곡: {count}.',
+        '어떤 곡인지 Castify가 알 수 없어(기록, 태그, "아티스트 - 제목" 이름 없음) 다시 다운로드할 수 없는 곡: {count}.',
       reasonEmpty: '빈 파일',
       reasonUnreadable: '오디오로 읽을 수 없음',
+      reasonDamaged: '손상된 채로 재생됨',
+      thorough: '정밀 검사: 모든 곡을 한 번씩 디코딩',
+      thoroughHint:
+        '읽히지만 손상된 채로 재생되는 곡(표시된 길이보다 훨씬 짧거나 디코딩 오류가 많은 곡)도 찾습니다. YouTube의 Premium Opus 스트림이 가끔 이렇게 받아집니다. 느림: 작은 서버에서는 라이브러리 전체를 디코딩하는 데 몇 시간이 걸릴 수 있습니다. 매번 할 필요는 없으며, YouTube 다운로드가 연달아 잘못되었을 때나 가끔 실행하세요.',
       unknown: '알 수 없는 곡',
       listLabel: '손상된 곡',
       again: '다시 다운로드 ({count})',
@@ -3575,8 +4383,78 @@ export default {
       error: {
         missing: '파일이 없습니다',
         broken_plays: '이제 재생됩니다',
-        broken_unknown: '어떤 곡인지 Downtify가 알 수 없습니다',
+        broken_unknown: '어떤 곡인지 Castify가 알 수 없습니다',
         broken_download_failed: '어느 소스에도 없었습니다',
+      },
+    },
+    albums: {
+      title: '불완전한 앨범',
+      hint: '플레이리스트를 가져오면서 몇 곡만 남은 앨범입니다. 각 앨범은 앨범 완성하기와 같은 방식(Deezer, 없으면 YouTube Music)으로 찾으며, 곡은 그 앨범에 있을 때만 보유한 것으로 셉니다. 검색 결과는 몇 주 동안 보관되므로 다시 확인하면 빠릅니다.',
+      scope: '확인할 앨범',
+      scopeEvery: '모든 앨범',
+      scopeAtLeast: '{count}곡 이상',
+      compilations: '컴필레이션 포함 (Various Artists)',
+      scopeHint:
+        '첫 확인은 Deezer의 한도에 맞춰 모든 앨범을 찾으므로 라이브러리가 크면 시간이 걸립니다. 언제든 멈출 수 있습니다. 이후 확인은 새 앨범만 찾습니다.',
+      check: '앨범 확인',
+      checked: {
+        one: '앨범 {count}개 확인 · {when}',
+        other: '앨범 {count}개 확인 · {when}',
+      },
+      count: {
+        incomplete: '불완전: {count}',
+        complete: '완전: {count}',
+        not_found: '찾을 수 없음: {count}',
+        failed: '확인 못 함: {count}',
+        ignored: '관심 없음: {count}',
+      },
+      lookups: '지금 검색: {looked} · 이전 확인에서: {kept}',
+      stopped: '중지됨. 확인하지 않음: {count}.',
+      failedHint:
+        '검색하지 못했습니다(Deezer가 응답하지 않았고 YouTube Music에 없음). 나중에 다시 확인하세요: {names}',
+      capped:
+        '완성에 가장 가까운 {count}개만 표시합니다. 일부를 다운로드하거나 제외한 뒤 다시 확인하면 나머지가 표시됩니다.',
+      none: '불완전한 앨범이 없습니다.',
+      selectAll: '모두 선택 ({count})',
+      selectHint:
+        '앨범을 선택해 빠진 곡을 다운로드하거나, 하나를 검토해 곡이나 다른 에디션을 고르세요.',
+      selectAlbum: '{title} 선택',
+      listLabel: '불완전한 앨범',
+      owned: '{total}곡 중 {owned}곡',
+      missing: {
+        one: '{count}곡 없음',
+        other: '{count}곡 없음',
+      },
+      queued: {
+        one: '{count}곡 대기열에 추가됨',
+        other: '{count}곡 대기열에 추가됨',
+      },
+      review: '검토',
+      ignore: '관심 없음',
+      ignoredToast: '{album}은(는) 더 이상 표시되지 않습니다.',
+      ignored: '관심 없음: {count} (표시 안 함)',
+      listAgain: '다시 표시',
+      selected: {
+        one: '앨범 {count}개 · 빠진 곡: {songs}',
+        other: '앨범 {count}개 · 빠진 곡: {songs}',
+      },
+      download: {
+        one: '빠진 곡 {count}개 다운로드',
+        other: '빠진 곡 {count}개 다운로드',
+      },
+      downloadTitle: '빠진 곡을 다운로드할까요?',
+      downloadBody:
+        '다운로드할 곡: {songs}, 앨범: {count}. 설정한 소스에서 설정한 순서로 다운로드되며, 앨범 완성하기처럼 해당 앨범(과 폴더)에 들어갑니다. 확인 이후 라이브러리에 들어온 곡은 건너뜁니다.',
+      downloadConfirm: '다운로드',
+      queuedToast: '대기열에 추가된 곡: {count} (앨범: {albums}).',
+      skippedOwned: '확인 이후 이미 라이브러리에 있음: {count}.',
+      failedAlbums: '대기열에 추가 안 됨: {names}.',
+      badge: '불완전 {count}개',
+      error: {
+        albums_not_listed: '마지막 확인에 없음',
+        albums_not_in_library: '더 이상 라이브러리에 없음',
+        albums_check_again: '먼저 다시 확인하세요',
+        albums_edition_unknown: '그 에디션을 찾을 수 없음',
       },
     },
     convertError: {
@@ -3587,13 +4465,18 @@ export default {
       convert_no_ffmpeg: 'ffmpeg가 설치되어 있지 않습니다',
       convert_trash: '음악 휴지통이 그 폴더를 다루지 않습니다',
       convert_remove: '원본을 지우지 못해 둘 다 남겼습니다',
+      convert_playing: '재생 중이어서 그대로 두었습니다',
+      convert_busy:
+        '「라이브러리 업그레이드」가 실행 중이어서 그대로 두었습니다. 끝나면 다시 변환하세요',
+      convert_error:
+        '예상하지 못한 문제가 생겼습니다. 자세한 내용은 서버 로그에 있습니다',
       dedupe_missing: '파일이 없습니다',
       dedupe_invalid: '라이브러리 파일이 아닙니다',
       dedupe_replacement_pending: '오디오 교체가 아직 작업 중입니다',
     },
     title: '닥터',
     intro:
-      '새 버전의 Downtify는 그때부터 문제를 고치지만, 예전 버전이 쓴 파일과 재생목록은 그대로 남습니다. 닥터는 그런 잔여 상태를 찾아 안전하다고 증명할 수 있는 것만 고칩니다.',
+      '새 버전의 Castify는 그때부터 문제를 고치지만, 예전 버전이 쓴 파일과 재생목록은 그대로 남습니다. 닥터는 그런 잔여 상태를 찾아 안전하다고 증명할 수 있는 것만 고칩니다.',
     checkup: '상태 점검',
     checkupHint:
       'slskd 잔여 파일, 중복 노래와 재생목록, Navidrome에 보이는 내용을 살펴봅니다. 아무것도 바꾸지 않습니다.',
@@ -3605,8 +4488,11 @@ export default {
       convert_publish: '라이브러리 업데이트 중…',
       broken_list: '라이브러리 파일 목록을 만드는 중…',
       broken_read: '각 곡을 확인하는 중…',
+      broken_decode: '각 곡을 디코딩하는 중…',
       redownload: '곡을 다시 다운로드하는 중…',
       leftovers_clean: '잔여 파일을 제거하는 중…',
+      albums_list: '라이브러리를 읽는 중…',
+      albums_check: '앨범을 찾는 중…',
       starting: '시작하는 중…',
       library: '라이브러리 읽는 중…',
       playlists: '재생목록 읽는 중…',
@@ -3621,6 +4507,8 @@ export default {
       dedupe_check: '사본 확인 중…',
       dedupe_relink: '플레이리스트, 좋아요, 모니터링 옮기는 중…',
       dedupe_remove: '나머지 사본 제거 중…',
+      dedupe_group: '중복 노래 합치는 중…',
+      dedupe_publish: '라이브러리 업데이트 중…',
       merging: '재생목록 합치는 중…',
     },
     slskdTitle: 'slskd 잔여 파일',
@@ -3674,19 +4562,16 @@ export default {
     hasCover: '커버 있음',
     keeps: '유지',
     ai: {
-      title: 'AI 도우미',
-      hint: 'Claude 같은 AI 어시스턴트가 Doctor가 찾은 내용을 함께 살펴보게 하세요. 원하는 것을 쉬운 말로 알려 주면 각 그룹을 설명하고 할 일을 제안하며, 결정은 직접 합니다.',
-      helper: 'AI 도우미',
+      hint: 'Claude나 ChatGPT 같은 AI 어시스턴트가 라이브러리 관리를 함께하게 하세요: Doctor가 찾은 것, 다운로드, 감시, 변환, 업그레이드까지. 원하는 것을 쉬운 말로 말하면 설명하고 할 일을 제안하며, 결정은 직접 내립니다.',
+      status: '상태',
       offHint:
-        '꺼짐. 도움이 필요할 때 시작하세요. 2시간 동안 사용하지 않거나 Downtify가 다시 시작되면 저절로 멈춥니다.',
+        '꺼짐. 도움이 필요할 때 시작하세요. 2시간 동안 사용하지 않거나 Castify가 다시 시작되면 저절로 멈춥니다.',
       connected:
         '켜짐 · {client} 연결됨 · {minutes}분 동안 사용하지 않으면 멈춤',
       waitingForAi:
         '켜짐 · 어시스턴트 연결을 기다리는 중 · {minutes}분 동안 사용하지 않으면 멈춤',
       start: 'AI 도우미 시작',
       stop: '멈추기',
-      on: '켜짐',
-      waitingBadge: '검토할 항목 {count}개',
       whoTitle: '연결할 수 있는 AI 앱',
       whoCode:
         '이 서버에 접근할 수 있는 컴퓨터(홈 네트워크 또는 Tailscale)의 Claude Code(터미널 또는 Claude 데스크톱 앱).',
@@ -3697,7 +4582,7 @@ export default {
       whoChatgpt:
         'ChatGPT: 개발자 모드(모든 요금제에 있지는 않음)와 같은 인터넷 접근이 필요합니다.',
       scope:
-        'Doctor의 모든 항목에서 도와줍니다: 중복 재생목록, 중복 노래(검사가 묶지 않는 리믹스와 다른 버전 포함), 새 Spotify ID로 다시 받은 노래, slskd 잔여 파일, Navidrome. 살펴보고 제안만 하며, 제안을 적용하기 전에는 아무것도 바뀌지 않습니다.',
+        'Doctor의 모든 항목(중복 플레이리스트와 노래, 새 Spotify ID로 다시 받은 노래, slskd 남은 파일, Navidrome)과 라이브러리의 나머지도 다룹니다: 다운로드 대기열과 실패한 노래, 감시 중인 항목과 빠진 노래, 변환·다시 다운로드·채우기·업그레이드할 노래 찾기, 플레이리스트와 음악 휴지통. 언제든 살펴보고 검사를 실행할 수 있으며, 제안을 적용하기 전에는 아무것도 바뀌지 않습니다.',
       connectTitle: '어시스턴트 연결',
       clientCode: 'Claude Code',
       clientDesktop: 'Claude Desktop',
@@ -3708,7 +4593,7 @@ export default {
         'claude_desktop_config.json(Settings › Developer › Edit Config)에 추가하고 저장한 뒤 Claude Desktop을 다시 시작하세요.',
       otherHint: 'HTTP로 MCP를 지원하는 앱이라면 이 주소와 헤더를 알려 주세요.',
       keyHint:
-        '키는 도우미를 시작할 때마다 바뀌고, 멈추면 더 이상 쓸 수 없습니다. 다른 사람과 공유하지 마세요. 도우미가 켜져 있는 동안 키를 가진 사람은 재생목록을 바꿀 수 있습니다.',
+        '키는 도우미를 시작할 때마다 바뀌고 멈추면 더 이상 작동하지 않습니다. 다른 사람과 공유하지 마세요. 도우미가 실행 중인 동안 키를 가진 사람은 누구나 관리자처럼 라이브러리를 사용할 수 있습니다.',
       copy: '복사',
       copied: '복사됨',
       copyFailed: '복사하지 못했습니다. 텍스트를 선택해 직접 복사하세요.',
@@ -3716,10 +4601,10 @@ export default {
       firstHint:
         '시작할 때 이것을 붙여 넣고, 원하는 것을 자신의 말로 알려 주세요.',
       firstMessage:
-        'downtify-doctor 도구를 사용해서 내 Downtify 라이브러리 정리를 도와줘. get_overview부터 시작하고(검사가 오래됐으면 다시 실행), Doctor가 각 항목에서 무엇을 찾았는지 쉬운 말로 알려 줘. 한 번에 한 항목씩 살펴보면서, 찾은 것마다 무엇이 들어 있는지, 무엇이 다른지, 무엇을 추천하는지 설명해 줘. 아무것도 적용하지 말고 제안만 해 줘. Downtify에서 검토할게.',
-      canApply: '채팅에서 동의한 내용을 어시스턴트가 적용하도록 허용',
+        'downtify 도구를 사용해서 내 Castify 라이브러리 관리를 도와줘. get_overview와 get_tasks부터 시작하고(검사가 오래됐으면 다시 실행), Doctor가 찾은 것과 그 밖에 신경 써야 할 것(실패한 다운로드, 변환할 노래, 망가진 노래, 빠진 곡이 있는 앨범)을 쉬운 말로 알려 줘. 한 번에 하나씩 살펴보면서 찾은 것과 추천하는 것을 설명해 줘. 아무것도 적용하지 말고 제안만 해 줘. Castify에서 검토할게.',
+      canApply: '채팅에서 동의한 변경을 어시스턴트가 직접 하도록 허용',
       canApplyHint:
-        '꺼짐: 여기서 적용을 누릅니다. 켜짐: 채팅에서 동의하면 어시스턴트가 그 제안을 직접 적용할 수 있습니다. 도우미를 시작할 때마다 다시 꺼집니다.',
+        '끔: 여기서 직접 적용을 누릅니다. 켬: 채팅에서 동의하면 어시스턴트가 그 변경(다운로드, 변환, 업그레이드, 복구)을 직접 할 수 있습니다. 도우미를 시작할 때마다 다시 꺼집니다.',
       suggestionsTitle: '어시스턴트의 제안',
       none: '아직 제안이 없습니다.',
       decisionMerge: '합치기',
@@ -3749,7 +4634,7 @@ export default {
       andMore: '외 {count}개',
       ndRemoved: '삭제됨',
       ndImport:
-        '“Navidrome이 M3U 재생목록을 가져오게 하기”도 켜서 Downtify가 두 번째 사본을 만들지 않게 합니다.',
+        '“Navidrome이 M3U 재생목록을 가져오게 하기”도 켜서 Castify가 두 번째 사본을 만들지 않게 합니다.',
       lockedHint:
         '수리로 이 항목이 바뀌었습니다. 적용하기 전에 검사를 다시 실행하세요.',
       section: {
@@ -3757,10 +4642,30 @@ export default {
         songs: '중복 노래',
         slskd: 'slskd 잔여 파일',
         navidrome: 'Navidrome',
+        actions: '라이브러리 작업',
+      },
+      action: {
+        download: '노래 다운로드 ({count})',
+        playlist_missing: '플레이리스트에 빠진 노래 다운로드',
+        wanted: '감시 중인 아티스트의 빠진 노래 다운로드',
+        watch: '플레이리스트나 아티스트 감시',
+        check_watch: '지금 감시 항목 확인 ({count})',
+        convert: 'MP3로 변환 ({count})',
+        redownload: '망가진 노래 다시 다운로드 ({count})',
+        complete_albums: '앨범 채우기 ({count})',
+        library_upgrade: '커버, 가사, 태그 업그레이드',
+        youtube_upgrade: 'YouTube 다운로드 업그레이드',
+        low_bitrate: '낮은 비트레이트 파일 교체 ({count})',
+        loudness: '음량 측정',
+        ratings: 'Navidrome에 평점 기록',
+        restore: '음악 휴지통에서 복원 ({count})',
+        create_playlist: '플레이리스트 만들기',
+        edit_playlist: '플레이리스트 변경 ({count})',
+        rename_playlist: '플레이리스트 이름 바꾸기',
       },
       ndKind: {
         import: 'M3U에서 가져옴',
-        downtify: 'Downtify 사본',
+        downtify: 'Castify 사본',
         other: '기타',
       },
     },
@@ -3794,13 +4699,13 @@ export default {
       libraryHint: '저장 공간 페이지가 slskd 노래로 세는 것입니다.',
       leftover: '남은 사본',
       leftoverHint: '위의 slskd 확인이 라이브러리와 비교하는 사본입니다.',
-      unlisted_audio: 'Downtify가 모르는 오디오',
+      unlisted_audio: 'Castify가 모르는 오디오',
       unlisted_audioHint:
         '가져온 적이 없거나 가져오기에 실패한 뒤 남은 파일입니다. 라이브러리에 없고 다른 곳에서도 세지 않습니다.',
       other: '기타 파일',
       otherHint: '커버, 가사 등 노래가 아닌 모든 것.',
       otherKinds: '종류별 기타 파일:',
-      unlisted_audioList: 'Downtify가 모르는 가장 큰 오디오 파일',
+      unlisted_audioList: 'Castify가 모르는 가장 큰 오디오 파일',
       otherList: '가장 큰 기타 파일',
       units:
         '크기는 1GB를 1024³바이트로 셉니다. 일부 파일 탐색기는 1000³으로 세므로 같은 폴더가 더 크게 보일 수 있습니다.',
@@ -3849,11 +4754,11 @@ export default {
     navidromeFixBody:
       '“삭제 예정” 표시된 재생목록을 지우고({count}) Navidrome이 다시 검색합니다.',
     navidromeFixImport:
-      'Downtify는 Navidrome이 가져오는 재생목록의 자체 사본도 더 이상 만들지 않습니다.',
+      'Castify는 Navidrome이 가져오는 재생목록의 자체 사본도 더 이상 만들지 않습니다.',
     navidromeSuggestImport:
-      'Navidrome이 Downtify의 M3U 파일을 커버와 함께 가져오고, Downtify도 같은 재생목록을 API로 만들어서 각각 두 번씩 보입니다.',
+      'Navidrome이 Castify의 M3U 파일을 커버와 함께 가져오고, Castify도 같은 재생목록을 API로 만들어서 각각 두 번씩 보입니다.',
     reason: {
-      m3u_and_api: '가져온 M3U와 Downtify 사본',
+      m3u_and_api: '가져온 M3U와 Castify 사본',
       imports: '두 번 가져옴',
       api: '두 번 생성됨',
       name: '같은 이름',
@@ -3861,7 +4766,7 @@ export default {
     },
     kind: {
       import: 'M3U에서 가져옴',
-      downtify: 'Downtify가 만듦',
+      downtify: 'Castify가 만듦',
       other: '기타',
     },
     willRemove: '삭제 예정',
@@ -3901,6 +4806,31 @@ export default {
     dupeListAgain: '다시 표시',
     dupeKeptAllDone:
       '모두 남겼습니다. 다른 사본이 생기지 않는 한 다시 표시되지 않습니다.',
+    dupeSelectAll: '모두 선택 ({count})',
+    dupeSelectHint:
+      '선택한 그룹을 한 번에 합칩니다. 각 그룹은 선택한 사본을 남깁니다.',
+    dupeSelectGroup: '{title} 선택',
+    dupeSelected: {
+      one: '그룹 {count}개 선택됨 · 제거할 사본: {copies}',
+      other: '그룹 {count}개 선택됨 · 제거할 사본: {copies}',
+    },
+    dupeSelectNone: '선택 해제',
+    dupeMergeMany: {
+      one: '그룹 {count}개 합치기',
+      other: '그룹 {count}개 합치기',
+    },
+    dupeMergeManyTitle: {
+      one: '그룹 {count}개를 합칠까요?',
+      other: '그룹 {count}개를 합칠까요?',
+    },
+    dupeMergeManyBody:
+      '각 그룹은 선택한 사본(직접 고른 사본 또는 추천 사본)을 남깁니다. 다른 사본 {copies}개는 {where} 제거됩니다. 이를 사용하던 모든 플레이리스트, 좋아요, 모니터링은 이제 남긴 사본을 사용하므로 다시 다운로드되지 않습니다.',
+    dupeMergedMany: '합친 그룹: {count} · 제거된 사본: {copies}',
+    dupeStopped: {
+      one: '중지됨. 그룹 {count}개는 그대로 남았습니다.',
+      other: '중지됨. 그룹 {count}개는 그대로 남았습니다.',
+    },
+    dupeNotMerged: '합치지 못함: {count}',
     relinkedTitle: '새 Spotify ID로 다시 다운로드됨',
     relinkedHint:
       'Spotify는 가끔 재생목록의 곡을 같은 노래의 다른 ID로 바꿉니다. 그러면 모니터링 중인 재생목록이 그 노래를 다시 다운로드합니다.',
@@ -3911,7 +4841,11 @@ export default {
       convert_no_ffmpeg:
         '서버에 ffmpeg가 설치되어 있지 않아 변환할 수 없습니다.',
       ai_not_running: 'AI 도우미가 꺼져 있습니다. 먼저 시작하세요.',
+      albums_unreachable:
+        'Deezer와 YouTube Music 모두 연결할 수 없습니다. 여러 앨범을 연달아 찾지 못했습니다. 서버의 연결을 확인하고 다시 시도하세요.',
       doctor_busy: '닥터가 이미 작업 중입니다.',
+      broken_no_ffmpeg:
+        '서버에 ffmpeg가 설치되어 있지 않아 곡을 디코딩할 수 없습니다. 정밀 검사 옵션 없이 검사하세요.',
       rescan_first:
         '다른 곳의 복구로 이 섹션이 바뀌었습니다. 먼저 다시 확인하세요.',
       m3u_twice:
@@ -3933,8 +4867,12 @@ export default {
         '음악 휴지통이 사본 하나를 받을 수 없습니다(폴더가 포함되지 않았거나 재생 중). 아무것도 바뀌지 않았습니다.',
       dedupe_replacement_pending:
         '오디오 교체가 아직 이 파일 중 하나를 처리하고 있습니다.',
+      dedupe_twice:
+        '한 노래가 합칠 그룹 두 곳에 있습니다. 상태 확인을 다시 실행하세요.',
+      dedupe_remove:
+        '다른 사본을 제거하지 못해 모두 남겨 두었습니다. 해당 플레이리스트, 좋아요, 모니터링은 이미 남긴 사본을 사용합니다.',
       doctor_not_ready:
-        'Downtify가 아직 시작 중입니다. 잠시 후 다시 시도하세요.',
+        'Castify가 아직 시작 중입니다. 잠시 후 다시 시도하세요.',
       navidrome_off: 'Navidrome이 설정되지 않았습니다.',
     },
   },
@@ -4001,7 +4939,6 @@ export default {
     title: '낮은 비트레이트 보고서',
     subtitle:
       '특정 비트레이트 미만인 파일과, 이를 대체할 Soulseek의 더 나은 사본.',
-    backToUpgrade: '라이브러리 업그레이드',
     adminOnly: '관리자만 볼 수 있습니다',
     howItWorks:
       '사본을 승인하기 전에는 아무것도 바뀌지 않습니다. 찾기는 Soulseek(slskd)에서 검색만 하고 아무것도 쓰지 않습니다. 교체는 고른 사본을 내려받아 이전 파일의 태그, 커버, 가사를 입히고, 모든 플레이리스트·좋아요·평점을 옮긴 뒤, 이전 파일을 음악 휴지통에 넣습니다. 휴지통에서 복원할 수 있습니다.',
@@ -4109,6 +5046,196 @@ export default {
         '이 파일의 다른 교체가 아직 끝나지 않았습니다.',
       dedupe_missing: '교체할 파일 하나가 없습니다.',
       dedupe_invalid: '교체가 유효하지 않습니다.',
+      failed: '문제가 발생했습니다.',
+    },
+  },
+  youtubeUpgrade: {
+    title: 'YouTube 다운로드 업그레이드',
+    subtitle: 'YouTube에서 받은 곡을 Soulseek의 진짜 고음질 사본으로 바꿉니다.',
+    adminOnly: '관리자만 볼 수 있습니다',
+    trueQualityTitle: 'YouTube가 실제로 주는 음질',
+    trueQuality:
+      'YouTube와 YouTube Music의 음질은 약 128–160 kbps입니다. Castify는 선택한 형식(예: MP3 320)으로 저장하지만, 표시가 원본에 없던 음질을 되살릴 수는 없습니다. 진짜 320 kbps 사본은 Soulseek에서 받습니다.',
+    howItWorks:
+      'Castify는 YouTube에서 받은 곡을 찾고, 출처를 모르는 오래된 곡은 소리를 검사합니다. 각 곡마다 Soulseek(slskd)에서 찾아봅니다. 사본이 모든 검사를 통과하면 알아서 곡을 교체하고, 이전 파일은 음악 휴지통으로 가므로 복원할 수 있습니다. Soulseek에 확실한 사본이 없으면 곡은 YouTube 사본으로 그대로 둡니다. 한 번에 한 곡씩 처리하고, 직접 받는 다운로드가 끝날 때까지 기다리며, slskd에 부담을 주지 않도록 곡 사이에 쉬어 갑니다.',
+    slskdOff:
+      'Soulseek(slskd)이 설정되지 않아 아무것도 업그레이드할 수 없습니다. 설정 → 음원 출처에서 켜세요.',
+    trashOff:
+      '이 서버에서 음악 휴지통이 꺼져 있습니다. 모든 교체를 되돌릴 수 있도록 업그레이드에는 휴지통이 필요합니다.',
+    analysisOff:
+      '이 서버는 파일의 소리를 검사할 수 없으므로(ffmpeg 없음), Castify가 YouTube에서 받은 것으로 아는 곡만 업그레이드합니다.',
+    start: '시작',
+    stop: '중지',
+    stopping:
+      '멈추는 중입니다. 아직 다운로드 중인 곡은 다음 실행을 기다립니다.',
+    nightly: '매일 밤 계속하기',
+    nightlyHint: '매일 밤 3:00에 남은 곡 중 최대 200곡을 처리합니다.',
+    running: '작업 중…',
+    idle: '실행 중 아님',
+    current: '지금: {file}',
+    waitingForDownloads: '다운로드가 끝나기를 기다리는 중',
+    queuePaused: '대기 중: 다운로드 대기열이 일시 중지되어 있습니다',
+    openQueue: '대기열 열기',
+    analysing: '출처를 모르는 곡 검사 중: {total}곡 중 {done}곡',
+    confirmTitle: '업그레이드를 시작할까요?',
+    confirmBody:
+      '사본이 모든 검사를 통과하면 묻지 않고 곡을 교체합니다. 이전 파일은 모두 음악 휴지통으로 가므로 복원할 수 있습니다.',
+    counts: {
+      found: '찾음',
+      waiting: '대기 중',
+      upgraded: '업그레이드됨',
+      failed: 'YouTube 사본으로 둔 곡',
+      fine: '이미 좋음',
+      missing: '라이브러리에 없음',
+    },
+    empty: '아직 찾은 곡이 없습니다',
+    emptyHint:
+      '시작을 누르세요. Castify가 먼저 라이브러리를 살펴본 뒤 업그레이드를 시작합니다.',
+    stopped: {
+      unreachable:
+        '멈춤: Castify가 slskd에 연결하지 못했습니다. 실행 중인지 확인한 뒤 시작을 누르세요.',
+      offline:
+        '멈춤: slskd가 Soulseek 네트워크에 연결되어 있지 않습니다. 스스로 다시 연결하니 나중에 다시 시작을 누르세요.',
+      not_configured:
+        '멈춤: slskd가 설정되지 않았습니다. 설정 → 음원 출처에서 입력한 뒤 시작을 누르세요.',
+    },
+    failedTitle: 'YouTube 사본으로 둔 곡',
+    failedHint:
+      'Soulseek에 충분히 좋거나 확실한 사본이 없어서 이 곡들은 YouTube 사본으로 남습니다. 저절로 다시 시도하지 않으니, 다시 찾아보고 싶을 때 다시 시도를 누르세요. 이유별로 묶었고, 도움이 될 만한 방법을 함께 보여 줍니다.',
+    tryAgain: '다시 시도',
+    tryAgainAll: '모두 다시 시도',
+    noRetry:
+      '모두 다시 시도는 이 이유를 건너뜁니다: 다시 시도하는 것만으로는 도움이 되지 않습니다.',
+    retried: {
+      one: '{count}곡을 다음 실행 때 다시 시도합니다.',
+      other: '{count}곡을 다음 실행 때 다시 시도합니다.',
+    },
+    songs: {
+      one: '{count}곡',
+      other: '{count}곡',
+    },
+    showSongs: '곡 보기',
+    hideSongs: '곡 숨기기',
+    upgradedTitle: '최근 업그레이드',
+    upgradedHint:
+      '이전 파일은 음악 휴지통에 있습니다. 업그레이드를 되돌리려면 거기서 복원하세요.',
+    nowFile: '이제 {file}',
+    openTrash: '휴지통 열기',
+    panelTitle: 'YouTube 다운로드 업그레이드',
+    panelHint:
+      'YouTube에서 받은 곡은 MP3 320으로 저장해도 실제로는 약 128–160 kbps입니다. Soulseek의 진짜 사본으로 자동 교체하세요.',
+    open: '열기',
+    queueTitle: 'YouTube 다운로드 업그레이드 중',
+    queueLeft: '{total}곡 중 {left}곡 남음',
+    queueNightly: 'YouTube 다운로드 업그레이드는 매일 밤 3:00에 실행됩니다',
+    reasons: {
+      no_results: '공유한 사람 없음',
+      no_match: '맞는 사본 없음',
+      weak_match: '약한 일치만 있음',
+      low_confidence: '일치도가 충분하지 않음',
+      quality_filtered: '충분히 좋은 사본 없음',
+      not_better: '내 곡보다 나은 사본 없음',
+      search_failed: '검색이 작동하지 않음',
+      no_tags: '제목이나 아티스트 없음',
+      transfer_failed: '다운로드가 끝나지 않음',
+      tag_mismatch: '사본에 다른 곡이 들어 있음',
+      length_mismatch: '길이가 다름',
+      unreadable: '읽을 수 없는 오디오',
+      copy_is_transcode: '사본도 저음질이었음',
+      trash_off: '음악 휴지통 꺼짐',
+      trash_refused: '음악 휴지통이 거부함',
+      merge_refused: '플레이리스트와 좋아요를 옮기지 못함',
+      target_exists: '새 이름이 이미 있음',
+      write_failed: '사본을 저장하지 못함',
+      dedupe_missing: '파일이 없어짐',
+      dedupe_invalid: '교체가 올바르지 않음',
+      dedupe_replacement_pending: '다른 교체가 진행 중이었음',
+      failed: '문제가 발생함',
+    },
+    hints: {
+      no_results:
+        '검색할 때 Soulseek에서 이 곡을 공유한 사람이 없었습니다. 희귀한 곡은 없는 경우가 많고, 나중에 다시 시도하면 찾을 수도 있습니다. 전체 타임아웃을 늘리면(설정 → 음원 출처 → 품질 및 매칭 세부 조정) 검색에 시간을 더 줍니다.',
+      no_match:
+        '사본은 찾았지만 제목, 아티스트, 길이가 충분히 맞는 것이 없었습니다. 라이브러리에서 곡의 태그를 확인하세요. 이 부분은 설정으로 바뀌지 않습니다. 다른 버전인 사본(mix, edit, live, remix…)은 잘못된 버전이 곡을 대신하지 않도록 일부러 건너뜁니다.',
+      weak_match:
+        '이름이 부정확한 사본만 찾았습니다(예: 파일 이름에 아티스트가 없음). 다른 버전으로 잘못 바꿀 위험을 피하려고 곡을 그대로 두었습니다. 나중에 다시 시도하면 이름이 더 정확한 사본을 찾을 수도 있습니다.',
+      low_confidence:
+        '비슷한 사본이 나왔지만 안전하다고 할 만큼 맞지 않았습니다(리믹스나 라이브 버전일 수 있음). 설정으로 바뀌지 않으며, 나중에 다시 시도하면 이름이 더 정확한 사본을 찾을 수 있습니다.',
+      quality_filtered:
+        '맞는 사본은 찾았지만, 피할 형식(설정 → 다운로드 및 파일)에 들지 않는 256 kbps 이상 손실 압축 파일이 없었습니다. 무손실(FLAC) 사본은 여기서 쓰지 않습니다.',
+      not_better:
+        '찾은 사본 중 곡의 실제 음질보다 나은 것이 없었습니다. 설정을 바꿔도 도움이 되지 않습니다.',
+      search_failed:
+        'slskd가 검색을 실행하지 않았거나 시간이 다 됐습니다. slskd가 아직 Soulseek에 연결하는 중일 때 자주 일어납니다. 다시 시도하세요. 전체 타임아웃을 늘리면(설정 → 음원 출처 → 품질 및 매칭 세부 조정) 도움이 될 수 있습니다.',
+      no_tags:
+        '곡에 검색할 제목이나 아티스트가 없습니다. 파일에 추가한 뒤 이 그룹에서 다시 시도를 누르세요. 설정을 바꿔도 도움이 되지 않습니다.',
+      transfer_failed:
+        '상대방이 다운로드를 거절했거나 다 받지 못했습니다(상대가 오프라인이 되거나 대기열이 깁니다). 나중에 다시 시도하세요. 전체 타임아웃이나 대기 타임아웃을 늘리면(설정 → 음원 출처 → 품질 및 매칭 세부 조정) 도움이 될 수 있습니다.',
+      tag_mismatch:
+        '받은 사본의 태그가 다른 곡을 가리켜서 쓰지 않았습니다. 다시 시도하면 다른 사본을 고를 수 있습니다.',
+      length_mismatch:
+        '받은 사본의 길이가 곡과 달라서(대개 다른 버전) 쓰지 않았습니다. 다시 시도하면 다른 사본을 고를 수 있습니다.',
+      unreadable:
+        '받은 사본이 읽을 수 있는 오디오가 아니었습니다. 다시 시도하면 다른 사본을 고를 수 있습니다.',
+      copy_is_transcode:
+        '사본은 320 kbps라고 했지만, 소리를 보니 이것도 저음질 오디오로 만든 것이어서 쓰지 않았습니다. 다시 시도하면 진짜 사본을 찾을 수도 있습니다.',
+      trash_off:
+        '음악 휴지통이 꺼져 있었습니다. 서버에서 켠 뒤 다시 시도를 누르세요.',
+      trash_refused:
+        '음악 휴지통이 이 곡을 받을 수 없습니다. 제목, 아티스트, 앨범 또는 ID가 필요합니다. 태그를 고친 뒤 다시 시도를 누르세요.',
+      merge_refused:
+        '플레이리스트, 좋아요, 평점을 새 사본으로 옮기지 못해 파일을 그대로 두었습니다. 다시 시도를 누르세요. 계속되면 닥터를 실행하세요.',
+      target_exists:
+        '새 사본과 같은 이름의 파일이 이미 있어서 파일을 그대로 두었습니다. 그 파일을 옮긴 뒤 다시 시도를 누르세요.',
+      write_failed:
+        '새 사본을 저장하지 못했습니다(디스크가 가득 찼거나 폴더가 읽기 전용일 수 있음). 음악 폴더를 확인한 뒤 다시 시도를 누르세요.',
+      dedupe_missing:
+        '교체할 때 파일 하나가 이미 없었습니다. 다시 시도를 누르세요.',
+      dedupe_invalid: '교체가 올바르지 않았습니다. 다시 시도를 누르세요.',
+      dedupe_replacement_pending:
+        '이 곡의 다른 교체가 끝나지 않았습니다. 끝나면 다시 시도를 누르세요.',
+      failed:
+        '예상치 못한 문제가 발생했습니다. 다시 시도를 누르세요. 자세한 내용은 서버 로그에 있습니다.',
+    },
+    rechecking: '다시 확인하는 중…',
+    tried:
+      'slskd 사본 없음, {date}에 시도함. 조건: {formats}, {kbps} kbps 이상, 길이 오차 {seconds}초 또는 {percent}% 이내(믹스 {mix}%)',
+    triedNoSettings:
+      'slskd 사본 없음, {date}에 시도함. 당시에는 설정이 저장되지 않았습니다.',
+    otherSettings: '지금과 다른 설정',
+    listCut: '처음 {count}곡만 표시됩니다.',
+    recheck: {
+      title: 'slskd 사본이 없는 곡 다시 확인',
+      hint: '충분히 좋은 사본이 없던 곡을 현재 설정으로 Soulseek에서 다시 찾아봅니다. 버튼을 누르기 전에는 아무것도 다시 확인하지 않습니다.',
+      all: '전체',
+      before: '특정 날짜 이전에 시도한 곡',
+      different: '지금과 다른 설정으로 시도한 곡',
+      unknown: {
+        one: '{count}곡은 Castify가 설정을 저장하기 전에 시도했으므로 이 선택에 포함되지 않습니다.',
+        other:
+          '{count}곡은 Castify가 설정을 저장하기 전에 시도했으므로 이 선택에 포함되지 않습니다.',
+      },
+      whatCounts:
+        '여기서 반영되는 것: 피할 형식과 길이 허용 오차. 이 작업은 slskd 최소 비트레이트와 관계없이 항상 256 kbps 이상이 필요합니다.',
+      button: {
+        one: '{count}곡 다시 확인',
+        other: '{count}곡 다시 확인',
+      },
+      dateLabel: '이 날짜 이전에 시도',
+      running: '다시 확인이 진행 중입니다.',
+      queued: '다시 확인이 차례를 기다리고 있습니다.',
+    },
+    errors: {
+      slskd_off:
+        'Soulseek(slskd)이 꺼져 있거나 설정되지 않았습니다. 설정 → 음원 출처에서 켜세요.',
+      trash_off: '이 서버에서 음악 휴지통이 꺼져 있습니다.',
+      library_only:
+        '라이브러리 전용 모드가 켜져 있어 아무것도 다운로드할 수 없습니다.',
+      not_ready: 'Castify가 아직 시작하는 중입니다. 잠시 후 다시 시도하세요.',
+      bad_date: '먼저 날짜를 선택하세요.',
+      nothing_to_recheck:
+        '이 선택에 맞는 곡이 없어 아무것도 시작하지 않았습니다.',
+      recheck_running: '재확인이 이미 실행 중입니다.',
       failed: '문제가 발생했습니다.',
     },
   },

@@ -53,8 +53,10 @@ from downtify.downloads.log import (
 from downtify.downloads.queue import (
     PendingDownloads,
 )
+from downtify.integrations.listenbrainz import ListenBrainz
 from downtify.integrations.navidrome_index import NavidromeIndex
 from downtify.library import catalog_worker, library_only
+from downtify.library.album_editions import AlbumEditions
 from downtify.library.catalog import (
     LibraryContext,
     library_context_from_state,
@@ -73,6 +75,8 @@ from downtify.library.track_owners import TrackOwners
 from downtify.library.usage import (
     UsageSnapshots,
 )
+from downtify.library.user_folders import UserFolders
+from downtify.library.video_posters import VideoPosters
 from downtify.library.visibility import LibraryVisibility
 from downtify.monitor.core import (
     PlaylistMonitorDB,
@@ -81,6 +85,7 @@ from downtify.player.live_stream import LiveStreams
 from downtify.player.play_history import PlayHistory
 from downtify.player.stream import StreamCache
 from downtify.player.stream_plays import StreamPlays
+from downtify.player.sync import SyncGroups
 from downtify.player.transcode import Transcoder
 from downtify.playlists.batches import (
     PlaylistBatchStore,
@@ -110,12 +115,15 @@ from downtify.sources.slskd_misses import SlskdMisses
 from downtify.sources.ytdlp.cookies import (
     CookiesStore,
 )
+from downtify.subsonic.credentials import SubsonicCredentials
+from downtify.subsonic.store import SubsonicStore
 from downtify.tagging import compilation, lyrics
 from downtify.tagging.cover_cache import CoverArtCache
 from downtify.tagging.cover_thumbs import CoverThumbs
 from downtify.tagging.loudness import LoudnessAnalyzer
 from downtify.tagging.lyrics_cache import LyricsLookupCache
 from downtify.upgrade import runner as library_upgrade
+from downtify.upgrade.youtube_store import YoutubeUpgradeStore
 
 
 class ConnectionManager:
@@ -129,11 +137,12 @@ class ConnectionManager:
         # client_id -> the signed-in user, so a user signed out
         # everywhere (or deleted) is disconnected too.
         self._users: dict[str, int] = {}
+        # client_id -> the name the activity log would give it.
+        self._labels: dict[str, str] = {}
+        # client_id -> the name its user chose (web players only).
+        self._names: dict[str, str] = {}
         # Sockets that see every download job event (admins).
         self._admins: set[str] = set()
-        # client_id -> what it is ("Web (Chrome on macOS)", an app's
-        # name), for the account's device list.
-        self._labels: dict[str, str] = {}
 
     async def connect(
         self,
@@ -160,12 +169,34 @@ class ConnectionManager:
         else:
             self._admins.discard(client_id)
 
+    def device_of(self, client_id: str) -> str:
+        """The paired device a socket belongs to (``''``: a browser)."""
+
+        return self._devices.get(client_id, '')
+
+    def label_of(self, client_id: str) -> str:
+        """The device name: the one its user chose, else the one given
+        when the socket connected."""
+
+        return self._names.get(client_id) or self._labels.get(client_id, '')
+
+    def set_name(self, client_id: str, name: str) -> None:
+        """The name the user gave a web player (``''``: none)."""
+
+        if client_id not in self._clients:
+            return
+        if name:
+            self._names[client_id] = name
+        else:
+            self._names.pop(client_id, None)
+
     def disconnect(self, client_id: str) -> None:
         self._clients.pop(client_id, None)
+        self._labels.pop(client_id, None)
+        self._names.pop(client_id, None)
         self._devices.pop(client_id, None)
         self._users.pop(client_id, None)
         self._admins.discard(client_id)
-        self._labels.pop(client_id, None)
 
     def connected_ids(self) -> set[str]:
         """Every open socket's ``client_id``."""
@@ -180,7 +211,7 @@ class ConnectionManager:
         return [
             {
                 'player': cid,
-                'client': self._labels.get(cid, ''),
+                'client': self.label_of(cid),
                 'device_id': self._devices.get(cid, ''),
             }
             for cid, uid in self._users.items()
@@ -311,6 +342,10 @@ class AppState:
     # The "Parallel downloads" slots, shared fairly between accounts
     # (downtify/downloads/fair_slots.py).
     download_semaphore: Optional[FairSlots] = None
+    # Slots only maintenance downloads use (Settings > Downloads > "Slots
+    # for maintenance"); None while they share download_semaphore
+    # (downtify/maintenance/slots.py).
+    maintenance_semaphore: Optional[asyncio.Semaphore] = None
     # The unfinished jobs and the pause switch, for the next start
     # (downtify/downloads/queue.py).
     pending_downloads: Optional[PendingDownloads] = None
@@ -344,7 +379,12 @@ class AppState:
     likes: Optional[LikedTracks] = None
     track_owners: Optional[TrackOwners] = None
     music_videos: Optional[music_video.MusicVideos] = None
+    #: Posters of the saved music videos (the Library's Videos tab).
+    video_posters: Optional[VideoPosters] = None
     storage_quotas: Optional[StorageQuotas] = None
+    # Each account's own folder in the music folder
+    # (downtify/library/user_folders.py, issue #695).
+    user_folders: Optional[UserFolders] = None
     library_visibility: Optional[LibraryVisibility] = None
     manual_playlist_owners: Optional[ManualPlaylistOwners] = None
     playlist_shares: Optional[PlaylistShares] = None
@@ -366,6 +406,12 @@ class AppState:
     download_log: Optional[DownloadLog] = None
     # Why slskd wasn't used (downtify/sources/slskd_misses.py).
     slskd_misses: Optional[SlskdMisses] = None
+    # The editions found per library album, kept for weeks
+    # (downtify/library/album_editions.py).
+    album_editions: Optional[AlbumEditions] = None
+    # What became of each file that came from YouTube
+    # (downtify/upgrade/youtube_store.py).
+    youtube_upgrade: Optional[YoutubeUpgradeStore] = None
     usage_snapshots: Optional[UsageSnapshots] = None
     external_playlist_imports: Optional[ExternalPlaylistImports] = None
     loudness_analyzer: Optional[LoudnessAnalyzer] = None
@@ -375,8 +421,16 @@ class AppState:
     # Each account's plays, for its Stats page
     # (downtify/player/play_history.py).
     play_history: Optional[PlayHistory] = None
+    # Each account's plays sent to its ListenBrainz profile
+    # (downtify/integrations/listenbrainz.py).
+    listenbrainz: Optional[ListenBrainz] = None
+    # Stars, ratings and play queues of Subsonic apps
+    # (downtify/subsonic/store.py).
+    subsonic: Optional[SubsonicStore] = None
     # Sign-in and paired apps (see downtify/auth/core.py and auth_routes.py).
     auth: Optional[AuthStore] = None
+    # Subsonic app passwords (downtify/subsonic/credentials.py).
+    subsonic_credentials: Optional[SubsonicCredentials] = None
     pairing: PairingStore = PairingStore()
     ws_tickets: TicketStore = TicketStore()
     login_limiter: RateLimiter = RateLimiter()
@@ -388,16 +442,20 @@ class AppState:
     # What users do (downtify/auth/activity.py), for admins.
     activity: Optional[ActivityLog] = None
     now_playing: NowPlaying = NowPlaying()
+    # Synchronized playback groups (downtify/player/sync.py).
+    sync_groups: SyncGroups = SyncGroups()
     # The mobile API (downtify/web/routes/mobile.py).
     library_sync: Optional[LibrarySync] = None
     library_trash: Any = None
     transcoder: Optional[Transcoder] = None
     stream_cache: Optional[StreamCache] = None
     live_streams: LiveStreams = LiveStreams()
+    #: Music video previews of the search page (``player.stream``).
+    video_preview_cache: Optional[StreamCache] = None
     cover_thumbs: Optional[CoverThumbs] = None
     discovery: Any = None
     # Subsonic clients through Navidrome (downtify/integrations/subsonic_access.py).
-    subsonic: Any = None
+    subsonic_access: Any = None
 
 
 state = AppState()

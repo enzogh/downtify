@@ -30,7 +30,6 @@ export const ADMIN_SECTIONS = [
   'tags',
   'library',
   'navidrome',
-  'doctor',
   'notifications',
   'server',
 ]

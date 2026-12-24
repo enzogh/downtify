@@ -109,3 +109,5 @@ Castify meta verileri Spotify’dan çözümler ve sesi YouTube Music’te eşle
 - Castify sürümü (kenar çubuğunun altında ve **Ayarlar → Hakkında** içinde görünür),
 - hatanın çevresindeki kapsayıcı günlükleri (`docker compose logs downtify`),
 - ve çerezlerin yapılandırılıp yapılandırılmadığı.
+
+Bunların hepsini tek seferde vermenin en hızlı yolu: **Ayarlar → Hakkında → Tanılamayı dışa aktar**, sürümü, ayarları ve son günlükleri gizli değerler olmadan içeren bir dosya indirir (bkz. [Tanılamayı dışa aktar](features/diagnostics.md)). Issue’ya ekleyin.

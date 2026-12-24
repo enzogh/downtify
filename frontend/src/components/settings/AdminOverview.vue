@@ -555,9 +555,9 @@ const shortcuts = computed(() =>
     },
     {
       icon: 'stethoscope',
-      label: t('settings.doctor'),
+      label: t('doctor.title'),
       hint: t('admin.goDoctor'),
-      to: { name: 'Admin', params: { section: 'doctor' } },
+      to: { name: 'Maintenance', hash: '#doctor' },
     },
     {
       icon: 'download',

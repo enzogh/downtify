@@ -45,6 +45,9 @@ export default defineConfig({
       },
     },
   },
+  test: {
+    setupFiles: ['./src/__tests__/setup.js'],
+  },
   server: {
     proxy: {
       ...Object.fromEntries(

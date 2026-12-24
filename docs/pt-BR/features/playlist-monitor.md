@@ -28,7 +28,7 @@ O Castify mantém uma tarefa em segundo plano rodando a cada 60 segundos. A cada
 3. Baixa as faixas novas pelo mesmo pipeline de um download manual
 4. Atualiza o arquivo M3U da playlist (se a geração de M3U estiver ativada)
 
-A primeira verificação, que começa assim que você adiciona o monitoramento, baixa tudo o que já está na playlist; as seguintes baixam só o que foi acrescentado desde então. "Já baixado" é registrado em um pequeno banco SQLite (`downtify_monitor.db` em `/data`), e não conferindo a pasta de downloads — então mover um arquivo baixado para outro lugar do disco (para a sua própria organização de biblioteca, outro disco, onde for) **não** faz o Castify achar que ele sumiu e baixá-lo de novo na próxima verificação.
+A primeira verificação, que começa assim que você adiciona o monitoramento, baixa tudo o que já está na playlist; as seguintes baixam só o que foi acrescentado desde então. "Já baixado" é registrado em um pequeno banco SQLite (`downtify_monitor.db` em `/data`; com PostgreSQL, no banco PostgreSQL), e não conferindo a pasta de downloads — então mover um arquivo baixado para outro lugar do disco (para a sua própria organização de biblioteca, outro disco, onde for) **não** faz o Castify achar que ele sumiu e baixá-lo de novo na próxima verificação.
 
 Uma varredura separada roda a cada hora e confere se o arquivo de cada faixa baixada ainda está lá. Arquivos realmente excluídos (e não movidos) são esquecidos nesse momento, então a faixa volta a ser elegível para download — na próxima verificação do monitoramento depois dessa varredura horária, não na hora.
 
@@ -65,6 +65,10 @@ O Castify reconhece essas playlists pelo id e:
 Para ficar com a sua versão, copie as músicas para uma playlist sua no Spotify (selecione todas, **Adicionar à playlist**) e monitore essa playlist: uma playlist criada por você é igual para todo mundo. Playlists editoriais como Today's Top Hits ou "This Is …" também são iguais para todos e não são marcadas.
 
 Ou deixe o [Companheiro do Spotify](spotify-companion.md) ler a sua própria versão: uma extensão de navegador opcional que roda onde você está conectado ao Spotify, então o seu login do Spotify nunca chega ao Castify.
+
+### Playlists privadas do Spotify
+
+O Spotify só mostra uma playlist privada para quem está conectado e pode vê-la; sem login, o link dela parece o de uma playlist apagada. O Castify avisa quando você cola ou monitora uma. Torne a playlist pública no Spotify (**…** → **Tornar pública**) ou ative o [Companheiro do Spotify](spotify-companion.md#private-playlists), que a lê de um navegador onde você está conectado.
 
 Se um mix já foi monitorado, a página **Atividade e músicas** dele (veja [abaixo](#activity-and-storage-per-watch)) lista as músicas que ele trouxe, para você achar e apagar as que não deveriam estar lá.
 
@@ -149,23 +153,23 @@ A página de um artista na Biblioteca (`/library/artist`) tem um botão **Monito
 
 Depois que o servidor adiciona o monitoramento, o botão vira um link para o **Monitor**, onde você muda o intervalo e as opções; uma recusa (o artista já é monitorado, por exemplo) aparece na janela. Ele não aparece no [modo só biblioteca](library-only.md) nem na página **Various Artists**.
 
-## Check intervals
+## Intervalos de verificação
 
-| Label          | Minutes      | Best for                            |
-| -------------- | ------------ | ----------------------------------- |
-| Every 15 min   | 15           | Frequently updated playlists        |
-| Every 30 min   | 30           |                                     |
-| Every hour     | 60 (default) | Most playlists                      |
-| Every 3 hours  | 180          |                                     |
-| Every 6 hours  | 360          |                                     |
-| Every 12 hours | 720          |                                     |
-| Every day      | 1 440        | Slowly changing playlists           |
-| Every 3 days   | 4 320        |                                     |
-| Every week     | 10 080       | Playlists updated weekly            |
-| Every 2 weeks  | 20 160       |                                     |
-| Every month    | 43 200       | Archive or rarely updated playlists |
+| Rótulo | Minutos | Ideal para |
+|-------|---------|----------|
+| A cada 15 min | 15 | Playlists atualizadas com frequência |
+| A cada 30 min | 30 | |
+| A cada hora | 60 (padrão) | A maioria das playlists |
+| A cada 3 horas | 180 | |
+| A cada 6 horas | 360 | |
+| A cada 12 horas | 720 | |
+| Todo dia | 1 440 | Playlists que mudam devagar |
+| A cada 3 dias | 4 320 | |
+| Toda semana | 10 080 | Playlists atualizadas semanalmente |
+| A cada 2 semanas | 20 160 | |
+| Todo mês | 43 200 | Arquivo ou playlists raramente atualizadas |
 
-You can change the interval of an existing playlist at any time from the monitor card without removing and re-adding it.
+Você pode mudar o intervalo de uma playlist existente a qualquer momento pelo cartão do monitor, sem removê-la e adicioná-la de novo. Ou para muitos monitoramentos de uma vez: veja [Alterar muitos monitoramentos de uma vez](#changing-many-watches-at-once).
 
 ## Gerenciando playlists monitoradas
 
@@ -187,6 +191,17 @@ Em cada linha:
 - **⋯** — **Atividade e músicas** (a página do monitoramento), pausar/retomar, copiar o link, abrir o original ou **Parar de monitorar** (o registro é excluído; os arquivos baixados são mantidos)
 
 **Atividade** e **Armazenamento** são colunas como as outras: esconda ou redimensione em **Colunas**.
+
+### Alterar muitos monitoramentos de uma vez
+
+Clique em **Selecionar** acima da lista para mostrar uma caixa em cada linha. Marque os monitoramentos (Shift+clique marca todos entre dois cliques) ou use **Selecionar todos os exibidos**, que respeita a busca e o filtro **Todos / Pausados**. A barra acima da lista aplica uma mesma mudança a todos os marcados:
+
+- **Mudar verificações para…** — o mesmo intervalo para todos
+- **Pausar** / **Retomar**
+- **Verificar agora** — verifica os ativos na hora
+- **Parar de monitorar** — após confirmação; os arquivos baixados ficam
+
+Funciona do mesmo jeito nas abas **Playlists** e **Artistas**. Os marcados continuam marcados quando a busca muda. **Concluir** (ou **Esc**) sai da seleção; trocar de aba a limpa.
 
 ### Editando um monitoramento
 
@@ -228,6 +243,8 @@ O controle **Ordenar por** acima da lista ordena a aba atual por:
 | Crescimento do armazenamento | Espaço das músicas novas do período |
 | Armazenamento só dele | Espaço das músicas que nenhum outro monitoramento tem |
 | Músicas baixadas | Músicas no disco que o próprio monitoramento baixou |
+| Progresso        | Parte das músicas já baixadas                       |
+| Músicas com falha | Mais músicas com falha primeiro                     |
 
 O botão ao lado alterna entre ordem crescente e decrescente. A escolha é lembrada no navegador e só muda a lista — não a ordem de verificação nem o agendamento.
 
@@ -290,7 +307,7 @@ Se um arquivo realmente some — você o tirou da pasta de downloads, ou o exclu
 
 ## Armazenamento
 
-O estado do monitor fica em um banco SQLite em `/data/downtify_monitor.db`. O banco registra:
+O estado do monitor fica em um banco SQLite em `/data/downtify_monitor.db`, o backend padrão. Com PostgreSQL ([Banco de dados](../database.md)), os mesmos registros ficam no banco PostgreSQL. O banco registra:
 
 - Cada monitoramento (tipo, ID de playlist do Spotify ou do YouTube Music ou ID de canal do YouTube Music, nome, URL, intervalo, estado ativo, hora da última verificação). Se um monitoramento é do Spotify ou do YouTube Music é lido do URL guardado, então não é preciso uma coluna extra.
 - Cada faixa baixada com sucesso por monitoramento, incluindo o nome do arquivo no disco
@@ -299,6 +316,20 @@ O estado do monitor fica em um banco SQLite em `/data/downtify_monitor.db`. O ba
 - As faixas que cada monitoramento continua sem conseguir baixar (`watch_failures`), até uma dar certo, sair da playlist ou o monitoramento ser redirecionado
 
 Bancos criados antes do Monitoramento de artistas são migrados automaticamente na inicialização; as linhas existentes continuam funcionando como monitoramentos de playlists. As faixas registradas antes de o Castify manter o histórico acima são adicionadas a ele uma vez, na primeira inicialização, com resultado desconhecido (**Antes do registro**) — as do primeiro dia de um monitoramento contam como a primeira verificação.
+
+## Progresso do download
+
+Cada aba da página Monitor começa com um anel que mostra o quanto seus monitoramentos já avançaram, todos juntos, e cada monitoramento tem um menor na coluna **Progresso**:
+
+- **Verde — Baixadas**: músicas que o monitoramento quer e que estão na sua biblioteca
+- **Amarelo — Faltando**: músicas ainda não tentadas, esperando a vez
+- **Vermelho — Com falha**: músicas que nenhuma fonte tinha quando foram tentadas (YouTube fora do ar, fora do Soulseek…). O monitoramento tenta de novo mais tarde sozinho; o número vermelho abre a lista **Ainda faltando** da fila, onde dá para tentar de novo agora
+
+A porcentagem é arredondada para baixo, então **100%** significa que não falta nada. Num monitoramento de artista contam as faixas dos lançamentos que ele baixa (seus tipos e categorias, e os lançamentos ativados) que já saíram: um lançamento anunciado conta a partir do dia em que sai, e músicas que você já tinha antes do monitoramento contam como baixadas. Um lançamento cuja lista de faixas ainda não foi lida não pode ser contado; o anel diz quantos são e o total ainda pode crescer — **Verificar todos os artistas**, na aba **Procurados**, lê essas listas sem baixar nada. Numa playlist contam as faixas dela na última verificação.
+
+**Músicas baixadas mais de uma vez** (um ↻ amarelo ao lado de um monitoramento) conta as músicas que um monitoramento baixou de novo em vez de encontrá-las na biblioteca. Algumas é normal (um arquivo apagado e baixado de novo); muitas no mesmo monitoramento sugerem que ele baixa as mesmas músicas repetidamente.
+
+O filtro **Músicas com falha** mostra só os monitoramentos com músicas com falha, e **Ordenar por** pode ordenar por **Progresso** ou **Músicas com falha**. Os anéis se atualizam a cada dois minutos enquanto a página está aberta.
 
 ## Atividade e armazenamento por monitoramento
 

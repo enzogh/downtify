@@ -36,296 +36,301 @@
 
     <UiTabs :items="tabs" :model-value="tab" />
 
-    <!-- Nothing to filter or sort yet: the empty state speaks alone. -->
-    <div
-      v-if="items.length || filter || tab !== 'playlists'"
-      class="flex flex-wrap items-center gap-2"
-    >
-      <label
-        class="flex h-10 min-w-0 flex-1 basis-56 items-center gap-2.5 rounded-control border border-line-2 bg-surface px-3 focus-within:border-accent sm:max-w-xs"
+    <!-- Videos: a page of its own (posters, banner, theater) -->
+    <VideoLibrary v-if="tab === 'videos'" />
+
+    <template v-else>
+      <!-- Nothing to filter or sort yet: the empty state speaks alone. -->
+      <div
+        v-if="items.length || filter || tab !== 'playlists'"
+        class="flex flex-wrap items-center gap-2"
       >
-        <AppIcon name="filter" :size="16" class="text-faint" />
-        <span class="sr-only">{{ t('library.filterPlaceholder') }}</span>
-        <input
-          v-model="filter"
-          type="search"
-          :placeholder="t('library.filterPlaceholder')"
-          class="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-faint"
+        <label
+          class="flex h-10 min-w-0 flex-1 basis-56 items-center gap-2.5 rounded-control border border-line-2 bg-surface px-3 focus-within:border-accent sm:max-w-xs"
+        >
+          <AppIcon name="filter" :size="16" class="text-faint" />
+          <span class="sr-only">{{ t('library.filterPlaceholder') }}</span>
+          <input
+            v-model="filter"
+            type="search"
+            :placeholder="t('library.filterPlaceholder')"
+            class="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-faint"
+          />
+        </label>
+        <UiChips
+          v-if="tab === 'tracks' && formatChips.length > 2"
+          v-model="format"
+          :items="formatChips"
+          class="max-w-full"
         />
-      </label>
-      <UiChips
-        v-if="tab === 'tracks' && formatChips.length > 2"
-        v-model="format"
-        :items="formatChips"
-        class="max-w-full"
-      />
-      <!-- Your playlists by where they come from, once there are kinds
+        <!-- Your playlists by where they come from, once there are kinds
            to choose between. -->
-      <UiChips
-        v-if="tab === 'playlists' && playlistKindChips.length > 2"
-        v-model="playlistKind"
-        :items="playlistKindChips"
-        class="max-w-full"
-      />
-      <div class="ml-auto flex items-center gap-2">
-        <UiSelect
-          v-if="tab !== 'tracks'"
-          v-model="sortKey"
-          :options="sortOptions"
-          :label="t('library.sortBy')"
-          icon="sort"
+        <UiChips
+          v-if="tab === 'playlists' && playlistKindChips.length > 2"
+          v-model="playlistKind"
+          :items="playlistKindChips"
+          class="max-w-full"
         />
-        <UiSegmented
-          v-if="tab !== 'tracks'"
-          v-model="view"
-          :options="[
-            { value: 'grid', icon: 'grid', label: t('library.viewGrid') },
-            { value: 'list', icon: 'list', label: t('library.viewList') },
-          ]"
-        />
+        <div class="ml-auto flex items-center gap-2">
+          <UiSelect
+            v-if="tab !== 'tracks'"
+            v-model="sortKey"
+            :options="sortOptions"
+            :label="t('library.sortBy')"
+            icon="sort"
+          />
+          <UiSegmented
+            v-if="tab !== 'tracks'"
+            v-model="view"
+            :options="[
+              { value: 'grid', icon: 'grid', label: t('library.viewGrid') },
+              { value: 'list', icon: 'list', label: t('library.viewList') },
+            ]"
+          />
+        </div>
       </div>
-    </div>
 
-    <!-- Loading: rows for the song list and the list view, tiles else -->
-    <div
-      v-if="
-        !catalogReady &&
-        library.loading.value &&
-        (tab === 'tracks' || view === 'list')
-      "
-      class="flex flex-col gap-4"
-      aria-busy="true"
-    >
-      <div v-if="tab === 'tracks'" class="flex items-center gap-2">
-        <UiSkeleton class="h-10 w-28" />
-        <UiSkeleton class="h-10 w-28" />
-      </div>
-      <UiSkeletonRows
-        :count="10"
-        :cover="tab === 'tracks' ? 'size-10' : 'size-12'"
-        :round="tab === 'artists'"
-        :row-class="tab === 'tracks' ? 'h-14 px-3' : 'h-[72px] px-3'"
-      />
-    </div>
-    <div
-      v-else-if="!catalogReady && library.loading.value"
-      class="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6"
-      aria-busy="true"
-    >
-      <div v-for="n in 12" :key="n" class="flex flex-col gap-2.5">
-        <UiSkeleton
-          class="aspect-square"
-          :class="tab === 'artists' ? '!rounded-full' : '!rounded-cover'"
-        />
-        <UiSkeleton
-          class="h-4 w-3/4"
-          :class="tab === 'artists' ? 'mx-auto' : ''"
-        />
-        <UiSkeleton
-          class="h-3 w-1/2"
-          :class="tab === 'artists' ? 'mx-auto' : ''"
-        />
-      </div>
-    </div>
-
-    <UiEmpty
-      v-else-if="library.error.value && !library.trackCount.value"
-      icon="alert"
-      :title="t('library.loadFailed')"
-      :body="t('library.loadFailedHint')"
-    >
-      <UiButton icon="refresh" @click="library.load({ force: true })">
-        {{ t('common.retry') }}
-      </UiButton>
-    </UiEmpty>
-
-    <UiEmpty
-      v-else-if="
-        tab !== 'playlists' &&
-        !library.trackCount.value &&
-        !library.playlists.value.length
-      "
-      icon="library"
-      :title="t('library.emptyTitle')"
-      :body="t('library.emptyBody')"
-    >
-      <UiButton variant="primary" icon="search" @click="ui.focusSearch()">
-        {{ t('library.emptyAction') }}
-      </UiButton>
-    </UiEmpty>
-
-    <!-- No playlist yet: Spotify's nudge to make the first one. -->
-    <UiEmpty
-      v-else-if="
-        tab === 'playlists' &&
-        !filter &&
-        !items.length &&
-        library.loaded.value &&
-        !hasSharedPlaylists
-      "
-      icon="playlist"
-      :title="t('library.noPlaylistsTitle')"
-      :body="t('library.noPlaylistsBody')"
-    >
-      <UiButton
-        variant="primary"
-        icon="plus"
-        @click="playlistActions.openCreate()"
+      <!-- Loading: rows for the song list and the list view, tiles else -->
+      <div
+        v-if="
+          !catalogReady &&
+          library.loading.value &&
+          (tab === 'tracks' || view === 'list')
+        "
+        class="flex flex-col gap-4"
+        aria-busy="true"
       >
-        {{ t('playlists.create') }}
-      </UiButton>
-    </UiEmpty>
+        <div v-if="tab === 'tracks'" class="flex items-center gap-2">
+          <UiSkeleton class="h-10 w-28" />
+          <UiSkeleton class="h-10 w-28" />
+        </div>
+        <UiSkeletonRows
+          :count="10"
+          :cover="tab === 'tracks' ? 'size-10' : 'size-12'"
+          :round="tab === 'artists'"
+          :row-class="tab === 'tracks' ? 'h-14 px-3' : 'h-[72px] px-3'"
+        />
+      </div>
+      <div
+        v-else-if="!catalogReady && library.loading.value"
+        class="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6"
+        aria-busy="true"
+      >
+        <div v-for="n in 12" :key="n" class="flex flex-col gap-2.5">
+          <UiSkeleton
+            class="aspect-square"
+            :class="tab === 'artists' ? '!rounded-full' : '!rounded-cover'"
+          />
+          <UiSkeleton
+            class="h-4 w-3/4"
+            :class="tab === 'artists' ? 'mx-auto' : ''"
+          />
+          <UiSkeleton
+            class="h-3 w-1/2"
+            :class="tab === 'artists' ? 'mx-auto' : ''"
+          />
+        </div>
+      </div>
 
-    <UiEmpty
-      v-else-if="!items.length && !(tab === 'playlists' && !filter)"
-      icon="filter"
-      :title="t('library.noMatches')"
-      :body="t('library.noMatchesHint')"
-    >
-      <UiButton variant="ghost" @click="clearFilters">{{
-        t('library.clearFilters')
-      }}</UiButton>
-    </UiEmpty>
+      <UiEmpty
+        v-else-if="library.error.value && !library.trackCount.value"
+        icon="alert"
+        :title="t('library.loadFailed')"
+        :body="t('library.loadFailedHint')"
+      >
+        <UiButton icon="refresh" @click="library.load({ force: true })">
+          {{ t('common.retry') }}
+        </UiButton>
+      </UiEmpty>
 
-    <!-- Tracks -->
-    <template v-else-if="tab === 'tracks'">
-      <SelectionBar
-        :count="selected.size"
-        :total="items.length"
-        :zipping="zipping"
-        :can-hide="auth.isAdmin.value && selectionPlan.hide.length > 0"
-        :can-show="auth.isAdmin.value && selectionPlan.show.length > 0"
-        @select-all="selected = new Set(items.map((track) => track.file))"
-        @clear="selected = new Set()"
-        @play="actions.play(selectedTracks, 0, libraryContext)"
-        @enqueue="actions.enqueue(selectedTracks)"
-        @zip="zipSelected"
-        @delete="deleteSelected"
-        @hide-from-users="visibility.change('hide', selectionPlan.hide)"
-        @show-to-users="visibility.change('show', selectionPlan.show)"
-        @add-to-playlist="playlistActions.openCreate(selectedTracks)"
-      />
-      <div class="flex flex-wrap items-center gap-2">
+      <UiEmpty
+        v-else-if="
+          tab !== 'playlists' &&
+          !library.trackCount.value &&
+          !library.playlists.value.length
+        "
+        icon="library"
+        :title="t('library.emptyTitle')"
+        :body="t('library.emptyBody')"
+      >
+        <UiButton variant="primary" icon="search" @click="ui.focusSearch()">
+          {{ t('library.emptyAction') }}
+        </UiButton>
+      </UiEmpty>
+
+      <!-- No playlist yet: Spotify's nudge to make the first one. -->
+      <UiEmpty
+        v-else-if="
+          tab === 'playlists' &&
+          !filter &&
+          !items.length &&
+          library.loaded.value &&
+          !hasSharedPlaylists
+        "
+        icon="playlist"
+        :title="t('library.noPlaylistsTitle')"
+        :body="t('library.noPlaylistsBody')"
+      >
         <UiButton
           variant="primary"
-          icon="play"
-          @click="actions.play(items, 0, libraryContext)"
+          icon="plus"
+          @click="playlistActions.openCreate()"
         >
-          {{ t('actions.playAll') }}
+          {{ t('playlists.create') }}
         </UiButton>
-        <UiButton
-          variant="secondary"
-          icon="shuffle"
-          @click="actions.play(items, 0, libraryContext, { shuffled: true })"
-        >
-          {{ t('actions.shuffle') }}
-        </UiButton>
-        <TrackSortSelect v-model="trackSort" class="ml-auto" />
-        <span class="tabular text-[13px] text-muted">
-          {{ t('common.tracks', { count: items.length }) }}
-        </span>
-      </div>
-      <TrackList
-        v-model:selected="selected"
-        v-model:sort="trackSort"
-        :tracks="items"
-        :context="libraryContext"
-      />
-    </template>
+      </UiEmpty>
 
-    <!-- Albums / artists / playlists: grid (only the rows on screen) -->
-    <VirtualGrid
-      v-else-if="view === 'grid'"
-      :key="`grid-${tab}`"
-      :items="items"
-    >
-      <template #default="{ item }">
-        <MediaTile v-bind="tileProps(item)" @play="playItem(item)">
-          <template v-if="adminMenu(item).length" #overlay>
-            <UiMenu :items="adminMenu(item)" :label="t('common.more')">
-              <template #trigger>
-                <button
-                  type="button"
-                  class="flex size-9 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75"
-                  :aria-label="t('common.more')"
-                >
-                  <AppIcon name="more" :size="18" />
-                </button>
-              </template>
-            </UiMenu>
-          </template>
-          <template
-            v-if="tab === 'playlists' && item.batch?.missing_count"
-            #badge
+      <UiEmpty
+        v-else-if="!items.length && !(tab === 'playlists' && !filter)"
+        icon="filter"
+        :title="t('library.noMatches')"
+        :body="t('library.noMatchesHint')"
+      >
+        <UiButton variant="ghost" @click="clearFilters">{{
+          t('library.clearFilters')
+        }}</UiButton>
+      </UiEmpty>
+
+      <!-- Tracks -->
+      <template v-else-if="tab === 'tracks'">
+        <SelectionBar
+          :count="selected.size"
+          :total="items.length"
+          :zipping="zipping"
+          :can-hide="auth.isAdmin.value && selectionPlan.hide.length > 0"
+          :can-show="auth.isAdmin.value && selectionPlan.show.length > 0"
+          @select-all="selected = new Set(items.map((track) => track.file))"
+          @clear="selected = new Set()"
+          @play="actions.play(selectedTracks, 0, libraryContext)"
+          @enqueue="actions.enqueue(selectedTracks)"
+          @zip="zipSelected"
+          @delete="deleteSelected"
+          @hide-from-users="visibility.change('hide', selectionPlan.hide)"
+          @show-to-users="visibility.change('show', selectionPlan.show)"
+          @add-to-playlist="playlistActions.openCreate(selectedTracks)"
+        />
+        <div class="flex flex-wrap items-center gap-2">
+          <UiButton
+            variant="primary"
+            icon="play"
+            @click="actions.play(items, 0, libraryContext)"
           >
-            <span
-              class="absolute right-2.5 bottom-2.5 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-warn backdrop-blur"
-            >
-              {{
-                t('playlists.missingShort', {
-                  count: item.batch.missing_count,
-                })
-              }}
-            </span>
-          </template>
-        </MediaTile>
+            {{ t('actions.playAll') }}
+          </UiButton>
+          <UiButton
+            variant="secondary"
+            icon="shuffle"
+            @click="actions.play(items, 0, libraryContext, { shuffled: true })"
+          >
+            {{ t('actions.shuffle') }}
+          </UiButton>
+          <TrackSortSelect v-model="trackSort" class="ml-auto" />
+          <span class="tabular text-[13px] text-muted">
+            {{ t('common.tracks', { count: items.length }) }}
+          </span>
+        </div>
+        <TrackList
+          v-model:selected="selected"
+          v-model:sort="trackSort"
+          :tracks="items"
+          :context="libraryContext"
+        />
       </template>
-    </VirtualGrid>
 
-    <!-- Albums / artists / playlists: list (only the rows on screen) -->
-    <div v-else class="-mx-3">
+      <!-- Albums / artists / playlists: grid (only the rows on screen) -->
       <VirtualGrid
-        :key="`list-${tab}`"
+        v-else-if="view === 'grid'"
+        :key="`grid-${tab}`"
         :items="items"
-        layout="list"
-        :row-height="72"
       >
         <template #default="{ item }">
-          <MediaRow
-            v-bind="tileProps(item)"
-            :aside="asideFor(item)"
-            @play="playItem(item)"
-          >
-            <template v-if="tab === 'playlists'" #meta>
-              <PlaylistStatus :playlist="item" class="w-56" />
+          <MediaTile v-bind="tileProps(item)" @play="playItem(item)">
+            <template v-if="adminMenu(item).length" #overlay>
+              <UiMenu :items="adminMenu(item)" :label="t('common.more')">
+                <template #trigger>
+                  <button
+                    type="button"
+                    class="flex size-9 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition-colors hover:bg-black/75"
+                    :aria-label="t('common.more')"
+                  >
+                    <AppIcon name="more" :size="18" />
+                  </button>
+                </template>
+              </UiMenu>
             </template>
             <template
-              v-if="tab === 'playlists' || adminMenu(item).length"
-              #actions
+              v-if="tab === 'playlists' && item.batch?.missing_count"
+              #badge
             >
-              <UiMenu
-                :items="
-                  tab === 'playlists' ? playlistMenu(item) : adminMenu(item)
-                "
-                :label="t('common.more')"
-                size="sm"
-              />
+              <span
+                class="absolute right-2.5 bottom-2.5 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-semibold text-warn backdrop-blur"
+              >
+                {{
+                  t('playlists.missingShort', {
+                    count: item.batch.missing_count,
+                  })
+                }}
+              </span>
             </template>
-          </MediaRow>
+          </MediaTile>
         </template>
       </VirtualGrid>
-    </div>
 
-    <!-- Links saved to stream, then other people's playlists: never
+      <!-- Albums / artists / playlists: list (only the rows on screen) -->
+      <div v-else class="-mx-3">
+        <VirtualGrid
+          :key="`list-${tab}`"
+          :items="items"
+          layout="list"
+          :row-height="72"
+        >
+          <template #default="{ item }">
+            <MediaRow
+              v-bind="tileProps(item)"
+              :aside="asideFor(item)"
+              @play="playItem(item)"
+            >
+              <template v-if="tab === 'playlists'" #meta>
+                <PlaylistStatus :playlist="item" class="w-56" />
+              </template>
+              <template
+                v-if="tab === 'playlists' || adminMenu(item).length"
+                #actions
+              >
+                <UiMenu
+                  :items="
+                    tab === 'playlists' ? playlistMenu(item) : adminMenu(item)
+                  "
+                  :label="t('common.more')"
+                  size="sm"
+                />
+              </template>
+            </MediaRow>
+          </template>
+        </VirtualGrid>
+      </div>
+
+      <!-- Links saved to stream, then other people's playlists: never
          mixed into the user's own -->
-    <template v-if="tab === 'playlists' && library.loaded.value">
-      <SavedLinks :filter="filter" />
-      <SharedPlaylists
-        :title="t('sharing.sharedWithMe')"
-        :hint="t('sharing.sharedWithMeHint')"
-        :items="sharedItems"
-        @play="playItem"
-      />
-      <SharedPlaylists
-        v-if="account.showPublicPlaylists.value || followedItems.length"
-        :title="t('sharing.publicPlaylists')"
-        :hint="t('sharing.publicPlaylistsHint')"
-        :items="publicItems"
-        collapsible
-        storage-key="downtify-public-playlists-open"
-        :searching="Boolean(filter.trim())"
-        @play="playItem"
-      />
+      <template v-if="tab === 'playlists' && library.loaded.value">
+        <SavedLinks :filter="filter" />
+        <SharedPlaylists
+          :title="t('sharing.sharedWithMe')"
+          :hint="t('sharing.sharedWithMeHint')"
+          :items="sharedItems"
+          @play="playItem"
+        />
+        <SharedPlaylists
+          v-if="account.showPublicPlaylists.value || followedItems.length"
+          :title="t('sharing.publicPlaylists')"
+          :hint="t('sharing.publicPlaylistsHint')"
+          :items="publicItems"
+          collapsible
+          storage-key="downtify-public-playlists-open"
+          :searching="Boolean(filter.trim())"
+          @play="playItem"
+        />
+      </template>
     </template>
   </div>
 </template>
@@ -358,6 +363,8 @@ import TrackSortSelect from '/src/components/library/TrackSortSelect.vue'
 import API from '/src/model/api'
 import { useAccount } from '/src/model/account'
 import { useAuth } from '/src/model/auth'
+import { useVideoLibrary } from '/src/model/videoLibrary'
+import { lazyComponent } from '/src/components/ui/lazy'
 import { useLibrary } from '/src/model/library'
 import { useOffline } from '/src/model/offline'
 import { usePlayer } from '/src/model/player'
@@ -392,7 +399,12 @@ const offline = useOffline()
 const account = useAccount()
 const visibility = useVisibility()
 
-const TABS = ['albums', 'artists', 'playlists', 'tracks']
+const TABS = ['albums', 'artists', 'playlists', 'tracks', 'videos']
+// Only visits to the Videos tab load it.
+const VideoLibrary = lazyComponent(
+  () => import('/src/components/library/videos/VideoLibrary.vue')
+)
+const videoLibrary = useVideoLibrary()
 // Playlists first: what people open the Library for (then their last tab).
 const lastTab = useLocalStorage('downtify-library-tab', 'playlists')
 const tab = computed(() => {
@@ -533,6 +545,15 @@ const tabs = computed(() => [
     count: library.trackCount.value,
     to: { name: 'Library', params: { tab: 'tracks' } },
   },
+  {
+    id: 'videos',
+    label: t('library.videos'),
+    // Known once the tab has been opened.
+    count: videoLibrary.loaded.value
+      ? videoLibrary.videos.value.length
+      : undefined,
+    to: { name: 'Library', params: { tab: 'videos' } },
+  },
 ])
 
 const summary = computed(() => {
@@ -554,8 +575,14 @@ const toolsMenu = computed(() => [
   {
     label: t('common.refresh'),
     icon: 'refresh',
-    disabled: library.loading.value,
-    action: () => library.load({ force: true }),
+    disabled:
+      tab.value === 'videos'
+        ? videoLibrary.loading.value
+        : library.loading.value,
+    action: () =>
+      tab.value === 'videos'
+        ? videoLibrary.load({ force: true })
+        : library.load({ force: true }),
   },
   {
     hidden: !auth.isAdmin.value,
@@ -568,7 +595,8 @@ const toolsMenu = computed(() => [
     hidden: !auth.isAdmin.value || !library.trackCount.value,
     label: t('library.upgrade'),
     icon: 'wand',
-    action: () => router.push({ name: 'Upgrade' }),
+    action: () =>
+      router.push({ name: 'Maintenance', hash: '#library-upgrade' }),
   },
   {
     hidden: !auth.isAdmin.value,

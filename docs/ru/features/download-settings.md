@@ -6,6 +6,8 @@ icon: lucide/sliders-horizontal
 
 Откройте **Настройки** в боковой панели (на телефонах: **Ещё → Настройки**). Страница разбита на разделы — Общие, Аудио источники, Загрузки и файлы, Теги и тексты, Navidrome, Библиотека и О приложении. Изменения удерживаются, пока вы не нажмёте **Сохранить изменения** в появившейся внизу панели; при уходе со страницы с несохранёнными изменениями сначала будет задан вопрос. Настройки сохраняются на диск и переживают перезапуск контейнера.
 
+Чтобы найти нужную настройку, введите несколько слов из её названия — или из того, что она делает — в поле **Поиск по настройкам** вверху страницы, например *обложка*, *Discord* или *диагностика*. В результатах есть настройки, кнопки (например, **Экспорт диагностики**) и целые разделы — у каждого указан раздел, где он находится. Выберите результат (или нажмите **Enter** для первого) — страница откроет этот раздел, прокрутит к нему и ненадолго подсветит. Поиск идёт только по разделам, которые вам доступны.
+
 ## Формат
 
 | Формат | Расширение | Примечания |
@@ -97,6 +99,17 @@ The limit applies to every batch download — playlist/album downloads, the batc
 The slots are shared fairly between accounts. Each free slot goes to the account with the fewest songs downloading at that moment, so a long playlist queued by one person doesn't hold up a single song someone else asks for afterwards: it starts at the next free slot. Each account's own songs keep their order. On a server with one account (or with sign-in turned off), the queue simply runs in order. Lowering the value lets the downloads already running finish; nothing is cut off.
 
 In a playlist or an album, while songs download, Castify already looks up the next couple of songs (their full details and their YouTube Music match), so each song can start downloading as soon as it gets a slot. This only happens when YouTube Music (or YouTube) is the first [audio source](#audio-provider); Soulseek, Deezer and SoundCloud still search when the song's turn comes. It never searches more than *Parallel downloads* + 2 songs ahead, and changing the audio sources meanwhile makes a song search again.
+
+## Слоты для обслуживания
+
+Слоты загрузки только для задач обслуживания: замена песен из [отчёта о низком битрейте](low-bitrate-report.md) и [улучшение загрузок с YouTube](youtube-upgrade.md). **Замена аудио** в Библиотеке — это исправление вручную, поэтому она по-прежнему использует обычные слоты. Выберите **Выкл. (общие)**, по умолчанию, или **от 1 до 8**.
+
+- **Выкл.**: эти задачи делят слоты **Параллельных загрузок** со всеми остальными загрузками, как раньше.
+- **От 1 до 8**: они получают столько собственных слотов сверх **Параллельных загрузок**. Обычные загрузки никогда их не занимают, а задачи обслуживания никогда не занимают обычные, поэтому долгое улучшение не ждёт ваших загрузок, а ваши загрузки никогда не ждут его. При 8 параллельных загрузках и 2 слотах для обслуживания одновременно скачивается до 10 песен.
+
+Тогда **Улучшение загрузок с YouTube** работает сразу над таким числом песен, сколько есть слотов, и больше не ждёт окончания ваших загрузок (очередь на паузе по-прежнему его останавливает). Поиски и передачи slskd этих задач используют те же слоты. Рекомендуемый лимит контейнера на странице [Обслуживание](maintenance.md) считает эти слоты загрузками. Изменение действует без перезапуска.
+
+Пока включён [Режим фокуса](maintenance.md#focus-mode), эти задачи и **Замена аудио** используют все слоты вместе.
 
 ## Пауза между загрузками
 

@@ -1,4 +1,22 @@
 export default {
+  radioSettings: {
+    title: 'Radio',
+    description: 'Conecta Castify a una estación SUB/WAVE.',
+    connection: 'Dirección de la API SUB/WAVE',
+    noEndpoint: 'Configura DOWNTIFY_SUBWAVE_URL en el servidor Castify.',
+    check: 'Comprobar conexión',
+    enable: 'Activar radio',
+    enableHint: 'Permite escuchar y elegir programas en Castify.',
+    transition: 'Estilo de transición',
+    transitionHint: 'Se aplica antes de escuchar, cuando no hay oyentes.',
+    station: 'Ajustes de la estación',
+    short: 'Fundido corto · 4 s',
+    steady: 'Fundido equilibrado · 10 s',
+    long: 'Fundido largo · 16 s',
+    pending: 'Estilo pendiente de aplicar.',
+    connected: 'API SUB/WAVE y credenciales verificadas.',
+    failed: 'No se pudieron comprobar o guardar los ajustes SUB/WAVE.',
+  },
   artistSuggestions: {
     title: 'Artistas para seguir',
     listening: 'Según lo que escuchas',
@@ -7,9 +25,18 @@ export default {
       'Los artistas que más escuchas. Las escuchas recientes cuentan más: el peso de cada una se reduce a la mitad cada {days} días.',
     libraryHelp:
       'Los artistas con más pistas, y luego más álbumes, de tu biblioteca.',
-    listens: { one: '{count} reproducción', other: '{count} reproducciones' },
-    tracks: { one: '{count} pista', other: '{count} pistas' },
-    albums: { one: '{count} álbum', other: '{count} álbumes' },
+    listens: {
+      one: '{count} reproducción',
+      other: '{count} reproducciones',
+    },
+    tracks: {
+      one: '{count} pista',
+      other: '{count} pistas',
+    },
+    albums: {
+      one: '{count} álbum',
+      other: '{count} álbumes',
+    },
     follow: 'Seguir',
     more: 'Mostrar más',
     loading: 'Cargando sugerencias…',
@@ -170,7 +197,9 @@ export default {
     budgetHelp:
       'Automatically suspend a track after this cumulative attempt time. Time between attempts is excluded. 0 disables the limit.',
   },
-  playlistNames: { restore: 'Restore source name' },
+  playlistNames: {
+    restore: 'Restore source name',
+  },
   libraryOnly: {
     title: 'Library-only mode',
     active: 'Only music in your server library is available.',
@@ -221,7 +250,10 @@ export default {
     title: 'Fundido entre canciones',
     hint: 'Baja una canción en sus últimos segundos y sube la siguiente. Se guarda en este dispositivo.',
     length: 'Duración del fundido',
-    seconds: { one: '{count} segundo', other: '{count} segundos' },
+    seconds: {
+      one: '{count} segundo',
+      other: '{count} segundos',
+    },
     off: 'Desactivado',
     gapless: 'Reproducción sin pausas',
     gaplessHint:
@@ -318,13 +350,13 @@ export default {
     noMatchHint: 'Prueba con otras palabras u otro filtro.',
   },
   whatsNew: {
-    title: 'Novedades de Downtify {version}',
-    intro: 'Downtify se actualizó a la {version}. Esto es lo que cambió:',
+    title: 'Novedades de Castify {version}',
+    intro: 'Castify se actualizó a la {version}. Esto es lo que cambió:',
     noHighlights:
-      'Downtify se actualizó a la {version}. La lista completa de cambios está en GitHub.',
+      'Castify se actualizó a la {version}. La lista completa de cambios está en GitHub.',
     changelog: 'Registro de cambios completo',
     gotIt: 'Entendido',
-    star: '¿Te gusta Downtify? Dale una estrella en GitHub',
+    star: '¿Te gusta Castify? Dale una estrella en GitHub',
     reopen: 'Novedades',
     reopenHint:
       'Lo más destacado de esta versión y un enlace a su registro de cambios completo.',
@@ -343,11 +375,197 @@ export default {
     hide: 'Ocultar',
     undo: 'Deshacer',
     unknownArtist: 'Artista desconocido',
-    tracks: { one: '{count} canción', other: '{count} canciones' },
-    albums: { one: '{count} álbum', other: '{count} álbumes' },
-    artists: { one: '{count} artista', other: '{count} artistas' },
+    tracks: {
+      one: '{count} canción',
+      other: '{count} canciones',
+    },
+    albums: {
+      one: '{count} álbum',
+      other: '{count} álbumes',
+    },
+    artists: {
+      one: '{count} artista',
+      other: '{count} artistas',
+    },
     lengthMinutes: '{minutes} min',
     lengthHours: '{hours} h {minutes} min',
+  },
+  covers: {
+    hint: 'Las imágenes de listas guardadas y las portadas de álbum (cover.jpg) pueden ser más pequeñas que las que tiene ahora su fuente. Las comprobaciones de seguimiento mejoran solas las imágenes de las listas, y el cover.jpg de un álbum sigue a una portada de canción más grande. Esto las revisa todas a la vez.',
+    settingsLabel: 'Mejorar portadas de listas y álbumes',
+    doctorTitle: 'Portadas pequeñas de listas y álbumes',
+    check: 'Revisar portadas',
+    upgrade: 'Mejorar portadas',
+    upgradeThese: {
+      one: 'Mejorar {count} portada',
+      other: 'Mejorar {count} portadas',
+    },
+    listing: 'Listando listas y carpetas de álbumes…',
+    progress: '{done} de {total} · {phase}',
+    phasePlaylists: 'Listas seguidas',
+    phaseAlbums: 'Carpetas de álbumes',
+    stop: 'Detener',
+    canUpgrade: {
+      one: '{count} portada puede ser más grande.',
+      other: '{count} portadas pueden ser más grandes.',
+    },
+    allBest: 'Todas las portadas ya son las más grandes que hay.',
+    upgraded: {
+      one: '{count} portada mejorada.',
+      other: '{count} portadas mejoradas.',
+    },
+    nothingUpgraded: 'Ninguna portada necesitaba mejora.',
+    otherCounts:
+      '{best} ya en su tamaño máximo, {none} sin nada con qué comparar.',
+    failedCount: {
+      one: '{count} no se pudo descargar.',
+      other: '{count} no se pudieron descargar.',
+    },
+    stoppedNote: 'Detenido antes de terminar.',
+    failed: 'La revisión se detuvo con un error. Mira el registro.',
+    startFailed: 'No se pudo iniciar la revisión de portadas.',
+    listLabel: 'Portadas que pueden ser más grandes',
+    kindPlaylist: 'Lista',
+    kindAlbum: 'Álbum',
+    size: '{before} → {after} px',
+    itemFailed: 'No se pudo descargar',
+    showMore: 'Mostrar más',
+    badgeRunning: 'Revisando…',
+    badgeCanUpgrade: {
+      one: '{count} puede ser más grande',
+      other: '{count} pueden ser más grandes',
+    },
+    badgeFine: 'Al día',
+  },
+  maintenance: {
+    title: 'Mantenimiento',
+    subtitle: 'Trabajos grandes de la biblioteca y la memoria que comparten.',
+    adminOnly: 'Solo para administradores',
+    adminOnlyHint: 'Pide a un administrador que se ocupe de estos trabajos.',
+    loadFailed: 'No se pudo cargar la página. Reintentando.',
+    underMinute: 'menos de un minuto',
+    aboutMinutes: 'unos {m} min',
+    aboutHours: 'unas {h} h {m} min',
+    waitingToast: 'En espera (n.º {n}) — ver Mantenimiento',
+    open: 'Abrir',
+    memoryTitle: 'Memoria',
+    memoryOf: '{used} de {budget} de presupuesto',
+    limitOf: 'límite {limit}',
+    unreadable: 'Aquí no se puede leer el uso de memoria.',
+    sourceContainer: 'Leído de la memoria del contenedor.',
+    sourceProcess:
+      'Leído de la memoria propia de Castify. No hay límite de contenedor.',
+    levelCareful:
+      'La memoria se está llenando. Solo un trabajo grande a la vez.',
+    levelHold: 'La memoria está alta. Los trabajos grandes esperan.',
+    modeAuto: 'Automático',
+    modeManual: 'Elegir a mano',
+    budgetLabel: 'Presupuesto de memoria en GB',
+    autoHint: 'Castify elige el presupuesto según el límite del contenedor.',
+    save: 'Guardar',
+    saved: 'Presupuesto de memoria guardado',
+    saveFailed: 'No se pudo guardar el presupuesto de memoria',
+    recommended: 'Límite de contenedor recomendado: {gb} GB',
+    why: '¿Por qué?',
+    part_base: 'Unos {gb} GB para Castify en sí',
+    part_library: 'Unos {gb} GB por el tamaño de tu biblioteca',
+    part_downloads: 'Unos {gb} GB para descargas simultáneas',
+    part_headroom: 'Unos {gb} GB de margen para un trabajo grande',
+    runningTitle: 'En marcha',
+    details: 'Detalles',
+    pauseStop: 'Pausar o detener',
+    waitingTitle: 'En espera',
+    remove: 'Quitar',
+    removeFailed: 'No se pudo quitar',
+    interruptedTitle: 'Detenidos por un reinicio',
+    interruptedHint:
+      'Estaban en marcha o en espera cuando Castify se reinició.',
+    startAgain: 'Empezar de nuevo',
+    startTitle: 'Empezar un trabajo',
+    ratingsHint:
+      'Da a tus canciones en Navidrome de 0 a 5 estrellas según su popularidad en Deezer, como dztnr. Las estrellas son de la cuenta de Navidrome de Ajustes.',
+    ratingsNeedNavidrome:
+      'Activa Navidrome en Ajustes para dar estrellas a tus canciones.',
+    ratingsSaveFailed: 'No se pudieron guardar las opciones de valoración',
+    start: 'Empezar',
+    started: 'Iniciado',
+    startFailed: 'No se pudo iniciar el trabajo',
+    doctorBusy: 'Doctor está ocupado. Inténtalo de nuevo en un momento.',
+    recentTitle: 'Recientes',
+    nothingRecent: 'Aún no hay trabajos.',
+    stateDone: 'Terminado',
+    stateFailed: 'Falló',
+    stateStopped: 'Detenido',
+    boardTitle: 'Cola',
+    pauseQueue: 'Pausar la cola',
+    resumeQueue: 'Reanudar la cola',
+    pausedHint:
+      'Cola en pausa. El trabajo en marcha termina y después no empieza nada nuevo hasta que la reanudes.',
+    heldLowMemory:
+      'Retenida: poca memoria. La cola sigue cuando la memoria lo permita.',
+    nothingQueued: 'No hay nada en marcha ni en espera.',
+    next: 'Siguiente',
+    moveUp: 'Subir',
+    moveDown: 'Bajar',
+    moveFailed: 'No se pudo mover. Puede que ya haya empezado.',
+    pauseFailed: 'No se pudo cambiar la cola',
+    focusTitle: 'Modo de enfoque',
+    focusHint:
+      'Pausa las descargas normales y las comprobaciones de los seguimientos, y da todos los espacios de descarga al trabajo en marcha. Se desactiva solo cuando la cola queda vacía.',
+    focusOn:
+      'Las descargas normales y las comprobaciones de los seguimientos están en espera. El enfoque se desactiva cuando la cola queda vacía.',
+    focusNoJob:
+      'Las descargas están en espera. Pon un trabajo en la cola para empezar o desactiva el enfoque.',
+    focusStaysPaused: 'Después, las descargas siguen en pausa, como estaban.',
+    focusFailed: 'No se pudo cambiar el modo de enfoque',
+    queuedAfter: 'En cola: se ejecuta después de {title}',
+    skippedBecause: 'No se ejecutó: {reason}',
+    stateSkipped: 'Omitido',
+    stateInterrupted: 'Detenido por un reinicio',
+    alsoRunning: 'También en marcha, fuera de la cola',
+    causeFailed: '«{title}» falló',
+    causeStopped: '«{title}» se detuvo',
+    startRunning: 'En curso',
+    startWaiting: 'En espera',
+    sectionRunning: 'En curso {percent}%',
+    sectionPaused: 'En pausa {percent}%',
+    sectionPausedShort: 'En pausa',
+    sectionQueued: 'En cola, n.º {position}',
+    sectionLoudness: 'Volumen',
+    sectionRatings: 'Valoraciones de Deezer',
+    sectionArtistPictures: 'Imágenes de artistas',
+    sharpenHint:
+      'Cambia las fotos y los banners de artista pequeños, en blanco o con una forma incorrecta por otros claramente más nítidos cuando uno de los servicios del artista los tiene. Las imágenes que elegiste o subiste tú nunca se tocan.',
+    sharpenLast: 'Última ejecución: {when} · {state}',
+    sharpenNever: 'Ninguna ejecución en la lista de recientes.',
+    sharpenNow: 'Mejorar ahora',
+    sharpenDaily: 'Se ejecuta solo una vez al día.',
+    settingOn: 'Activado',
+    settingOff: 'Desactivado',
+    sectionAiHelper: 'Asistente de IA',
+    sectionsNav: 'Secciones de mantenimiento',
+    sectionBusy: 'En curso o en espera',
+    sectionUpgradeCount: {
+      one: '{count} canción se puede mejorar',
+      other: '{count} canciones se pueden mejorar',
+    },
+    sectionYoutubeCount: {
+      one: '{count} sin copia en slskd',
+      other: '{count} sin copia en slskd',
+    },
+    sectionLowBitrateCount: {
+      one: '{count} canción de baja tasa de bits',
+      other: '{count} canciones de baja tasa de bits',
+    },
+    sectionDoctorCount: {
+      one: '{count} problema encontrado',
+      other: '{count} problemas encontrados',
+    },
+    doctorAiWaiting: {
+      one: 'El asistente de IA tiene {count} sugerencia',
+      other: 'El asistente de IA tiene {count} sugerencias',
+    },
+    editInSettings: 'Editar en Ajustes',
   },
   admin: {
     title: 'Administración',
@@ -356,17 +574,35 @@ export default {
     cardHint: 'Fuentes, archivos, usuarios, actividad y estado del servidor.',
     period: 'Periodo',
     periodHint: 'Escuchas de todas las cuentas y dispositivos.',
-    days: { one: '{count} día', other: '{count} días' },
+    days: {
+      one: '{count} día',
+      other: '{count} días',
+    },
     tilePlays: 'Escuchas',
     tileListeners: 'Oyentes',
     tileLibrary: 'Canciones en el servidor',
     tileQueue: 'Descargas en curso',
-    accounts: { one: '{count} cuenta', other: '{count} cuentas' },
-    artists: { one: '{count} artista', other: '{count} artistas' },
-    failed: { one: '{count} fallo', other: '{count} fallos' },
+    accounts: {
+      one: '{count} cuenta',
+      other: '{count} cuentas',
+    },
+    artists: {
+      one: '{count} artista',
+      other: '{count} artistas',
+    },
+    failed: {
+      one: '{count} fallo',
+      other: '{count} fallos',
+    },
     noFailures: 'Sin fallos',
-    plays: { one: '{count} escucha', other: '{count} escuchas' },
-    listeners: { one: '{count} oyente', other: '{count} oyentes' },
+    plays: {
+      one: '{count} escucha',
+      other: '{count} escuchas',
+    },
+    listeners: {
+      one: '{count} oyente',
+      other: '{count} oyentes',
+    },
     minutes: '{count} min',
     hours: '{count} h',
     chartTitle: 'Escuchas por día',
@@ -408,6 +644,7 @@ export default {
     search: 'Buscar',
     library: 'Biblioteca',
     queue: 'Cola',
+    maintenance: 'Mantenimiento',
     monitor: 'Monitor',
     discover: 'Descubrir',
     stats: 'Estadísticas',
@@ -419,6 +656,8 @@ export default {
     forward: 'Adelante',
     collapse: 'Contraer barra lateral',
     expand: 'Expandir barra lateral',
+    resize: 'Cambiar el tamaño de la barra lateral',
+    resizeHint: 'Arrastra para cambiar el tamaño · doble clic para restablecer',
     updateAvailable: 'Actualización {version} disponible',
     signOut: 'Cerrar sesión',
     signOutAs: 'Cerrar sesión ({name})',
@@ -476,7 +715,10 @@ export default {
     hintSoundcloud: 'Canciones de SoundCloud',
     hintCsv: 'Importa un CSV (Soundiiz, Exportify…)',
     downloading: 'Descargando ahora',
-    waiting: { one: '{count} más en espera', other: '{count} más en espera' },
+    waiting: {
+      one: '{count} más en espera',
+      other: '{count} más en espera',
+    },
     openQueue: 'Abrir cola',
     yourLibrary: 'Tu biblioteca',
     openLibrary: 'Abrir biblioteca',
@@ -531,6 +773,30 @@ export default {
     showAllSongs: 'Mostrar las {count} canciones',
     recent: 'Búsquedas recientes',
     inLibrary: 'En la biblioteca',
+    videos: 'Videoclips',
+    showAllVideos: 'Mostrar los {count} vídeos',
+    videoOfficial: 'Oficial',
+    videoViews: '{views} visualizaciones',
+    videoPreview: 'Ver {name}',
+    videoPreviewLoading: 'Preparando la vista previa…',
+    videoPreviewFailed: 'La vista previa no se cargó',
+    videoSave: 'Guardar vídeo',
+    videoSaveHint:
+      'Se guarda junto a «{title}» en tu biblioteca y se muestra en Reproduciendo mientras suena.',
+    videoReplace: 'Reemplazar vídeo',
+    videoReplaceHint: '«{title}» ya tiene un videoclip: este ocupa su lugar.',
+    videoDownloadSong: 'Descargar canción + vídeo',
+    videoDownloadSongHint:
+      'Esta canción aún no está en tu biblioteca: Castify la descarga y después guarda este vídeo junto a ella.',
+    videoSaved: 'Vídeo guardado',
+    videoSavedHint: 'Este es el videoclip guardado con «{title}».',
+    videoTaken: 'Ya tiene vídeo',
+    videoTakenHint:
+      '«{title}» ya tiene un videoclip. Solo un administrador puede reemplazarlo.',
+    videoQueued: 'En cola',
+    videoQueuedHint:
+      'La canción está en la cola de descargas; este vídeo se guarda junto a ella cuando llegue.',
+    videoSaving: 'Guardando vídeo…',
     legendOnServer: 'En tu servidor',
     legendLive: 'Las demás se reproducen en vivo desde YouTube',
     explicit: 'Explícito',
@@ -623,8 +889,14 @@ export default {
       playlist: 'Playlist',
       artist: 'Artista',
     },
-    releases: { one: '{count} lanzamiento', other: '{count} lanzamientos' },
-    downloadAll: { one: 'Descargar', other: 'Descargar las {count}' },
+    releases: {
+      one: '{count} lanzamiento',
+      other: '{count} lanzamientos',
+    },
+    downloadAll: {
+      one: 'Descargar',
+      other: 'Descargar las {count}',
+    },
     downloadNew: {
       one: 'Descargar {count} nueva',
       other: 'Descargar {count} nuevas',
@@ -790,9 +1062,18 @@ export default {
     tabFailed: 'Fallidas',
     tabMissing: 'Aún faltan',
     tabAll: 'Todas',
-    countActive: { one: '{count} descargando', other: '{count} descargando' },
-    countQueued: { one: '{count} en espera', other: '{count} en espera' },
-    countFailed: { one: '{count} fallida', other: '{count} fallidas' },
+    countActive: {
+      one: '{count} descargando',
+      other: '{count} descargando',
+    },
+    countQueued: {
+      one: '{count} en espera',
+      other: '{count} en espera',
+    },
+    countFailed: {
+      one: '{count} fallida',
+      other: '{count} fallidas',
+    },
     retryFailed: 'Reintentar fallidas ({count})',
     clearDone: 'Limpiar completadas ({count})',
     requestedBy: 'Pedido por {name}',
@@ -816,6 +1097,10 @@ export default {
     pausedBody: 'No se iniciará ninguna descarga nueva hasta que la reanudes.',
     pausedKept:
       'Las canciones en espera siguen en la cola, aunque Castify se reinicie o se actualice.',
+    focusTitle: 'El modo de enfoque está activado',
+    focusBody:
+      'Las descargas y las comprobaciones de los seguimientos esperan hasta que la cola de mantenimiento quede vacía. No se pierde nada.',
+    focusResume: 'Desactivar el enfoque y reanudar',
     emptyTitle: 'La cola está vacía',
     emptyBody: 'Busca música o pega un enlace — las descargas aparecen aquí.',
     emptyAction: 'Buscar música',
@@ -863,6 +1148,21 @@ export default {
     sources: 'Descargado desde',
     fromWatch: 'De {name}',
     fromWatchTitle: 'El Monitor lo descarga para {name}. Abre el seguimiento.',
+    queuedBy: {
+      title: 'Qué puso esta canción en la cola',
+      song: 'Canción suelta',
+      playlist: 'Lista: {name}',
+      playlistAny: 'Descarga de lista',
+      album: 'Álbum: {name}',
+      albumAny: 'Descarga de álbum',
+      csv: 'Importación CSV: {name}',
+      csvAny: 'Importación CSV',
+      doctor: 'Doctor: completar álbumes',
+      backup: 'Restauración de copia de seguridad',
+      replace: 'Reemplazar audio',
+      low_bitrate: 'Informe de bitrate bajo',
+      app: 'Pedida por una app de música',
+    },
     watches: 'Descargas de seguimientos',
     watchesHint:
       'Los seguimientos del Monitor de los que vienen las canciones de esta cola. Abre uno para pausarlo o dejar de seguirlo.',
@@ -882,7 +1182,10 @@ export default {
     bySourceTitle: 'Fallidas, por fuente',
     bySourceHint:
       'Cada canción cuenta una vez por cada fuente que probó. Si una fuente falla en casi todas las canciones, el problema es la fuente, no las canciones.',
-    bySourceSongs: { one: '{count} canción', other: '{count} canciones' },
+    bySourceSongs: {
+      one: '{count} canción',
+      other: '{count} canciones',
+    },
     sourcesTried: 'Fuentes probadas',
     sourceNothing: 'No encontró nada',
     sourceNothingBecause: 'No encontró nada utilizable',
@@ -904,6 +1207,7 @@ export default {
     noPlaylistsBody: 'Reúne en un solo lugar las canciones que te gustan.',
     title: 'Biblioteca',
     tracks: 'Canciones',
+    videos: 'Vídeos',
     albums: 'Álbumes',
     artists: 'Artistas',
     playlists: 'Playlists',
@@ -1010,7 +1314,10 @@ export default {
     scanning: 'Analizando tu biblioteca',
     scanProgress: '{done} de {total} canciones revisadas',
     scanResult: 'Resultado del análisis',
-    libraryCount: { one: '{count} canción', other: '{count} canciones' },
+    libraryCount: {
+      one: '{count} canción',
+      other: '{count} canciones',
+    },
     librarySize: 'Tamaño de la biblioteca',
     nothingTitle: 'Nada que mejorar',
     nothingBody:
@@ -1033,7 +1340,10 @@ export default {
     metadata: 'Actualizar etiquetas',
     metadataHint:
       'Rellena álbum, artista del álbum, fecha de lanzamiento y número de pista desde Spotify. Solo para canciones cuya pista de Spotify Castify todavía conoce.',
-    tracksAffected: { one: '{count} canción', other: '{count} canciones' },
+    tracksAffected: {
+      one: '{count} canción',
+      other: '{count} canciones',
+    },
     options: 'Opciones',
     artworkMin: 'Mejorar portadas menores de',
     artworkMinHint:
@@ -1046,7 +1356,10 @@ export default {
     recheck: 'No volver a revisar una canción durante',
     recheckHint:
       'Una canción revisada hace poco se salta en el siguiente análisis. Un Castify más nuevo siempre lo revisa todo otra vez.',
-    recheckDays: { one: '{count} día', other: '{count} días' },
+    recheckDays: {
+      one: '{count} día',
+      other: '{count} días',
+    },
     recheckNever: 'Revisar siempre todas las canciones',
     start: 'Empezar',
     startCount: {
@@ -1071,7 +1384,7 @@ export default {
       'Añade el ISRC de la grabación a los archivos que no lo tienen, solo cuando Deezer lo confirma sin duda.',
     isrcQuickTitle: 'ISRC para canciones antiguas',
     isrcQuickHint:
-      'Las canciones descargadas antes de que Downtify escribiera ISRC no tienen ninguno. El ISRC es el código propio de la grabación: con él Downtify detecta duplicados y la papelera de música reconoce un archivo. Solo se añaden los códigos que Deezer confirma sin duda (mismo artista y título, duración con 3 segundos de margen); los demás archivos quedan exactamente igual. Búscalos primero para ver la lista.',
+      'Las canciones descargadas antes de que Castify escribiera ISRC no tienen ninguno. El ISRC es el código propio de la grabación: con él Castify detecta duplicados y la papelera de música reconoce un archivo. Solo se añaden los códigos que Deezer confirma sin duda (mismo artista y título, duración con 3 segundos de margen); los demás archivos quedan exactamente igual. Búscalos primero para ver la lista.',
     isrcLookupButton: 'Buscar ISRC (no escribe nada)',
     isrcAddButton: 'Añadir ISRC',
     acoustid: 'Añadir ISRC por sonido',
@@ -1125,7 +1438,7 @@ export default {
     loadFailed: 'No se pudieron cargar tus estadísticas.',
     startsNowTitle: 'Tus estadísticas de escucha empiezan ahora',
     startsNowBody:
-      'Downtify no guardaba qué canciones reproducías antes, así que las reproducciones cuentan a partir de ahora: una canción cuenta cuando ha sonado la mitad (o cuatro minutos). Tus descargas se cuentan desde el principio.',
+      'Castify no guardaba qué canciones reproducías antes, así que las reproducciones cuentan a partir de ahora: una canción cuenta cuando ha sonado la mitad (o cuatro minutos). Tus descargas se cuentan desde el principio.',
     tilePlays: 'Reproducciones',
     tileTime: 'Tiempo de escucha',
     tileSongs: 'Canciones',
@@ -1148,7 +1461,10 @@ export default {
     genresHint: 'Tus reproducciones según el género de cada canción.',
     noGenres:
       'Ninguna de las canciones reproducidas tiene género en sus etiquetas.',
-    otherGenres: { one: '{count} género más', other: '{count} géneros más' },
+    otherGenres: {
+      one: '{count} género más',
+      other: '{count} géneros más',
+    },
     noGenre: {
       one: '{count} reproducción sin género',
       other: '{count} reproducciones sin género',
@@ -1157,8 +1473,14 @@ export default {
     downloadsHint:
       'Canciones que descargaste en este periodo y que siguen en la biblioteca, por artista.',
     noDownloads: 'Nada descargado en este periodo.',
-    plays: { one: '{count} reproducción', other: '{count} reproducciones' },
-    songs: { one: '{count} canción', other: '{count} canciones' },
+    plays: {
+      one: '{count} reproducción',
+      other: '{count} reproducciones',
+    },
+    songs: {
+      one: '{count} canción',
+      other: '{count} canciones',
+    },
     trackedSince:
       'Reproducciones contadas desde el {date}. Solo tú ves tus estadísticas.',
     clear: 'Borrar estadísticas',
@@ -1167,6 +1489,58 @@ export default {
       'Se olvidan las canciones que reprodujiste y tus estadísticas de escucha vuelven a empezar de cero. Tus descargas y el historial de escucha de Descubrir no cambian.',
     cleared: 'Estadísticas borradas',
     clearFailed: 'No se pudieron borrar tus estadísticas.',
+  },
+  yearRecap: {
+    title: 'Tu año en música',
+    cardTitle: 'Tu {year} en música',
+    cardBody:
+      'Tus artistas, canciones y géneros más escuchados, y cuánto escuchaste.',
+    subtitle: 'Tus reproducciones del {from} al {to}.',
+    year: 'Año',
+    share: 'Compartir',
+    loading: 'Cargando tu año en música',
+    loadFailed: 'No se pudo cargar tu año en música.',
+    since: 'Desde el {date}',
+    sinceBody:
+      'Castify empezó a contar las canciones que escuchas el {date}, así que tu año empieza ahí.',
+    emptyTitle: 'Sin reproducciones en {year}',
+    emptyBody:
+      'Una canción cuenta cuando se ha reproducido la mitad (o cuatro minutos).',
+    minutesListened: 'Minutos escuchados',
+    listeningTime: '{time} de música',
+    tileAlbums: 'Álbumes',
+    topArtist: 'Artista más escuchado',
+    topGenre: 'Género más escuchado',
+    topGenres: 'Géneros más escuchados',
+    monthsTitle: 'Mes a mes',
+    biggestMonth: 'Mes con más reproducciones',
+    busiestDay: 'Día con más reproducciones',
+    firstSong: 'Primera canción del año',
+    streak: 'Racha más larga',
+    streakDays: {
+      one: '{count} día seguido',
+      other: '{count} días seguidos',
+    },
+    newArtists: 'Nuevos para ti',
+    newArtistsBody: {
+      one: 'artista que escuchaste por primera vez',
+      other: 'artistas que escuchaste por primera vez',
+    },
+    noNewArtists: 'Ningún artista fue nuevo para ti este año.',
+    privateNote:
+      'Solo tú ves esta página. La imagen para compartir se crea en tu navegador.',
+    shareTitle: 'Comparte tu año',
+    shareBody:
+      'La imagen se crea aquí, en tu navegador: no se envía a ningún sitio a menos que la compartas.',
+    formatStory: 'Historia',
+    formatSquare: 'Cuadrado',
+    saveImage: 'Guardar imagen',
+    making: 'Creando tu imagen',
+    makeFailed: 'No se pudo crear la imagen.',
+    shareFailed: 'No se pudo compartir la imagen.',
+    cardHeading: 'Mi {year} en música',
+    cardMinutes: 'minutos escuchados',
+    imageAlt: 'Tu {year} en música, como imagen',
   },
   usage: {
     title: 'Almacenamiento y uso',
@@ -1310,13 +1684,28 @@ export default {
           'Solo hay {count} días de historial por ahora, así que es una estimación aproximada.',
       },
       span: {
-        day: { one: '{count} día', other: '{count} días' },
-        week: { one: '{count} semana', other: '{count} semanas' },
-        month: { one: '{count} mes', other: '{count} meses' },
-        year: { one: '{count} año', other: '{count} años' },
+        day: {
+          one: '{count} día',
+          other: '{count} días',
+        },
+        week: {
+          one: '{count} semana',
+          other: '{count} semanas',
+        },
+        month: {
+          one: '{count} mes',
+          other: '{count} meses',
+        },
+        year: {
+          one: '{count} año',
+          other: '{count} años',
+        },
       },
       usualPace: 'Ritmo habitual',
-      recentPace: { one: 'Último día', other: 'Últimos {count} días' },
+      recentPace: {
+        one: 'Último día',
+        other: 'Últimos {count} días',
+      },
       stillTitle: 'Pendiente de descargar',
       stillHint:
         '{songs} canciones, unos {size} a {each} por canción, se restan primero del espacio libre.',
@@ -1348,6 +1737,26 @@ export default {
     unmarkedCompilation: 'El álbum ya no es de Varios artistas',
     compilationPartial: 'Algunas pistas no se pudieron cambiar',
     compilationFailed: 'No se pudo cambiar el álbum',
+  },
+  completeAlbum: {
+    menu: 'Completar álbum',
+    title: 'Completar álbum',
+    body: 'Descarga las canciones que le faltan a este álbum. No se descarga nada hasta que lo confirmes.',
+    loading: 'Buscando el álbum…',
+    owned: '{owned} de {total} en tu biblioteca',
+    edition: 'Edición',
+    complete: 'Ya está completo: tienes todas las canciones de esta edición.',
+    partial:
+      'No se pudieron leer algunas ediciones. Vuelve a intentarlo más tarde para verlas todas.',
+    inLibrary: 'En tu biblioteca',
+    download: {
+      one: 'Descargar {count} canción',
+      other: 'Descargar {count} canciones',
+    },
+    notFound: 'Castify no encontró este álbum',
+    notFoundBody:
+      'Ni Deezer ni YouTube Music tienen {album} de {artist}. Aun así, puedes buscar sus canciones en YouTube Music.',
+    failed: 'No se pudo buscar este álbum',
   },
   artist: {
     guest: 'Colaboración',
@@ -1456,7 +1865,10 @@ export default {
     },
     notFound: 'Playlist no encontrada',
     progress: '{have} de {total} descargadas',
-    missingShort: { one: 'falta {count}', other: 'faltan {count}' },
+    missingShort: {
+      one: 'falta {count}',
+      other: 'faltan {count}',
+    },
     missingTitle: {
       one: '{count} canción aún sin descargar',
       other: '{count} canciones aún sin descargar',
@@ -1483,7 +1895,10 @@ export default {
       one: 'Descargar {count} faltante',
       other: 'Descargar {count} faltantes',
     },
-    downloading: { one: '{count} descargando', other: '{count} descargando' },
+    downloading: {
+      one: '{count} descargando',
+      other: '{count} descargando',
+    },
     complete: 'Completa',
     watch: 'Vigilar canciones nuevas',
     openSource: 'Abrir playlist original',
@@ -1580,9 +1995,9 @@ export default {
     karaoke: 'Karaoke',
     karaokeWindow: 'Abrir en una ventana nueva',
     karaokeWindowBlocked:
-      'El navegador bloqueó la ventana nueva. Permite las ventanas emergentes para Downtify e inténtalo de nuevo.',
+      'El navegador bloqueó la ventana nueva. Permite las ventanas emergentes para Castify e inténtalo de nuevo.',
     karaokeWaiting:
-      'Esperando una canción desde la ventana principal de Downtify',
+      'Esperando una canción desde la ventana principal de Castify',
     fullscreen: 'Pantalla completa',
     details: 'Detalles',
     playing: 'Reproduciendo',
@@ -1604,7 +2019,6 @@ export default {
       artist: 'Reproduciendo del artista',
       library: 'Reproduciendo de tu biblioteca',
       search: 'Reproduciendo de la búsqueda',
-
       podcast: 'Reproduciendo del podcast',
     },
     goToAlbum: 'Álbum',
@@ -1633,7 +2047,10 @@ export default {
     loadingSong: 'Cargando…',
     stillLoading: 'Sigue cargando…',
     sleepTimer: 'Temporizador',
-    sleepMinutes: { one: 'En {count} minuto', other: 'En {count} minutos' },
+    sleepMinutes: {
+      one: 'En {count} minuto',
+      other: 'En {count} minutos',
+    },
     sleepEndOfTrack: 'Al terminar esta canción',
     sleepEndOfTrackShort: 'Fin de canción',
     sleepOff: 'Desactivar temporizador',
@@ -1696,7 +2113,11 @@ export default {
     resetTableColumns: 'Restablecer columnas',
     releaseTypes: 'Descargar',
     releaseTypesAtLeastOne: 'Deja al menos un tipo de lanzamiento',
-    release: { album: 'Álbumes', single: 'Sencillos', ep: 'EP' },
+    release: {
+      album: 'Álbumes',
+      single: 'Sencillos',
+      ep: 'EP',
+    },
     newOnly: 'Solo lanzamientos nuevos',
     newOnlyHint:
       'Omite todo lo que el artista ya ha publicado; solo se descarga lo que salga después de empezar a seguirlo.',
@@ -1718,7 +2139,10 @@ export default {
     filterArtists: 'Artistas',
     filterWanted: 'Buscados',
     wantedSummary: 'Faltantes: {songs} en {releases}',
-    wantedSongs: { one: '{count} canción', other: '{count} canciones' },
+    wantedSongs: {
+      one: '{count} canción',
+      other: '{count} canciones',
+    },
     wantedReleases: {
       one: '{count} lanzamiento',
       other: '{count} lanzamientos',
@@ -1748,14 +2172,23 @@ export default {
       one: 'Listo: {count} artista',
       other: 'Listo: {count} artistas',
     },
-    wantedFailed: { one: '{count} fallido', other: '{count} fallidos' },
-    wantedSkipped: { one: '{count} omitido', other: '{count} omitidos' },
+    wantedFailed: {
+      one: '{count} fallido',
+      other: '{count} fallidos',
+    },
+    wantedSkipped: {
+      one: '{count} omitido',
+      other: '{count} omitidos',
+    },
     wantedStopped: 'Detenido',
     wantedStoppingDownload: 'Deteniendo tras {name}…',
     wantedStoppingCheck: 'Deteniendo…',
     wantedBusy: 'Ya hay una comprobación o descarga de todos en curso.',
     wantedNotChecked: 'Sin comprobar todavía: {names}',
-    wantedMore: { one: 'y {count} más', other: 'y {count} más' },
+    wantedMore: {
+      one: 'y {count} más',
+      other: 'y {count} más',
+    },
     wantedUncheckedBadge: 'Sin comprobar todavía',
     wantedEmpty:
       'No falta nada: todos los artistas que sigues están completos.',
@@ -1777,24 +2210,42 @@ export default {
     kindPlaylist: 'Playlist',
     kindArtist: 'Artista',
     never: 'Aún sin comprobar',
-    releases: { one: '{count} lanzamiento', other: '{count} lanzamientos' },
+    releases: {
+      one: '{count} lanzamiento',
+      other: '{count} lanzamientos',
+    },
     pause: 'Pausar',
     resume: 'Reanudar',
     stop: 'Dejar de vigilar',
     watched: 'Vigilando',
     personalMixTitle: 'Un mix de Spotify hecho para una persona',
     personalMixBody:
-      'Daily Mix, Descubrimiento semanal, Radar de Novedades y las demás listas «hechas para ti» de Spotify muestran tus canciones solo a ti, con tu sesión iniciada. Downtify lee Spotify sin cuenta, así que recibe la versión que Spotify muestra a quien no ha iniciado sesión, a menudo con canciones completamente distintas. Para quedarte con tu versión, copia sus canciones a una lista tuya en Spotify y usa esa.',
+      'Daily Mix, Descubrimiento semanal, Radar de Novedades y las demás listas «hechas para ti» de Spotify muestran tus canciones solo a ti, con tu sesión iniciada. Castify lee Spotify sin cuenta, así que recibe la versión que Spotify muestra a quien no ha iniciado sesión, a menudo con canciones completamente distintas. Para quedarte con tu versión, copia sus canciones a una lista tuya en Spotify y usa esa.',
     personalMixWatch: 'Vigilar de todos modos',
     personalMixBadge: 'Mix personal',
     companionQueued:
       'El compañero de Spotify lee «{name}» a continuación y luego se comprueba',
     openSource: 'Abrir original',
-    everyMinutes: { one: 'Cada minuto', other: 'Cada {count} minutos' },
-    everyHours: { one: 'Cada hora', other: 'Cada {count} horas' },
-    everyDays: { one: 'Cada día', other: 'Cada {count} días' },
-    everyWeeks: { one: 'Cada semana', other: 'Cada {count} semanas' },
-    everyMonths: { one: 'Cada mes', other: 'Cada {count} meses' },
+    everyMinutes: {
+      one: 'Cada minuto',
+      other: 'Cada {count} minutos',
+    },
+    everyHours: {
+      one: 'Cada hora',
+      other: 'Cada {count} horas',
+    },
+    everyDays: {
+      one: 'Cada día',
+      other: 'Cada {count} días',
+    },
+    everyWeeks: {
+      one: 'Cada semana',
+      other: 'Cada {count} semanas',
+    },
+    everyMonths: {
+      one: 'Cada mes',
+      other: 'Cada {count} meses',
+    },
     urlLabelPlaylist: 'Enlace de la playlist',
     urlLabelArtist: 'Enlace del artista',
     urlPlaceholderPlaylist:
@@ -1806,7 +2257,7 @@ export default {
       'Mira la foto y abre el perfil si tienes dudas; luego sigue al correcto.',
     userLinkTitle: 'Ese es un enlace de usuario de Spotify, no de artista',
     userLinkBody:
-      'open.spotify.com/user/… es la cuenta de un oyente: las listas que alguien creó, no la música de un artista. Downtify no puede seguirla. Los lanzamientos de un artista están en su página de artista, open.spotify.com/artist/…, que tiene todo artista con música en Spotify.',
+      'open.spotify.com/user/… es la cuenta de un oyente: las listas que alguien creó, no la música de un artista. Castify no puede seguirla. Los lanzamientos de un artista están en su página de artista, open.spotify.com/artist/…, que tiene todo artista con música en Spotify.',
     userLinkYours: 'Tu enlace',
     userLinkArtist: 'Enlace de artista',
     userLinkHint: 'Busca el nombre del artista y elígelo por su foto.',
@@ -1945,11 +2396,57 @@ export default {
       not_own: 'Colaboración o bootleg',
     },
   },
+  reconcile: {
+    heldTitle:
+      'Faltan {count} canciones descargadas en las carpetas de la biblioteca',
+    heldBody:
+      'Es una gran parte de las {checked} canciones que han descargado los seguimientos, así que Castify no las ha olvidado: puede que una carpeta de música no esté montada o accesible. No se vuelve a descargar nada hasta que decidas. Si la carpeta vuelve, esto desaparece en la próxima comprobación horaria.',
+    heldSample: 'Mostrar las primeras {count}',
+    forget: 'Olvidarlas',
+    forgetTitle: '¿Olvidar {count} canciones que faltan?',
+    forgetBody:
+      'Sus seguimientos las volverán a descargar en la próxima comprobación. Hazlo solo si los archivos de verdad ya no están, no si una carpeta solo está desconectada.',
+    forgotten: 'Olvidadas: {count}. Sus seguimientos las volverán a descargar.',
+    failed: 'No ha funcionado. ¿Sigue accesible Castify?',
+    removedTitle: 'Canciones olvidadas porque falta su archivo ({count})',
+    removedBody:
+      'Una vez por hora Castify revisa las canciones que han descargado los seguimientos. Una canción cuyo archivo ya no está en ninguna carpeta de la biblioteca se olvida, y su seguimiento la vuelve a descargar en la próxima comprobación.',
+    clear: 'Vaciar lista',
+  },
+  watchProgress: {
+    title: 'Progreso de descarga',
+    titleArtists: 'Artistas vigilados: progreso de descarga',
+    titlePlaylists: 'Listas vigiladas: progreso de descarga',
+    colProgress: 'Progreso',
+    done: 'Descargadas',
+    toGo: 'Pendientes',
+    failed: 'Fallidas',
+    summary:
+      '{done} de {total} canciones descargadas · {complete} de {watches} seguimientos completos',
+    tooltip:
+      '{done} de {total} canciones descargadas · {toGo} pendientes · {failed} fallidas',
+    failedShort: '{count} fallidas',
+    failedHint:
+      'Ninguna fuente tenía aún estas canciones. Los seguimientos las vuelven a intentar más tarde; abre la lista Aún faltan de la cola para intentarlo ya.',
+    unread: 'Lanzamientos aún sin contar: {count}',
+    unreadHint:
+      'Todavía no se han leído sus listas de pistas, así que el total puede crecer. Comprobar todos los artistas, en la pestaña Buscados, las lee sin descargar nada.',
+    repeats: 'Canciones descargadas más de una vez: {count}',
+    repeatsHint:
+      'Unas pocas es normal (un archivo borrado y descargado de nuevo). Muchas en un mismo seguimiento pueden indicar que descarga las mismas canciones una y otra vez.',
+    filterFailing: 'Canciones fallidas',
+    sortProgress: 'Progreso',
+    sortFailed: 'Canciones fallidas',
+    loadFailed: 'No se pudo cargar el progreso.',
+  },
   watchStats: {
     colActivity: 'Actividad',
     colStorage: 'Almacenamiento',
     period: 'Periodo',
-    days: { one: '{count} día', other: '{count} días' },
+    days: {
+      one: '{count} día',
+      other: '{count} días',
+    },
     totalNew: {
       one: 'Nuevas en el último día',
       other: 'Nuevas en {count} días',
@@ -2034,14 +2531,20 @@ export default {
     failuresClear: 'Vaciar',
     failuresClearHint:
       'Vaciar empieza la lista de nuevo tras cambiar un ajuste; las canciones que sigan fallando vuelven en la próxima comprobación.',
-    attempts: { one: '{count} intento', other: '{count} intentos' },
+    attempts: {
+      one: '{count} intento',
+      other: '{count} intentos',
+    },
     lastTried: 'último intento {when}',
     songsTitle: 'Canciones de esta vigilancia',
     songsHint:
       'Las más recientes primero, incluidas las que ya salieron de la playlist. Selecciona algunas para reproducirlas, añadirlas a una playlist o eliminarlas.',
     filter: {
       all: 'Todas',
-      recent: { one: 'Último día', other: 'Últimos {count} días' },
+      recent: {
+        one: 'Último día',
+        other: 'Últimos {count} días',
+      },
       downloaded: 'Descargadas por ella',
       linked: 'Ya en la biblioteca',
       unknown: 'Antes del registro',
@@ -2051,6 +2554,90 @@ export default {
       'Aparecen aquí cuando una comprobación las descarga o las encuentra en tu biblioteca.',
     nextTry: 'próximo intento {when}',
     nextTryNextCheck: 'se reintenta en la próxima comprobación',
+  },
+  songDetails: {
+    menu: 'Detalles de la canción',
+    title: 'Detalles de la canción',
+    body: 'Lo que Castify guardó sobre este archivo y cómo coincide en Navidrome.',
+    failed: 'No se pudieron cargar los detalles. ¿Castify sigue accesible?',
+    fileTitle: 'Archivo',
+    stored: 'Guardado como',
+    onDisk: 'En el servidor',
+    missing: 'Falta el archivo',
+    size: 'Tamaño',
+    modified: 'Modificado',
+    tagsTitle: 'Etiquetas del archivo',
+    tag: {
+      title: 'Título',
+      artists: 'Artistas',
+      album: 'Álbum',
+      album_artist: 'Artista del álbum',
+      track_number: 'Pista',
+      year: 'Año',
+      duration: 'Duración',
+      isrc: 'ISRC',
+    },
+    savedTitle: 'Guardado por Castify',
+    spotify: 'Canción de Spotify',
+    provider: 'Descargado de',
+    watches: 'Seguimientos',
+    watchCount: {
+      one: 'En {count} seguimiento',
+      other: 'En {count} seguimientos',
+    },
+    contentKey: 'Clave de contenido',
+    none: 'Ninguno',
+    unknown: 'Desconocido',
+    navidromeTitle: 'Navidrome',
+    navidromeOff:
+      'Navidrome no está configurado o la sincronización de listas con él está desactivada.',
+    savedId: 'ID de canción guardado:',
+    noSavedId:
+      'Todavía no hay un ID de canción de Navidrome guardado para este archivo.',
+    savedBy: {
+      content_key: 'encontrado por el contenido del archivo',
+      filename: 'encontrado por el nombre del archivo',
+      spotify_id: 'encontrado por el ID de Spotify',
+      earlier: 'encontrado antes',
+    },
+    check: 'Comprobar en Navidrome ahora',
+    unreachable:
+      'No se pudo conectar con Navidrome. Revisa su dirección y el inicio de sesión en Ajustes.',
+    savedFound:
+      'El ID guardado sigue siendo una canción en Navidrome: {title}.',
+    savedGone:
+      'El ID guardado ya no está en Navidrome (un nuevo escaneo o un archivo movido cambia los ID).',
+    verdict: {
+      matched:
+        'Navidrome tiene esta canción, así que las listas pueden incluirla.',
+      moved: 'Navidrome tiene esta canción, con un ID distinto del guardado.',
+      savedGone:
+        'Navidrome no tiene ninguna canción que coincida con este archivo.',
+      noMatch:
+        'Navidrome encontró canciones, pero ninguna pasó las comprobaciones de abajo.',
+      noResults:
+        'La búsqueda de Navidrome no encontró nada para esta canción. ¿Navidrome ha escaneado su carpeta?',
+    },
+    method: {
+      path: 'coincide por la ruta del archivo',
+      tags: 'coincide por etiquetas y duración',
+      title_artist: 'coincide por título, artista y duración',
+      title: 'coincide por título y duración',
+      any: 'coincide',
+    },
+    searches: 'Búsquedas que hizo Castify',
+    found: {
+      one: '{count} encontrada',
+      other: '{count} encontradas',
+    },
+    fallback: 'alternativa',
+    offered: 'Canciones que ofreció Navidrome',
+    checks: {
+      path: 'ruta',
+      title: 'título',
+      artist: 'artista',
+      length: 'duración',
+    },
   },
   origin: {
     menu: 'De dónde viene',
@@ -2187,6 +2774,11 @@ export default {
     musicVideoFormatHint:
       'MP4 se reproduce en todas partes. Elige MKV si tu servidor multimedia muestra los vídeos MP4 como canciones.',
     searchGroup: 'Búsqueda',
+    searchPlaceholder: 'Buscar en ajustes',
+    searchLabel: 'Buscar en ajustes',
+    searchClear: 'Borrar búsqueda',
+    searchLoading: 'Buscando…',
+    searchNothing: 'Nada en los ajustes coincide con «{query}»',
     playlistsGroup: 'Playlists',
     showPublicPlaylists: 'Mostrar playlists públicas',
     showPublicPlaylistsHint:
@@ -2202,7 +2794,10 @@ export default {
       'Los usuarios pueden compartir un enlace a una canción que cualquiera puede escuchar sin iniciar sesión. Si se desactiva, ningún enlace funciona hasta que vuelvas a activarlo.',
     perUserLibrary: 'Cada usuario tiene su propia biblioteca',
     perUserLibraryHint:
-      'Los usuarios solo ven las canciones que descargaron, más las de las playlists que pueden abrir. Los administradores siguen viéndolo todo. Las canciones que nadie descargó con Downtify (añadidas a mano a la carpeta) solo se muestran entonces a los administradores.',
+      'Los usuarios solo ven las canciones que descargaron, más las de las playlists que pueden abrir. Los administradores siguen viéndolo todo. Las canciones que nadie descargó con Castify (añadidas a mano a la carpeta) solo se muestran entonces a los administradores.',
+    userFolders: 'Carpeta separada para cada usuario',
+    userFoldersHint:
+      'Las nuevas descargas de cada usuario se guardan en una carpeta propia dentro de la carpeta de música, con su nombre, para que otras apps (una biblioteca de Navidrome por persona, por ejemplo) lean la música de cada uno por separado. Una canción que otra persona ya tiene se enlaza en la carpeta en lugar de descargarse otra vez. Las canciones que ya están en la biblioteca se quedan donde están.',
     searchAlbums: 'Mostrar álbumes en los resultados',
     searchAlbumsHint:
       'Buscar también álbumes, con la opción de descargar el álbum completo.',
@@ -2229,13 +2824,13 @@ export default {
     sourceNeedsSlskd:
       'slskd: tu propio servidor slskd, conectado a la red gratuita Soulseek. Sin suscripción; la calidad es lo que comparte la gente, a menudo FLAC o MP3 320.',
     sourceNeedsDeemix:
-      'Deemix: tu propio servidor Deemix y tu propia cuenta de Deezer. Una cuenta gratuita solo obtiene MP3 128 kbps; MP3 320 y FLAC necesitan un plan de pago de Deezer. Downtify no lo proporciona ni lo evita.',
+      'Deemix: tu propio servidor Deemix y tu propia cuenta de Deezer. Una cuenta gratuita solo obtiene MP3 128 kbps; MP3 320 y FLAC necesitan un plan de pago de Deezer. Castify no lo proporciona ni lo evita.',
     sourceNeedsYoutube:
       'YouTube Music y YouTube: nada que configurar. El audio es con pérdida (unos 128–160 kbps).',
     sourceNeedsSoundcloud:
       'SoundCloud: nada que configurar, sin cuenta. Las transmisiones suelen ser de 128–160 kbps.',
     sourceNeedsCover:
-      'Sea cual sea la fuente, la portada incrustada es la que Downtify obtiene para la canción (Ajustes → Descargas → Tamaño de portada).',
+      'Sea cual sea la fuente, la portada incrustada es la que Castify obtiene para la canción (Ajustes → Descargas → Tamaño de portada).',
     deemixTitle: 'Deemix',
     deemixHint:
       'Download from your own Deemix server. Requested quality requires the matching Deezer entitlement.',
@@ -2305,7 +2900,7 @@ export default {
       'Activado: etiqueta los archivos en su ubicación y consérvalos. Desactivado: cópialos y etiquétalos en Descargas; elimina el origen solo tras una importación correcta. Si falla, conserva el origen.',
     slskdKeepCover: 'Conservar la portada del archivo si es más grande',
     slskdKeepCoverHint:
-      'Los archivos compartidos suelen traer la portada del álbum a tamaño completo. Activado: un archivo de slskd conserva su portada si es más grande que la que obtiene Downtify (Spotify, YouTube Music). Desactivado: la portada obtenida siempre la reemplaza.',
+      'Los archivos compartidos suelen traer la portada del álbum a tamaño completo. Activado: un archivo de slskd conserva su portada si es más grande que la que obtiene Castify (Spotify, YouTube Music). Desactivado: la portada obtenida siempre la reemplaza.',
     youtubeTitle: 'YouTube',
     cookies: 'Cookies de YouTube',
     cookiesHint:
@@ -2330,7 +2925,7 @@ export default {
     cookiesSignedOutHint:
       'YouTube ya no acepta estas cookies. Inicia sesión en YouTube en una ventana privada, exporta un nuevo cookies.txt, cierra la ventana y sube el archivo aquí.',
     cookiesKeepAliveHint:
-      'Downtify mantiene estas cookies con la sesión iniciada renovándolas cada pocos minutos. Expórtalas desde una ventana privada y ciérrala después: una pestaña abierta las rota y cierra la sesión de esta copia.',
+      'Castify mantiene estas cookies con la sesión iniciada renovándolas cada pocos minutos. Expórtalas desde una ventana privada y ciérrala después: una pestaña abierta las rota y cierra la sesión de esta copia.',
     audioGroup: 'Audio',
     format: 'Formato',
     formatHint:
@@ -2390,6 +2985,10 @@ export default {
     pacingGroup: 'Ritmo',
     parallel: 'Descargas simultáneas',
     parallelHint: 'Cuántas canciones se descargan o sincronizan a la vez.',
+    maintenanceSlots: 'Espacios para mantenimiento',
+    maintenanceSlotsHint:
+      'Espacios de descarga extra que solo usan las tareas de mantenimiento: Reemplazar por bajo bitrate y Mejorar descargas de YouTube. Las descargas normales nunca los usan, y el mantenimiento nunca usa los suyos. Desactivado: comparten Descargas simultáneas.',
+    maintenanceSlotsOff: 'Desactivado (compartidos)',
     delay: 'Pausa entre descargas',
     delayHint:
       'Espera entre canciones para parecer menos un bot en playlists grandes.',
@@ -2424,6 +3023,8 @@ export default {
     acoustidTest: 'Probar clave',
     acoustidRemoveKey: 'Quitar clave',
     acoustidKeyWorks: 'AcoustID aceptó la clave.',
+    acoustidKeyRefused:
+      'AcoustID rechazó la clave. Usa la clave API de una aplicación (acoustid.org → Your applications), no la clave API de usuario de la página de tu cuenta.',
     acoustidSaveFailed: 'No se pudo contactar con el servidor',
     acoustidToolFpcalc: 'Las huellas se crean con fpcalc.',
     acoustidToolFfmpeg: 'Las huellas se crean con Chromaprint de FFmpeg.',
@@ -2448,10 +3049,10 @@ export default {
     coverSizeRaisedShort: 'Elevado a {px} px por el tamaño mínimo de portada',
     artistCover: 'Obtener fotos de artista automáticamente',
     artistCoverHint:
-      'Descarga la foto del artista a .metadata/ArtistImage; también puede usarse en servicios como Navidrome.',
+      'Guarda la foto de artista más nítida que encuentra (Apple Music, Spotify, YouTube Music o Deezer) en .metadata/ArtistImage; también puede usarse en servicios como Navidrome. Las fotos pequeñas guardadas antes se cambian por otras más nítidas una vez al día.',
     artistCoverBanner: 'Obtener banners de artista automáticamente',
     artistCoverBannerHint:
-      'Descarga el banner hero del artista para un aspecto más cuidado, guardado en .metadata/ArtistBannerImage.',
+      'Guarda el banner ancho más nítido que encuentra (Spotify, YouTube Music o Apple Music) en .metadata/ArtistBannerImage. Los banners pequeños o vacíos guardados antes se cambian por otros más nítidos una vez al día.',
     lyricsGroup: 'Letras',
     lyrics: 'Descargar letras',
     lyricsHint:
@@ -2475,8 +3076,16 @@ export default {
     lyricsSyncedOnlyHint:
       'Omite las letras sin marcas de tiempo y pregunta al siguiente proveedor. Mejorar biblioteca cuenta entonces como faltantes las pistas con solo letra simple. La letra sincronizada la reemplaza, también en las etiquetas del propio archivo.',
     ratingsGroup: 'Valoraciones de Deezer',
-    ratingsHint:
-      'Da a tus canciones de Navidrome de 0 a 5 estrellas según su popularidad en Deezer, como dztnr. Las estrellas pertenecen a la cuenta de Navidrome indicada arriba.',
+    ratingsMoved: 'Movido a Mantenimiento',
+    ratingsMovedHint:
+      'Valorar tus canciones con Deezer ahora tiene su propio panel en la página Mantenimiento, junto a las demás tareas de la biblioteca.',
+    ratingsOpenMaintenance: 'Abrir Mantenimiento',
+    loudnessMoved: 'Movido a Mantenimiento',
+    loudnessMovedHint:
+      'La medición del volumen de tu biblioteca ahora tiene su propia sección en la página Mantenimiento, junto a las otras tareas de la biblioteca.',
+    doctorMoved: 'Movido a Mantenimiento',
+    doctorMovedHint:
+      'La revisión de problemas de tu biblioteca (duplicados, restos, canciones dañadas) ahora es la sección Doctor de la página Mantenimiento, junto a las otras tareas de la biblioteca.',
     ratingsRepeat: 'Repetir',
     ratingsRepeatOff: 'Desactivado',
     ratingsRepeatDaily: 'Cada día',
@@ -2533,7 +3142,6 @@ export default {
       connection_not_deemix: 'The server is not a compatible Deemix instance.',
       quality_unavailable:
         'The Deezer account cannot stream the requested quality.',
-
       button: 'Probar conexión',
       testing: 'Probando…',
       needFields: 'Rellena primero los campos de arriba.',
@@ -2567,22 +3175,25 @@ export default {
         'Esta cuenta no puede iniciar escaneos de la biblioteca: Navidrome solo lo permite a los administradores. Rellena el usuario y la contraseña de administrador para que las canciones nuevas aparezcan antes.',
       scan_not_admin_separate:
         'La cuenta de administrador indicada no es administradora, así que no puede iniciar escaneos de la biblioteca.',
+      paths_real:
+        'Navidrome le dice a Castify dónde están sus archivos, así que las canciones se emparejan por archivo.',
+      paths_generated:
+        'Navidrome oculta dónde están sus archivos, así que puede que falten algunas canciones en las listas. En Navidrome, abre Players, edita «{detail}» y activa Report Real Path.',
       scan_bad_admin:
         'Navidrome rechazó el usuario o la contraseña del administrador.',
     },
     navidromeSync: 'Crear playlists en Navidrome',
     navidromeSyncHint:
       'Tras descargar playlists y comprobaciones del monitor, mantiene una playlist con el mismo nombre en Navidrome.',
-    doctor: 'Doctor',
     navidromeM3uImport: 'Dejar que Navidrome importe las listas M3U',
     navidromeM3uImportHint:
-      'Navidrome convierte cada M3U que escribe Downtify en una lista con su portada. Con esto activado, Downtify no crea una segunda por la API.',
+      'Navidrome convierte cada M3U que escribe Castify en una lista con su portada. Con esto activado, Castify no crea una segunda por la API.',
     discoverNavidromePlays: 'Usar las reproducciones de Navidrome en Descubrir',
     discoverNavidromePlaysHint:
       'Lo que esta cuenta de Navidrome reproduce y marca con estrella cuenta en las sugerencias de Descubrir, para los administradores (Navidrome solo informa las reproducciones de la propia cuenta).',
     navidromeScanWhenIdle: 'Esperar a que nadie escuche para escanear',
     navidromeScanWhenIdleHint:
-      'Mientras una app de Navidrome está reproduciendo, el escaneo que Downtify inicia tras las descargas espera (se comprueba cada minuto), para no cortar la reproducción. Las canciones nuevas aparecen en Navidrome cuando se detiene.',
+      'Mientras una app de Navidrome está reproduciendo, el escaneo que Castify inicia tras las descargas espera (se comprueba cada minuto), para no cortar la reproducción. Las canciones nuevas aparecen en Navidrome cuando se detiene.',
     navidromePublic: 'Hacer públicas las playlists de Navidrome',
     primaryLibrary: 'Primary library folder',
     primaryLibraryHint:
@@ -2661,6 +3272,10 @@ export default {
     externalLibraryLogNoteNoLyrics: 'letra no encontrada',
     version: 'Versión {version}',
     upToDate: 'Al día',
+    diagnostics: 'Exportar diagnóstico',
+    diagnosticsHint:
+      'Un archivo de texto con los logs recientes y tus ajustes, para un informe de error o un chat con IA. Se quitan contraseñas, claves, tokens y correos electrónicos; revísalo antes de publicarlo.',
+    diagnosticsDownload: 'Descargar',
     users: 'Usuarios',
     activity: 'Actividad',
     personalHint:
@@ -2685,16 +3300,16 @@ export default {
     ytdlpChecked: 'comprobado {when}',
     ytdlpAuto: 'Actualizar yt-dlp automáticamente',
     ytdlpAutoHint:
-      'Una vez al día Downtify busca un yt-dlp más nuevo, lo descarga de PyPI, lo verifica con su suma de comprobación publicada y lo prueba con un vídeo de YouTube. Solo se usa una versión que lo supera; la anterior se conserva.',
+      'Una vez al día Castify busca un yt-dlp más nuevo, lo descarga de PyPI, lo verifica con su suma de comprobación publicada y lo prueba con un vídeo de YouTube. Solo se usa una versión que lo supera; la anterior se conserva.',
     ytdlpAutoRestart: 'Reiniciar cuando esté tranquilo',
     ytdlpAutoRestartHint:
-      'Un yt-dlp nuevo se carga al iniciar Downtify. Con esto activado, Downtify se reinicia solo cuando no hay nada descargando ni ejecutándose.',
+      'Un yt-dlp nuevo se carga al iniciar Castify. Con esto activado, Castify se reinicia solo cuando no hay nada descargando ni ejecutándose.',
     ytdlpCheck: 'Comprobar ahora',
     ytdlpChecking: 'Comprobando…',
     ytdlpDownloading: 'Descargando…',
     ytdlpTesting: 'Probando…',
     ytdlpRestart: 'Reiniciar ahora',
-    ytdlpRestarting: 'Reiniciando Downtify…',
+    ytdlpRestarting: 'Reiniciando Castify…',
     ytdlpPending:
       'yt-dlp {version} está listo y se carga en el próximo reinicio.',
     ytdlpPendingImage:
@@ -2702,12 +3317,25 @@ export default {
     ytdlpUsePrevious: 'Volver a {version}',
     ytdlpUseImage: 'Usar la versión integrada',
     ytdlpUseImageConfirm:
-      '¿Volver al yt-dlp que venía con Downtify? También se desactiva la actualización automática.',
+      '¿Volver al yt-dlp que venía con Castify? También se desactiva la actualización automática.',
     ytdlpUpdateOut:
-      'Ya salió yt-dlp {version}. Activa la actualización automática para usarlo antes de la próxima versión de Downtify.',
+      'Ya salió yt-dlp {version}. Activa la actualización automática para usarlo antes de la próxima versión de Castify.',
     ytdlpFailing:
       'Las descargas de YouTube siguen fallando ({count} seguidas). Último error: {error}',
     ytdlpBootError: 'El yt-dlp actualizado no se pudo cargar: {error}',
+    ytdlpNightly: 'versión nightly',
+    ytdlpRepair: 'Reparar ahora',
+    ytdlpRepairing: 'Reparando…',
+    ytdlpInstallingDeno: 'Instalando Deno…',
+    ytdlpRepairHint:
+      'Cuando las descargas de YouTube siguen fallando, Castify las repara solo: vacía la caché de yt-dlp y prueba los clientes de reproductor propios de yt-dlp; con la actualización activada, también la última versión de yt-dlp, luego su versión nightly y un Deno más nuevo. «Reparar ahora» hace lo mismo al instante.',
+    ytdlpRepaired: 'Última reparación {when}: {text}',
+    ytdlpNotRepaired: 'La última reparación {when} no ayudó: {text}',
+    ytdlpDeno: 'Deno {version}',
+    ytdlpDenoMissing: 'No se encontró Deno',
+    ytdlpClientsYtdlp:
+      'Las descargas usan los clientes de reproductor propios de yt-dlp, porque la lista de Castify dejó de funcionar.',
+    ytdlpUseOwnClients: 'Usar los clientes de Castify',
     ytdlpNotify:
       'Ajustes > Notificaciones puede avisarte cuando las descargas de YouTube siguen fallando, cuando se actualiza yt-dlp y cuando las cookies pierden la sesión.',
     diskSpaceGroup: 'Espacio en disco',
@@ -2715,9 +3343,6 @@ export default {
     minFreeSpaceHint:
       'Se comprueba cada 30 segundos en las carpetas de descargas y de datos. Las descargas se reanudan solas cuando hay 1 GB más que esto. 0 lo desactiva.',
     themeGrey: 'Gris',
-    slskdOutagePause: 'Pausar las descargas cuando slskd no funciona',
-    slskdOutagePauseHint:
-      'Tras esta cantidad de canciones seguidas que slskd no pudo buscar (desconectado o fuera de la red Soulseek), la cola se pausa en lugar de bajarlas de YouTube, y se avisa a los canales de notificación. Se reanuda sola cuando slskd vuelve. 0 lo desactiva.',
   },
   shortcuts: {
     title: 'Atajos de teclado',
@@ -2765,7 +3390,7 @@ export default {
   },
   companion: {
     title: 'Compañero de Spotify',
-    hint: 'Hace que las vigilancias sigan tu propia versión de los mixes personales de Spotify (Daily Mix, Discover Weekly, mixes de ánimo…), no la genérica que Downtify ve sin sesión. El compañero es una extensión del navegador que los lee en un navegador donde tienes la sesión de Spotify iniciada, en tu equipo o en un contenedor de navegador en tu servidor. Tu sesión de Spotify se queda en ese navegador.',
+    hint: 'Hace que las vigilancias sigan tu propia versión de los mixes personales de Spotify (Daily Mix, Discover Weekly, mixes de ánimo…), no la genérica que Castify ve sin sesión. El compañero es una extensión del navegador que los lee en un navegador donde tienes la sesión de Spotify iniciada, en tu equipo o en un contenedor de navegador en tu servidor. Tu sesión de Spotify se queda en ese navegador.',
     enable: 'Leer los mixes personales con el compañero',
     enableHint:
       'Mientras esté activado, los mixes personales nunca se leen sin sesión: si el compañero no puede leerlos, esperan.',
@@ -2835,18 +3460,131 @@ export default {
   },
   aurral: {
     title: 'Aurral',
-    hint: 'Deja que Aurral descargue música a través de Downtify. Opcional: nada cambia hasta que lo actives.',
-    enable: 'Dejar que Aurral descargue a través de Downtify',
+    hint: 'Deja que Aurral descargue música a través de Castify. Opcional: nada cambia hasta que lo actives.',
+    enable: 'Dejar que Aurral descargue a través de Castify',
     enableHint:
-      'El plugin de Downtify de Aurral podrá buscar aquí y obtener canciones y álbumes. Sus descargas van a una carpeta propia, no a tu biblioteca, y se borran cuando Aurral las tiene.',
+      'El plugin de Castify de Aurral podrá buscar aquí y obtener canciones y álbumes. Sus descargas van a una carpeta propia, no a tu biblioteca, y se borran cuando Aurral las tiene.',
     key: 'Clave para Aurral',
     keyHint:
-      'Pégala en los ajustes del plugin de Downtify en Aurral, con la dirección de este servidor. Aparece en Apps vinculadas, donde puedes revocarla.',
+      'Pégala en los ajustes del plugin de Castify en Aurral, con la dirección de este servidor. Aparece en Apps vinculadas, donde puedes revocarla.',
     makeKey: 'Crear una clave',
     plugin: 'El plugin de Aurral',
     keyOnce: 'Cópiala ahora: no se vuelve a mostrar.',
     copy: 'Copiar',
     copied: 'Copiada',
+  },
+  subsonic: {
+    title: 'Apps Subsonic',
+    hint: 'Escucha tu biblioteca en apps Subsonic y OpenSubsonic, como Symfonium, Feishin, DSub o Substreamer.',
+    enable: 'API de Subsonic',
+    enableHint:
+      'Permite que las apps Subsonic inicien sesión con una contraseña de app creada abajo. Desactivada: ninguna app Subsonic funciona.',
+    online: 'Buscar también en YouTube Music',
+    onlineHint:
+      'Una búsqueda en una app Subsonic también muestra canciones que aún no se han descargado. Suenan al instante, y marcar una con estrella la descarga.',
+    off: 'Un admin desactivó la API de Subsonic en este servidor.',
+    connect: 'Conectar una app',
+    connectHint:
+      'En la app, añade un servidor Subsonic (u OpenSubsonic) con esta dirección, tu nombre de usuario y una contraseña de app.',
+    server: 'Dirección del servidor',
+    username: 'Nombre de usuario',
+    appName: 'Nombre de la app',
+    appNamePlaceholder: 'Symfonium en mi móvil',
+    make: 'Crear contraseña de app',
+    password: 'Contraseña de app',
+    passwordOnce:
+      'Cópiala ahora: no se vuelve a mostrar. Tu contraseña de Castify no funciona en apps Subsonic.',
+    copy: 'Copiar',
+    copied: 'Copiada',
+    listed:
+      'Cada contraseña de app aparece en Apps vinculadas, donde puedes desvincularla.',
+  },
+  listenbrainz: {
+    title: 'ListenBrainz',
+    hint: 'Envía las canciones que escuchas a tu perfil de ListenBrainz: en Castify, sus apps y las apps Subsonic conectadas a Castify. Solo tus propias reproducciones, con tu propio token.',
+    navidrome: '¿Navidrome ya envía tus reproducciones a ListenBrainz?',
+    navidromeHint:
+      'Actívalo si activaste el scrobbling a ListenBrainz en Navidrome. Así Castify no envía nada y lo deja en manos de Navidrome.',
+    navidromeOn:
+      'Castify no enviará tus reproducciones. Navidrome solo envía lo que escuchas en apps conectadas a Navidrome: las canciones reproducidas en Castify, las apps de Castify o las apps Subsonic conectadas a Castify no pasan por Navidrome, así que no llegarán a ListenBrainz. Desactívalo para que Castify también las envíe; nada se cuenta dos veces.',
+    enable: 'Enviar mis reproducciones a ListenBrainz',
+    enableHint:
+      'Una canción cuenta cuando se ha reproducido la mitad (o cuatro minutos), como en tu página de Estadísticas.',
+    enableNoToken: 'Primero guarda abajo tu token de usuario de ListenBrainz.',
+    enableNavidrome: 'Desactivado mientras Navidrome envía tus reproducciones.',
+    token: 'Token de usuario',
+    tokenHint:
+      'Se guarda en este servidor solo para tu cuenta y no se vuelve a mostrar.',
+    tokenWhere: 'Copia tu token de usuario desde',
+    tokenPlaceholder: 'Pega tu token de usuario',
+    save: 'Comprobar y guardar',
+    remove: 'Quitar',
+    server: 'Dirección del servidor (opcional)',
+    serverHint:
+      'Déjalo vacío para listenbrainz.org. Rellénalo solo para un servidor propio que use la API de ListenBrainz.',
+    connected: 'Conectado como {name}.',
+    sent: {
+      one: '{count} reproducción enviada, la última {when}.',
+      other: '{count} reproducciones enviadas, la última {when}.',
+    },
+    pending: {
+      one: '{count} reproducción pendiente de enviar.',
+      other: '{count} reproducciones pendientes de enviar.',
+    },
+    retrying:
+      'No se pudo contactar con ListenBrainz la última vez. Las reproducciones pendientes se guardan y se envían más tarde.',
+    refused:
+      'ListenBrainz rechazó tu token, así que no se envía nada. Vuelve a guardar tu token actual.',
+    tokenRefused:
+      'ListenBrainz rechazó este token. Comprueba que lo copiaste entero.',
+    tokenBad: 'Eso no parece un token de usuario de ListenBrainz.',
+    serverBad: 'La dirección del servidor debe empezar por http:// o https://.',
+    unreachable:
+      'No se pudo contactar con ListenBrainz para comprobar el token. Inténtalo más tarde.',
+    discovery: {
+      title: 'Listas semanales',
+      hint: 'ListenBrainz crea listas para ti a partir de lo que escuchas. Sigue una y Castify descarga sus canciones y sigue cada nueva lista que salga.',
+      needToken:
+        'Primero guarda arriba tu token de usuario de ListenBrainz: Castify encuentra tus listas por tu nombre en ListenBrainz.',
+      watch: 'Seguir',
+      open: 'Abrir seguimiento',
+      oldSongs: 'Canciones que salen de la lista',
+      weeks: 'Semanas antes de limpiar',
+      counts:
+        'Salieron de la lista: {out} en espera, {kept} conservadas, {trashed} movidas a la papelera de música.',
+      kinds: {
+        weeklyExploration: 'Weekly Exploration',
+        weeklyJams: 'Weekly Jams',
+        dailyJams: 'Daily Jams',
+      },
+      kindHints: {
+        weeklyExploration:
+          'Canciones que aún no has escuchado, elegidas según tus gustos. Nueva cada lunes.',
+        weeklyJams: 'Canciones que ya conoces y te gustan. Nueva cada lunes.',
+        dailyJams:
+          'Una mezcla diaria de canciones que conoces. Nueva cada día.',
+      },
+      modes: {
+        keep: 'Conservarlas',
+        unless_kept: 'Limpiar salvo que la haya guardado',
+        unless_played: 'Limpiar salvo que la haya escuchado',
+      },
+      modeHints: {
+        keep: 'Cada canción se queda en tu biblioteca después de salir de la lista. Nunca se elimina nada.',
+        unless_kept:
+          '{weeks} semanas después de que una canción salga de la lista, pasa a la papelera de música, salvo que le hayas dado me gusta, estrella o valoración, la hayas escuchado al menos {plays} veces, u otra lista, seguimiento o cuenta la tenga.',
+        unless_played:
+          'Lo mismo, pero basta una reproducción: {weeks} semanas después de que una canción salga de la lista, solo pasa a la papelera de música si nunca la escuchaste, ni le diste me gusta, estrella o valoración, y nada más la tiene.',
+      },
+      notes: {
+        trashOff:
+          'La papelera de música no está activada en este servidor, así que no se elimina nada. La activa el administrador del servidor (consulta Papelera de música en la documentación); las canciones en ella se pueden restaurar durante 30 días.',
+        notAdmin:
+          'Solo los seguimientos de un administrador limpian canciones, así que de este no se elimina nada.',
+        noNavidrome:
+          'Navidrome no está configurado en Ajustes, así que solo cuentan las reproducciones en Castify. Si escuchas a través de Navidrome (por ejemplo en Symfonium), configura Ajustes → Navidrome con esa misma cuenta de Navidrome para que también cuenten esas reproducciones, estrellas y valoraciones.',
+      },
+    },
   },
   apps: {
     serverGroup: 'Este servidor',
@@ -2977,7 +3715,7 @@ export default {
     restore: 'Restaurar',
     fromFile: 'Restaurar un archivo de copia',
     fromFileHint:
-      'Carga una copia de este u otro Downtify, por ejemplo en una instalación nueva. Los seguimientos que ya existen aquí no se tocan.',
+      'Carga una copia de este u otro Castify, por ejemplo en una instalación nueva. Los seguimientos que ya existen aquí no se tocan.',
     part_settings: 'Ajustes',
     part_watches: 'Seguimientos',
     part_songs: 'Volver a descargar las canciones que faltan',
@@ -3012,7 +3750,7 @@ export default {
     channel_webhookHint:
       'Un POST JSON a cualquier dirección. Una dirección /notify de Apprise API funciona tal cual.',
     channelOn: 'Usar este canal',
-    discordMode: 'Cómo se conecta Downtify',
+    discordMode: 'Cómo se conecta Castify',
     discordModeHint:
       'Webhook: solo enviar. Bot: enviar y responder comandos; necesita un bot del Discord Developer Portal invitado a tu servidor.',
     modeWebhook: 'Webhook (solo enviar)',
@@ -3028,7 +3766,7 @@ export default {
       'Dónde publica y responde el bot. En Discord, activa el modo desarrollador y haz clic derecho en el canal → Copiar ID del canal.',
     commands: 'Responder comandos',
     commandsHint:
-      'Los comandos solo leen: nadie en Discord puede iniciar, detener ni cambiar nada en Downtify.',
+      'Los comandos solo leen: nadie en Discord puede iniciar, detener ni cambiar nada en Castify.',
     allowedUsers: 'Usuarios permitidos',
     allowedUsersHint:
       'IDs de usuarios de Discord que pueden usar los comandos, separados por espacios. Vacío: todos en el canal.',
@@ -3060,6 +3798,10 @@ export default {
     task_ratings: 'Valoraciones con estrellas',
     task_wanted: 'Recuperar lo buscado',
     task_backup: 'Copias de seguridad',
+    task_loudness: 'Medición de sonoridad',
+    task_low_bitrate: 'Informe de bitrate bajo: búsqueda de mejores copias',
+    task_youtube_upgrade: 'Mejorar descargas de YouTube',
+    task_covers: 'Mejorar portadas de listas y álbumes',
     phase_start: 'Iniciada',
     phase_progress: 'Progreso',
     phase_finish: 'Terminada',
@@ -3071,7 +3813,7 @@ export default {
     event_spotify_companion:
       'Compañero de Spotify: sesión cerrada, otra cuenta, sin noticias o de vuelta',
     event_youtube_cookies:
-      'Cookies de YouTube: sesión cerrada o iniciada de nuevo',
+      'Cookies de YouTube sin sesión, o se pide iniciar sesión',
     test: 'Prueba',
     testHint:
       'Envía un mensaje ahora con lo que está rellenado arriba, guardado o no.',
@@ -3088,11 +3830,12 @@ export default {
       'slskd fuera de Soulseek: descargas pausadas o reanudadas',
     event_ytdlp:
       'yt-dlp: descargas de YouTube fallando o funcionando de nuevo, actualizado, nueva versión disponible',
-    event_youtube_cookies:
-      'Cookies de YouTube sin sesión, o se pide iniciar sesión',
     event_watch_failing:
       'Un seguimiento no se puede leer, o vuelve a funcionar',
     event_disk_space: 'Disco casi lleno: descargas pausadas o reanudadas',
+    event_memory: 'Memoria alta: los trabajos pesados esperan',
+    event_maintenance:
+      'Mantenimiento: un trabajo espera su turno, no puede empezar o lo detuvo un reinicio',
     event_spotify: 'Spotify cambió su reproductor: arreglado solo, o roto',
   },
   port: {
@@ -3204,9 +3947,19 @@ export default {
     lastSignIn: 'entró {when}',
     neverSignedIn: 'nunca ha entrado',
     defaultPassword: 'contraseña predeterminada',
-    tracksStat: { one: '{count} pista', other: '{count} pistas' },
-    likesStat: { one: '{count} me gusta', other: '{count} me gusta' },
-    playlistsStat: { one: '{count} lista', other: '{count} listas' },
+    folder: 'carpeta {folder}',
+    tracksStat: {
+      one: '{count} pista',
+      other: '{count} pistas',
+    },
+    likesStat: {
+      one: '{count} me gusta',
+      other: '{count} me gusta',
+    },
+    playlistsStat: {
+      one: '{count} lista',
+      other: '{count} listas',
+    },
     trafficStat: 'entrada {down} · salida {up}',
     usageTotal: 'Totales',
     deleteTitle: '¿Eliminar a {name}?',
@@ -3348,7 +4101,7 @@ export default {
       'Los archivos se borran del disco. Las playlists que los incluyen se actualizan.',
     deletePlaylistTitle: '¿Eliminar la playlist «{name}»?',
     deletePlaylistBody:
-      'Sus canciones se borran del disco — incluidas las que usan otras playlists — junto con su archivo M3U.',
+      'Se borran del disco el archivo M3U y los archivos de audio no compartidos. Se conservan las canciones usadas en otras playlists o en el seguimiento de artistas.',
     deleteManualPlaylistBody:
       'Se elimina la playlist. Las canciones se quedan en tu biblioteca.',
     clearQueueTitle: '¿Vaciar la cola?',
@@ -3361,7 +4114,46 @@ export default {
     removeArtistArtBody:
       'Esto solo elimina el archivo de imagen guardado — nada más se ve afectado.',
   },
+  videos: {
+    watch: 'Ver {name}',
+    watchedShare: 'Visto',
+    listen: 'Escuchar la canción',
+    goToAlbum: 'Ir al álbum',
+    goToArtist: 'Ir al artista',
+    play: 'Reproducir',
+    resumeFrom: 'Seguir desde {time}',
+    shuffleAll: 'Aleatorio',
+    scrollBack: 'Atrás',
+    scrollOn: 'Adelante',
+    loading: 'Cargando…',
+    failed: 'Este vídeo no se reprodujo',
+    next: 'Vídeo siguiente',
+    previous: 'Vídeo anterior',
+    close: 'Atrás',
+    resumedAt: 'Retomado en {time}',
+    startOver: 'Desde el principio',
+    upNextIn: 'A continuación en {seconds} s',
+    upNext: 'A continuación',
+    seek: 'Buscar posición',
+    fullscreen: 'Pantalla completa',
+    exitFullscreen: 'Salir de pantalla completa',
+    loadFailed: 'No se pudieron cargar los vídeos',
+    emptyTitle: 'Aún no hay videoclips',
+    emptyBody:
+      'Guarda el videoclip de una canción desde los resultados de búsqueda, o haz que cada descarga traiga su vídeo.',
+    emptySearch: 'Buscar',
+    emptySettings: 'Ajustes de videoclips',
+    latest: 'Último vídeo',
+    continueWatching: 'Seguir viendo',
+    all: 'Todos los vídeos',
+    filter: 'Filtrar vídeos',
+    unknownArtist: 'Artista desconocido',
+  },
   toast: {
+    musicVideoSaved: 'Videoclip guardado con «{title}»',
+    musicVideoSongQueued: '«{title}» en cola — su videoclip llegará después',
+    musicVideoNoSong:
+      'No se encontró la canción de este vídeo en YouTube Music',
     playingNext: {
       one: 'Sonará a continuación',
       other: '{count} canciones a continuación',
@@ -3413,7 +4205,10 @@ export default {
     qrLabel: 'Código QR para unirse a esta Jam',
     invite: 'Invitar',
     inviteText: 'Únete a mi Jam en Castify con el código {code}',
-    people: { one: '{count} persona', other: '{count} personas' },
+    people: {
+      one: '{count} persona',
+      other: '{count} personas',
+    },
     openJam: 'Abrir la Jam',
     stripTitle: 'Jam',
     pickerHint: 'Escuchad juntos, cada uno en su dispositivo',
@@ -3506,8 +4301,8 @@ export default {
     androidConfirm: 'Confirma con «Instalar»',
     androidConfirmHint: 'Castify se abre luego desde su icono.',
   },
-  subsonic: {
-    title: 'Acceso Subsonic',
+  subsonicAccess: {
+    title: 'Acceso Subsonic (Navidrome)',
     hint: 'Escucha con cualquier app Subsonic (Symfonium, Amperfy, Feishin…). Allí tienes tus playlists y tus canciones favoritas, y solo las tuyas.',
     server: 'Servidor',
     username: 'Usuario',
@@ -3608,6 +4403,8 @@ export default {
       'Como MP3 {bitrate}k: unos {size}, ahorrando unos {saved}.',
     formatsDuplicatesFirst:
       'Une primero las canciones duplicadas, para que cada canción se convierta una sola vez.',
+    formatsLeftovers:
+      'Hay {count} archivos {formats} más ({size}) en la carpeta de descargas de slskd. La página Biblioteca los cuenta, pero son restos de slskd, no canciones de la biblioteca: la sección «Restos de slskd» quita los que la biblioteca ya tiene.',
     formatsListLabel: 'Archivos a convertir',
     formatsAbout: 'unos {size}',
     formatsConvert: 'Convertir a MP3 {bitrate}k ({count})',
@@ -3628,9 +4425,13 @@ export default {
       none: 'No hay canciones dañadas.',
       found: 'Canciones dañadas: {count}.',
       unknownNote:
-        'Downtify no sabe qué canciones son (sin registro, etiquetas ni nombre «Artista - Título»), así que no se pueden volver a descargar: {count}.',
+        'Castify no sabe qué canciones son (sin registro, etiquetas ni nombre «Artista - Título»), así que no se pueden volver a descargar: {count}.',
       reasonEmpty: 'archivo vacío',
       reasonUnreadable: 'no se puede leer como audio',
+      reasonDamaged: 'suena dañada',
+      thorough: 'Comprobación a fondo: decodificar cada canción una vez',
+      thoroughHint:
+        'También encuentra canciones que se leen pero suenan dañadas (mucho más cortas de lo que indican o llenas de errores de decodificación), como a veces llega el stream Premium Opus de YouTube. Lento: decodificar toda una biblioteca puede llevar horas en un servidor pequeño. No hace falta cada vez; úsala tras una racha de descargas malas de YouTube o de vez en cuando.',
       unknown: 'canción desconocida',
       listLabel: 'Canciones dañadas',
       again: 'Descargar de nuevo ({count})',
@@ -3654,8 +4455,79 @@ export default {
       error: {
         missing: 'el archivo ya no está',
         broken_plays: 'ahora se reproduce',
-        broken_unknown: 'Downtify no sabe qué canción es',
+        broken_unknown: 'Castify no sabe qué canción es',
         broken_download_failed: 'ninguna de tus fuentes la tenía',
+      },
+    },
+    albums: {
+      title: 'Álbumes incompletos',
+      hint: 'Álbumes de los que solo tienes algunas canciones, como los deja importar playlists. Cada álbum se busca como lo hace Completar álbum (Deezer, si no YouTube Music), y una canción solo cuenta si la tienes en ese álbum. Lo que encuentra cada búsqueda se guarda unas semanas, así que volver a comprobar es rápido.',
+      scope: 'Álbumes que comprobar',
+      scopeEvery: 'Todos los álbumes',
+      scopeAtLeast: 'Al menos {count} canciones',
+      compilations: 'Incluir recopilatorios (Varios artistas)',
+      scopeHint:
+        'La primera comprobación busca cada álbum, al ritmo que permite Deezer, así que una biblioteca grande tarda un rato; puedes detenerla cuando quieras. Las siguientes solo buscan los álbumes nuevos.',
+      check: 'Comprobar álbumes',
+      checked: {
+        one: '{count} álbum comprobado · {when}',
+        other: '{count} álbumes comprobados · {when}',
+      },
+      count: {
+        incomplete: 'Incompletos: {count}',
+        complete: 'Completos: {count}',
+        not_found: 'No encontrados: {count}',
+        failed: 'Sin comprobar: {count}',
+        ignored: 'No interesa: {count}',
+      },
+      lookups:
+        'Buscados ahora: {looked} · De comprobaciones anteriores: {kept}',
+      stopped: 'Detenido. Sin comprobar: {count}.',
+      failedHint:
+        'No se pudieron buscar (Deezer no respondió y YouTube Music no tenía nada); vuelve a comprobar más tarde: {names}',
+      capped:
+        'Se muestran los {count} más cerca de estar completos. Descarga o aparta algunos y vuelve a comprobar para ver el resto.',
+      none: 'No hay álbumes incompletos.',
+      selectAll: 'Seleccionar todos ({count})',
+      selectHint:
+        'Marca álbumes para descargar lo que les falta, o revisa uno para elegir canciones u otra edición.',
+      selectAlbum: 'Seleccionar {title}',
+      listLabel: 'Álbumes incompletos',
+      owned: '{owned} de {total}',
+      missing: {
+        one: 'falta {count}',
+        other: 'faltan {count}',
+      },
+      queued: {
+        one: '{count} canción en cola',
+        other: '{count} canciones en cola',
+      },
+      review: 'Revisar',
+      ignore: 'No me interesa',
+      ignoredToast: '{album} no se volverá a mostrar.',
+      ignored: 'No interesa: {count} (no se muestran)',
+      listAgain: 'Mostrarlos de nuevo',
+      selected: {
+        one: '{count} álbum · canciones que faltan: {songs}',
+        other: '{count} álbumes · canciones que faltan: {songs}',
+      },
+      download: {
+        one: 'Descargar {count} canción que falta',
+        other: 'Descargar {count} canciones que faltan',
+      },
+      downloadTitle: '¿Descargar las canciones que faltan?',
+      downloadBody:
+        'Canciones que descargar: {songs}, de álbumes: {count}. Se descargan de tus fuentes en tu orden y se unen a su álbum (y a su carpeta), como hace Completar álbum. Las canciones que llegaron a la biblioteca después de la comprobación se omiten.',
+      downloadConfirm: 'Descargar',
+      queuedToast: 'Canciones en cola: {count} (álbumes: {albums}).',
+      skippedOwned: 'Ya en la biblioteca desde la comprobación: {count}.',
+      failedAlbums: 'No puestos en cola: {names}.',
+      badge: '{count} incompletos',
+      error: {
+        albums_not_listed: 'no está en la última comprobación',
+        albums_not_in_library: 'ya no está en la biblioteca',
+        albums_check_again: 'vuelve a comprobar primero',
+        albums_edition_unknown: 'no se encontró esa edición',
       },
     },
     convertError: {
@@ -3666,6 +4538,11 @@ export default {
       convert_no_ffmpeg: 'ffmpeg no está instalado',
       convert_trash: 'la papelera de música no cubre su carpeta',
       convert_remove: 'no se pudo quitar el original, se conservan ambos',
+      convert_playing: 'se estaba reproduciendo, así que se dejó como estaba',
+      convert_busy:
+        '«Mejorar biblioteca» estaba en marcha, así que se dejó como estaba; vuelve a convertir cuando termine',
+      convert_error:
+        'algo inesperado salió mal; los detalles están en el registro del servidor',
       dedupe_missing: 'el archivo ya no está',
       dedupe_invalid: 'no es un archivo de la biblioteca',
       dedupe_replacement_pending:
@@ -3673,7 +4550,7 @@ export default {
     },
     title: 'Doctor',
     intro:
-      'Las versiones nuevas de Downtify corrigen problemas a partir de entonces, pero los archivos y listas que escribió una versión antigua siguen igual. El Doctor encuentra esos restos y repara lo que puede demostrar que es seguro.',
+      'Las versiones nuevas de Castify corrigen problemas a partir de entonces, pero los archivos y listas que escribió una versión antigua siguen igual. El Doctor encuentra esos restos y repara lo que puede demostrar que es seguro.',
     checkup: 'Revisión',
     checkupHint:
       'Revisa restos de slskd, canciones y listas duplicadas y lo que muestra Navidrome. No cambia nada.',
@@ -3685,8 +4562,11 @@ export default {
       convert_publish: 'Actualizando la biblioteca…',
       broken_list: 'Listando los archivos de la biblioteca…',
       broken_read: 'Comprobando cada canción…',
+      broken_decode: 'Decodificando cada canción…',
       redownload: 'Descargando canciones de nuevo…',
       leftovers_clean: 'Quitando restos…',
+      albums_list: 'Leyendo la biblioteca…',
+      albums_check: 'Buscando álbumes…',
       starting: 'Empezando…',
       library: 'Leyendo la biblioteca…',
       playlists: 'Leyendo las listas…',
@@ -3701,6 +4581,8 @@ export default {
       dedupe_check: 'Comprobando las copias…',
       dedupe_relink: 'Moviendo listas, me gusta y seguimientos…',
       dedupe_remove: 'Eliminando las demás copias…',
+      dedupe_group: 'Uniendo canciones duplicadas…',
+      dedupe_publish: 'Actualizando la biblioteca…',
       merging: 'Uniendo listas…',
     },
     slskdTitle: 'Restos de slskd',
@@ -3754,19 +4636,16 @@ export default {
     hasCover: 'Tiene portada',
     keeps: 'Se conserva',
     ai: {
-      title: 'Asistente de IA',
-      hint: 'Deja que un asistente de IA como Claude revise contigo lo que encontró el Doctor. Dile con palabras sencillas lo que quieres: explica cada grupo y sugiere qué hacer, y tú decides.',
-      helper: 'Asistente de IA',
+      hint: 'Deja que un asistente de IA como Claude o ChatGPT cuide tu biblioteca contigo: lo que encuentra el Doctor, descargas, seguimientos, conversiones y mejoras. Dile con palabras sencillas lo que quieres: explica, sugiere qué hacer y tú decides.',
+      status: 'Estado',
       offHint:
-        'Apagado. Inícialo cuando quieras ayuda. Se detiene solo tras 2 horas sin uso y cuando Downtify se reinicia.',
+        'Apagado. Inícialo cuando quieras ayuda. Se detiene solo tras 2 horas sin uso y cuando Castify se reinicia.',
       connected:
         'Encendido · {client} está conectado · se detiene tras {minutes} min sin uso',
       waitingForAi:
         'Encendido · esperando a que se conecte un asistente · se detiene tras {minutes} min sin uso',
       start: 'Iniciar asistente de IA',
       stop: 'Detener',
-      on: 'Encendido',
-      waitingBadge: '{count} por revisar',
       whoTitle: 'Qué apps de IA pueden conectarse',
       whoCode:
         'Claude Code (en una terminal o en la app de escritorio de Claude) en un ordenador que llegue a este servidor, en tu red de casa o por Tailscale.',
@@ -3777,7 +4656,7 @@ export default {
       whoChatgpt:
         'ChatGPT: necesita su modo desarrollador (no en todos los planes) y el mismo acceso a internet.',
       scope:
-        'Funciona en todas las secciones del Doctor: listas duplicadas, canciones duplicadas (también remixes y otras versiones que la revisión no agrupa), canciones descargadas otra vez con un nuevo ID de Spotify, restos de slskd y Navidrome. Mira y sugiere; nada cambia hasta que se aplica una sugerencia.',
+        'Trabaja en cada sección del Doctor (playlists y canciones duplicadas, repeticiones con un ID de Spotify nuevo, restos de slskd, Navidrome) y en el resto de la biblioteca: la cola de descargas y las canciones fallidas, los seguimientos y lo que les falta, encontrar canciones para convertir, volver a descargar, completar o mejorar, las playlists y la papelera de música. Puede mirar y hacer revisiones cuando quiera; nada cambia hasta que apliques una sugerencia.',
       connectTitle: 'Conecta tu asistente',
       clientCode: 'Claude Code',
       clientDesktop: 'Claude Desktop',
@@ -3789,7 +4668,7 @@ export default {
       otherHint:
         'Cualquier app que hable MCP por HTTP: dale esta dirección y esta cabecera.',
       keyHint:
-        'La clave cambia cada vez que inicias el asistente y deja de funcionar al detenerlo. No la compartas: mientras el asistente funcione, quien la tenga puede cambiar tus listas.',
+        'La clave cambia cada vez que inicias el asistente y deja de funcionar cuando lo detienes. Guárdala para ti: mientras el asistente esté activo, quien la tenga puede usar tu biblioteca como un admin.',
       copy: 'Copiar',
       copied: 'Copiado',
       copyFailed: 'No se pudo copiar. Selecciona el texto y cópialo a mano.',
@@ -3797,10 +4676,11 @@ export default {
       firstHint:
         'Pega esto para empezar y luego di lo que quieres con tus palabras.',
       firstMessage:
-        'Usa las herramientas de downtify-doctor para ayudarme a ordenar mi biblioteca de Downtify. Empieza con get_overview (haz una revisión si es antigua) y luego dime con palabras sencillas qué encontró el Doctor en cada sección. Ve sección por sección: de cada hallazgo, explica qué contiene, qué cambia y qué recomiendas. No apliques nada: haz sugerencias para que las revise en Downtify.',
-      canApply: 'Dejar que el asistente aplique lo que aceptes en el chat',
+        'Usa las herramientas de downtify para ayudarme a cuidar mi biblioteca de Castify. Empieza con get_overview y get_tasks (haz una revisión si es antigua) y luego dime con palabras sencillas qué encontró el Doctor y qué más necesita atención: descargas fallidas, canciones para convertir, canciones dañadas, álbumes incompletos. Ve de una cosa en una: explica lo que encontraste y lo que recomiendas. No apliques nada: haz sugerencias para que las revise en Castify.',
+      canApply:
+        'Dejar que el asistente haga los cambios que aceptes en el chat',
       canApplyHint:
-        'Apagado: pulsas Aplicar aquí. Encendido: cuando digas que sí en el chat, el asistente puede aplicar esas sugerencias él mismo. Se apaga de nuevo cada vez que se inicia el asistente.',
+        'Desactivado: tú pulsas Aplicar aquí. Activado: cuando digas que sí en el chat, el asistente puede hacer esos cambios él mismo (descargas, conversiones, mejoras, reparaciones). Se desactiva cada vez que se inicia el asistente.',
       suggestionsTitle: 'Sugerencias del asistente',
       none: 'Aún no hay sugerencias.',
       decisionMerge: 'Unir',
@@ -3830,7 +4710,7 @@ export default {
       andMore: 'y {count} más',
       ndRemoved: 'Se borra',
       ndImport:
-        'También activa «Dejar que Navidrome importe las listas M3U», para que Downtify deje de crear una segunda copia.',
+        'También activa «Dejar que Navidrome importe las listas M3U», para que Castify deje de crear una segunda copia.',
       lockedHint:
         'Una reparación cambió esta sección. Vuelve a hacer la revisión antes de aplicar estas.',
       section: {
@@ -3838,10 +4718,30 @@ export default {
         songs: 'Canciones duplicadas',
         slskd: 'Restos de slskd',
         navidrome: 'Navidrome',
+        actions: 'Tareas de la biblioteca',
+      },
+      action: {
+        download: 'Descargar canciones ({count})',
+        playlist_missing: 'Descargar lo que le falta a una playlist',
+        wanted: 'Descargar lo que les falta a los artistas seguidos',
+        watch: 'Seguir una playlist o un artista',
+        check_watch: 'Revisar seguimientos ahora ({count})',
+        convert: 'Convertir a MP3 ({count})',
+        redownload: 'Volver a descargar canciones dañadas ({count})',
+        complete_albums: 'Completar álbumes ({count})',
+        library_upgrade: 'Mejorar portadas, letras y etiquetas',
+        youtube_upgrade: 'Mejorar descargas de YouTube',
+        low_bitrate: 'Reemplazar archivos de baja tasa de bits ({count})',
+        loudness: 'Medir el volumen',
+        ratings: 'Escribir valoraciones en Navidrome',
+        restore: 'Restaurar desde la papelera de música ({count})',
+        create_playlist: 'Crear una playlist',
+        edit_playlist: 'Cambiar una playlist ({count})',
+        rename_playlist: 'Renombrar una playlist',
       },
       ndKind: {
         import: 'Importada de un M3U',
-        downtify: 'Copia de Downtify',
+        downtify: 'Copia de Castify',
         other: 'Otra',
       },
     },
@@ -3877,14 +4777,13 @@ export default {
       leftover: 'Restos',
       leftoverHint:
         'Copias que la comprobación de slskd de arriba compara con la biblioteca.',
-      unlisted_audio: 'Audio que Downtify no conoce',
+      unlisted_audio: 'Audio que Castify no conoce',
       unlisted_audioHint:
         'Nunca importado, o conservado tras una importación fallida. No está en la biblioteca ni se cuenta en ningún otro lugar.',
       other: 'Otros archivos',
       otherHint: 'Portadas, letras y todo lo que no es una canción.',
       otherKinds: 'Otros archivos por tipo:',
-      unlisted_audioList:
-        'Archivos de audio más grandes que Downtify no conoce',
+      unlisted_audioList: 'Archivos de audio más grandes que Castify no conoce',
       otherList: 'Otros archivos más grandes',
       units:
         'Los tamaños cuentan 1 GB como 1024³ bytes; algunos exploradores de archivos cuentan 1000³, así que la misma carpeta puede verse más grande allí.',
@@ -3935,11 +4834,11 @@ export default {
     navidromeFixBody:
       'Se borran las listas marcadas como “se quitará” ({count}) y Navidrome vuelve a escanear.',
     navidromeFixImport:
-      'Downtify también deja de crear su propia copia de las listas que importa Navidrome.',
+      'Castify también deja de crear su propia copia de las listas que importa Navidrome.',
     navidromeSuggestImport:
-      'Navidrome importa los M3U de Downtify (con portada) y Downtify también crea las mismas listas por la API, así que cada una aparece dos veces.',
+      'Navidrome importa los M3U de Castify (con portada) y Castify también crea las mismas listas por la API, así que cada una aparece dos veces.',
     reason: {
-      m3u_and_api: 'M3U importado y copia de Downtify',
+      m3u_and_api: 'M3U importado y copia de Castify',
       imports: 'Importada dos veces',
       api: 'Creada dos veces',
       name: 'Mismo nombre',
@@ -3947,7 +4846,7 @@ export default {
     },
     kind: {
       import: 'Importada de M3U',
-      downtify: 'Creada por Downtify',
+      downtify: 'Creada por Castify',
       other: 'Otra',
     },
     willRemove: 'se quitará',
@@ -3988,6 +4887,31 @@ export default {
     dupeListAgain: 'Volver a mostrarlas',
     dupeKeptAllDone:
       'Conservadas todas. No vuelven a aparecer salvo que surja otra copia.',
+    dupeSelectAll: 'Seleccionar todo ({count})',
+    dupeSelectHint:
+      'Une los grupos seleccionados de una vez. Cada uno conserva su copia elegida.',
+    dupeSelectGroup: 'Seleccionar {title}',
+    dupeSelected: {
+      one: '{count} grupo seleccionado · copias para eliminar: {copies}',
+      other: '{count} grupos seleccionados · copias para eliminar: {copies}',
+    },
+    dupeSelectNone: 'Quitar la selección',
+    dupeMergeMany: {
+      one: 'Unir {count} grupo',
+      other: 'Unir {count} grupos',
+    },
+    dupeMergeManyTitle: {
+      one: '¿Unir {count} grupo?',
+      other: '¿Unir {count} grupos?',
+    },
+    dupeMergeManyBody:
+      'Cada grupo conserva su copia elegida: la que elegiste o la sugerida. Las demás copias ({copies}) se eliminan {where}. Cada lista, me gusta y seguimiento que las usaba ahora usa la copia conservada, así que nada se descarga de nuevo.',
+    dupeMergedMany: 'Grupos unidos: {count} · copias eliminadas: {copies}',
+    dupeStopped: {
+      one: 'Detenido. {count} grupo quedó como estaba.',
+      other: 'Detenido. {count} grupos quedaron como estaban.',
+    },
+    dupeNotMerged: 'Sin unir: {count}',
     relinkedTitle: 'Descargada otra vez con un nuevo ID de Spotify',
     relinkedHint:
       'A veces Spotify cambia una pista de la lista por la misma canción con otro ID. Una lista vigilada la descarga entonces otra vez.',
@@ -3998,7 +4922,11 @@ export default {
       convert_no_ffmpeg:
         'ffmpeg no está instalado en el servidor, así que no se puede convertir nada.',
       ai_not_running: 'El asistente de IA está apagado. Inícialo primero.',
+      albums_unreachable:
+        'No se pudo contactar ni con Deezer ni con YouTube Music: varios álbumes seguidos no se pudieron buscar. Comprueba la conexión del servidor y vuelve a intentarlo.',
       doctor_busy: 'El Doctor ya está trabajando.',
+      broken_no_ffmpeg:
+        'ffmpeg no está instalado en el servidor, así que no se pueden decodificar las canciones. Haz la comprobación sin la opción a fondo.',
       rescan_first:
         'Una reparación en otra parte cambió esta sección. Compruébala de nuevo primero.',
       m3u_twice:
@@ -4022,8 +4950,12 @@ export default {
         'La papelera de música no puede recibir una de las copias (su carpeta no está cubierta o se está reproduciendo). No se cambió nada.',
       dedupe_replacement_pending:
         'Reemplazar audio aún está trabajando en uno de estos archivos.',
+      dedupe_twice:
+        'Una canción está en dos de los grupos para unir. Vuelve a hacer la comprobación.',
+      dedupe_remove:
+        'No se pudieron eliminar las demás copias, así que se conservan todas. Sus listas, me gusta y seguimientos ya usan la copia conservada.',
       doctor_not_ready:
-        'Downtify todavía se está iniciando. Inténtalo de nuevo en un momento.',
+        'Castify todavía se está iniciando. Inténtalo de nuevo en un momento.',
       navidrome_off: 'Navidrome no está configurado.',
     },
   },
@@ -4090,7 +5022,6 @@ export default {
     title: 'Informe de bitrate bajo',
     subtitle:
       'Archivos por debajo de un bitrate y copias mejores de Soulseek para reemplazarlos.',
-    backToUpgrade: 'Mejorar biblioteca',
     adminOnly: 'Solo los administradores pueden ver esto',
     howItWorks:
       'Nada cambia hasta que apruebes una copia. Buscar consulta Soulseek (slskd) y no escribe nada. Reemplazar descarga la copia elegida, le da las etiquetas, la portada y la letra del archivo antiguo, le pasa todas las playlists, me gusta y valoraciones, y lleva el archivo antiguo a la papelera de música, desde donde puedes restaurarlo.',
@@ -4199,6 +5130,200 @@ export default {
         'Otro reemplazo de este archivo no ha terminado.',
       dedupe_missing: 'Falta un archivo del reemplazo.',
       dedupe_invalid: 'El reemplazo no es válido.',
+      failed: 'Algo salió mal.',
+    },
+  },
+  youtubeUpgrade: {
+    title: 'Mejorar descargas de YouTube',
+    subtitle:
+      'Cambia las canciones que vinieron de YouTube por copias de calidad real desde Soulseek.',
+    adminOnly: 'Solo los administradores pueden ver esto',
+    trueQualityTitle: 'Lo que YouTube da de verdad',
+    trueQuality:
+      'YouTube y YouTube Music dan audio de unos 128–160 kbps. Castify lo guarda en el formato que elegiste, como MP3 320, pero la etiqueta no puede devolver lo que la fuente no tenía. Las copias reales de 320 kbps vienen de Soulseek.',
+    howItWorks:
+      'Castify encuentra las canciones que vinieron de YouTube y revisa el sonido de las canciones más antiguas sin fuente conocida. Para cada una busca en Soulseek (slskd). Cuando una copia pasa todas las comprobaciones, reemplaza la canción por sí solo y el archivo antiguo va a la papelera de música, donde puedes restaurarlo. Si Soulseek no tiene una copia segura, la canción se queda como copia de YouTube. Va canción por canción, espera a que terminen tus propias descargas y hace pausas entre canciones para no sobrecargar slskd.',
+    slskdOff:
+      'Soulseek (slskd) no está configurado, así que no se puede mejorar nada. Actívalo en Ajustes → Fuentes de audio.',
+    trashOff:
+      'La papelera de música está desactivada en este servidor. Mejorar la necesita, para que cada reemplazo se pueda deshacer.',
+    analysisOff:
+      'Este servidor no puede revisar el sonido de los archivos (falta ffmpeg), así que solo se mejoran las canciones que Castify sabe que vinieron de YouTube.',
+    start: 'Iniciar',
+    stop: 'Detener',
+    stopping:
+      'Deteniendo. Una canción que aún se descarga espera a la próxima ejecución.',
+    nightly: 'Seguir cada noche',
+    nightlyHint:
+      'Cada noche a las 3:00, trabaja en hasta 200 de las canciones que quedan.',
+    running: 'Trabajando…',
+    idle: 'Detenido',
+    current: 'Ahora: {file}',
+    waitingForDownloads: 'Esperando a que terminen tus descargas',
+    queuePaused: 'En espera: tu cola de descargas está en pausa',
+    openQueue: 'Abrir la cola',
+    analysing: 'Revisando canciones sin fuente conocida: {done} de {total}',
+    confirmTitle: '¿Empezar a mejorar?',
+    confirmBody:
+      'Las canciones se reemplazan sin preguntar cuando una copia pasa todas las comprobaciones. Cada archivo antiguo va a la papelera de música, así que puedes restaurarlo.',
+    counts: {
+      found: 'Encontradas',
+      waiting: 'En espera',
+      upgraded: 'Mejoradas',
+      failed: 'Se quedan como copia de YouTube',
+      fine: 'Ya están bien',
+      missing: 'Ya no están en la biblioteca',
+    },
+    empty: 'Todavía no se ha encontrado nada',
+    emptyHint:
+      'Pulsa Iniciar: Castify revisa primero la biblioteca y luego empieza a mejorar.',
+    stopped: {
+      unreachable:
+        'Detenido: Castify no pudo conectar con slskd. Comprueba que esté funcionando y pulsa Iniciar.',
+      offline:
+        'Detenido: slskd no está conectado a la red de Soulseek. Se vuelve a conectar solo; pulsa Iniciar de nuevo más tarde.',
+      not_configured:
+        'Detenido: slskd no está configurado. Complétalo en Ajustes → Fuentes de audio y pulsa Iniciar.',
+    },
+    failedTitle: 'Se quedan como copia de YouTube',
+    failedHint:
+      'Soulseek no tenía una copia lo bastante buena o segura para estas canciones, así que se quedan como copias de YouTube. No se reintentan solas: pulsa Reintentar cuando quieras buscar otra vez. Agrupadas por motivo, con lo que puede ayudar.',
+    tryAgain: 'Reintentar',
+    tryAgainAll: 'Reintentar todo',
+    noRetry:
+      'Reintentar todo omite este motivo: otro intento por sí solo no ayudará.',
+    retried: {
+      one: '{count} canción se volverá a intentar en la próxima ejecución.',
+      other:
+        '{count} canciones se volverán a intentar en la próxima ejecución.',
+    },
+    songs: {
+      one: '{count} canción',
+      other: '{count} canciones',
+    },
+    showSongs: 'Mostrar canciones',
+    hideSongs: 'Ocultar canciones',
+    upgradedTitle: 'Mejoradas recientemente',
+    upgradedHint:
+      'Los archivos antiguos están en la papelera de música. Restaura uno allí para deshacer su mejora.',
+    nowFile: 'ahora {file}',
+    openTrash: 'Abrir la papelera',
+    panelTitle: 'Mejorar descargas de YouTube',
+    panelHint:
+      'Las canciones de YouTube son en realidad de unos 128–160 kbps, aunque se guarden como MP3 320. Reemplázalas automáticamente por copias reales desde Soulseek.',
+    open: 'Abrir',
+    queueTitle: 'Mejorando descargas de YouTube',
+    queueLeft: 'Quedan {left} de {total}',
+    queueNightly: 'La mejora de YouTube se ejecuta cada noche a las 3:00',
+    reasons: {
+      no_results: 'Nadie la compartía',
+      no_match: 'Ninguna copia coincidía',
+      weak_match: 'Solo coincidencias débiles',
+      low_confidence: 'Coincidencia no suficiente',
+      quality_filtered: 'Ninguna copia lo bastante buena',
+      not_better: 'Ninguna copia mejor que la tuya',
+      search_failed: 'La búsqueda no funcionó',
+      no_tags: 'Sin título ni artista',
+      transfer_failed: 'La descarga no terminó',
+      tag_mismatch: 'Canción equivocada en la copia',
+      length_mismatch: 'Duración distinta',
+      unreadable: 'Audio ilegible',
+      copy_is_transcode: 'La copia también era de baja calidad',
+      trash_off: 'Papelera de música desactivada',
+      trash_refused: 'La papelera de música la rechazó',
+      merge_refused: 'No se pudieron mover listas y me gusta',
+      target_exists: 'El nombre nuevo ya existía',
+      write_failed: 'No se pudo escribir la copia',
+      dedupe_missing: 'Faltaba un archivo',
+      dedupe_invalid: 'El reemplazo no era válido',
+      dedupe_replacement_pending: 'Había otro reemplazo en curso',
+      failed: 'Algo salió mal',
+    },
+    hints: {
+      no_results:
+        'Nadie en Soulseek compartía esta canción cuando se buscó. Las canciones raras a menudo no están allí, y otro intento más tarde puede encontrarlas. Un Tiempo de espera total más largo (Ajustes → Fuentes de audio → Ajuste fino de calidad y coincidencia) da más tiempo a las búsquedas.',
+      no_match:
+        'Llegaron copias, pero ninguna coincidía lo bastante con el título, el artista y la duración. Revisa las etiquetas de la canción en la biblioteca; ningún ajuste cambia esto. Las copias que son otra versión (mix, edit, en vivo, remix…) se omiten a propósito, para que una versión equivocada nunca reemplace tu canción.',
+      weak_match:
+        'Solo se encontraron copias con nombres imprecisos (por ejemplo, sin artista en el nombre del archivo), así que la canción se dejó como estaba para no arriesgar una versión equivocada. Reintentar más tarde puede encontrar una copia mejor nombrada.',
+      low_confidence:
+        'Apareció una copia parecida, pero no coincidía lo bastante para ser segura (podría ser un remix o una versión en directo). Ningún ajuste cambia esto; otro intento más tarde puede encontrar una copia con mejor nombre.',
+      quality_filtered:
+        'Se encontraron copias que coincidían, pero ninguna era un archivo con pérdida de 256 kbps o más fuera de Formatos a evitar (Ajustes → Descargas y archivos). Las copias sin pérdida (FLAC) no se usan aquí.',
+      not_better:
+        'Ninguna copia encontrada era mejor que la calidad real de tu canción. Cambiar los ajustes no ayudará.',
+      search_failed:
+        'slskd no hizo la búsqueda o se le acabó el tiempo, a menudo mientras slskd aún se conecta a Soulseek. Reintenta; un Tiempo de espera total más largo (Ajustes → Fuentes de audio → Ajuste fino de calidad y coincidencia) puede ayudar.',
+      no_tags:
+        'La canción no tiene título ni artista para buscar. Añádelos al archivo y luego pulsa Reintentar en este grupo. Cambiar los ajustes no ayudará.',
+      transfer_failed:
+        'El otro usuario rechazó la descarga o no llegó completa (la gente se desconecta, las colas son largas). Reintenta más tarde; un Tiempo de espera total o un Tiempo de espera en cola más largo (Ajustes → Fuentes de audio → Ajuste fino de calidad y coincidencia) puede ayudar.',
+      tag_mismatch:
+        'Las etiquetas de la copia descargada nombraban otra canción, así que no se usó. Reintentar puede elegir otra copia.',
+      length_mismatch:
+        'La copia descargada tenía una duración distinta a tu canción (a menudo otra versión), así que no se usó. Reintentar puede elegir otra copia.',
+      unreadable:
+        'La copia descargada no era audio legible. Reintentar puede elegir otra copia.',
+      copy_is_transcode:
+        'La copia decía 320 kbps, pero su sonido mostró que también venía de audio de baja calidad, así que no se usó. Reintentar puede encontrar una real.',
+      trash_off:
+        'La papelera de música estaba desactivada. Actívala en el servidor y luego pulsa Reintentar.',
+      trash_refused:
+        'La papelera de música no puede aceptar esta canción: necesita título, artista y álbum, o un ID. Corrige las etiquetas y luego pulsa Reintentar.',
+      merge_refused:
+        'No se pudieron mover las listas, los me gusta y las valoraciones a la nueva copia, así que se conservó tu archivo. Pulsa Reintentar; si sigue pasando, ejecuta el Doctor.',
+      target_exists:
+        'Ya había un archivo con el nombre de la nueva copia, así que se conservó tu archivo. Mueve ese archivo y luego pulsa Reintentar.',
+      write_failed:
+        'No se pudo escribir la nueva copia (el disco puede estar lleno o la carpeta ser de solo lectura). Revisa la carpeta de música y luego pulsa Reintentar.',
+      dedupe_missing:
+        'Uno de los archivos ya no estaba cuando se reemplazó. Pulsa Reintentar.',
+      dedupe_invalid: 'El reemplazo no era válido. Pulsa Reintentar.',
+      dedupe_replacement_pending:
+        'Otro reemplazo de esta canción no había terminado. Pulsa Reintentar cuando termine.',
+      failed:
+        'Algo inesperado salió mal. Pulsa Reintentar; el registro del servidor tiene los detalles.',
+    },
+    rechecking: 'Volviendo a comprobar…',
+    tried:
+      'Sin copia en slskd, probada el {date} con: {formats} desde {kbps} kbps, duración dentro de {seconds} s o {percent} % (mezclas {mix} %)',
+    triedNoSettings:
+      'Sin copia en slskd, probada el {date}. Entonces los ajustes no se guardaban.',
+    otherSettings: 'Ajustes distintos a los actuales',
+    listCut: 'Solo se muestran las primeras {count} canciones.',
+    recheck: {
+      title: 'Volver a comprobar canciones sin copia en slskd',
+      hint: 'Vuelve a buscar en Soulseek las canciones que no tenían una copia lo bastante buena, con tus ajustes actuales. No se vuelve a comprobar nada hasta que pulses el botón.',
+      all: 'Todas',
+      before: 'Probadas antes de una fecha',
+      different: 'Probadas con ajustes distintos a los actuales',
+      unknown: {
+        one: '{count} canción se probó antes de que Castify guardara los ajustes, así que no entra en esta opción.',
+        other:
+          '{count} canciones se probaron antes de que Castify guardara los ajustes, así que no entran en esta opción.',
+      },
+      whatCounts:
+        'Lo que cuenta aquí: Formatos a evitar y las tolerancias de duración. Esta tarea siempre exige al menos 256 kbps, diga lo que diga la tasa de bits mínima de tu slskd.',
+      button: {
+        one: 'Volver a comprobar {count} canción',
+        other: 'Volver a comprobar {count} canciones',
+      },
+      dateLabel: 'Probadas antes del',
+      running: 'Hay una nueva comprobación en curso.',
+      queued: 'Una nueva comprobación espera su turno.',
+    },
+    errors: {
+      slskd_off:
+        'Soulseek (slskd) está desactivado o no configurado. Actívalo en Ajustes → Fuentes de audio.',
+      trash_off: 'La papelera de música está desactivada en este servidor.',
+      library_only:
+        'El modo solo biblioteca está activado, así que no se puede descargar nada.',
+      not_ready:
+        'Castify todavía está arrancando. Inténtalo de nuevo en un momento.',
+      bad_date: 'Elige primero una fecha.',
+      nothing_to_recheck:
+        'Ninguna canción coincide con esta opción, así que no se inició nada.',
+      recheck_running: 'Ya hay una nueva comprobación en marcha.',
       failed: 'Algo salió mal.',
     },
   },

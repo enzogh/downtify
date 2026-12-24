@@ -28,7 +28,7 @@ A Castify egy háttérfeladatot futtat 60 másodpercenként. Minden átfésülé
 3. Letölti az új számokat ugyanazzal a folyamattal, mint egy kézi letöltést
 4. Frissíti a lejátszási lista M3U-fájlját (ha az M3U-generálás be van kapcsolva)
 
-Az első ellenőrzés, amely a figyelés hozzáadásakor azonnal elindul, letölt mindent, ami már a listán van; a későbbiek csak a közben hozzáadottat töltik le. A „már letöltött” egy kis SQLite-adatbázisban (`downtify_monitor.db` a `/data` alatt) van nyilvántartva, nem a letöltési mappa vizsgálatával — így egy letöltött fájl áthelyezése a lemez máshová (a saját könyvtárszerkezetedbe, másik meghajtóra, bárhová) **nem** készteti a Castifyt arra, hogy hiányzónak higgye, és a következő ellenőrzéskor újra letöltse.
+Az első ellenőrzés, amely a figyelés hozzáadásakor azonnal elindul, letölt mindent, ami már a listán van; a későbbiek csak a közben hozzáadottat töltik le. A „már letöltött” egy kis SQLite-adatbázisban (`downtify_monitor.db` a `/data` alatt; PostgreSQL-lel a PostgreSQL-adatbázisban) van nyilvántartva, nem a letöltési mappa vizsgálatával — így egy letöltött fájl áthelyezése a lemez máshová (a saját könyvtárszerkezetedbe, másik meghajtóra, bárhová) **nem** készteti a Downtifyt arra, hogy hiányzónak higgye, és a következő ellenőrzéskor újra letöltse.
 
 Egy külön átfésülés óránként fut, és ellenőrzi, hogy minden letöltött szám fájlja még megvan-e. A valóban törölt fájlokat (szemben az áthelyezettekkel) ekkor elfelejti, így a szám újra letölthetővé válik — a figyelés következő ellenőrzésekor az óránkénti átfésülés után, nem azonnal.
 
@@ -65,6 +65,10 @@ A Castify az azonosítójuk alapján ismeri fel ezeket a listákat, és:
 Ha a saját változatodat szeretnéd, másold a dalokat egy saját lejátszási listába a Spotifyon (jelöld ki mindet, **Hozzáadás lejátszási listához**), és azt figyeld: a saját készítésű lista mindenkinek ugyanaz. A szerkesztői listák, például a Today's Top Hits vagy a „This Is …”, szintén mindenkinek ugyanazok, ezeket nem jelöli.
 
 Vagy hagyd, hogy a [Spotify-kísérő](spotify-companion.md) a saját változatodat olvassa: egy választható böngészőbővítmény, amely ott fut, ahol be vagy jelentkezve a Spotifyba, így a Spotify-bejelentkezésed sosem jut el a Downtifyhoz.
+
+### Privát Spotify-lejátszási listák
+
+A Spotify a privát lejátszási listát csak a bejelentkezett, arra jogosult embereknek mutatja; kijelentkezve a linkje olyan, mint egy törölt listáé. A Castify ezt jelzi, ha ilyet illesztesz be vagy figyelsz. Tedd nyilvánossá a listát a Spotifyban (**…** → **Nyilvánossá tétel**), vagy kapcsold be a [Spotify-kísérőt](spotify-companion.md#private-playlists), amely egy olyan böngészőből olvassa, ahol be vagy jelentkezve.
 
 Ha egy mixet már figyeltél, az **Aktivitás és számok** oldala (lásd [lent](#activity-and-storage-per-watch)) felsorolja, milyen dalokat hozott, így megtalálhatod és törölheted azokat, amelyek nem oda valók.
 
@@ -149,23 +153,23 @@ Egy előadó oldalán a Könyvtárban (`/library/artist`) van egy **Előadó fig
 
 Amint a szerver létrehozta a figyelést, a gomb a **Figyelő** oldalra mutató linkké válik, ahol az intervallumot és a beállításokat módosíthatod; ha a szerver elutasítja (például mert az előadót már figyeled), az az ablakban jelenik meg. [Csak könyvtár módban](library-only.md) és a **Various Artists** oldalon nem jelenik meg.
 
-## Check intervals
+## Ellenőrzési intervallumok
 
-| Label          | Minutes      | Best for                            |
-| -------------- | ------------ | ----------------------------------- |
-| Every 15 min   | 15           | Frequently updated playlists        |
-| Every 30 min   | 30           |                                     |
-| Every hour     | 60 (default) | Most playlists                      |
-| Every 3 hours  | 180          |                                     |
-| Every 6 hours  | 360          |                                     |
-| Every 12 hours | 720          |                                     |
-| Every day      | 1 440        | Slowly changing playlists           |
-| Every 3 days   | 4 320        |                                     |
-| Every week     | 10 080       | Playlists updated weekly            |
-| Every 2 weeks  | 20 160       |                                     |
-| Every month    | 43 200       | Archive or rarely updated playlists |
+| Címke | Perc | Legjobb ehhez |
+|-------|---------|----------|
+| 15 percenként | 15 | Gyakran frissülő lejátszási listák |
+| 30 percenként | 30 | |
+| Óránként | 60 (alapértelmezett) | A legtöbb lejátszási lista |
+| 3 óránként | 180 | |
+| 6 óránként | 360 | |
+| 12 óránként | 720 | |
+| Naponta | 1 440 | Lassan változó lejátszási listák |
+| 3 naponta | 4 320 | |
+| Hetente | 10 080 | Hetente frissülő lejátszási listák |
+| 2 hetente | 20 160 | |
+| Havonta | 43 200 | Archívum vagy ritkán frissülő lejátszási listák |
 
-You can change the interval of an existing playlist at any time from the monitor card without removing and re-adding it.
+Egy meglévő lejátszási lista intervallumát bármikor módosíthatod a figyelőkártyáról, eltávolítás és újbóli hozzáadás nélkül. Vagy egyszerre sok figyelésnél: lásd [Sok figyelés módosítása egyszerre](#changing-many-watches-at-once).
 
 ## A figyelt lejátszási listák kezelése
 
@@ -187,6 +191,17 @@ Minden soron:
 - **⋯** — **Aktivitás és számok** (a figyelés saját oldala), szüneteltetés/folytatás, a hivatkozás másolása, az eredeti megnyitása, vagy **Figyelés leállítása** (a bejegyzés törlődik; a letöltött fájlok megmaradnak)
 
 Az **Aktivitás** és a **Tárhely** ugyanolyan oszlop, mint a többi: az **Oszlopok** alatt elrejtheted vagy átméretezheted őket.
+
+### Sok figyelés módosítása egyszerre
+
+Kattints a lista feletti **Kijelölés** gombra, és minden sorban megjelenik egy jelölőnégyzet. Jelöld be a figyeléseket (**Shift**+kattintással két kattintás között mindet), vagy használd **Az összes látható kijelölése** lehetőséget, amely figyelembe veszi a keresést és a **Mind / Szüneteltetett** szűrőt. A lista feletti sáv egy módosítást alkalmaz minden bejelöltre:
+
+- **Ellenőrzés módosítása erre…** — ugyanaz az időköz mindegyiknek
+- **Szüneteltetés** / **Folytatás**
+- **Ellenőrzés most** — az aktívakat azonnal ellenőrzi
+- **Figyelés leállítása** — megerősítés után; a letöltött fájlok megmaradnak
+
+A **Lejátszási listák** és az **Előadók** lapon ugyanígy működik. A bejelöltek a keresés módosításakor is bejelölve maradnak. A **Kész** (vagy az **Esc**) kilép a kijelölésből; lapváltáskor a kijelölés törlődik.
 
 ### Figyelés szerkesztése
 
@@ -228,6 +243,8 @@ A lista feletti **Rendezés** vezérlő az aktuális fület ez szerint rendezi:
 | Tárhely növekedése | Az időszak új számainak helye |
 | Saját tárhely | Azoknak a számoknak a helye, amelyek más figyelésben nincsenek |
 | Letöltött számok | A lemezen lévő számok, amelyeket maga a figyelés töltött le |
+| Állapot          | A letöltött számok aránya                                   |
+| Sikertelen számok | A legtöbb sikertelen szám elöl                              |
 
 Mellette lévő gomb váltogat a növekvő és csökkenő sorrend között. A választás megjegyződik a böngészőben, és csak a listát változtatja — az ellenőrzési sorrendet és az ütemezést nem.
 
@@ -290,7 +307,7 @@ Ha egy fájl tényleg eltűnik — kivitted a letöltési mappából, vagy kézz
 
 ## Tárolás
 
-A figyelő állapota egy SQLite-adatbázisban van a `/data/downtify_monitor.db` helyen. Az adatbázis rögzíti:
+A figyelő állapota egy SQLite-adatbázisban van a `/data/downtify_monitor.db` helyen, ez az alapértelmezett backend. PostgreSQL-lel ([Adatbázis](../database.md)) ugyanezek a rekordok a PostgreSQL-adatbázisban vannak. Az adatbázis rögzíti:
 
 - Minden figyelést (fajta, Spotify- vagy YouTube Music-lejátszásilista-azonosító vagy YouTube Music-csatornaazonosító, név, URL, intervallum, engedélyezett állapot, utolsó ellenőrzés ideje). Hogy egy figyelés Spotify vagy YouTube Music, azt a tárolt URL-jéből olvassa ki, így nem kell külön oszlop.
 - Minden sikeresen letöltött számot figyelésenként, a lemezen lévő fájlnévvel együtt
@@ -299,6 +316,20 @@ A figyelő állapota egy SQLite-adatbázisban van a `/data/downtify_monitor.db` 
 - Azok a számok, amelyeket egy figyelés továbbra sem tud letölteni (`watch_failures`), amíg az egyik sikerül, kikerül a listából, vagy a figyelést átirányítják
 
 Az Előadófigyelés előtt létrehozott adatbázisok indításkor automatikusan migrálódnak; a meglévő sorok lejátszásilista-figyelésként működnek tovább. A fenti előzmény előtt rögzített számok az első indításkor egyszer bekerülnek ide ismeretlen eredménnyel (**A rögzítés előtt**) — a figyelés első napjáról származók az első ellenőrzéséhez számítanak.
+
+## Letöltési állapot
+
+A Monitor oldal minden lapja egy gyűrűvel kezdődik, amely megmutatja, hol tartanak együtt a figyelései, és minden figyelésnek van egy kisebb gyűrűje az **Állapot** oszlopban:
+
+- **Zöld — Letöltve**: a figyelés által kért számok, amelyek megvannak a könyvtáradban
+- **Sárga — Hátravan**: még nem próbált számok, amelyek a sorukra várnak
+- **Piros — Sikertelen**: számok, amelyek egyik forrásban sem voltak meg a próbálkozáskor (nem működött a YouTube, nem volt fent a Soulseeken…). A figyelés később magától újra próbálkozik; a piros szám a sor **Még hiányzik** listáját nyitja meg, ahol most is újrapróbálhatod őket
+
+A százalék lefelé kerekít, így a **100%** azt jelenti, hogy semmi sincs hátra. Előadó figyelésénél a letöltött kiadványok (a típusai és fajtái, valamint a bekapcsolt kiadványok) már megjelent számai számítanak: egy bejelentett kiadvány a megjelenése napjától számít, a figyelés előtt már meglévő számaid pedig letöltöttnek számítanak. Egy kiadvány, amelynek a számlistáját még nem olvastuk be, nem számolható; a gyűrű megmondja, hány ilyen van, és a végösszeg még nőhet — a **Keresett** lapon az **Összes előadó ellenőrzése** letöltés nélkül beolvassa őket. Lejátszási listánál a legutóbbi ellenőrzéskori számai számítanak.
+
+**Többször letöltött számok** (sárga ↻ egy figyelés mellett) azokat a számokat számolja, amelyeket egy figyelés újra letöltött ahelyett, hogy megtalálta volna a könyvtárban. Néhány normális (egy törölt és újra letöltött fájl); ha egy figyelésnél sok van, az arra utal, hogy ugyanazokat a számokat tölti le újra és újra.
+
+A **Sikertelen számok** szűrő csak a sikertelen számokkal rendelkező figyeléseket mutatja, a **Rendezés** pedig **Állapot** vagy **Sikertelen számok** szerint is rendezhet. A gyűrűk kétpercenként frissülnek, amíg az oldal nyitva van.
 
 ## Aktivitás és tárhely figyelésenként
 

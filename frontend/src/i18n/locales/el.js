@@ -1,4 +1,23 @@
 export default {
+  radioSettings: {
+    title: 'Ραδιόφωνο',
+    description: 'Συνδέστε το Castify σε έναν σταθμό SUB/WAVE.',
+    connection: 'Διεύθυνση API SUB/WAVE',
+    noEndpoint: 'Ορίστε το DOWNTIFY_SUBWAVE_URL στον διακομιστή Castify.',
+    check: 'Έλεγχος σύνδεσης',
+    enable: 'Ενεργοποίηση ραδιοφώνου',
+    enableHint: 'Επιτρέπει ακρόαση και επιλογή προγραμμάτων στο Castify.',
+    transition: 'Στυλ μετάβασης',
+    transitionHint:
+      'Εφαρμόζεται πριν από την ακρόαση, όταν δεν υπάρχουν ακροατές.',
+    station: 'Ρυθμίσεις σταθμού',
+    short: 'Σύντομη μίξη · 4 δ',
+    steady: 'Ισορροπημένη μίξη · 10 δ',
+    long: 'Μεγάλη μίξη · 16 δ',
+    pending: 'Εκκρεμεί η εφαρμογή του στυλ.',
+    connected: 'Επαληθεύτηκαν το API SUB/WAVE και τα διαπιστευτήρια.',
+    failed: 'Αδυναμία επαλήθευσης ή αποθήκευσης των ρυθμίσεων SUB/WAVE.',
+  },
   artistSuggestions: {
     title: 'Καλλιτέχνες για να ακολουθήσεις',
     listening: 'Με βάση όσα ακούς',
@@ -7,9 +26,18 @@ export default {
       'Οι καλλιτέχνες που ακούς περισσότερο. Οι πρόσφατες ακροάσεις μετρούν περισσότερο: το βάρος κάθε ακρόασης μειώνεται στο μισό κάθε {days} ημέρες.',
     libraryHelp:
       'Οι καλλιτέχνες με τα περισσότερα τραγούδια και μετά άλμπουμ στη βιβλιοθήκη σου.',
-    listens: { one: '{count} ακρόαση', other: '{count} ακροάσεις' },
-    tracks: { one: '{count} τραγούδι', other: '{count} τραγούδια' },
-    albums: { one: '{count} άλμπουμ', other: '{count} άλμπουμ' },
+    listens: {
+      one: '{count} ακρόαση',
+      other: '{count} ακροάσεις',
+    },
+    tracks: {
+      one: '{count} τραγούδι',
+      other: '{count} τραγούδια',
+    },
+    albums: {
+      one: '{count} άλμπουμ',
+      other: '{count} άλμπουμ',
+    },
     follow: 'Ακολούθησε',
     more: 'Εμφάνιση περισσότερων',
     loading: 'Φόρτωση προτάσεων…',
@@ -173,7 +201,9 @@ export default {
     budgetHelp:
       'Automatically suspend a track after this cumulative attempt time. Time between attempts is excluded. 0 disables the limit.',
   },
-  playlistNames: { restore: 'Restore source name' },
+  playlistNames: {
+    restore: 'Restore source name',
+  },
   libraryOnly: {
     title: 'Library-only mode',
     active: 'Only music in your server library is available.',
@@ -223,7 +253,10 @@ export default {
     title: 'Σβήσιμο μεταξύ τραγουδιών',
     hint: 'Χαμηλώνει ένα τραγούδι στα τελευταία δευτερόλεπτα και δυναμώνει το επόμενο. Αποθηκεύεται σε αυτή τη συσκευή.',
     length: 'Διάρκεια',
-    seconds: { one: '{count} δευτερόλεπτο', other: '{count} δευτερόλεπτα' },
+    seconds: {
+      one: '{count} δευτερόλεπτο',
+      other: '{count} δευτερόλεπτα',
+    },
     off: 'Ανενεργό',
     gapless: 'Αναπαραγωγή χωρίς κενά',
     gaplessHint:
@@ -320,13 +353,13 @@ export default {
     noMatchHint: 'Δοκιμάστε άλλες λέξεις ή άλλο φίλτρο.',
   },
   whatsNew: {
-    title: 'Τι νέο υπάρχει στο Downtify {version}',
-    intro: 'Το Downtify ενημερώθηκε στην {version}. Δείτε τι άλλαξε:',
+    title: 'Τι νέο υπάρχει στο Castify {version}',
+    intro: 'Το Castify ενημερώθηκε στην {version}. Δείτε τι άλλαξε:',
     noHighlights:
-      'Το Downtify ενημερώθηκε στην {version}. Η πλήρης λίστα αλλαγών βρίσκεται στο GitHub.',
+      'Το Castify ενημερώθηκε στην {version}. Η πλήρης λίστα αλλαγών βρίσκεται στο GitHub.',
     changelog: 'Πλήρες αρχείο αλλαγών',
     gotIt: 'Εντάξει',
-    star: 'Σας αρέσει το Downtify; Δώστε του ένα αστέρι στο GitHub',
+    star: 'Σας αρέσει το Castify; Δώστε του ένα αστέρι στο GitHub',
     reopen: 'Τι νέο υπάρχει',
     reopenHint:
       'Τα κυριότερα σημεία αυτής της έκδοσης και σύνδεσμος στο πλήρες αρχείο αλλαγών.',
@@ -345,11 +378,197 @@ export default {
     hide: 'Απόκρυψη',
     undo: 'Αναίρεση',
     unknownArtist: 'Άγνωστος καλλιτέχνης',
-    tracks: { one: '{count} κομμάτι', other: '{count} κομμάτια' },
-    albums: { one: '{count} άλμπουμ', other: '{count} άλμπουμ' },
-    artists: { one: '{count} καλλιτέχνης', other: '{count} καλλιτέχνες' },
+    tracks: {
+      one: '{count} κομμάτι',
+      other: '{count} κομμάτια',
+    },
+    albums: {
+      one: '{count} άλμπουμ',
+      other: '{count} άλμπουμ',
+    },
+    artists: {
+      one: '{count} καλλιτέχνης',
+      other: '{count} καλλιτέχνες',
+    },
     lengthMinutes: '{minutes} λεπ.',
     lengthHours: '{hours} ώρ. {minutes} λεπ.',
+  },
+  covers: {
+    hint: 'Οι αποθηκευμένες εικόνες λιστών και τα εξώφυλλα άλμπουμ (cover.jpg) μπορεί να είναι μικρότερα από αυτά που έχει τώρα η πηγή τους. Οι έλεγχοι παρακολούθησης βελτιώνουν μόνοι τους τις εικόνες των λιστών, και το cover.jpg ενός άλμπουμ ακολουθεί ένα μεγαλύτερο εξώφυλλο τραγουδιού. Αυτό τα ελέγχει όλα μαζί.',
+    settingsLabel: 'Βελτίωση εξωφύλλων λιστών και άλμπουμ',
+    doctorTitle: 'Μικρά εξώφυλλα λιστών και άλμπουμ',
+    check: 'Έλεγχος εξωφύλλων',
+    upgrade: 'Βελτίωση εξωφύλλων',
+    upgradeThese: {
+      one: 'Βελτίωση {count} εξωφύλλου',
+      other: 'Βελτίωση {count} εξωφύλλων',
+    },
+    listing: 'Καταγραφή λιστών και φακέλων άλμπουμ…',
+    progress: '{done} από {total} · {phase}',
+    phasePlaylists: 'Λίστες σε παρακολούθηση',
+    phaseAlbums: 'Φάκελοι άλμπουμ',
+    stop: 'Διακοπή',
+    canUpgrade: {
+      one: '{count} εξώφυλλο μπορεί να γίνει μεγαλύτερο.',
+      other: '{count} εξώφυλλα μπορούν να γίνουν μεγαλύτερα.',
+    },
+    allBest: 'Κάθε εξώφυλλο είναι ήδη το μεγαλύτερο που υπάρχει.',
+    upgraded: {
+      one: '{count} εξώφυλλο βελτιώθηκε.',
+      other: '{count} εξώφυλλα βελτιώθηκαν.',
+    },
+    nothingUpgraded: 'Κανένα εξώφυλλο δεν χρειαζόταν βελτίωση.',
+    otherCounts: '{best} ήδη στο μέγιστο, {none} χωρίς κάτι για σύγκριση.',
+    failedCount: {
+      one: '{count} δεν μπόρεσε να ληφθεί.',
+      other: '{count} δεν μπόρεσαν να ληφθούν.',
+    },
+    stoppedNote: 'Σταμάτησε πριν το τέλος.',
+    failed: 'Ο έλεγχος σταμάτησε με σφάλμα. Δείτε το αρχείο καταγραφής.',
+    startFailed: 'Δεν ήταν δυνατή η έναρξη του ελέγχου εξωφύλλων.',
+    listLabel: 'Εξώφυλλα που μπορούν να γίνουν μεγαλύτερα',
+    kindPlaylist: 'Λίστα',
+    kindAlbum: 'Άλμπουμ',
+    size: '{before} → {after} px',
+    itemFailed: 'Δεν ελήφθη',
+    showMore: 'Περισσότερα',
+    badgeRunning: 'Έλεγχος…',
+    badgeCanUpgrade: {
+      one: '{count} μπορεί να γίνει μεγαλύτερο',
+      other: '{count} μπορούν να γίνουν μεγαλύτερα',
+    },
+    badgeFine: 'Ενημερωμένα',
+  },
+  maintenance: {
+    title: 'Συντήρηση',
+    subtitle: 'Μεγάλες εργασίες της βιβλιοθήκης και η μνήμη που μοιράζονται.',
+    adminOnly: 'Μόνο για διαχειριστές',
+    adminOnlyHint:
+      'Ζητήστε από έναν διαχειριστή να φροντίσει αυτές τις εργασίες.',
+    loadFailed: 'Δεν φορτώθηκε η σελίδα. Γίνεται νέα προσπάθεια.',
+    underMinute: 'λιγότερο από ένα λεπτό',
+    aboutMinutes: 'περίπου {m} λεπτά',
+    aboutHours: 'περίπου {h} ώ. {m} λ.',
+    waitingToast: 'Σε αναμονή (#{n}) — δείτε Συντήρηση',
+    open: 'Άνοιγμα',
+    memoryTitle: 'Μνήμη',
+    memoryOf: '{used} από {budget} προϋπολογισμό',
+    limitOf: 'όριο {limit}',
+    unreadable: 'Η χρήση μνήμης δεν μπορεί να διαβαστεί εδώ.',
+    sourceContainer: 'Διαβάστηκε από τη μνήμη του container.',
+    sourceProcess:
+      'Διαβάστηκε από τη μνήμη του ίδιου του Castify. Δεν βρέθηκε όριο container.',
+    levelCareful: 'Η μνήμη γεμίζει. Μόνο μία μεγάλη εργασία κάθε φορά.',
+    levelHold: 'Η μνήμη είναι σχεδόν γεμάτη. Οι μεγάλες εργασίες περιμένουν.',
+    modeAuto: 'Αυτόματα',
+    modeManual: 'Χειροκίνητα',
+    budgetLabel: 'Προϋπολογισμός μνήμης σε GB',
+    autoHint:
+      'Το Castify διαλέγει τον προϋπολογισμό από το όριο του container.',
+    save: 'Αποθήκευση',
+    saved: 'Ο προϋπολογισμός μνήμης αποθηκεύτηκε',
+    saveFailed: 'Δεν αποθηκεύτηκε ο προϋπολογισμός μνήμης',
+    recommended: 'Προτεινόμενο όριο container: {gb} GB',
+    why: 'Γιατί;',
+    part_base: 'Περίπου {gb} GB για το ίδιο το Castify',
+    part_library: 'Περίπου {gb} GB για το μέγεθος της βιβλιοθήκης σας',
+    part_downloads: 'Περίπου {gb} GB για ταυτόχρονες λήψεις',
+    part_headroom: 'Περίπου {gb} GB περιθώριο για μία μεγάλη εργασία',
+    runningTitle: 'Εκτελούνται τώρα',
+    details: 'Λεπτομέρειες',
+    pauseStop: 'Παύση ή διακοπή',
+    waitingTitle: 'Σε αναμονή',
+    remove: 'Αφαίρεση',
+    removeFailed: 'Δεν αφαιρέθηκε',
+    interruptedTitle: 'Σταμάτησαν από επανεκκίνηση',
+    interruptedHint:
+      'Εκτελούνταν ή περίμεναν όταν έγινε επανεκκίνηση του Castify.',
+    startAgain: 'Νέα εκκίνηση',
+    startTitle: 'Έναρξη εργασίας',
+    ratingsHint:
+      'Δίνει στα τραγούδια σου στο Navidrome 0–5 αστέρια ανάλογα με τη δημοφιλία τους στο Deezer, όπως το dztnr. Τα αστέρια ανήκουν στον λογαριασμό Navidrome των Ρυθμίσεων.',
+    ratingsNeedNavidrome:
+      'Ενεργοποίησε το Navidrome στις Ρυθμίσεις για να δίνεις αστέρια στα τραγούδια σου.',
+    ratingsSaveFailed: 'Δεν ήταν δυνατή η αποθήκευση των επιλογών βαθμολογίας',
+    start: 'Έναρξη',
+    started: 'Ξεκίνησε',
+    startFailed: 'Δεν ξεκίνησε η εργασία',
+    doctorBusy: 'Το Doctor είναι απασχολημένο. Δοκιμάστε ξανά σε λίγο.',
+    recentTitle: 'Πρόσφατα',
+    nothingRecent: 'Καμία εργασία ακόμη.',
+    stateDone: 'Ολοκληρώθηκε',
+    stateFailed: 'Απέτυχε',
+    stateStopped: 'Σταμάτησε',
+    boardTitle: 'Ουρά',
+    pauseQueue: 'Παύση ουράς',
+    resumeQueue: 'Συνέχεια ουράς',
+    pausedHint:
+      'Η ουρά είναι σε παύση. Η εργασία που εκτελείται τελειώνει και μετά δεν ξεκινά τίποτα νέο μέχρι να συνεχίσετε.',
+    heldLowMemory:
+      'Σε αναμονή: λίγη μνήμη. Η ουρά συνεχίζει όταν το επιτρέψει η μνήμη.',
+    nothingQueued: 'Δεν εκτελείται ούτε περιμένει τίποτα.',
+    next: 'Επόμενη',
+    moveUp: 'Μετακίνηση πάνω',
+    moveDown: 'Μετακίνηση κάτω',
+    moveFailed: 'Δεν ήταν δυνατή η μετακίνηση. Ίσως έχει ήδη ξεκινήσει.',
+    pauseFailed: 'Δεν ήταν δυνατή η αλλαγή της ουράς',
+    focusTitle: 'Λειτουργία εστίασης',
+    focusHint:
+      'Βάζει σε παύση τις κανονικές λήψεις και τους ελέγχους παρακολούθησης και δίνει όλες τις θέσεις λήψης στην εργασία που εκτελείται. Απενεργοποιείται μόνη της όταν αδειάσει η ουρά.',
+    focusOn:
+      'Οι κανονικές λήψεις και οι έλεγχοι παρακολούθησης περιμένουν. Η εστίαση απενεργοποιείται όταν αδειάσει η ουρά.',
+    focusNoJob:
+      'Οι λήψεις περιμένουν. Βάλτε μια εργασία στην ουρά για να ξεκινήσει ή απενεργοποιήστε την εστίαση.',
+    focusStaysPaused: 'Μετά οι λήψεις μένουν σε παύση, όπως ήταν.',
+    focusFailed: 'Δεν ήταν δυνατή η αλλαγή της λειτουργίας εστίασης',
+    queuedAfter: 'Σε αναμονή: εκτελείται μετά το {title}',
+    skippedBecause: 'Δεν εκτελέστηκε: {reason}',
+    stateSkipped: 'Παραλείφθηκε',
+    stateInterrupted: 'Σταμάτησε από επανεκκίνηση',
+    alsoRunning: 'Εκτελούνται επίσης, εκτός ουράς',
+    causeFailed: 'Το «{title}» απέτυχε',
+    causeStopped: 'Το «{title}» σταμάτησε',
+    startRunning: 'Εκτελείται',
+    startWaiting: 'Σε αναμονή',
+    sectionRunning: 'Εκτελείται {percent}%',
+    sectionPaused: 'Σε παύση {percent}%',
+    sectionPausedShort: 'Σε παύση',
+    sectionQueued: 'Σε αναμονή, #{position}',
+    sectionLoudness: 'Ένταση ήχου',
+    sectionRatings: 'Βαθμολογίες από το Deezer',
+    sectionArtistPictures: 'Εικόνες καλλιτεχνών',
+    sharpenHint:
+      'Αντικαθιστά μικρές, κενές ή λάθος σχήματος φωτογραφίες και banner καλλιτεχνών με σαφώς πιο ευκρινείς, όταν κάποια από τις υπηρεσίες του καλλιτέχνη έχει. Εικόνες που επιλέξατε ή ανεβάσατε εσείς δεν πειράζονται ποτέ.',
+    sharpenLast: 'Τελευταία εκτέλεση: {when} · {state}',
+    sharpenNever: 'Καμία εκτέλεση στη λίστα με τις πρόσφατες.',
+    sharpenNow: 'Όξυνση τώρα',
+    sharpenDaily: 'Εκτελείται αυτόματα μία φορά την ημέρα.',
+    settingOn: 'Ενεργό',
+    settingOff: 'Ανενεργό',
+    sectionAiHelper: 'Βοηθός AI',
+    sectionsNav: 'Ενότητες συντήρησης',
+    sectionBusy: 'Εκτελείται ή περιμένει',
+    sectionUpgradeCount: {
+      one: '{count} τραγούδι μπορεί να βελτιωθεί',
+      other: '{count} τραγούδια μπορούν να βελτιωθούν',
+    },
+    sectionYoutubeCount: {
+      one: '{count} χωρίς αντίγραφο από το slskd',
+      other: '{count} χωρίς αντίγραφο από το slskd',
+    },
+    sectionLowBitrateCount: {
+      one: '{count} τραγούδι χαμηλού bitrate',
+      other: '{count} τραγούδια χαμηλού bitrate',
+    },
+    sectionDoctorCount: {
+      one: '{count} πρόβλημα βρέθηκε',
+      other: '{count} προβλήματα βρέθηκαν',
+    },
+    doctorAiWaiting: {
+      one: 'Ο βοηθός AI έχει {count} πρόταση',
+      other: 'Ο βοηθός AI έχει {count} προτάσεις',
+    },
+    editInSettings: 'Αλλαγή στις Ρυθμίσεις',
   },
   admin: {
     title: 'Διαχείριση',
@@ -358,17 +577,35 @@ export default {
     cardHint: 'Πηγές, αρχεία, χρήστες, δραστηριότητα και κατάσταση διακομιστή.',
     period: 'Περίοδος',
     periodHint: 'Ακροάσεις όλων των λογαριασμών, σε όλες τις συσκευές.',
-    days: { one: '{count} ημέρα', other: '{count} ημέρες' },
+    days: {
+      one: '{count} ημέρα',
+      other: '{count} ημέρες',
+    },
     tilePlays: 'Ακροάσεις',
     tileListeners: 'Ακροατές',
     tileLibrary: 'Τραγούδια στον διακομιστή',
     tileQueue: 'Λήψεις σε εξέλιξη',
-    accounts: { one: '{count} λογαριασμός', other: '{count} λογαριασμοί' },
-    artists: { one: '{count} καλλιτέχνης', other: '{count} καλλιτέχνες' },
-    failed: { one: '{count} αποτυχία', other: '{count} αποτυχίες' },
+    accounts: {
+      one: '{count} λογαριασμός',
+      other: '{count} λογαριασμοί',
+    },
+    artists: {
+      one: '{count} καλλιτέχνης',
+      other: '{count} καλλιτέχνες',
+    },
+    failed: {
+      one: '{count} αποτυχία',
+      other: '{count} αποτυχίες',
+    },
     noFailures: 'Καμία αποτυχία',
-    plays: { one: '{count} ακρόαση', other: '{count} ακροάσεις' },
-    listeners: { one: '{count} ακροατής', other: '{count} ακροατές' },
+    plays: {
+      one: '{count} ακρόαση',
+      other: '{count} ακροάσεις',
+    },
+    listeners: {
+      one: '{count} ακροατής',
+      other: '{count} ακροατές',
+    },
     minutes: '{count} λεπτά',
     hours: '{count} ώρ.',
     chartTitle: 'Ακροάσεις ανά ημέρα',
@@ -410,6 +647,7 @@ export default {
     search: 'Αναζήτηση',
     library: 'Βιβλιοθήκη',
     queue: 'Ουρά',
+    maintenance: 'Συντήρηση',
     monitor: 'Παρακολούθηση',
     discover: 'Ανακάλυψη',
     stats: 'Στατιστικά',
@@ -421,6 +659,8 @@ export default {
     forward: 'Εμπρός',
     collapse: 'Σύμπτυξη πλευρικής στήλης',
     expand: 'Ανάπτυξη πλευρικής στήλης',
+    resize: 'Αλλαγή μεγέθους πλευρικής στήλης',
+    resizeHint: 'Σύρετε για αλλαγή μεγέθους · διπλό κλικ για επαναφορά',
     updateAvailable: 'Διαθέσιμη ενημέρωση {version}',
     signOut: 'Αποσύνδεση',
     signOutAs: 'Αποσύνδεση ({name})',
@@ -536,6 +776,32 @@ export default {
     showAllSongs: 'Εμφάνιση και των {count} τραγουδιών',
     recent: 'Πρόσφατες αναζητήσεις',
     inLibrary: 'Στη βιβλιοθήκη',
+    videos: 'Βίντεο κλιπ',
+    showAllVideos: 'Εμφάνιση και των {count} βίντεο',
+    videoOfficial: 'Επίσημο',
+    videoViews: '{views} προβολές',
+    videoPreview: 'Δες το {name}',
+    videoPreviewLoading: 'Ετοιμάζεται η προεπισκόπηση…',
+    videoPreviewFailed: 'Η προεπισκόπηση δεν φόρτωσε',
+    videoSave: 'Αποθήκευση βίντεο',
+    videoSaveHint:
+      'Αποθηκεύεται δίπλα στο «{title}» στη βιβλιοθήκη σου και εμφανίζεται στο «Παίζει τώρα» όσο παίζει.',
+    videoReplace: 'Αντικατάσταση βίντεο',
+    videoReplaceHint:
+      'Το «{title}» έχει ήδη βίντεο κλιπ: αυτό παίρνει τη θέση του.',
+    videoDownloadSong: 'Λήψη τραγουδιού + βίντεο',
+    videoDownloadSongHint:
+      'Αυτό το τραγούδι δεν είναι ακόμη στη βιβλιοθήκη σου: το Castify το κατεβάζει και μετά αποθηκεύει αυτό το βίντεο δίπλα του.',
+    videoSaved: 'Το βίντεο αποθηκεύτηκε',
+    videoSavedHint:
+      'Αυτό είναι το βίντεο κλιπ που αποθηκεύτηκε με το «{title}».',
+    videoTaken: 'Έχει βίντεο',
+    videoTakenHint:
+      'Το «{title}» έχει ήδη βίντεο κλιπ. Μόνο ένας διαχειριστής μπορεί να το αντικαταστήσει.',
+    videoQueued: 'Στην ουρά',
+    videoQueuedHint:
+      'Το τραγούδι είναι στην ουρά λήψεων· αυτό το βίντεο αποθηκεύεται δίπλα του μόλις φτάσει.',
+    videoSaving: 'Αποθήκευση βίντεο…',
     legendOnServer: 'Στον διακομιστή σας',
     legendLive: 'Τα υπόλοιπα παίζουν ζωντανά από το YouTube',
     explicit: 'Ακατάλληλο',
@@ -629,9 +895,18 @@ export default {
       playlist: 'Λίστα',
       artist: 'Καλλιτέχνης',
     },
-    releases: { one: '{count} κυκλοφορία', other: '{count} κυκλοφορίες' },
-    downloadAll: { one: 'Λήψη', other: 'Λήψη και των {count}' },
-    downloadNew: { one: 'Λήψη {count} νέου', other: 'Λήψη {count} νέων' },
+    releases: {
+      one: '{count} κυκλοφορία',
+      other: '{count} κυκλοφορίες',
+    },
+    downloadAll: {
+      one: 'Λήψη',
+      other: 'Λήψη και των {count}',
+    },
+    downloadNew: {
+      one: 'Λήψη {count} νέου',
+      other: 'Λήψη {count} νέων',
+    },
     redownloadAll: 'Λήψη όλων ξανά',
     downloadAsAlbum: 'Λήψη ως άλμπουμ',
     downloadAsAlbumHint:
@@ -793,9 +1068,18 @@ export default {
     tabFailed: 'Αποτυχημένα',
     tabMissing: 'Λείπουν ακόμα',
     tabAll: 'Όλα',
-    countActive: { one: '{count} σε λήψη', other: '{count} σε λήψη' },
-    countQueued: { one: '{count} σε αναμονή', other: '{count} σε αναμονή' },
-    countFailed: { one: '{count} απέτυχε', other: '{count} απέτυχαν' },
+    countActive: {
+      one: '{count} σε λήψη',
+      other: '{count} σε λήψη',
+    },
+    countQueued: {
+      one: '{count} σε αναμονή',
+      other: '{count} σε αναμονή',
+    },
+    countFailed: {
+      one: '{count} απέτυχε',
+      other: '{count} απέτυχαν',
+    },
     retryFailed: 'Επανάληψη αποτυχημένων ({count})',
     clearDone: 'Εκκαθάριση ολοκληρωμένων ({count})',
     requestedBy: 'Ζητήθηκε από {name}',
@@ -819,6 +1103,10 @@ export default {
     pausedBody: 'Καμία νέα λήψη δεν θα ξεκινήσει μέχρι τη συνέχιση.',
     pausedKept:
       'Τα τραγούδια σε αναμονή παραμένουν στην ουρά, ακόμη κι αν το Castify επανεκκινηθεί ή ενημερωθεί.',
+    focusTitle: 'Η λειτουργία εστίασης είναι ενεργή',
+    focusBody:
+      'Οι λήψεις και οι έλεγχοι παρακολούθησης περιμένουν μέχρι να αδειάσει η ουρά συντήρησης. Δεν χάνεται τίποτα.',
+    focusResume: 'Τέλος εστίασης και συνέχιση',
     emptyTitle: 'Η ουρά είναι άδεια',
     emptyBody:
       'Αναζήτησε μουσική ή επικόλλησε σύνδεσμο — οι λήψεις εμφανίζονται εδώ.',
@@ -869,6 +1157,21 @@ export default {
     fromWatch: 'Από {name}',
     fromWatchTitle:
       'Η Παρακολούθηση το κατεβάζει για {name}. Άνοιγμα της παρακολούθησης.',
+    queuedBy: {
+      title: 'Τι έβαλε αυτό το τραγούδι στην ουρά',
+      song: 'Μεμονωμένο τραγούδι',
+      playlist: 'Λίστα: {name}',
+      playlistAny: 'Λήψη λίστας',
+      album: 'Άλμπουμ: {name}',
+      albumAny: 'Λήψη άλμπουμ',
+      csv: 'Εισαγωγή CSV: {name}',
+      csvAny: 'Εισαγωγή CSV',
+      doctor: 'Doctor: συμπλήρωση άλμπουμ',
+      backup: 'Επαναφορά αντιγράφου ασφαλείας',
+      replace: 'Αντικατάσταση ήχου',
+      low_bitrate: 'Αναφορά χαμηλού bitrate',
+      app: 'Ζητήθηκε από εφαρμογή μουσικής',
+    },
     watches: 'Λήψεις για παρακολουθήσεις',
     watchesHint:
       'Οι παρακολουθήσεις από τις οποίες προέρχονται τα τραγούδια της ουράς. Ανοίξτε μία για παύση ή διακοπή.',
@@ -888,7 +1191,10 @@ export default {
     bySourceTitle: 'Αποτυχίες, ανά πηγή',
     bySourceHint:
       'Κάθε κομμάτι μετράει μία φορά για κάθε πηγή που δοκιμάστηκε. Μια πηγή που αποτυγχάνει σχεδόν για κάθε κομμάτι δείχνει πρόβλημα στην πηγή, όχι στα κομμάτια.',
-    bySourceSongs: { one: '{count} κομμάτι', other: '{count} κομμάτια' },
+    bySourceSongs: {
+      one: '{count} κομμάτι',
+      other: '{count} κομμάτια',
+    },
     sourcesTried: 'Πηγές που δοκιμάστηκαν',
     sourceNothing: 'Δεν βρέθηκε τίποτα',
     sourceNothingBecause: 'Δεν βρέθηκε τίποτα χρήσιμο',
@@ -910,6 +1216,7 @@ export default {
     noPlaylistsBody: 'Μαζέψτε τα τραγούδια που αγαπάτε σε ένα μέρος.',
     title: 'Βιβλιοθήκη',
     tracks: 'Κομμάτια',
+    videos: 'Βίντεο',
     albums: 'Άλμπουμ',
     artists: 'Καλλιτέχνες',
     playlists: 'Λίστες',
@@ -955,7 +1262,10 @@ export default {
     selectTrack: 'Επιλογή {title}',
     select: 'Επιλογή',
     deselect: 'Αποεπιλογή',
-    selectedCount: { one: '{count} επιλεγμένο', other: '{count} επιλεγμένα' },
+    selectedCount: {
+      one: '{count} επιλεγμένο',
+      other: '{count} επιλεγμένα',
+    },
     clearSelection: 'Εκκαθάριση επιλογής',
     downloadZip: 'Λήψη ως ZIP',
     saveToDevice: 'Αποθήκευση σε αυτή τη συσκευή',
@@ -1012,7 +1322,10 @@ export default {
     scanning: 'Σάρωση της βιβλιοθήκης σας',
     scanProgress: '{done} από {total} κομμάτια ελέγχθηκαν',
     scanResult: 'Αποτέλεσμα σάρωσης',
-    libraryCount: { one: '{count} κομμάτι', other: '{count} κομμάτια' },
+    libraryCount: {
+      one: '{count} κομμάτι',
+      other: '{count} κομμάτια',
+    },
     librarySize: 'Μέγεθος βιβλιοθήκης',
     nothingTitle: 'Δεν υπάρχει τίποτα για αναβάθμιση',
     nothingBody:
@@ -1035,7 +1348,10 @@ export default {
     metadata: 'Ανανέωση ετικετών',
     metadataHint:
       'Συμπληρώνει άλμπουμ, καλλιτέχνη άλμπουμ, ημερομηνία έκδοσης και αριθμό κομματιού από το Spotify. Μόνο για κομμάτια των οποίων το κομμάτι στο Spotify γνωρίζει ακόμη το Castify.',
-    tracksAffected: { one: '{count} κομμάτι', other: '{count} κομμάτια' },
+    tracksAffected: {
+      one: '{count} κομμάτι',
+      other: '{count} κομμάτια',
+    },
     options: 'Επιλογές',
     artworkMin: 'Αναβάθμιση εξωφύλλων κάτω από',
     artworkMinHint:
@@ -1048,7 +1364,10 @@ export default {
     recheck: 'Να μην ελεγχθεί ξανά ένα κομμάτι για',
     recheckHint:
       'Ένα κομμάτι που ελέγχθηκε πρόσφατα παραλείπεται στην επόμενη σάρωση. Ένα νεότερο Castify ελέγχει πάντα όλα από την αρχή.',
-    recheckDays: { one: '{count} ημέρα', other: '{count} ημέρες' },
+    recheckDays: {
+      one: '{count} ημέρα',
+      other: '{count} ημέρες',
+    },
     recheckNever: 'Έλεγχος πάντα σε όλα τα κομμάτια',
     start: 'Έναρξη',
     startCount: {
@@ -1073,7 +1392,7 @@ export default {
       'Προσθέτει το ISRC της ηχογράφησης σε αρχεία χωρίς αυτό, μόνο όταν το Deezer το επιβεβαιώνει χωρίς αμφιβολία.',
     isrcQuickTitle: 'ISRC για παλαιότερα τραγούδια',
     isrcQuickHint:
-      'Τα τραγούδια που κατέβηκαν πριν το Downtify γράφει ISRC δεν έχουν. Το ISRC είναι ο κωδικός της ίδιας της ηχογράφησης: με αυτόν το Downtify εντοπίζει διπλότυπα και ο κάδος μουσικής αναγνωρίζει ένα αρχείο. Προστίθενται μόνο κωδικοί που το Deezer επιβεβαιώνει χωρίς αμφιβολία (ίδιος καλλιτέχνης και τίτλος, διάρκεια με απόκλιση έως 3 δευτερόλεπτα)· όλα τα άλλα αρχεία μένουν ακριβώς όπως είναι. Αναζητήστε τους πρώτα για να δείτε τη λίστα.',
+      'Τα τραγούδια που κατέβηκαν πριν το Castify γράφει ISRC δεν έχουν. Το ISRC είναι ο κωδικός της ίδιας της ηχογράφησης: με αυτόν το Castify εντοπίζει διπλότυπα και ο κάδος μουσικής αναγνωρίζει ένα αρχείο. Προστίθενται μόνο κωδικοί που το Deezer επιβεβαιώνει χωρίς αμφιβολία (ίδιος καλλιτέχνης και τίτλος, διάρκεια με απόκλιση έως 3 δευτερόλεπτα)· όλα τα άλλα αρχεία μένουν ακριβώς όπως είναι. Αναζητήστε τους πρώτα για να δείτε τη λίστα.',
     isrcLookupButton: 'Αναζήτηση ISRC (δεν γράφει τίποτα)',
     isrcAddButton: 'Προσθήκη ISRC',
     acoustid: 'Προσθήκη ISRC από τον ήχο',
@@ -1127,7 +1446,7 @@ export default {
     loadFailed: 'Δεν ήταν δυνατή η φόρτωση των στατιστικών σας.',
     startsNowTitle: 'Τα στατιστικά ακρόασής σας ξεκινούν τώρα',
     startsNowBody:
-      'Το Downtify δεν κρατούσε ποια τραγούδια παίξατε πριν, οπότε οι αναπαραγωγές μετρούν από τώρα: ένα τραγούδι μετρά μόλις παίξει το μισό του (ή τέσσερα λεπτά). Οι λήψεις σας μετρούν από την αρχή.',
+      'Το Castify δεν κρατούσε ποια τραγούδια παίξατε πριν, οπότε οι αναπαραγωγές μετρούν από τώρα: ένα τραγούδι μετρά μόλις παίξει το μισό του (ή τέσσερα λεπτά). Οι λήψεις σας μετρούν από την αρχή.',
     tilePlays: 'Αναπαραγωγές',
     tileTime: 'Χρόνος ακρόασης',
     tileSongs: 'Τραγούδια',
@@ -1149,7 +1468,10 @@ export default {
     genresTitle: 'Είδη',
     genresHint: 'Οι αναπαραγωγές σας ανά είδος κάθε τραγουδιού.',
     noGenres: 'Κανένα από τα τραγούδια που παίξατε δεν έχει ετικέτα είδους.',
-    otherGenres: { one: '{count} ακόμη είδος', other: '{count} ακόμη είδη' },
+    otherGenres: {
+      one: '{count} ακόμη είδος',
+      other: '{count} ακόμη είδη',
+    },
     noGenre: {
       one: '{count} αναπαραγωγή χωρίς είδος',
       other: '{count} αναπαραγωγές χωρίς είδος',
@@ -1158,8 +1480,14 @@ export default {
     downloadsHint:
       'Τραγούδια που κατεβάσατε σε αυτό το διάστημα και είναι ακόμη στη βιβλιοθήκη, ανά καλλιτέχνη.',
     noDownloads: 'Δεν κατεβάσατε τίποτα σε αυτό το διάστημα.',
-    plays: { one: '{count} αναπαραγωγή', other: '{count} αναπαραγωγές' },
-    songs: { one: '{count} τραγούδι', other: '{count} τραγούδια' },
+    plays: {
+      one: '{count} αναπαραγωγή',
+      other: '{count} αναπαραγωγές',
+    },
+    songs: {
+      one: '{count} τραγούδι',
+      other: '{count} τραγούδια',
+    },
     trackedSince:
       'Οι αναπαραγωγές μετρούν από {date}. Μόνο εσείς βλέπετε τα στατιστικά σας.',
     clear: 'Διαγραφή στατιστικών',
@@ -1168,6 +1496,58 @@ export default {
       'Τα τραγούδια που παίξατε ξεχνιούνται και τα στατιστικά ακρόασης ξεκινούν ξανά από το μηδέν. Οι λήψεις σας και το ιστορικό ακρόασης της Ανακάλυψης μένουν ως έχουν.',
     cleared: 'Τα στατιστικά διαγράφηκαν',
     clearFailed: 'Δεν ήταν δυνατή η διαγραφή των στατιστικών σας.',
+  },
+  yearRecap: {
+    title: 'Η χρονιά σας στη μουσική',
+    cardTitle: 'Το {year} σας στη μουσική',
+    cardBody:
+      'Οι κορυφαίοι καλλιτέχνες, τα τραγούδια και τα είδη σας, και πόσο ακούσατε.',
+    subtitle: 'Οι αναπαραγωγές σας από {from} έως {to}.',
+    year: 'Έτος',
+    share: 'Κοινοποίηση',
+    loading: 'Φόρτωση της χρονιάς σας στη μουσική',
+    loadFailed: 'Δεν ήταν δυνατή η φόρτωση της χρονιάς σας στη μουσική.',
+    since: 'Από {date}',
+    sinceBody:
+      'Το Castify άρχισε να μετρά τα τραγούδια που ακούτε στις {date}, οπότε η χρονιά σας ξεκινά από εκεί.',
+    emptyTitle: 'Καμία αναπαραγωγή το {year}',
+    emptyBody:
+      'Ένα τραγούδι μετράει όταν παιχτεί το μισό του (ή τέσσερα λεπτά).',
+    minutesListened: 'Λεπτά ακρόασης',
+    listeningTime: '{time} μουσικής',
+    tileAlbums: 'Άλμπουμ',
+    topArtist: 'Κορυφαίος καλλιτέχνης',
+    topGenre: 'Κορυφαίο είδος',
+    topGenres: 'Κορυφαία είδη',
+    monthsTitle: 'Μήνα με τον μήνα',
+    biggestMonth: 'Πιο δυνατός μήνας',
+    busiestDay: 'Πιο δυνατή μέρα',
+    firstSong: 'Πρώτο τραγούδι της χρονιάς',
+    streak: 'Μεγαλύτερο σερί',
+    streakDays: {
+      one: '{count} μέρα στη σειρά',
+      other: '{count} μέρες στη σειρά',
+    },
+    newArtists: 'Νέοι για εσάς',
+    newArtistsBody: {
+      one: 'καλλιτέχνης που ακούσατε για πρώτη φορά',
+      other: 'καλλιτέχνες που ακούσατε για πρώτη φορά',
+    },
+    noNewArtists: 'Κανένας καλλιτέχνης δεν ήταν νέος για εσάς φέτος.',
+    privateNote:
+      'Μόνο εσείς βλέπετε αυτή τη σελίδα. Η εικόνα για κοινοποίηση δημιουργείται στο πρόγραμμα περιήγησής σας.',
+    shareTitle: 'Κοινοποιήστε τη χρονιά σας',
+    shareBody:
+      'Η εικόνα δημιουργείται εδώ, στο πρόγραμμα περιήγησής σας: τίποτα δεν στέλνεται πουθενά, εκτός αν την κοινοποιήσετε.',
+    formatStory: 'Story',
+    formatSquare: 'Τετράγωνο',
+    saveImage: 'Αποθήκευση εικόνας',
+    making: 'Δημιουργία της εικόνας σας',
+    makeFailed: 'Δεν ήταν δυνατή η δημιουργία της εικόνας.',
+    shareFailed: 'Δεν ήταν δυνατή η κοινοποίηση της εικόνας.',
+    cardHeading: 'Το {year} μου στη μουσική',
+    cardMinutes: 'λεπτά ακρόασης',
+    imageAlt: 'Το {year} σας στη μουσική, ως εικόνα',
   },
   usage: {
     title: 'Χώρος και χρήση',
@@ -1313,10 +1693,22 @@ export default {
           'Μόνο {count} ημέρες ιστορικού μέχρι στιγμής, οπότε είναι πρόχειρη εκτίμηση.',
       },
       span: {
-        day: { one: '{count} ημέρα', other: '{count} ημέρες' },
-        week: { one: '{count} εβδομάδα', other: '{count} εβδομάδες' },
-        month: { one: '{count} μήνα', other: '{count} μήνες' },
-        year: { one: '{count} χρόνο', other: '{count} χρόνια' },
+        day: {
+          one: '{count} ημέρα',
+          other: '{count} ημέρες',
+        },
+        week: {
+          one: '{count} εβδομάδα',
+          other: '{count} εβδομάδες',
+        },
+        month: {
+          one: '{count} μήνα',
+          other: '{count} μήνες',
+        },
+        year: {
+          one: '{count} χρόνο',
+          other: '{count} χρόνια',
+        },
       },
       usualPace: 'Συνηθισμένος ρυθμός',
       recentPace: {
@@ -1354,6 +1746,26 @@ export default {
     unmarkedCompilation: 'Το άλμπουμ δεν είναι πλέον Διάφοροι καλλιτέχνες',
     compilationPartial: 'Ορισμένα κομμάτια δεν ήταν δυνατό να αλλάξουν',
     compilationFailed: 'Δεν ήταν δυνατή η αλλαγή του άλμπουμ',
+  },
+  completeAlbum: {
+    menu: 'Ολοκλήρωση άλμπουμ',
+    title: 'Ολοκλήρωση άλμπουμ',
+    body: 'Κατέβασε τα κομμάτια που λείπουν από αυτό το άλμπουμ. Δεν γίνεται καμία λήψη πριν επιβεβαιώσεις.',
+    loading: 'Αναζήτηση του άλμπουμ…',
+    owned: '{owned} από {total} στη βιβλιοθήκη σου',
+    edition: 'Έκδοση',
+    complete: 'Είναι ήδη πλήρες: έχεις όλα τα κομμάτια αυτής της έκδοσης.',
+    partial:
+      'Δεν ήταν δυνατή η ανάγνωση ορισμένων εκδόσεων. Δοκίμασε ξανά αργότερα για να τις δεις όλες.',
+    inLibrary: 'Στη βιβλιοθήκη σου',
+    download: {
+      one: 'Λήψη {count} κομματιού',
+      other: 'Λήψη {count} κομματιών',
+    },
+    notFound: 'Το Castify δεν βρήκε αυτό το άλμπουμ',
+    notFoundBody:
+      'Ούτε το Deezer ούτε το YouTube Music έχουν το {album} ({artist}). Μπορείς πάντως να αναζητήσεις τα κομμάτια του στο YouTube Music.',
+    failed: 'Δεν ήταν δυνατή η αναζήτηση του άλμπουμ',
   },
   artist: {
     guest: 'Συμμετοχή',
@@ -1463,7 +1875,10 @@ export default {
     },
     notFound: 'Η λίστα δεν βρέθηκε',
     progress: '{have} από {total} κατεβασμένα',
-    missingShort: { one: 'λείπει {count}', other: 'λείπουν {count}' },
+    missingShort: {
+      one: 'λείπει {count}',
+      other: 'λείπουν {count}',
+    },
     missingTitle: {
       one: '{count} κομμάτι δεν έχει κατέβει ακόμα',
       other: '{count} κομμάτια δεν έχουν κατέβει ακόμα',
@@ -1490,7 +1905,10 @@ export default {
       one: 'Λήψη {count} που λείπει',
       other: 'Λήψη {count} που λείπουν',
     },
-    downloading: { one: '{count} σε λήψη', other: '{count} σε λήψη' },
+    downloading: {
+      one: '{count} σε λήψη',
+      other: '{count} σε λήψη',
+    },
     complete: 'Πλήρης',
     watch: 'Παρακολούθηση νέων κομματιών',
     openSource: 'Άνοιγμα αρχικής λίστας',
@@ -1585,8 +2003,8 @@ export default {
     karaoke: 'Καραόκε',
     karaokeWindow: 'Άνοιγμα σε νέο παράθυρο',
     karaokeWindowBlocked:
-      'Το πρόγραμμα περιήγησης απέκλεισε το νέο παράθυρο. Επιτρέψτε τα αναδυόμενα παράθυρα για το Downtify και δοκιμάστε ξανά.',
-    karaokeWaiting: 'Αναμονή για τραγούδι από το κύριο παράθυρο του Downtify',
+      'Το πρόγραμμα περιήγησης απέκλεισε το νέο παράθυρο. Επιτρέψτε τα αναδυόμενα παράθυρα για το Castify και δοκιμάστε ξανά.',
+    karaokeWaiting: 'Αναμονή για τραγούδι από το κύριο παράθυρο του Castify',
     fullscreen: 'Πλήρης οθόνη',
     details: 'Λεπτομέρειες',
     playing: 'Παίζει',
@@ -1608,7 +2026,6 @@ export default {
       artist: 'Αναπαραγωγή από καλλιτέχνη',
       library: 'Αναπαραγωγή από τη βιβλιοθήκη σου',
       search: 'Αναπαραγωγή από αναζήτηση',
-
       podcast: 'Αναπαραγωγή από podcast',
     },
     goToAlbum: 'Άλμπουμ',
@@ -1637,7 +2054,10 @@ export default {
     loadingSong: 'Φόρτωση…',
     stillLoading: 'Φορτώνει ακόμα…',
     sleepTimer: 'Χρονοδιακόπτης ύπνου',
-    sleepMinutes: { one: 'Σε {count} λεπτό', other: 'Σε {count} λεπτά' },
+    sleepMinutes: {
+      one: 'Σε {count} λεπτό',
+      other: 'Σε {count} λεπτά',
+    },
     sleepEndOfTrack: 'Στο τέλος του κομματιού',
     sleepEndOfTrackShort: 'Τέλος κομματιού',
     sleepOff: 'Απενεργοποίηση χρονοδιακόπτη',
@@ -1679,7 +2099,10 @@ export default {
     selectDone: 'Τέλος',
     selectAllShown: 'Επιλογή όλων των εμφανιζόμενων',
     selectWatch: 'Επιλογή {name}',
-    selectedCount: { one: '{count} επιλεγμένο', other: '{count} επιλεγμένα' },
+    selectedCount: {
+      one: '{count} επιλεγμένο',
+      other: '{count} επιλεγμένα',
+    },
     selectRangeHint: 'Shift+κλικ για επιλογή εύρους',
     bulkInterval: 'Αλλαγή ελέγχων σε…',
     bulkUpdated: {
@@ -1698,7 +2121,11 @@ export default {
     resetTableColumns: 'Επαναφορά στηλών',
     releaseTypes: 'Λήψη',
     releaseTypesAtLeastOne: 'Κρατήστε τουλάχιστον ένα είδος κυκλοφορίας',
-    release: { album: 'Άλμπουμ', single: 'Single', ep: 'EP' },
+    release: {
+      album: 'Άλμπουμ',
+      single: 'Single',
+      ep: 'EP',
+    },
     newOnly: 'Μόνο νέες κυκλοφορίες',
     newOnlyHint:
       'Παραλείπει ό,τι έχει ήδη κυκλοφορήσει ο καλλιτέχνης· κατεβαίνει μόνο ό,τι βγει αφού αρχίσετε να τον παρακολουθείτε.',
@@ -1721,8 +2148,14 @@ export default {
     filterArtists: 'Καλλιτέχνες',
     filterWanted: 'Επιθυμητά',
     wantedSummary: 'Λείπουν: {songs} σε {releases}',
-    wantedSongs: { one: '{count} τραγούδι', other: '{count} τραγούδια' },
-    wantedReleases: { one: '{count} κυκλοφορία', other: '{count} κυκλοφορίες' },
+    wantedSongs: {
+      one: '{count} τραγούδι',
+      other: '{count} τραγούδια',
+    },
+    wantedReleases: {
+      one: '{count} κυκλοφορία',
+      other: '{count} κυκλοφορίες',
+    },
     wantedUpcoming: '{count} ανακοινωμένα',
     wantedUnchecked: {
       one: '{count} κυκλοφορία δεν έχει ελεγχθεί ακόμη',
@@ -1748,7 +2181,10 @@ export default {
       one: 'Τέλος: {count} καλλιτέχνης',
       other: 'Τέλος: {count} καλλιτέχνες',
     },
-    wantedFailed: { one: '{count} απέτυχε', other: '{count} απέτυχαν' },
+    wantedFailed: {
+      one: '{count} απέτυχε',
+      other: '{count} απέτυχαν',
+    },
     wantedSkipped: {
       one: '{count} παραλείφθηκε',
       other: '{count} παραλείφθηκαν',
@@ -1758,7 +2194,10 @@ export default {
     wantedStoppingCheck: 'Διακοπή…',
     wantedBusy: 'Εκτελείται ήδη έλεγχος όλων ή λήψη όλων.',
     wantedNotChecked: 'Δεν έχουν ελεγχθεί ακόμη: {names}',
-    wantedMore: { one: 'και {count} ακόμη', other: 'και {count} ακόμη' },
+    wantedMore: {
+      one: 'και {count} ακόμη',
+      other: 'και {count} ακόμη',
+    },
     wantedUncheckedBadge: 'Δεν έχει ελεγχθεί ακόμη',
     wantedEmpty:
       'Δεν λείπει τίποτα: κάθε καλλιτέχνης που παρακολουθείς είναι πλήρης.',
@@ -1780,24 +2219,42 @@ export default {
     kindPlaylist: 'Λίστα',
     kindArtist: 'Καλλιτέχνης',
     never: 'Δεν έχει ελεγχθεί',
-    releases: { one: '{count} κυκλοφορία', other: '{count} κυκλοφορίες' },
+    releases: {
+      one: '{count} κυκλοφορία',
+      other: '{count} κυκλοφορίες',
+    },
     pause: 'Παύση',
     resume: 'Συνέχιση',
     stop: 'Διακοπή παρακολούθησης',
     watched: 'Παρακολουθείται',
     personalMixTitle: 'Ένα μείγμα του Spotify φτιαγμένο για έναν ακροατή',
     personalMixBody:
-      'Τα Daily Mix, το Discover Weekly, το Release Radar και οι άλλες λίστες «φτιαγμένες για εσένα» του Spotify δείχνουν τα τραγούδια σας μόνο σε εσάς, όταν είστε συνδεδεμένοι. Το Downtify διαβάζει το Spotify χωρίς λογαριασμό, οπότε παίρνει την έκδοση που δείχνει το Spotify σε όποιον δεν έχει συνδεθεί, συχνά με εντελώς διαφορετικά τραγούδια. Για να κρατήσετε τη δική σας έκδοση, αντιγράψτε τα τραγούδια σε μια δική σας λίστα στο Spotify και χρησιμοποιήστε αυτή.',
+      'Τα Daily Mix, το Discover Weekly, το Release Radar και οι άλλες λίστες «φτιαγμένες για εσένα» του Spotify δείχνουν τα τραγούδια σας μόνο σε εσάς, όταν είστε συνδεδεμένοι. Το Castify διαβάζει το Spotify χωρίς λογαριασμό, οπότε παίρνει την έκδοση που δείχνει το Spotify σε όποιον δεν έχει συνδεθεί, συχνά με εντελώς διαφορετικά τραγούδια. Για να κρατήσετε τη δική σας έκδοση, αντιγράψτε τα τραγούδια σε μια δική σας λίστα στο Spotify και χρησιμοποιήστε αυτή.',
     personalMixWatch: 'Παρακολούθηση ούτως ή άλλως',
     personalMixBadge: 'Προσωπικό μείγμα',
     companionQueued:
       'Το συνοδευτικό Spotify διαβάζει το «{name}» αμέσως μετά, και μετά ελέγχεται',
     openSource: 'Άνοιγμα πρωτοτύπου',
-    everyMinutes: { one: 'Κάθε λεπτό', other: 'Κάθε {count} λεπτά' },
-    everyHours: { one: 'Κάθε ώρα', other: 'Κάθε {count} ώρες' },
-    everyDays: { one: 'Κάθε μέρα', other: 'Κάθε {count} μέρες' },
-    everyWeeks: { one: 'Κάθε εβδομάδα', other: 'Κάθε {count} εβδομάδες' },
-    everyMonths: { one: 'Κάθε μήνα', other: 'Κάθε {count} μήνες' },
+    everyMinutes: {
+      one: 'Κάθε λεπτό',
+      other: 'Κάθε {count} λεπτά',
+    },
+    everyHours: {
+      one: 'Κάθε ώρα',
+      other: 'Κάθε {count} ώρες',
+    },
+    everyDays: {
+      one: 'Κάθε μέρα',
+      other: 'Κάθε {count} μέρες',
+    },
+    everyWeeks: {
+      one: 'Κάθε εβδομάδα',
+      other: 'Κάθε {count} εβδομάδες',
+    },
+    everyMonths: {
+      one: 'Κάθε μήνα',
+      other: 'Κάθε {count} μήνες',
+    },
     urlLabelPlaylist: 'Σύνδεσμος λίστας',
     urlLabelArtist: 'Σύνδεσμος καλλιτέχνη',
     urlPlaceholderPlaylist:
@@ -1809,7 +2266,7 @@ export default {
       'Δες τη φωτογραφία και άνοιξε το προφίλ αν δεν είσαι σίγουρος, μετά ακολούθησε τον σωστό.',
     userLinkTitle: 'Αυτός είναι σύνδεσμος χρήστη Spotify, όχι καλλιτέχνη',
     userLinkBody:
-      'Το open.spotify.com/user/… είναι λογαριασμός ακροατή: οι λίστες που έφτιαξε κάποιος, όχι η μουσική ενός καλλιτέχνη. Το Downtify δεν μπορεί να το παρακολουθεί. Οι κυκλοφορίες ενός καλλιτέχνη είναι στη σελίδα καλλιτέχνη, open.spotify.com/artist/…, που έχει κάθε καλλιτέχνης με μουσική στο Spotify.',
+      'Το open.spotify.com/user/… είναι λογαριασμός ακροατή: οι λίστες που έφτιαξε κάποιος, όχι η μουσική ενός καλλιτέχνη. Το Castify δεν μπορεί να το παρακολουθεί. Οι κυκλοφορίες ενός καλλιτέχνη είναι στη σελίδα καλλιτέχνη, open.spotify.com/artist/…, που έχει κάθε καλλιτέχνης με μουσική στο Spotify.',
     userLinkYours: 'Ο σύνδεσμός σου',
     userLinkArtist: 'Σύνδεσμος καλλιτέχνη',
     userLinkHint:
@@ -1949,11 +2406,59 @@ export default {
       not_own: 'Συμμετοχή ή bootleg',
     },
   },
+  reconcile: {
+    heldTitle:
+      '{count} τραγούδια που λήφθηκαν λείπουν από τους φακέλους της βιβλιοθήκης',
+    heldBody:
+      'Αυτό είναι μεγάλο μέρος των {checked} τραγουδιών που κατέβασαν οι παρακολουθήσεις, οπότε το Castify δεν τα ξέχασε: ίσως κάποιος φάκελος μουσικής δεν είναι προσαρτημένος ή προσβάσιμος. Τίποτα δεν κατεβαίνει ξανά μέχρι να αποφασίσετε. Αν ο φάκελος επιστρέψει, αυτό φεύγει στον επόμενο ωριαίο έλεγχο.',
+    heldSample: 'Εμφάνιση των πρώτων {count}',
+    forget: 'Ξέχασέ τα',
+    forgetTitle: 'Να ξεχαστούν {count} τραγούδια που λείπουν;',
+    forgetBody:
+      'Οι παρακολουθήσεις τους θα τα κατεβάσουν ξανά στον επόμενο έλεγχο. Κάντε το μόνο αν τα αρχεία έχουν πράγματι χαθεί, όχι αν ένας φάκελος είναι απλώς εκτός σύνδεσης.',
+    forgotten:
+      'Ξεχάστηκαν: {count}. Οι παρακολουθήσεις τους θα τα κατεβάσουν ξανά.',
+    failed: 'Δεν πέτυχε. Είναι ακόμη προσβάσιμο το Castify;',
+    removedTitle:
+      'Τραγούδια που ξεχάστηκαν επειδή λείπει το αρχείο τους ({count})',
+    removedBody:
+      'Μία φορά την ώρα το Castify ελέγχει τα τραγούδια που κατέβασαν οι παρακολουθήσεις. Ένα τραγούδι του οποίου το αρχείο λείπει από όλους τους φακέλους της βιβλιοθήκης ξεχνιέται, και η παρακολούθησή του το κατεβάζει ξανά στον επόμενο έλεγχο.',
+    clear: 'Εκκαθάριση λίστας',
+  },
+  watchProgress: {
+    title: 'Πρόοδος λήψης',
+    titleArtists: 'Παρακολουθούμενοι καλλιτέχνες: πρόοδος λήψης',
+    titlePlaylists: 'Παρακολουθούμενες λίστες: πρόοδος λήψης',
+    colProgress: 'Πρόοδος',
+    done: 'Κατέβηκαν',
+    toGo: 'Απομένουν',
+    failed: 'Απέτυχαν',
+    summary:
+      '{done} από {total} τραγούδια κατέβηκαν · {complete} από {watches} παρακολουθήσεις ολοκληρώθηκαν',
+    tooltip:
+      '{done} από {total} τραγούδια κατέβηκαν · {toGo} απομένουν · {failed} απέτυχαν',
+    failedShort: '{count} απέτυχαν',
+    failedHint:
+      'Καμία πηγή δεν είχε ακόμη αυτά τα τραγούδια. Οι παρακολουθήσεις τα ξαναδοκιμάζουν αργότερα· άνοιξε τη λίστα «Λείπουν ακόμα» στην ουρά για να τα δοκιμάσεις τώρα.',
+    unread: 'Κυκλοφορίες που δεν μετρήθηκαν ακόμη: {count}',
+    unreadHint:
+      'Οι λίστες κομματιών τους δεν έχουν διαβαστεί ακόμη, οπότε το σύνολο μπορεί να μεγαλώσει. Ο «Έλεγχος όλων των καλλιτεχνών» στην καρτέλα «Επιθυμητά» τις διαβάζει χωρίς λήψη.',
+    repeats: 'Τραγούδια που κατέβηκαν πάνω από μία φορά: {count}',
+    repeatsHint:
+      'Λίγα είναι φυσιολογικό (ένα αρχείο που σβήστηκε και κατέβηκε ξανά). Πολλά σε μία παρακολούθηση μπορεί να σημαίνουν ότι κατεβάζει συνεχώς τα ίδια τραγούδια.',
+    filterFailing: 'Τραγούδια που αποτυγχάνουν',
+    sortProgress: 'Πρόοδος',
+    sortFailed: 'Αποτυχημένα τραγούδια',
+    loadFailed: 'Δεν ήταν δυνατή η φόρτωση της προόδου.',
+  },
   watchStats: {
     colActivity: 'Δραστηριότητα',
     colStorage: 'Χώρος',
     period: 'Περίοδος',
-    days: { one: '{count} ημέρα', other: '{count} ημέρες' },
+    days: {
+      one: '{count} ημέρα',
+      other: '{count} ημέρες',
+    },
     totalNew: {
       one: 'Νέα την τελευταία ημέρα',
       other: 'Νέα σε {count} ημέρες',
@@ -2038,14 +2543,20 @@ export default {
     failuresClear: 'Εκκαθάριση',
     failuresClearHint:
       'Η εκκαθάριση ξεκινά τη λίστα από την αρχή μετά από αλλαγή ρύθμισης· όσα αποτυγχάνουν ακόμη επιστρέφουν στον επόμενο έλεγχο.',
-    attempts: { one: '{count} προσπάθεια', other: '{count} προσπάθειες' },
+    attempts: {
+      one: '{count} προσπάθεια',
+      other: '{count} προσπάθειες',
+    },
     lastTried: 'τελευταία προσπάθεια {when}',
     songsTitle: 'Τραγούδια από αυτή την παρακολούθηση',
     songsHint:
       'Τα νεότερα πρώτα, μαζί με όσα έχουν πια φύγει από τη λίστα. Επιλέξτε μερικά για να τα παίξετε, να τα προσθέσετε σε λίστα ή να τα διαγράψετε.',
     filter: {
       all: 'Όλα',
-      recent: { one: 'Τελευταία ημέρα', other: 'Τελευταίες {count} ημέρες' },
+      recent: {
+        one: 'Τελευταία ημέρα',
+        other: 'Τελευταίες {count} ημέρες',
+      },
       downloaded: 'Τα κατέβασε η ίδια',
       linked: 'Ήδη στη βιβλιοθήκη',
       unknown: 'Πριν την καταγραφή',
@@ -2055,6 +2566,92 @@ export default {
       'Εμφανίζονται εδώ μόλις ένας έλεγχος τα κατεβάσει ή τα βρει στη βιβλιοθήκη σας.',
     nextTry: 'επόμενη δοκιμή {when}',
     nextTryNextCheck: 'νέα δοκιμή στον επόμενο έλεγχο',
+  },
+  songDetails: {
+    menu: 'Λεπτομέρειες τραγουδιού',
+    title: 'Λεπτομέρειες τραγουδιού',
+    body: 'Τι έχει αποθηκεύσει το Castify για αυτό το αρχείο και πώς ταιριάζει στο Navidrome.',
+    failed:
+      'Δεν φορτώθηκαν οι λεπτομέρειες. Είναι ακόμη προσβάσιμο το Castify;',
+    fileTitle: 'Αρχείο',
+    stored: 'Αποθηκευμένο ως',
+    onDisk: 'Στον διακομιστή',
+    missing: 'Το αρχείο λείπει',
+    size: 'Μέγεθος',
+    modified: 'Αλλαγή',
+    tagsTitle: 'Ετικέτες στο αρχείο',
+    tag: {
+      title: 'Τίτλος',
+      artists: 'Καλλιτέχνες',
+      album: 'Άλμπουμ',
+      album_artist: 'Καλλιτέχνης άλμπουμ',
+      track_number: 'Κομμάτι',
+      year: 'Έτος',
+      duration: 'Διάρκεια',
+      isrc: 'ISRC',
+    },
+    savedTitle: 'Αποθηκευμένα από το Castify',
+    spotify: 'Κομμάτι Spotify',
+    provider: 'Λήψη από',
+    watches: 'Παρακολουθήσεις',
+    watchCount: {
+      one: 'Σε {count} παρακολούθηση',
+      other: 'Σε {count} παρακολουθήσεις',
+    },
+    contentKey: 'Κλειδί περιεχομένου',
+    none: 'Κανένα',
+    unknown: 'Άγνωστο',
+    navidromeTitle: 'Navidrome',
+    navidromeOff:
+      'Το Navidrome δεν έχει ρυθμιστεί ή ο συγχρονισμός λιστών προς αυτό είναι απενεργοποιημένος.',
+    savedId: 'Αποθηκευμένο αναγνωριστικό:',
+    noSavedId:
+      'Δεν έχει αποθηκευτεί ακόμη αναγνωριστικό τραγουδιού Navidrome για αυτό το αρχείο.',
+    savedBy: {
+      content_key: 'βρέθηκε από το περιεχόμενο του αρχείου',
+      filename: 'βρέθηκε από το όνομα αρχείου',
+      spotify_id: 'βρέθηκε από το αναγνωριστικό Spotify',
+      earlier: 'βρέθηκε νωρίτερα',
+    },
+    check: 'Έλεγχος στο Navidrome τώρα',
+    unreachable:
+      'Δεν ήταν δυνατή η σύνδεση με το Navidrome. Ελέγξτε τη διεύθυνση και τη σύνδεση στις Ρυθμίσεις.',
+    savedFound:
+      'Το αποθηκευμένο αναγνωριστικό είναι ακόμη τραγούδι στο Navidrome: {title}.',
+    savedGone:
+      'Το αποθηκευμένο αναγνωριστικό δεν υπάρχει πια στο Navidrome (μια νέα σάρωση ή ένα μετακινημένο αρχείο αλλάζει τα αναγνωριστικά).',
+    verdict: {
+      matched:
+        'Το Navidrome έχει αυτό το τραγούδι, οπότε οι λίστες μπορούν να το περιλάβουν.',
+      moved:
+        'Το Navidrome έχει αυτό το τραγούδι, με διαφορετικό αναγνωριστικό από το αποθηκευμένο.',
+      savedGone:
+        'Το Navidrome δεν έχει τραγούδι που να ταιριάζει με αυτό το αρχείο.',
+      noMatch:
+        'Το Navidrome βρήκε τραγούδια, αλλά κανένα δεν πέρασε τους παρακάτω ελέγχους.',
+      noResults:
+        'Η αναζήτηση του Navidrome δεν βρήκε τίποτα για αυτό το τραγούδι. Έχει σαρώσει το Navidrome τον φάκελό του;',
+    },
+    method: {
+      path: 'ταίριαξε με τη διαδρομή αρχείου',
+      tags: 'ταίριαξε με ετικέτες και διάρκεια',
+      title_artist: 'ταίριαξε με τίτλο, καλλιτέχνη και διάρκεια',
+      title: 'ταίριαξε με τίτλο και διάρκεια',
+      any: 'ταίριαξε',
+    },
+    searches: 'Αναζητήσεις του Castify',
+    found: {
+      one: '{count} βρέθηκε',
+      other: '{count} βρέθηκαν',
+    },
+    fallback: 'εναλλακτική',
+    offered: 'Τραγούδια που πρότεινε το Navidrome',
+    checks: {
+      path: 'διαδρομή',
+      title: 'τίτλος',
+      artist: 'καλλιτέχνης',
+      length: 'διάρκεια',
+    },
   },
   origin: {
     menu: 'Από πού ήρθε',
@@ -2193,6 +2790,11 @@ export default {
     musicVideoFormatHint:
       'Το MP4 παίζει παντού. Επιλέξτε MKV αν ο διακομιστής πολυμέσων σας εμφανίζει τα βίντεο MP4 ως τραγούδια.',
     searchGroup: 'Αναζήτηση',
+    searchPlaceholder: 'Αναζήτηση ρυθμίσεων',
+    searchLabel: 'Αναζήτηση ρυθμίσεων',
+    searchClear: 'Καθαρισμός αναζήτησης',
+    searchLoading: 'Αναζήτηση…',
+    searchNothing: 'Τίποτα στις ρυθμίσεις δεν ταιριάζει με «{query}»',
     playlistsGroup: 'Λίστες',
     showPublicPlaylists: 'Εμφάνιση δημόσιων λιστών',
     showPublicPlaylistsHint:
@@ -2208,7 +2810,10 @@ export default {
       'Οι χρήστες μπορούν να μοιραστούν έναν σύνδεσμο προς ένα τραγούδι που οποιοσδήποτε μπορεί να ακούσει χωρίς σύνδεση. Όταν είναι ανενεργό, κανένας σύνδεσμος δεν λειτουργεί μέχρι να το ενεργοποιήσετε ξανά.',
     perUserLibrary: 'Κάθε χρήστης έχει τη δική του βιβλιοθήκη',
     perUserLibraryHint:
-      'Οι χρήστες βλέπουν μόνο τα τραγούδια που κατέβασαν, καθώς και αυτά των λιστών που μπορούν να ανοίξουν. Οι διαχειριστές συνεχίζουν να βλέπουν τα πάντα. Τραγούδια που κανείς δεν κατέβασε μέσω του Downtify (προστέθηκαν με το χέρι στον φάκελο) εμφανίζονται τότε μόνο στους διαχειριστές.',
+      'Οι χρήστες βλέπουν μόνο τα τραγούδια που κατέβασαν, καθώς και αυτά των λιστών που μπορούν να ανοίξουν. Οι διαχειριστές συνεχίζουν να βλέπουν τα πάντα. Τραγούδια που κανείς δεν κατέβασε μέσω του Castify (προστέθηκαν με το χέρι στον φάκελο) εμφανίζονται τότε μόνο στους διαχειριστές.',
+    userFolders: 'Ξεχωριστός φάκελος για κάθε χρήστη',
+    userFoldersHint:
+      'Οι νέες λήψεις κάθε χρήστη αποθηκεύονται σε δικό του φάκελο με το όνομά του μέσα στον φάκελο μουσικής, ώστε άλλες εφαρμογές (μια βιβλιοθήκη Navidrome ανά άτομο, για παράδειγμα) να διαβάζουν τη μουσική του καθενός ξεχωριστά. Ένα τραγούδι που έχει ήδη κάποιος άλλος συνδέεται στον φάκελο αντί να κατεβαίνει ξανά. Τα τραγούδια που είναι ήδη στη βιβλιοθήκη μένουν εκεί που είναι.',
     searchAlbums: 'Εμφάνιση άλμπουμ στα αποτελέσματα',
     searchAlbumsHint:
       'Αναζήτηση και άλμπουμ, με επιλογή λήψης ολόκληρου του άλμπουμ.',
@@ -2235,13 +2840,13 @@ export default {
     sourceNeedsSlskd:
       'slskd: δικός σας διακομιστής slskd, συνδεδεμένος στο δωρεάν δίκτυο Soulseek. Χωρίς συνδρομή· η ποιότητα είναι ό,τι μοιράζονται οι χρήστες, συχνά FLAC ή MP3 320.',
     sourceNeedsDeemix:
-      'Deemix: δικός σας διακομιστής Deemix και δικός σας λογαριασμός Deezer. Ένας δωρεάν λογαριασμός παίρνει μόνο MP3 128 kbps· τα MP3 320 και FLAC χρειάζονται πληρωμένο πρόγραμμα Deezer. Το Downtify δεν παρέχει ούτε παρακάμπτει κάποιο.',
+      'Deemix: δικός σας διακομιστής Deemix και δικός σας λογαριασμός Deezer. Ένας δωρεάν λογαριασμός παίρνει μόνο MP3 128 kbps· τα MP3 320 και FLAC χρειάζονται πληρωμένο πρόγραμμα Deezer. Το Castify δεν παρέχει ούτε παρακάμπτει κάποιο.',
     sourceNeedsYoutube:
       'YouTube Music και YouTube: τίποτα για ρύθμιση. Ο ήχος είναι με απώλειες (περίπου 128–160 kbps).',
     sourceNeedsSoundcloud:
       'SoundCloud: τίποτα για ρύθμιση, χωρίς λογαριασμό. Οι ροές είναι συνήθως 128–160 kbps.',
     sourceNeedsCover:
-      'Όποια κι αν είναι η πηγή, το ενσωματωμένο εξώφυλλο είναι αυτό που κατεβάζει το Downtify για το τραγούδι (Ρυθμίσεις → Λήψεις → Μέγεθος εξωφύλλου).',
+      'Όποια κι αν είναι η πηγή, το ενσωματωμένο εξώφυλλο είναι αυτό που κατεβάζει το Castify για το τραγούδι (Ρυθμίσεις → Λήψεις → Μέγεθος εξωφύλλου).',
     deemixTitle: 'Deemix',
     deemixHint:
       'Download from your own Deemix server. Requested quality requires the matching Deezer entitlement.',
@@ -2312,7 +2917,7 @@ export default {
       'Ενεργό: επισήμανση των αρχείων εκεί όπου βρίσκονται και διατήρησή τους. Ανενεργό: αντιγραφή και επισήμανση στον φάκελο λήψεων· η πηγή αφαιρείται μόνο μετά από επιτυχή εισαγωγή. Σε αποτυχία διατηρείται.',
     slskdKeepCover: 'Διατήρηση του εξωφύλλου του αρχείου όταν είναι μεγαλύτερο',
     slskdKeepCoverHint:
-      'Τα κοινόχρηστα αρχεία συχνά έχουν το εξώφυλλο του άλμπουμ σε πλήρες μέγεθος. Ενεργό: ένα αρχείο slskd κρατά το δικό του εξώφυλλο όταν είναι μεγαλύτερο από αυτό που φέρνει το Downtify (Spotify, YouTube Music). Ανενεργό: το εξώφυλλο που φέρνει το αντικαθιστά πάντα.',
+      'Τα κοινόχρηστα αρχεία συχνά έχουν το εξώφυλλο του άλμπουμ σε πλήρες μέγεθος. Ενεργό: ένα αρχείο slskd κρατά το δικό του εξώφυλλο όταν είναι μεγαλύτερο από αυτό που φέρνει το Castify (Spotify, YouTube Music). Ανενεργό: το εξώφυλλο που φέρνει το αντικαθιστά πάντα.',
     youtubeTitle: 'YouTube',
     cookies: 'Cookies YouTube',
     cookiesHint:
@@ -2338,7 +2943,7 @@ export default {
     cookiesSignedOutHint:
       'Το YouTube δεν δέχεται πλέον αυτά τα cookies. Συνδεθείτε στο YouTube σε ιδιωτικό παράθυρο, εξαγάγετε νέο cookies.txt, κλείστε το παράθυρο και ανεβάστε το αρχείο εδώ.',
     cookiesKeepAliveHint:
-      'Το Downtify κρατά αυτά τα cookies συνδεδεμένα ανανεώνοντάς τα κάθε λίγα λεπτά. Εξαγάγετέ τα από ιδιωτικό παράθυρο και κλείστε το μετά: μια ανοιχτή καρτέλα τα ανανεώνει και αποσυνδέει αυτό το αντίγραφο.',
+      'Το Castify κρατά αυτά τα cookies συνδεδεμένα ανανεώνοντάς τα κάθε λίγα λεπτά. Εξαγάγετέ τα από ιδιωτικό παράθυρο και κλείστε το μετά: μια ανοιχτή καρτέλα τα ανανεώνει και αποσυνδέει αυτό το αντίγραφο.',
     audioGroup: 'Ήχος',
     format: 'Μορφή',
     formatHint: 'Τα αρχεία από το YouTube μετατρέπονται σε αυτή τη μορφή.',
@@ -2399,6 +3004,10 @@ export default {
     pacingGroup: 'Ρυθμός',
     parallel: 'Ταυτόχρονες λήψεις',
     parallelHint: 'Πόσα τραγούδια κατεβαίνουν ή συγχρονίζονται ταυτόχρονα.',
+    maintenanceSlots: 'Θέσεις για συντήρηση',
+    maintenanceSlotsHint:
+      'Επιπλέον θέσεις λήψης μόνο για εργασίες συντήρησης: Αντικατάσταση χαμηλού bitrate και Αναβάθμιση λήψεων YouTube. Οι κανονικές λήψεις δεν τις χρησιμοποιούν ποτέ, και η συντήρηση δεν παίρνει ποτέ τις δικές τους. Ανενεργό: μοιράζονται τις Ταυτόχρονες λήψεις.',
+    maintenanceSlotsOff: 'Ανενεργό (κοινές)',
     delay: 'Παύση μεταξύ λήψεων',
     delayHint:
       'Αναμονή μεταξύ τραγουδιών ώστε να μοιάζει λιγότερο με bot σε μεγάλες λίστες.',
@@ -2433,6 +3042,8 @@ export default {
     acoustidTest: 'Δοκιμή κλειδιού',
     acoustidRemoveKey: 'Αφαίρεση κλειδιού',
     acoustidKeyWorks: 'Το AcoustID δέχτηκε το κλειδί.',
+    acoustidKeyRefused:
+      'Το AcoustID απέρριψε το κλειδί. Χρησιμοποιήστε το κλειδί API μιας εφαρμογής (acoustid.org → Your applications), όχι το κλειδί API χρήστη από τη σελίδα του λογαριασμού σας.',
     acoustidSaveFailed: 'Δεν ήταν δυνατή η σύνδεση με τον διακομιστή',
     acoustidToolFpcalc: 'Τα αποτυπώματα φτιάχνονται με το fpcalc.',
     acoustidToolFfmpeg:
@@ -2458,10 +3069,10 @@ export default {
     coverSizeRaisedShort: 'Αυξάνεται στα {px} px από το ελάχιστο μέγεθος',
     artistCover: 'Αυτόματη λήψη φωτογραφιών καλλιτεχνών',
     artistCoverHint:
-      'Κατεβάζει τη φωτογραφία του καλλιτέχνη στο .metadata/ArtistImage· μπορεί επίσης να χρησιμοποιηθεί σε υπηρεσίες όπως το Navidrome.',
+      'Αποθηκεύει την πιο καθαρή φωτογραφία καλλιτέχνη που βρέθηκε (Apple Music, Spotify, YouTube Music ή Deezer) στο .metadata/ArtistImage· μπορεί επίσης να χρησιμοποιηθεί σε υπηρεσίες όπως το Navidrome. Οι μικρές φωτογραφίες που αποθηκεύτηκαν νωρίτερα αντικαθίστανται με πιο καθαρές μία φορά την ημέρα.',
     artistCoverBanner: 'Αυτόματη λήψη banner καλλιτεχνών',
     artistCoverBannerHint:
-      'Κατεβάζει το hero banner του καλλιτέχνη για πιο εντυπωσιακή εμφάνιση, αποθηκευμένο στο .metadata/ArtistBannerImage.',
+      'Αποθηκεύει το πιο καθαρό φαρδύ banner που βρέθηκε (Spotify, YouTube Music ή Apple Music) στο .metadata/ArtistBannerImage. Τα μικρά ή κενά banner που αποθηκεύτηκαν νωρίτερα αντικαθίστανται με πιο καθαρά μία φορά την ημέρα.',
     lyricsGroup: 'Στίχοι',
     lyrics: 'Λήψη στίχων',
     lyricsHint:
@@ -2485,8 +3096,16 @@ export default {
     lyricsSyncedOnlyHint:
       'Παραλείπει στίχους χωρίς χρονοσημάνσεις και ρωτά τον επόμενο πάροχο. Η Αναβάθμιση βιβλιοθήκης μετρά τότε τα κομμάτια με απλούς στίχους ως χωρίς στίχους. Οι συγχρονισμένοι στίχοι τους αντικαθιστούν, και στα tags του ίδιου του αρχείου.',
     ratingsGroup: 'Βαθμολογίες από το Deezer',
-    ratingsHint:
-      'Δίνει στα τραγούδια σου στο Navidrome 0–5 αστέρια ανάλογα με τη δημοφιλία τους στο Deezer, όπως το dztnr. Τα αστέρια ανήκουν στον λογαριασμό Navidrome παραπάνω.',
+    ratingsMoved: 'Μεταφέρθηκε στη Συντήρηση',
+    ratingsMovedHint:
+      'Η βαθμολόγηση των τραγουδιών σου από το Deezer έχει πλέον δικό της πλαίσιο στη σελίδα Συντήρηση, δίπλα στις άλλες εργασίες βιβλιοθήκης.',
+    ratingsOpenMaintenance: 'Άνοιγμα Συντήρησης',
+    loudnessMoved: 'Μεταφέρθηκε στη Συντήρηση',
+    loudnessMovedHint:
+      'Η μέτρηση της έντασης της βιβλιοθήκης σας έχει πλέον δική της ενότητα στη σελίδα Συντήρηση, δίπλα στις άλλες εργασίες βιβλιοθήκης.',
+    doctorMoved: 'Μεταφέρθηκε στη Συντήρηση',
+    doctorMovedHint:
+      'Ο έλεγχος της βιβλιοθήκης σας για προβλήματα (διπλότυπα, υπολείμματα, χαλασμένα τραγούδια) είναι πλέον η ενότητα Γιατρός στη σελίδα Συντήρηση, δίπλα στις άλλες εργασίες βιβλιοθήκης.',
     ratingsRepeat: 'Επανάληψη',
     ratingsRepeatOff: 'Ανενεργό',
     ratingsRepeatDaily: 'Κάθε μέρα',
@@ -2542,7 +3161,6 @@ export default {
       connection_not_deemix: 'The server is not a compatible Deemix instance.',
       quality_unavailable:
         'The Deezer account cannot stream the requested quality.',
-
       button: 'Δοκιμή σύνδεσης',
       testing: 'Δοκιμή…',
       needFields: 'Συμπληρώστε πρώτα τα παραπάνω πεδία.',
@@ -2579,22 +3197,25 @@ export default {
         'Αυτός ο λογαριασμός δεν μπορεί να ξεκινήσει σάρωση της βιβλιοθήκης — το Navidrome το επιτρέπει μόνο σε διαχειριστές. Συμπληρώστε το όνομα χρήστη και τον κωδικό διαχειριστή ώστε τα νέα τραγούδια να εμφανίζονται νωρίτερα.',
       scan_not_admin_separate:
         'Ο λογαριασμός διαχειριστή που δώσατε δεν είναι διαχειριστής, οπότε δεν μπορεί να ξεκινήσει σαρώσεις της βιβλιοθήκης.',
+      paths_real:
+        'Το Navidrome λέει στο Castify πού βρίσκονται τα αρχεία του, οπότε τα τραγούδια αντιστοιχίζονται ανά αρχείο.',
+      paths_generated:
+        'Το Navidrome κρύβει πού βρίσκονται τα αρχεία του, οπότε κάποια τραγούδια μπορεί να λείπουν από τις λίστες. Στο Navidrome, ανοίξτε το Players, επεξεργαστείτε το «{detail}» και ενεργοποιήστε το Report Real Path.',
       scan_bad_admin:
         'Το Navidrome απέρριψε το όνομα χρήστη ή τον κωδικό του διαχειριστή.',
     },
     navidromeSync: 'Δημιουργία λιστών στο Navidrome',
     navidromeSyncHint:
       'Μετά από λήψεις λιστών και ελέγχους, διατηρεί λίστα με το ίδιο όνομα στο Navidrome.',
-    doctor: 'Γιατρός',
     navidromeM3uImport: 'Να εισάγει το Navidrome τις λίστες M3U',
     navidromeM3uImportHint:
-      'Το Navidrome κάνει κάθε M3U που γράφει το Downtify λίστα με εξώφυλλο. Όταν είναι ενεργό, το Downtify δεν δημιουργεί δεύτερη μέσω API.',
+      'Το Navidrome κάνει κάθε M3U που γράφει το Castify λίστα με εξώφυλλο. Όταν είναι ενεργό, το Castify δεν δημιουργεί δεύτερη μέσω API.',
     discoverNavidromePlays: 'Χρήση αναπαραγωγών Navidrome στην Ανακάλυψη',
     discoverNavidromePlaysHint:
       'Ό,τι παίζει και σημειώνει με αστέρι αυτός ο λογαριασμός Navidrome μετράει στις προτάσεις της Ανακάλυψης, για τους διαχειριστές (το Navidrome λέει μόνο τις αναπαραγωγές του ίδιου του λογαριασμού).',
     navidromeScanWhenIdle: 'Σάρωση μόνο όταν δεν ακούει κανείς',
     navidromeScanWhenIdleHint:
-      'Όσο κάποια εφαρμογή Navidrome παίζει, η σάρωση που ξεκινά το Downtify μετά τις λήψεις περιμένει (έλεγχος κάθε λεπτό), ώστε να μη διακόπτεται η αναπαραγωγή. Τα νέα τραγούδια εμφανίζονται στο Navidrome μόλις σταματήσει η αναπαραγωγή.',
+      'Όσο κάποια εφαρμογή Navidrome παίζει, η σάρωση που ξεκινά το Castify μετά τις λήψεις περιμένει (έλεγχος κάθε λεπτό), ώστε να μη διακόπτεται η αναπαραγωγή. Τα νέα τραγούδια εμφανίζονται στο Navidrome μόλις σταματήσει η αναπαραγωγή.',
     navidromePublic: 'Δημόσιες λίστες Navidrome',
     primaryLibrary: 'Primary library folder',
     primaryLibraryHint:
@@ -2674,6 +3295,10 @@ export default {
     externalLibraryLogNoteNoLyrics: 'δεν βρέθηκαν στίχοι',
     version: 'Έκδοση {version}',
     upToDate: 'Ενημερωμένο',
+    diagnostics: 'Εξαγωγή διαγνωστικών',
+    diagnosticsHint:
+      'Ένα αρχείο κειμένου με τα πρόσφατα logs και τις ρυθμίσεις σας, για αναφορά σφάλματος ή συνομιλία με AI. Οι κωδικοί, τα κλειδιά, τα tokens και οι διευθύνσεις email αφαιρούνται· ελέγξτε το πριν το δημοσιεύσετε.',
+    diagnosticsDownload: 'Λήψη',
     users: 'Χρήστες',
     activity: 'Δραστηριότητα',
     personalHint:
@@ -2699,16 +3324,16 @@ export default {
     ytdlpChecked: 'ελέγχθηκε {when}',
     ytdlpAuto: 'Αυτόματη ενημέρωση του yt-dlp',
     ytdlpAutoHint:
-      'Μία φορά τη μέρα το Downtify ψάχνει νεότερο yt-dlp, το κατεβάζει από το PyPI, το ελέγχει με το δημοσιευμένο checksum και το δοκιμάζει σε ένα βίντεο του YouTube. Χρησιμοποιείται μόνο έκδοση που περνά τη δοκιμή· η προηγούμενη διατηρείται.',
+      'Μία φορά τη μέρα το Castify ψάχνει νεότερο yt-dlp, το κατεβάζει από το PyPI, το ελέγχει με το δημοσιευμένο checksum και το δοκιμάζει σε ένα βίντεο του YouTube. Χρησιμοποιείται μόνο έκδοση που περνά τη δοκιμή· η προηγούμενη διατηρείται.',
     ytdlpAutoRestart: 'Επανεκκίνηση όταν δεν γίνεται τίποτα',
     ytdlpAutoRestartHint:
-      'Ένα νέο yt-dlp φορτώνεται όταν ξεκινά το Downtify. Με αυτό ενεργό, το Downtify κάνει επανεκκίνηση μόνο του μόλις δεν κατεβαίνει ούτε τρέχει τίποτα.',
+      'Ένα νέο yt-dlp φορτώνεται όταν ξεκινά το Castify. Με αυτό ενεργό, το Castify κάνει επανεκκίνηση μόνο του μόλις δεν κατεβαίνει ούτε τρέχει τίποτα.',
     ytdlpCheck: 'Έλεγχος τώρα',
     ytdlpChecking: 'Έλεγχος…',
     ytdlpDownloading: 'Λήψη…',
     ytdlpTesting: 'Δοκιμή…',
     ytdlpRestart: 'Επανεκκίνηση τώρα',
-    ytdlpRestarting: 'Επανεκκίνηση του Downtify…',
+    ytdlpRestarting: 'Επανεκκίνηση του Castify…',
     ytdlpPending:
       'Το yt-dlp {version} είναι έτοιμο και φορτώνεται στην επόμενη επανεκκίνηση.',
     ytdlpPendingImage:
@@ -2716,12 +3341,25 @@ export default {
     ytdlpUsePrevious: 'Επιστροφή στην {version}',
     ytdlpUseImage: 'Χρήση της ενσωματωμένης έκδοσης',
     ytdlpUseImageConfirm:
-      'Επιστροφή στο yt-dlp που ήρθε με το Downtify; Απενεργοποιείται και η αυτόματη ενημέρωση.',
+      'Επιστροφή στο yt-dlp που ήρθε με το Castify; Απενεργοποιείται και η αυτόματη ενημέρωση.',
     ytdlpUpdateOut:
-      'Κυκλοφόρησε το yt-dlp {version}. Ενεργοποίησε την αυτόματη ενημέρωση για να το χρησιμοποιήσεις πριν από την επόμενη έκδοση του Downtify.',
+      'Κυκλοφόρησε το yt-dlp {version}. Ενεργοποίησε την αυτόματη ενημέρωση για να το χρησιμοποιήσεις πριν από την επόμενη έκδοση του Castify.',
     ytdlpFailing:
       'Οι λήψεις από το YouTube αποτυγχάνουν συνεχώς ({count} στη σειρά). Τελευταίο σφάλμα: {error}',
     ytdlpBootError: 'Το ενημερωμένο yt-dlp δεν φόρτωσε: {error}',
+    ytdlpNightly: 'νυχτερινή έκδοση',
+    ytdlpRepair: 'Επιδιόρθωση τώρα',
+    ytdlpRepairing: 'Επιδιόρθωση…',
+    ytdlpInstallingDeno: 'Εγκατάσταση Deno…',
+    ytdlpRepairHint:
+      'Όταν οι λήψεις από το YouTube αποτυγχάνουν συνεχώς, το Castify τις επιδιορθώνει μόνο του: καθαρίζει την κρυφή μνήμη του yt-dlp και δοκιμάζει τους δικούς του πελάτες αναπαραγωγής του yt-dlp· με την ενημέρωση ενεργή, και τη νεότερη έκδοση του yt-dlp, μετά τη νυχτερινή της έκδοση και νεότερο Deno. Το «Επιδιόρθωση τώρα» κάνει το ίδιο αμέσως.',
+    ytdlpRepaired: 'Τελευταία επιδιόρθωση {when}: {text}',
+    ytdlpNotRepaired: 'Η τελευταία επιδιόρθωση {when} δεν βοήθησε: {text}',
+    ytdlpDeno: 'Deno {version}',
+    ytdlpDenoMissing: 'Το Deno δεν βρέθηκε',
+    ytdlpClientsYtdlp:
+      'Οι λήψεις χρησιμοποιούν τους δικούς πελάτες αναπαραγωγής του yt-dlp, επειδή η λίστα του Castify σταμάτησε να λειτουργεί.',
+    ytdlpUseOwnClients: 'Χρήση των πελατών του Castify',
     ytdlpNotify:
       'Οι Ρυθμίσεις > Ειδοποιήσεις μπορούν να σε ενημερώνουν όταν οι λήψεις από το YouTube αποτυγχάνουν συνεχώς, όταν ενημερώνεται το yt-dlp και όταν τα cookies αποσυνδέονται.',
     diskSpaceGroup: 'Χώρος δίσκου',
@@ -2729,9 +3367,6 @@ export default {
     minFreeSpaceHint:
       'Ελέγχεται κάθε 30 δευτερόλεπτα στους φακέλους λήψεων και δεδομένων. Οι λήψεις συνεχίζουν μόνες τους μόλις υπάρχει 1 GB παραπάνω. Το 0 το απενεργοποιεί.',
     themeGrey: 'Γκρι',
-    slskdOutagePause: 'Παύση λήψεων όταν το slskd δεν λειτουργεί',
-    slskdOutagePauseHint:
-      'Μετά από τόσα κομμάτια στη σειρά που το slskd δεν μπόρεσε να αναζητήσει (εκτός σύνδεσης ή αποκομμένο από το δίκτυο Soulseek), η ουρά μπαίνει σε παύση αντί να τα κατεβάσει από το YouTube, και ειδοποιούνται τα κανάλια ειδοποιήσεων. Συνεχίζει μόνη της μόλις επιστρέψει το slskd. Το 0 το απενεργοποιεί.',
   },
   shortcuts: {
     title: 'Συντομεύσεις πληκτρολογίου',
@@ -2781,7 +3416,7 @@ export default {
   },
   companion: {
     title: 'Συνοδευτικό Spotify',
-    hint: 'Κάνει τις παρακολουθήσεις να ακολουθούν τη δική σας εκδοχή των προσωπικών μειγμάτων του Spotify (Daily Mix, Discover Weekly, μείγματα διάθεσης…), όχι τη γενική που βλέπει το Downtify χωρίς σύνδεση. Το συνοδευτικό είναι μια επέκταση προγράμματος περιήγησης που τα διαβάζει σε έναν browser όπου είστε συνδεδεμένοι στο Spotify, στον υπολογιστή σας ή σε ένα κοντέινερ browser στον διακομιστή σας. Η σύνδεσή σας στο Spotify μένει σε εκείνον τον browser.',
+    hint: 'Κάνει τις παρακολουθήσεις να ακολουθούν τη δική σας εκδοχή των προσωπικών μειγμάτων του Spotify (Daily Mix, Discover Weekly, μείγματα διάθεσης…), όχι τη γενική που βλέπει το Castify χωρίς σύνδεση. Το συνοδευτικό είναι μια επέκταση προγράμματος περιήγησης που τα διαβάζει σε έναν browser όπου είστε συνδεδεμένοι στο Spotify, στον υπολογιστή σας ή σε ένα κοντέινερ browser στον διακομιστή σας. Η σύνδεσή σας στο Spotify μένει σε εκείνον τον browser.',
     enable: 'Ανάγνωση προσωπικών μειγμάτων με το συνοδευτικό',
     enableHint:
       'Όσο είναι ενεργό, τα προσωπικά μείγματα δεν διαβάζονται ποτέ χωρίς σύνδεση: αν το συνοδευτικό δεν μπορεί να τα διαβάσει, περιμένουν.',
@@ -2852,18 +3487,134 @@ export default {
   },
   aurral: {
     title: 'Aurral',
-    hint: 'Αφήστε το Aurral να κατεβάζει μουσική μέσω του Downtify. Προαιρετικό: τίποτα δεν αλλάζει μέχρι να το ενεργοποιήσετε.',
-    enable: 'Να κατεβάζει το Aurral μέσω του Downtify',
+    hint: 'Αφήστε το Aurral να κατεβάζει μουσική μέσω του Castify. Προαιρετικό: τίποτα δεν αλλάζει μέχρι να το ενεργοποιήσετε.',
+    enable: 'Να κατεβάζει το Aurral μέσω του Castify',
     enableHint:
-      'Το πρόσθετο Downtify του Aurral μπορεί τότε να ψάχνει εδώ και να παίρνει τραγούδια και άλμπουμ. Οι λήψεις του πηγαίνουν σε δικό τους φάκελο, όχι στη βιβλιοθήκη σας, και διαγράφονται μόλις τις πάρει το Aurral.',
+      'Το πρόσθετο Castify του Aurral μπορεί τότε να ψάχνει εδώ και να παίρνει τραγούδια και άλμπουμ. Οι λήψεις του πηγαίνουν σε δικό τους φάκελο, όχι στη βιβλιοθήκη σας, και διαγράφονται μόλις τις πάρει το Aurral.',
     key: 'Κλειδί για το Aurral',
     keyHint:
-      'Επικολλήστε το στις ρυθμίσεις του πρόσθετου Downtify στο Aurral, μαζί με τη διεύθυνση αυτού του διακομιστή. Εμφανίζεται στις Συνδεδεμένες εφαρμογές, όπου μπορείτε να το ανακαλέσετε.',
+      'Επικολλήστε το στις ρυθμίσεις του πρόσθετου Castify στο Aurral, μαζί με τη διεύθυνση αυτού του διακομιστή. Εμφανίζεται στις Συνδεδεμένες εφαρμογές, όπου μπορείτε να το ανακαλέσετε.',
     makeKey: 'Δημιουργία κλειδιού',
     plugin: 'Το πρόσθετο του Aurral',
     keyOnce: 'Αντιγράψτε το τώρα: δεν θα εμφανιστεί ξανά.',
     copy: 'Αντιγραφή',
     copied: 'Αντιγράφηκε',
+  },
+  subsonic: {
+    title: 'Εφαρμογές Subsonic',
+    hint: 'Ακούστε τη βιβλιοθήκη σας σε εφαρμογές Subsonic και OpenSubsonic, όπως Symfonium, Feishin, DSub ή Substreamer.',
+    enable: 'Subsonic API',
+    enableHint:
+      'Οι εφαρμογές Subsonic συνδέονται με έναν κωδικό εφαρμογής που φτιάχνετε παρακάτω. Απενεργοποιημένο: καμία εφαρμογή Subsonic δεν λειτουργεί.',
+    online: 'Αναζήτηση και στο YouTube Music',
+    onlineHint:
+      'Μια αναζήτηση σε εφαρμογή Subsonic δείχνει και τραγούδια που δεν έχουν κατέβει ακόμα. Παίζουν αμέσως, και με αστέρι ένα τραγούδι κατεβαίνει.',
+    off: 'Ένας διαχειριστής απενεργοποίησε το Subsonic API σε αυτόν τον διακομιστή.',
+    connect: 'Σύνδεση εφαρμογής',
+    connectHint:
+      'Στην εφαρμογή, προσθέστε έναν διακομιστή Subsonic (ή OpenSubsonic) με αυτή τη διεύθυνση, το όνομα χρήστη σας και έναν κωδικό εφαρμογής.',
+    server: 'Διεύθυνση διακομιστή',
+    username: 'Όνομα χρήστη',
+    appName: 'Όνομα εφαρμογής',
+    appNamePlaceholder: 'Το Symfonium στο κινητό μου',
+    make: 'Δημιουργία κωδικού εφαρμογής',
+    password: 'Κωδικός εφαρμογής',
+    passwordOnce:
+      'Αντιγράψτε τον τώρα: δεν θα εμφανιστεί ξανά. Ο κωδικός σας στο Castify δεν λειτουργεί σε εφαρμογές Subsonic.',
+    copy: 'Αντιγραφή',
+    copied: 'Αντιγράφηκε',
+    listed:
+      'Κάθε κωδικός εφαρμογής εμφανίζεται στις Συζευγμένες εφαρμογές, όπου μπορείτε να τον αποσυνδέσετε.',
+  },
+  listenbrainz: {
+    title: 'ListenBrainz',
+    hint: 'Στείλε τα τραγούδια που ακούς στο προφίλ σου στο ListenBrainz: στο Castify, στις εφαρμογές του και σε εφαρμογές Subsonic συνδεδεμένες με το Castify. Μόνο τις δικές σου ακροάσεις, με το δικό σου token.',
+    navidrome: 'Στέλνει ήδη το Navidrome τις ακροάσεις σου στο ListenBrainz;',
+    navidromeHint:
+      'Ενεργοποίησέ το αν έχεις ενεργοποιήσει το scrobbling στο ListenBrainz στο Navidrome. Τότε το Castify δεν στέλνει τίποτα και το αφήνει στο Navidrome.',
+    navidromeOn:
+      'Το Castify δεν θα στέλνει τις ακροάσεις σου. Το Navidrome στέλνει μόνο ό,τι ακούς σε εφαρμογές συνδεδεμένες με το Navidrome: τα τραγούδια που παίζουν στο Castify, στις εφαρμογές του Castify ή σε εφαρμογές Subsonic συνδεδεμένες με το Castify δεν περνούν από το Navidrome, οπότε δεν θα φτάσουν στο ListenBrainz. Απενεργοποίησέ το για να τα στέλνει και το Castify· τίποτα δεν μετριέται δύο φορές.',
+    enable: 'Αποστολή των ακροάσεών μου στο ListenBrainz',
+    enableHint:
+      'Ένα τραγούδι μετράει όταν παίξει το μισό του (ή τέσσερα λεπτά), όπως στη σελίδα Στατιστικά.',
+    enableNoToken:
+      'Αποθήκευσε πρώτα παρακάτω το token χρήστη σου για το ListenBrainz.',
+    enableNavidrome: 'Ανενεργό όσο το Navidrome στέλνει τις ακροάσεις σου.',
+    token: 'Token χρήστη',
+    tokenHint:
+      'Φυλάσσεται σε αυτόν τον διακομιστή μόνο για τον λογαριασμό σου και δεν εμφανίζεται ξανά.',
+    tokenWhere: 'Αντίγραψε το token χρήστη σου από',
+    tokenPlaceholder: 'Επικόλλησε το token χρήστη σου',
+    save: 'Έλεγχος και αποθήκευση',
+    remove: 'Αφαίρεση',
+    server: 'Διεύθυνση διακομιστή (προαιρετικό)',
+    serverHint:
+      'Άφησέ το κενό για το listenbrainz.org. Συμπλήρωσέ το μόνο για δικό σου διακομιστή με το API του ListenBrainz.',
+    connected: 'Συνδεδεμένος ως {name}.',
+    sent: {
+      one: 'Στάλθηκε {count} ακρόαση, η τελευταία {when}.',
+      other: 'Στάλθηκαν {count} ακροάσεις, η τελευταία {when}.',
+    },
+    pending: {
+      one: '{count} ακρόαση περιμένει να σταλεί.',
+      other: '{count} ακροάσεις περιμένουν να σταλούν.',
+    },
+    retrying:
+      'Την τελευταία φορά το ListenBrainz δεν ήταν διαθέσιμο. Οι ακροάσεις σε αναμονή κρατιούνται και στέλνονται αργότερα.',
+    refused:
+      'Το ListenBrainz απέρριψε το token σου, οπότε δεν στέλνεται τίποτα. Αποθήκευσε ξανά το τρέχον token σου.',
+    tokenRefused:
+      'Το ListenBrainz απέρριψε αυτό το token. Έλεγξε ότι το αντέγραψες ολόκληρο.',
+    tokenBad: 'Αυτό δεν μοιάζει με token χρήστη του ListenBrainz.',
+    serverBad:
+      'Η διεύθυνση του διακομιστή πρέπει να ξεκινά με http:// ή https://.',
+    unreachable:
+      'Το ListenBrainz δεν ήταν διαθέσιμο για έλεγχο του token. Δοκίμασε ξανά αργότερα.',
+    discovery: {
+      title: 'Εβδομαδιαίες λίστες',
+      hint: 'Το ListenBrainz φτιάχνει λίστες για σένα από ό,τι ακούς. Παρακολούθησε μία και το Castify κατεβάζει τα τραγούδια της και ακολουθεί κάθε νέα λίστα μόλις βγει.',
+      needToken:
+        'Αποθήκευσε πρώτα παραπάνω το διακριτικό χρήστη του ListenBrainz: το Castify βρίσκει τις λίστες σου από το όνομά σου στο ListenBrainz.',
+      watch: 'Παρακολούθηση',
+      open: 'Άνοιγμα παρακολούθησης',
+      oldSongs: 'Τραγούδια που φεύγουν από τη λίστα',
+      weeks: 'Εβδομάδες πριν τον καθαρισμό',
+      counts:
+        'Έφυγαν από τη λίστα: {out} σε αναμονή, {kept} κρατήθηκαν, {trashed} μεταφέρθηκαν στον κάδο μουσικής.',
+      kinds: {
+        weeklyExploration: 'Weekly Exploration',
+        weeklyJams: 'Weekly Jams',
+        dailyJams: 'Daily Jams',
+      },
+      kindHints: {
+        weeklyExploration:
+          'Τραγούδια που δεν έχεις ακούσει ακόμα, επιλεγμένα με βάση τα γούστα σου. Νέα κάθε Δευτέρα.',
+        weeklyJams:
+          'Τραγούδια που ήδη ξέρεις και σου αρέσουν. Νέα κάθε Δευτέρα.',
+        dailyJams:
+          'Ένα καθημερινό μείγμα τραγουδιών που ξέρεις. Νέο κάθε μέρα.',
+      },
+      modes: {
+        keep: 'Κράτησέ τα',
+        unless_kept: 'Καθάρισε, εκτός αν το κράτησα',
+        unless_played: 'Καθάρισε, εκτός αν το άκουσα',
+      },
+      modeHints: {
+        keep: 'Κάθε τραγούδι μένει στη βιβλιοθήκη σου αφού φύγει από τη λίστα. Τίποτα δεν αφαιρείται ποτέ.',
+        unless_kept:
+          '{weeks} εβδομάδες αφού ένα τραγούδι φύγει από τη λίστα, πηγαίνει στον κάδο μουσικής, εκτός αν του έδωσες like, αστέρι ή βαθμολογία, το άκουσες τουλάχιστον {plays} φορές, ή το έχει άλλη λίστα, παρακολούθηση ή λογαριασμός.',
+        unless_played:
+          'Το ίδιο, αλλά αρκεί μία ακρόαση: {weeks} εβδομάδες αφού ένα τραγούδι φύγει από τη λίστα, πηγαίνει στον κάδο μουσικής μόνο αν δεν το άκουσες ποτέ, ούτε του έδωσες like, αστέρι ή βαθμολογία, και τίποτα άλλο δεν το έχει.',
+      },
+      notes: {
+        trashOff:
+          'Ο κάδος μουσικής δεν είναι ενεργός σε αυτόν τον διακομιστή, οπότε τίποτα δεν αφαιρείται. Τον ενεργοποιεί ο διαχειριστής του διακομιστή (δες Κάδος μουσικής στην τεκμηρίωση)· τα τραγούδια σε αυτόν μπορούν να επανέλθουν για 30 ημέρες.',
+        notAdmin:
+          'Μόνο οι παρακολουθήσεις ενός διαχειριστή καθαρίζουν τραγούδια, οπότε από αυτήν δεν αφαιρείται τίποτα.',
+        noNavidrome:
+          'Το Navidrome δεν έχει ρυθμιστεί στις Ρυθμίσεις, οπότε μετράνε μόνο οι ακροάσεις στο Castify. Αν ακούς μέσω Navidrome (για παράδειγμα στο Symfonium), ρύθμισε Ρυθμίσεις → Navidrome με τον ίδιο λογαριασμό Navidrome ώστε να μετράνε και αυτές οι ακροάσεις, τα αστέρια και οι βαθμολογίες.',
+      },
+    },
   },
   apps: {
     serverGroup: 'Αυτός ο διακομιστής',
@@ -2993,7 +3744,7 @@ export default {
     restore: 'Επαναφορά',
     fromFile: 'Επαναφορά από αρχείο',
     fromFileHint:
-      'Φορτώστε ένα αντίγραφο από αυτό ή άλλο Downtify, για παράδειγμα σε νέα εγκατάσταση. Οι παρακολουθήσεις που υπάρχουν ήδη εδώ μένουν ως έχουν.',
+      'Φορτώστε ένα αντίγραφο από αυτό ή άλλο Castify, για παράδειγμα σε νέα εγκατάσταση. Οι παρακολουθήσεις που υπάρχουν ήδη εδώ μένουν ως έχουν.',
     part_settings: 'Ρυθμίσεις',
     part_watches: 'Παρακολουθήσεις',
     part_songs: 'Νέα λήψη τραγουδιών που λείπουν από τη βιβλιοθήκη',
@@ -3028,7 +3779,7 @@ export default {
     channel_webhookHint:
       'Ένα JSON POST σε οποιαδήποτε διεύθυνση. Μια διεύθυνση /notify του Apprise API δουλεύει όπως είναι.',
     channelOn: 'Χρήση αυτού του καναλιού',
-    discordMode: 'Πώς συνδέεται το Downtify',
+    discordMode: 'Πώς συνδέεται το Castify',
     discordModeHint:
       'Webhook: μόνο αποστολή. Bot: αποστολή και απαντήσεις σε εντολές· χρειάζεται bot από το Discord Developer Portal προσκεκλημένο στον διακομιστή σας.',
     modeWebhook: 'Webhook (μόνο αποστολή)',
@@ -3044,7 +3795,7 @@ export default {
       'Πού γράφει και απαντά το bot. Στο Discord ενεργοποιήστε τη λειτουργία προγραμματιστή και κάντε δεξί κλικ στο κανάλι → Αντιγραφή ID.',
     commands: 'Απάντηση σε εντολές',
     commandsHint:
-      'Οι εντολές μόνο διαβάζουν: κανείς στο Discord δεν μπορεί να ξεκινήσει, να σταματήσει ή να αλλάξει κάτι στο Downtify.',
+      'Οι εντολές μόνο διαβάζουν: κανείς στο Discord δεν μπορεί να ξεκινήσει, να σταματήσει ή να αλλάξει κάτι στο Castify.',
     allowedUsers: 'Επιτρεπόμενοι χρήστες',
     allowedUsersHint:
       'ID χρηστών του Discord που μπορούν να χρησιμοποιούν τις εντολές, χωρισμένα με κενά. Κενό: όλοι στο κανάλι.',
@@ -3076,6 +3827,10 @@ export default {
     task_ratings: 'Βαθμολογίες με αστέρια',
     task_wanted: 'Αναπλήρωση ζητούμενων',
     task_backup: 'Αντίγραφα ασφαλείας',
+    task_loudness: 'Μέτρηση ακουστότητας',
+    task_low_bitrate: 'Αναφορά χαμηλού bitrate: αναζήτηση καλύτερων αντιγράφων',
+    task_youtube_upgrade: 'Αναβάθμιση λήψεων από το YouTube',
+    task_covers: 'Βελτίωση εξωφύλλων λιστών και άλμπουμ',
     phase_start: 'Ξεκίνησε',
     phase_progress: 'Πρόοδος',
     phase_finish: 'Ολοκληρώθηκε',
@@ -3086,7 +3841,8 @@ export default {
     event_watch_done: 'Λήψεις παρακολουθήσεων',
     event_spotify_companion:
       'Συνοδευτικό Spotify: αποσύνδεση, άλλος λογαριασμός, σιωπή ή επιστροφή',
-    event_youtube_cookies: 'Cookies YouTube: αποσύνδεση ή νέα σύνδεση',
+    event_youtube_cookies:
+      'Τα cookies του YouTube αποσυνδέθηκαν ή ζητείται σύνδεση',
     test: 'Δοκιμή',
     testHint:
       'Στέλνει τώρα ένα μήνυμα με ό,τι είναι συμπληρωμένο παραπάνω, αποθηκευμένο ή όχι.',
@@ -3102,10 +3858,11 @@ export default {
     event_slskd_outage: 'slskd εκτός Soulseek: λήψεις σε παύση ή σε συνέχεια',
     event_ytdlp:
       'yt-dlp: λήψεις YouTube αποτυγχάνουν ή λειτουργούν ξανά, ενημερώθηκε, βγήκε νέα έκδοση',
-    event_youtube_cookies:
-      'Τα cookies του YouTube αποσυνδέθηκαν ή ζητείται σύνδεση',
     event_watch_failing: 'Μια παρακολούθηση δεν διαβάζεται ή λειτουργεί ξανά',
     event_disk_space: 'Δίσκος σχεδόν γεμάτος: λήψεις σε παύση ή σε συνέχεια',
+    event_memory: 'Η μνήμη είναι γεμάτη: οι βαριές εργασίες περιμένουν',
+    event_maintenance:
+      'Συντήρηση: μια εργασία περιμένει τη σειρά της, δεν μπορεί να ξεκινήσει ή σταμάτησε από επανεκκίνηση',
     event_spotify:
       'Το Spotify άλλαξε το πρόγραμμα αναπαραγωγής του: διορθώθηκε μόνο του ή χάλασε',
   },
@@ -3219,9 +3976,19 @@ export default {
     lastSignIn: 'συνδέθηκε {when}',
     neverSignedIn: 'δεν έχει συνδεθεί ποτέ',
     defaultPassword: 'προεπιλεγμένος κωδικός',
-    tracksStat: { one: '{count} τραγούδι', other: '{count} τραγούδια' },
-    likesStat: { one: '{count} αγαπημένα', other: '{count} αγαπημένα' },
-    playlistsStat: { one: '{count} λίστες', other: '{count} λίστες' },
+    folder: 'φάκελος {folder}',
+    tracksStat: {
+      one: '{count} τραγούδι',
+      other: '{count} τραγούδια',
+    },
+    likesStat: {
+      one: '{count} αγαπημένα',
+      other: '{count} αγαπημένα',
+    },
+    playlistsStat: {
+      one: '{count} λίστες',
+      other: '{count} λίστες',
+    },
     trafficStat: 'εισερχόμενα {down} · εξερχόμενα {up}',
     usageTotal: 'Σύνολα',
     deleteTitle: 'Διαγραφή {name};',
@@ -3363,7 +4130,7 @@ export default {
       'Τα αρχεία διαγράφονται από τον δίσκο. Οι λίστες που τα περιέχουν ενημερώνονται.',
     deletePlaylistTitle: 'Διαγραφή της λίστας «{name}»;',
     deletePlaylistBody:
-      'Τα κομμάτια της διαγράφονται από τον δίσκο — και όσα χρησιμοποιούν άλλες λίστες — μαζί με το αρχείο M3U.',
+      'Το αρχείο M3U και τα μη κοινόχρηστα αρχεία ήχου διαγράφονται από τον δίσκο. Διατηρούνται τα κομμάτια που χρησιμοποιούνται σε άλλη λίστα ή στην παρακολούθηση ενός καλλιτέχνη.',
     deleteManualPlaylistBody:
       'Η λίστα αφαιρείται. Τα κομμάτια μένουν στη βιβλιοθήκη σου.',
     clearQueueTitle: 'Άδειασμα ουράς;',
@@ -3376,8 +4143,51 @@ export default {
     removeArtistArtBody:
       'Αυτό αφαιρεί μόνο το αποθηκευμένο αρχείο εικόνας — τίποτα άλλο δεν επηρεάζεται.',
   },
+  videos: {
+    watch: 'Δες το {name}',
+    watchedShare: 'Προβλήθηκε',
+    listen: 'Άκου το τραγούδι',
+    goToAlbum: 'Μετάβαση στο άλμπουμ',
+    goToArtist: 'Μετάβαση στον καλλιτέχνη',
+    play: 'Αναπαραγωγή',
+    resumeFrom: 'Συνέχεια από {time}',
+    shuffleAll: 'Τυχαία',
+    scrollBack: 'Πίσω',
+    scrollOn: 'Μπροστά',
+    loading: 'Φόρτωση…',
+    failed: 'Αυτό το βίντεο δεν παίχτηκε',
+    next: 'Επόμενο βίντεο',
+    previous: 'Προηγούμενο βίντεο',
+    close: 'Πίσω',
+    resumedAt: 'Συνεχίζει από {time}',
+    startOver: 'Από την αρχή',
+    upNextIn: 'Ακολουθεί σε {seconds} δ',
+    upNext: 'Ακολουθεί',
+    seek: 'Θέση',
+    fullscreen: 'Πλήρης οθόνη',
+    exitFullscreen: 'Έξοδος από πλήρη οθόνη',
+    loadFailed: 'Δεν φορτώθηκαν τα βίντεο',
+    emptyTitle: 'Δεν υπάρχουν ακόμη βίντεο κλιπ',
+    emptyBody:
+      'Αποθήκευσε το βίντεο κλιπ ενός τραγουδιού από τα αποτελέσματα αναζήτησης ή κάνε κάθε λήψη να φέρνει και το βίντεό της.',
+    emptySearch: 'Αναζήτηση',
+    emptySettings: 'Ρυθμίσεις βίντεο κλιπ',
+    latest: 'Πιο πρόσφατο βίντεο',
+    continueWatching: 'Συνέχεια παρακολούθησης',
+    all: 'Όλα τα βίντεο',
+    filter: 'Φιλτράρισμα βίντεο',
+    unknownArtist: 'Άγνωστος καλλιτέχνης',
+  },
   toast: {
-    playingNext: { one: 'Παίζει επόμενο', other: '{count} κομμάτια επόμενα' },
+    musicVideoSaved: 'Το βίντεο κλιπ αποθηκεύτηκε με το «{title}»',
+    musicVideoSongQueued:
+      'Το «{title}» μπήκε στην ουρά — το βίντεο κλιπ ακολουθεί',
+    musicVideoNoSong:
+      'Δεν βρέθηκε το τραγούδι αυτού του βίντεο στο YouTube Music',
+    playingNext: {
+      one: 'Παίζει επόμενο',
+      other: '{count} κομμάτια επόμενα',
+    },
     addedToQueue: {
       one: 'Προστέθηκε στην ουρά',
       other: '{count} κομμάτια προστέθηκαν στην ουρά',
@@ -3425,7 +4235,10 @@ export default {
     qrLabel: 'Κωδικός QR για συμμετοχή σε αυτό το Jam',
     invite: 'Πρόσκληση',
     inviteText: 'Μπες στο Jam μου στο Castify με τον κωδικό {code}',
-    people: { one: '{count} άτομο', other: '{count} άτομα' },
+    people: {
+      one: '{count} άτομο',
+      other: '{count} άτομα',
+    },
     openJam: 'Άνοιγμα του Jam',
     stripTitle: 'Jam',
     pickerHint: 'Ακούστε μαζί, ο καθένας στη συσκευή του',
@@ -3519,8 +4332,8 @@ export default {
     androidConfirm: 'Επιβεβαιώστε με «Εγκατάσταση»',
     androidConfirmHint: 'Το Castify ανοίγει από το εικονίδιό του.',
   },
-  subsonic: {
-    title: 'Πρόσβαση Subsonic',
+  subsonicAccess: {
+    title: 'Πρόσβαση Subsonic (Navidrome)',
     hint: 'Ακούστε με οποιαδήποτε εφαρμογή Subsonic (Symfonium, Amperfy, Feishin…). Εκεί βρίσκετε τις playlist και τα αγαπημένα σας τραγούδια, και μόνο τα δικά σας.',
     server: 'Διακομιστής',
     username: 'Όνομα χρήστη',
@@ -3624,6 +4437,8 @@ export default {
       'Ως MP3 {bitrate}k: περίπου {size}, εξοικονόμηση περίπου {saved}.',
     formatsDuplicatesFirst:
       'Συγχώνευσε πρώτα τα διπλά τραγούδια, ώστε κάθε τραγούδι να μετατραπεί μόνο μία φορά.',
+    formatsLeftovers:
+      'Άλλα {count} αρχεία {formats} ({size}) βρίσκονται στον φάκελο λήψεων του slskd. Η σελίδα Βιβλιοθήκη τα μετρά, αλλά είναι υπολείμματα του slskd, όχι τραγούδια της βιβλιοθήκης: η ενότητα «Υπολείμματα slskd» αφαιρεί όσα έχει ήδη η βιβλιοθήκη.',
     formatsListLabel: 'Αρχεία προς μετατροπή',
     formatsAbout: 'περίπου {size}',
     formatsConvert: 'Μετατροπή σε MP3 {bitrate}k ({count})',
@@ -3643,9 +4458,13 @@ export default {
       none: 'Κανένα χαλασμένο τραγούδι.',
       found: 'Χαλασμένα τραγούδια: {count}.',
       unknownNote:
-        'Το Downtify δεν μπορεί να πει ποια τραγούδια είναι (χωρίς καταγραφή, ετικέτες ή όνομα «Καλλιτέχνης - Τίτλος»), οπότε δεν μπορούν να κατέβουν ξανά: {count}.',
+        'Το Castify δεν μπορεί να πει ποια τραγούδια είναι (χωρίς καταγραφή, ετικέτες ή όνομα «Καλλιτέχνης - Τίτλος»), οπότε δεν μπορούν να κατέβουν ξανά: {count}.',
       reasonEmpty: 'άδειο αρχείο',
       reasonUnreadable: 'δεν διαβάζεται ως ήχος',
+      reasonDamaged: 'παίζει κατεστραμμένο',
+      thorough: 'Διεξοδικός έλεγχος: αποκωδικοποίηση κάθε τραγουδιού μία φορά',
+      thoroughHint:
+        'Βρίσκει επίσης τραγούδια που διαβάζονται αλλά παίζουν κατεστραμμένα (πολύ πιο σύντομα από όσο δηλώνουν ή γεμάτα σφάλματα αποκωδικοποίησης), όπως φτάνει μερικές φορές η ροή Premium Opus του YouTube. Αργό: η αποκωδικοποίηση ολόκληρης βιβλιοθήκης μπορεί να πάρει ώρες σε μικρό διακομιστή. Δεν χρειάζεται κάθε φορά· τρέξτε τον μετά από σειρά κακών λήψεων από το YouTube ή πού και πού.',
       unknown: 'άγνωστο τραγούδι',
       listLabel: 'Χαλασμένα τραγούδια',
       again: 'Λήψη ξανά ({count})',
@@ -3668,8 +4487,79 @@ export default {
       error: {
         missing: 'το αρχείο δεν υπάρχει',
         broken_plays: 'παίζει πλέον',
-        broken_unknown: 'το Downtify δεν μπορεί να πει ποιο τραγούδι είναι',
+        broken_unknown: 'το Castify δεν μπορεί να πει ποιο τραγούδι είναι',
         broken_download_failed: 'καμία από τις πηγές σου δεν το είχε',
+      },
+    },
+    albums: {
+      title: 'Ελλιπή άλμπουμ',
+      hint: 'Άλμπουμ από τα οποία έχετε μόνο μερικά τραγούδια, όπως τα αφήνει η εισαγωγή playlist. Κάθε άλμπουμ αναζητείται όπως το κάνει η «Ολοκλήρωση άλμπουμ» (Deezer, αλλιώς YouTube Music), και ένα τραγούδι μετράει μόνο αν το έχετε σε αυτό το άλμπουμ. Ό,τι βρίσκει κάθε αναζήτηση φυλάσσεται για μερικές εβδομάδες, οπότε ο νέος έλεγχος είναι γρήγορος.',
+      scope: 'Άλμπουμ για έλεγχο',
+      scopeEvery: 'Όλα τα άλμπουμ',
+      scopeAtLeast: 'Τουλάχιστον {count} τραγούδια',
+      compilations: 'Συμπερίληψη συλλογών (Various Artists)',
+      scopeHint:
+        'Ο πρώτος έλεγχος αναζητά κάθε άλμπουμ με τον ρυθμό που επιτρέπει το Deezer, οπότε μια μεγάλη βιβλιοθήκη θέλει χρόνο· μπορείτε να τον σταματήσετε οποιαδήποτε στιγμή. Οι επόμενοι αναζητούν μόνο τα νέα άλμπουμ.',
+      check: 'Έλεγχος άλμπουμ',
+      checked: {
+        one: 'Ελέγχθηκε {count} άλμπουμ · {when}',
+        other: 'Ελέγχθηκαν {count} άλμπουμ · {when}',
+      },
+      count: {
+        incomplete: 'Ελλιπή: {count}',
+        complete: 'Πλήρη: {count}',
+        not_found: 'Δεν βρέθηκαν: {count}',
+        failed: 'Χωρίς έλεγχο: {count}',
+        ignored: 'Χωρίς ενδιαφέρον: {count}',
+      },
+      lookups:
+        'Αναζητήθηκαν τώρα: {looked} · Από προηγούμενους ελέγχους: {kept}',
+      stopped: 'Σταμάτησε. Δεν ελέγχθηκαν: {count}.',
+      failedHint:
+        'Δεν ήταν δυνατή η αναζήτηση (το Deezer δεν απάντησε και το YouTube Music δεν είχε τίποτα)· ελέγξτε ξανά αργότερα: {names}',
+      capped:
+        'Εμφανίζονται τα {count} πιο κοντά στην ολοκλήρωση. Κατεβάστε ή παραμερίστε μερικά και ελέγξτε ξανά για τα υπόλοιπα.',
+      none: 'Κανένα ελλιπές άλμπουμ.',
+      selectAll: 'Επιλογή όλων ({count})',
+      selectHint:
+        'Επιλέξτε άλμπουμ για να κατεβάσετε ό,τι λείπει, ή εξετάστε ένα για να διαλέξετε τραγούδια ή άλλη έκδοση.',
+      selectAlbum: 'Επιλογή {title}',
+      listLabel: 'Ελλιπή άλμπουμ',
+      owned: '{owned} από {total}',
+      missing: {
+        one: 'λείπει {count}',
+        other: 'λείπουν {count}',
+      },
+      queued: {
+        one: '{count} τραγούδι στην ουρά',
+        other: '{count} τραγούδια στην ουρά',
+      },
+      review: 'Εξέταση',
+      ignore: 'Δεν με ενδιαφέρει',
+      ignoredToast: 'Το {album} δεν θα εμφανίζεται ξανά.',
+      ignored: 'Χωρίς ενδιαφέρον: {count} (δεν εμφανίζονται)',
+      listAgain: 'Εμφάνιση ξανά',
+      selected: {
+        one: '{count} άλμπουμ · τραγούδια που λείπουν: {songs}',
+        other: '{count} άλμπουμ · τραγούδια που λείπουν: {songs}',
+      },
+      download: {
+        one: 'Λήψη {count} τραγουδιού που λείπει',
+        other: 'Λήψη {count} τραγουδιών που λείπουν',
+      },
+      downloadTitle: 'Λήψη των τραγουδιών που λείπουν;',
+      downloadBody:
+        'Τραγούδια για λήψη: {songs}, από άλμπουμ: {count}. Κατεβαίνουν από τις πηγές σας με τη σειρά σας και μπαίνουν στο άλμπουμ τους (και στον φάκελό του), όπως κάνει η «Ολοκλήρωση άλμπουμ». Τραγούδια που ήρθαν στη βιβλιοθήκη μετά τον έλεγχο παραλείπονται.',
+      downloadConfirm: 'Λήψη',
+      queuedToast: 'Τραγούδια στην ουρά: {count} (άλμπουμ: {albums}).',
+      skippedOwned: 'Ήδη στη βιβλιοθήκη μετά τον έλεγχο: {count}.',
+      failedAlbums: 'Δεν μπήκαν στην ουρά: {names}.',
+      badge: '{count} ελλιπή',
+      error: {
+        albums_not_listed: 'δεν είναι στον τελευταίο έλεγχο',
+        albums_not_in_library: 'δεν είναι πια στη βιβλιοθήκη',
+        albums_check_again: 'ελέγξτε ξανά πρώτα',
+        albums_edition_unknown: 'αυτή η έκδοση δεν βρέθηκε',
       },
     },
     convertError: {
@@ -3680,6 +4570,11 @@ export default {
       convert_no_ffmpeg: 'το ffmpeg δεν είναι εγκατεστημένο',
       convert_trash: 'ο κάδος μουσικής δεν καλύπτει τον φάκελό του',
       convert_remove: 'το πρωτότυπο δεν αφαιρέθηκε, κρατήθηκαν και τα δύο',
+      convert_playing: 'έπαιζε, οπότε έμεινε όπως ήταν',
+      convert_busy:
+        'έτρεχε η «Αναβάθμιση βιβλιοθήκης», οπότε έμεινε όπως ήταν· μετάτρεψε ξανά όταν τελειώσει',
+      convert_error:
+        'κάτι απρόσμενο πήγε στραβά· οι λεπτομέρειες είναι στο αρχείο καταγραφής του διακομιστή',
       dedupe_missing: 'το αρχείο λείπει',
       dedupe_invalid: 'δεν είναι αρχείο της βιβλιοθήκης',
       dedupe_replacement_pending:
@@ -3687,7 +4582,7 @@ export default {
     },
     title: 'Γιατρός',
     intro:
-      'Οι νεότερες εκδόσεις του Downtify διορθώνουν προβλήματα από εκεί και πέρα, αλλά αρχεία και λίστες παλιότερης έκδοσης μένουν όπως ήταν. Ο Γιατρός βρίσκει αυτά τα υπολείμματα και επισκευάζει ό,τι μπορεί να αποδείξει ασφαλές.',
+      'Οι νεότερες εκδόσεις του Castify διορθώνουν προβλήματα από εκεί και πέρα, αλλά αρχεία και λίστες παλιότερης έκδοσης μένουν όπως ήταν. Ο Γιατρός βρίσκει αυτά τα υπολείμματα και επισκευάζει ό,τι μπορεί να αποδείξει ασφαλές.',
     checkup: 'Έλεγχος υγείας',
     checkupHint:
       'Εξετάζει υπολείμματα του slskd, διπλά τραγούδια και λίστες και τι δείχνει το Navidrome. Δεν αλλάζει τίποτα.',
@@ -3699,8 +4594,11 @@ export default {
       convert_publish: 'Ενημέρωση της βιβλιοθήκης…',
       broken_list: 'Καταγραφή των αρχείων της βιβλιοθήκης…',
       broken_read: 'Έλεγχος κάθε τραγουδιού…',
+      broken_decode: 'Αποκωδικοποίηση κάθε τραγουδιού…',
       redownload: 'Νέα λήψη τραγουδιών…',
       leftovers_clean: 'Αφαίρεση υπολειμμάτων…',
+      albums_list: 'Ανάγνωση της βιβλιοθήκης…',
+      albums_check: 'Αναζήτηση των άλμπουμ…',
       starting: 'Έναρξη…',
       library: 'Ανάγνωση βιβλιοθήκης…',
       playlists: 'Ανάγνωση λιστών…',
@@ -3715,6 +4613,8 @@ export default {
       dedupe_check: 'Έλεγχος των αντιγράφων…',
       dedupe_relink: 'Μεταφορά λιστών, «μου αρέσει» και παρακολουθήσεων…',
       dedupe_remove: 'Αφαίρεση των άλλων αντιγράφων…',
+      dedupe_group: 'Συγχώνευση διπλών τραγουδιών…',
+      dedupe_publish: 'Ενημέρωση της βιβλιοθήκης…',
       merging: 'Συγχώνευση λιστών…',
     },
     slskdTitle: 'Υπολείμματα slskd',
@@ -3768,19 +4668,16 @@ export default {
     hasCover: 'Έχει εξώφυλλο',
     keeps: 'Μένει',
     ai: {
-      title: 'Βοηθός AI',
-      hint: 'Αφήστε έναν βοηθό AI όπως το Claude να δει μαζί σας ό,τι βρήκε ο Doctor. Πείτε του απλά τι θέλετε: εξηγεί κάθε ομάδα και προτείνει τι να γίνει, κι εσείς αποφασίζετε.',
-      helper: 'Βοηθός AI',
+      hint: 'Άφησε έναν βοηθό AI όπως το Claude ή το ChatGPT να φροντίζει τη βιβλιοθήκη μαζί σου: τα ευρήματα του Doctor, λήψεις, παρακολουθήσεις, μετατροπές και αναβαθμίσεις. Πες του απλά τι θέλεις: εξηγεί, προτείνει τι να γίνει και αποφασίζεις εσύ.',
+      status: 'Κατάσταση',
       offHint:
-        'Ανενεργός. Ξεκινήστε τον όταν θέλετε βοήθεια. Σταματά μόνος του μετά από 2 ώρες χωρίς χρήση και όταν το Downtify επανεκκινεί.',
+        'Ανενεργός. Ξεκινήστε τον όταν θέλετε βοήθεια. Σταματά μόνος του μετά από 2 ώρες χωρίς χρήση και όταν το Castify επανεκκινεί.',
       connected:
         'Ενεργός · το {client} είναι συνδεδεμένο · σταματά μετά από {minutes} λεπτά χωρίς χρήση',
       waitingForAi:
         'Ενεργός · περιμένει να συνδεθεί βοηθός · σταματά μετά από {minutes} λεπτά χωρίς χρήση',
       start: 'Έναρξη βοηθού AI',
       stop: 'Διακοπή',
-      on: 'Ενεργός',
-      waitingBadge: '{count} για έλεγχο',
       whoTitle: 'Ποιες εφαρμογές AI μπορούν να συνδεθούν',
       whoCode:
         'Το Claude Code (σε τερματικό ή στην εφαρμογή Claude για υπολογιστή) σε υπολογιστή που φτάνει σε αυτόν τον διακομιστή, στο οικιακό δίκτυο ή μέσω Tailscale.',
@@ -3791,7 +4688,7 @@ export default {
       whoChatgpt:
         'Το ChatGPT: χρειάζεται τη λειτουργία προγραμματιστή (όχι σε κάθε πρόγραμμα) και την ίδια πρόσβαση από το διαδίκτυο.',
       scope:
-        'Δουλεύει σε κάθε ενότητα του Doctor: διπλές λίστες, διπλά τραγούδια (και remix ή άλλες εκδοχές που ο έλεγχος δεν ομαδοποιεί), τραγούδια που κατέβηκαν ξανά με νέο Spotify ID, υπολείμματα του slskd και Navidrome. Κοιτάζει και προτείνει· τίποτα δεν αλλάζει μέχρι να εφαρμοστεί μια πρόταση.',
+        'Δουλεύει σε κάθε ενότητα του Doctor (διπλές λίστες και τραγούδια, επαναλήψεις με νέο Spotify ID, υπολείμματα slskd, Navidrome) και στην υπόλοιπη βιβλιοθήκη: την ουρά λήψεων και τα τραγούδια που απέτυχαν, τις παρακολουθήσεις και τι τους λείπει, τραγούδια για μετατροπή, νέα λήψη, συμπλήρωση ή αναβάθμιση, τις λίστες και τον κάδο μουσικής. Μπορεί να κοιτάζει και να τρέχει ελέγχους οποιαδήποτε στιγμή· τίποτα δεν αλλάζει μέχρι να εφαρμόσεις μια πρόταση.',
       connectTitle: 'Συνδέστε τον βοηθό σας',
       clientCode: 'Claude Code',
       clientDesktop: 'Claude Desktop',
@@ -3803,7 +4700,7 @@ export default {
       otherHint:
         'Κάθε εφαρμογή που μιλά MCP μέσω HTTP: δώστε της αυτή τη διεύθυνση και αυτή την κεφαλίδα.',
       keyHint:
-        'Το κλειδί αλλάζει κάθε φορά που ξεκινάτε τον βοηθό και παύει να ισχύει όταν τον σταματάτε. Κρατήστε το για εσάς: όσο τρέχει ο βοηθός, όποιος το έχει μπορεί να αλλάξει τις λίστες σας.',
+        'Το κλειδί αλλάζει κάθε φορά που ξεκινάς τον βοηθό και σταματά να λειτουργεί όταν τον σταματάς. Κράτησέ το για σένα: όσο τρέχει ο βοηθός, όποιος το έχει μπορεί να χρησιμοποιεί τη βιβλιοθήκη σου σαν διαχειριστής.',
       copy: 'Αντιγραφή',
       copied: 'Αντιγράφηκε',
       copyFailed:
@@ -3812,10 +4709,11 @@ export default {
       firstHint:
         'Επικολλήστε το για αρχή και μετά πείτε με δικά σας λόγια τι θέλετε.',
       firstMessage:
-        'Χρησιμοποίησε τα εργαλεία downtify-doctor για να με βοηθήσεις να τακτοποιήσω τη βιβλιοθήκη μου στο Downtify. Ξεκίνα με get_overview (κάνε έλεγχο αν είναι παλιός) και μετά πες μου απλά τι βρήκε ο Doctor σε κάθε ενότητα. Πήγαινε μία ενότητα τη φορά: για κάθε εύρημα εξήγησε τι περιέχει, τι διαφέρει και τι προτείνεις. Μην εφαρμόσεις τίποτα: κάνε προτάσεις για να τις δω στο Downtify.',
-      canApply: 'Ο βοηθός να εφαρμόζει ό,τι εγκρίνετε στη συνομιλία',
+        'Χρησιμοποίησε τα εργαλεία downtify για να με βοηθήσεις να φροντίζω τη βιβλιοθήκη μου στο Castify. Ξεκίνα με get_overview και get_tasks (κάνε έλεγχο αν είναι παλιός) και μετά πες μου απλά τι βρήκε ο Doctor και τι άλλο θέλει προσοχή: λήψεις που απέτυχαν, τραγούδια για μετατροπή, χαλασμένα τραγούδια, ελλιπή άλμπουμ. Πήγαινε ένα πράγμα τη φορά: εξήγησε τι βρήκες και τι προτείνεις. Μην εφαρμόσεις τίποτα: κάνε προτάσεις για να τις δω στο Castify.',
+      canApply:
+        'Άφησε τον βοηθό να κάνει τις αλλαγές που εγκρίνεις στη συζήτηση',
       canApplyHint:
-        'Ανενεργό: πατάτε Εφαρμογή εδώ. Ενεργό: μόλις πείτε ναι στη συνομιλία, ο βοηθός μπορεί να εφαρμόσει μόνος του αυτές τις προτάσεις. Απενεργοποιείται ξανά σε κάθε έναρξη του βοηθού.',
+        'Ανενεργό: πατάς Εφαρμογή εδώ. Ενεργό: μόλις πεις ναι στη συζήτηση, ο βοηθός μπορεί να κάνει μόνος του αυτές τις αλλαγές (λήψεις, μετατροπές, αναβαθμίσεις, επιδιορθώσεις). Απενεργοποιείται ξανά σε κάθε εκκίνηση του βοηθού.',
       suggestionsTitle: 'Προτάσεις του βοηθού',
       none: 'Καμία πρόταση ακόμη.',
       decisionMerge: 'Συγχώνευση',
@@ -3845,7 +4743,7 @@ export default {
       andMore: 'και {count} ακόμη',
       ndRemoved: 'Αφαιρείται',
       ndImport:
-        'Ενεργοποιεί επίσης το «Να εισάγει το Navidrome τις λίστες M3U», ώστε το Downtify να μη φτιάχνει δεύτερο αντίγραφο.',
+        'Ενεργοποιεί επίσης το «Να εισάγει το Navidrome τις λίστες M3U», ώστε το Castify να μη φτιάχνει δεύτερο αντίγραφο.',
       lockedHint:
         'Μια επισκευή άλλαξε αυτή την ενότητα. Κάντε ξανά τον έλεγχο πριν τις εφαρμόσετε.',
       section: {
@@ -3853,10 +4751,30 @@ export default {
         songs: 'Διπλά τραγούδια',
         slskd: 'Υπολείμματα slskd',
         navidrome: 'Navidrome',
+        actions: 'Εργασίες βιβλιοθήκης',
+      },
+      action: {
+        download: 'Λήψη τραγουδιών ({count})',
+        playlist_missing: 'Λήψη όσων λείπουν από μια λίστα',
+        wanted: 'Λήψη όσων λείπουν από καλλιτέχνες που παρακολουθείς',
+        watch: 'Παρακολούθηση λίστας ή καλλιτέχνη',
+        check_watch: 'Έλεγχος παρακολουθήσεων τώρα ({count})',
+        convert: 'Μετατροπή σε MP3 ({count})',
+        redownload: 'Νέα λήψη χαλασμένων τραγουδιών ({count})',
+        complete_albums: 'Συμπλήρωση άλμπουμ ({count})',
+        library_upgrade: 'Αναβάθμιση εξωφύλλων, στίχων και ετικετών',
+        youtube_upgrade: 'Αναβάθμιση λήψεων από το YouTube',
+        low_bitrate: 'Αντικατάσταση αρχείων χαμηλού bitrate ({count})',
+        loudness: 'Μέτρηση έντασης',
+        ratings: 'Εγγραφή βαθμολογιών στο Navidrome',
+        restore: 'Επαναφορά από τον κάδο μουσικής ({count})',
+        create_playlist: 'Δημιουργία λίστας',
+        edit_playlist: 'Αλλαγή λίστας ({count})',
+        rename_playlist: 'Μετονομασία λίστας',
       },
       ndKind: {
         import: 'Εισαγωγή από M3U',
-        downtify: 'Αντίγραφο του Downtify',
+        downtify: 'Αντίγραφο του Castify',
         other: 'Άλλη',
       },
     },
@@ -3891,13 +4809,13 @@ export default {
       leftover: 'Υπολείμματα',
       leftoverHint:
         'Αντίγραφα που ο έλεγχος slskd παραπάνω συγκρίνει με τη βιβλιοθήκη.',
-      unlisted_audio: 'Ήχος που δεν γνωρίζει το Downtify',
+      unlisted_audio: 'Ήχος που δεν γνωρίζει το Castify',
       unlisted_audioHint:
         'Δεν εισήχθη ποτέ ή κρατήθηκε μετά από αποτυχημένη εισαγωγή. Δεν είναι στη βιβλιοθήκη και δεν μετριέται πουθενά αλλού.',
       other: 'Άλλα αρχεία',
       otherHint: 'Εξώφυλλα, στίχοι και ό,τι δεν είναι τραγούδι.',
       otherKinds: 'Άλλα αρχεία ανά τύπο:',
-      unlisted_audioList: 'Μεγαλύτερα αρχεία ήχου που δεν γνωρίζει το Downtify',
+      unlisted_audioList: 'Μεγαλύτερα αρχεία ήχου που δεν γνωρίζει το Castify',
       otherList: 'Μεγαλύτερα άλλα αρχεία',
       units:
         'Τα μεγέθη μετρούν 1 GB ως 1024³ byte· κάποιοι περιηγητές αρχείων μετρούν 1000³, οπότε ο ίδιος φάκελος μπορεί να φαίνεται μεγαλύτερος εκεί.',
@@ -3948,11 +4866,11 @@ export default {
     navidromeFixBody:
       'Οι λίστες με σήμανση «θα αφαιρεθεί» διαγράφονται ({count}) και το Navidrome σαρώνει ξανά.',
     navidromeFixImport:
-      'Το Downtify σταματά επίσης να δημιουργεί δικό του αντίγραφο των λιστών που εισάγει το Navidrome.',
+      'Το Castify σταματά επίσης να δημιουργεί δικό του αντίγραφο των λιστών που εισάγει το Navidrome.',
     navidromeSuggestImport:
-      'Το Navidrome εισάγει τα M3U του Downtify (με εξώφυλλα) και το Downtify δημιουργεί τις ίδιες λίστες και μέσω API, οπότε η καθεμία εμφανίζεται δύο φορές.',
+      'Το Navidrome εισάγει τα M3U του Castify (με εξώφυλλα) και το Castify δημιουργεί τις ίδιες λίστες και μέσω API, οπότε η καθεμία εμφανίζεται δύο φορές.',
     reason: {
-      m3u_and_api: 'Εισαγόμενο M3U και αντίγραφο του Downtify',
+      m3u_and_api: 'Εισαγόμενο M3U και αντίγραφο του Castify',
       imports: 'Εισήχθη δύο φορές',
       api: 'Δημιουργήθηκε δύο φορές',
       name: 'Ίδιο όνομα',
@@ -3960,7 +4878,7 @@ export default {
     },
     kind: {
       import: 'Εισαγωγή από M3U',
-      downtify: 'Από το Downtify',
+      downtify: 'Από το Castify',
       other: 'Άλλη',
     },
     willRemove: 'θα αφαιρεθεί',
@@ -4001,6 +4919,32 @@ export default {
     dupeListAgain: 'Εμφάνιση ξανά',
     dupeKeptAllDone:
       'Κρατήθηκαν όλα. Δεν εμφανίζονται ξανά, εκτός αν βρεθεί κι άλλο αντίγραφο.',
+    dupeSelectAll: 'Επιλογή όλων ({count})',
+    dupeSelectHint:
+      'Συγχωνεύστε τις επιλεγμένες ομάδες μονομιάς. Κάθε μία κρατά το επιλεγμένο αντίγραφο.',
+    dupeSelectGroup: 'Επιλογή {title}',
+    dupeSelected: {
+      one: '{count} ομάδα επιλεγμένη · αντίγραφα προς αφαίρεση: {copies}',
+      other: '{count} ομάδες επιλεγμένες · αντίγραφα προς αφαίρεση: {copies}',
+    },
+    dupeSelectNone: 'Καθαρισμός επιλογής',
+    dupeMergeMany: {
+      one: 'Συγχώνευση {count} ομάδας',
+      other: 'Συγχώνευση {count} ομάδων',
+    },
+    dupeMergeManyTitle: {
+      one: 'Συγχώνευση {count} ομάδας;',
+      other: 'Συγχώνευση {count} ομάδων;',
+    },
+    dupeMergeManyBody:
+      'Κάθε ομάδα κρατά το επιλεγμένο αντίγραφο: αυτό που διαλέξατε ή το προτεινόμενο. Τα άλλα αντίγραφα ({copies}) αφαιρούνται {where}. Κάθε λίστα, «μου αρέσει» και παρακολούθηση που τα χρησιμοποιούσε χρησιμοποιεί πλέον αυτό που κρατήθηκε, οπότε τίποτα δεν κατεβαίνει ξανά.',
+    dupeMergedMany:
+      'Ομάδες που συγχωνεύτηκαν: {count} · αντίγραφα που αφαιρέθηκαν: {copies}',
+    dupeStopped: {
+      one: 'Διακόπηκε. {count} ομάδα έμεινε όπως ήταν.',
+      other: 'Διακόπηκε. {count} ομάδες έμειναν όπως ήταν.',
+    },
+    dupeNotMerged: 'Δεν συγχωνεύτηκαν: {count}',
     relinkedTitle: 'Κατέβηκε ξανά με νέο ID Spotify',
     relinkedHint:
       'Το Spotify αλλάζει μερικές φορές ένα κομμάτι λίστας με το ίδιο τραγούδι με άλλο ID. Τότε μια παρακολουθούμενη λίστα το κατεβάζει ξανά.',
@@ -4011,7 +4955,11 @@ export default {
       convert_no_ffmpeg:
         'Το ffmpeg δεν είναι εγκατεστημένο στον διακομιστή, οπότε δεν μπορεί να μετατραπεί τίποτα.',
       ai_not_running: 'Ο βοηθός AI είναι ανενεργός. Ξεκινήστε τον πρώτα.',
+      albums_unreachable:
+        'Ούτε το Deezer ούτε το YouTube Music ήταν προσβάσιμα: αρκετά άλμπουμ στη σειρά δεν αναζητήθηκαν. Ελέγξτε τη σύνδεση του διακομιστή και δοκιμάστε ξανά.',
       doctor_busy: 'Ο Γιατρός ήδη δουλεύει.',
+      broken_no_ffmpeg:
+        'Το ffmpeg δεν είναι εγκατεστημένο στον διακομιστή, οπότε τα τραγούδια δεν μπορούν να αποκωδικοποιηθούν. Τρέξτε τον έλεγχο χωρίς τη διεξοδική επιλογή.',
       rescan_first:
         'Μια επιδιόρθωση αλλού άλλαξε αυτή την ενότητα. Ελέγξτε την ξανά πρώτα.',
       m3u_twice:
@@ -4034,7 +4982,11 @@ export default {
         'Ο κάδος μουσικής δεν μπορεί να δεχτεί ένα από τα αντίγραφα (ο φάκελός του δεν καλύπτεται ή παίζει). Δεν άλλαξε τίποτα.',
       dedupe_replacement_pending:
         'Η αντικατάσταση ήχου δουλεύει ακόμη σε ένα από αυτά τα αρχεία.',
-      doctor_not_ready: 'Το Downtify ξεκινά ακόμη. Δοκιμάστε ξανά σε λίγο.',
+      dedupe_twice:
+        'Ένα τραγούδι βρίσκεται σε δύο ομάδες προς συγχώνευση. Τρέξε ξανά τον έλεγχο.',
+      dedupe_remove:
+        'Τα άλλα αντίγραφα δεν αφαιρέθηκαν, οπότε μένουν όλα. Οι λίστες, τα «μου αρέσει» και οι παρακολουθήσεις τους χρησιμοποιούν ήδη αυτό που κρατήθηκε.',
+      doctor_not_ready: 'Το Castify ξεκινά ακόμη. Δοκιμάστε ξανά σε λίγο.',
       navidrome_off: 'Το Navidrome δεν έχει ρυθμιστεί.',
     },
   },
@@ -4101,7 +5053,6 @@ export default {
     title: 'Αναφορά χαμηλού bitrate',
     subtitle:
       'Αρχεία κάτω από ένα bitrate και καλύτερα αντίγραφα από το Soulseek για να τα αντικαταστήσουν.',
-    backToUpgrade: 'Αναβάθμιση βιβλιοθήκης',
     adminOnly: 'Μόνο οι διαχειριστές μπορούν να το δουν',
     howItWorks:
       'Τίποτα δεν αλλάζει μέχρι να εγκρίνετε ένα αντίγραφο. Η Εύρεση ψάχνει στο Soulseek (slskd) και δεν γράφει τίποτα. Η Αντικατάσταση κατεβάζει το αντίγραφο που διαλέξατε, του δίνει τις ετικέτες, το εξώφυλλο και τους στίχους του παλιού αρχείου, μεταφέρει σε αυτό κάθε λίστα, like και βαθμολογία και βάζει το παλιό αρχείο στον κάδο μουσικής, από όπου μπορείτε να το επαναφέρετε.',
@@ -4211,6 +5162,199 @@ export default {
         'Μια άλλη αντικατάσταση αυτού του αρχείου δεν έχει τελειώσει.',
       dedupe_missing: 'Λείπει ένα αρχείο της αντικατάστασης.',
       dedupe_invalid: 'Η αντικατάσταση δεν είναι έγκυρη.',
+      failed: 'Κάτι πήγε στραβά.',
+    },
+  },
+  youtubeUpgrade: {
+    title: 'Αναβάθμιση λήψεων από το YouTube',
+    subtitle:
+      'Αντικαταστήστε τα τραγούδια που ήρθαν από το YouTube με αντίγραφα πραγματικής ποιότητας από το Soulseek.',
+    adminOnly: 'Μόνο οι διαχειριστές μπορούν να το δουν',
+    trueQualityTitle: 'Τι δίνει πραγματικά το YouTube',
+    trueQuality:
+      'Το YouTube και το YouTube Music δίνουν ήχο περίπου 128–160 kbps. Το Castify τον αποθηκεύει στη μορφή που επιλέξατε, π.χ. MP3 320, αλλά η ετικέτα δεν μπορεί να επαναφέρει ό,τι δεν είχε η πηγή. Πραγματικά αντίγραφα 320 kbps έρχονται από το Soulseek.',
+    howItWorks:
+      'Το Castify βρίσκει τα τραγούδια που ήρθαν από το YouTube και ελέγχει τον ήχο των παλαιότερων τραγουδιών χωρίς γνωστή πηγή. Για το καθένα ψάχνει στο Soulseek (slskd). Όταν ένα αντίγραφο περνά κάθε έλεγχο, αντικαθιστά μόνο του το τραγούδι και το παλιό αρχείο πηγαίνει στον κάδο μουσικής, απ’ όπου μπορείτε να το επαναφέρετε. Όταν το Soulseek δεν έχει σίγουρο αντίγραφο, το τραγούδι μένει ως το αντίγραφο του YouTube. Δουλεύει ένα τραγούδι τη φορά, περιμένει να τελειώσουν οι δικές σας λήψεις και κάνει παύσεις ανάμεσα στα τραγούδια, ώστε να μην υπερφορτώνεται το slskd.',
+    slskdOff:
+      'Το Soulseek (slskd) δεν έχει ρυθμιστεί, οπότε δεν μπορεί να αναβαθμιστεί τίποτα. Ενεργοποιήστε το στις Ρυθμίσεις → Πηγές ήχου.',
+    trashOff:
+      'Ο κάδος μουσικής είναι ανενεργός σε αυτόν τον διακομιστή. Η αναβάθμιση τον χρειάζεται, ώστε κάθε αντικατάσταση να αναιρείται.',
+    analysisOff:
+      'Αυτός ο διακομιστής δεν μπορεί να ελέγξει τον ήχο των αρχείων (λείπει το ffmpeg), οπότε αναβαθμίζονται μόνο τα τραγούδια που το Castify ξέρει ότι ήρθαν από το YouTube.',
+    start: 'Έναρξη',
+    stop: 'Διακοπή',
+    stopping:
+      'Σταματά. Ένα τραγούδι που ακόμη κατεβαίνει περιμένει την επόμενη εκτέλεση.',
+    nightly: 'Συνέχεια κάθε βράδυ',
+    nightlyHint:
+      'Κάθε βράδυ στις 3:00 επεξεργάζεται έως 200 από τα τραγούδια που απομένουν.',
+    running: 'Σε εξέλιξη…',
+    idle: 'Δεν εκτελείται',
+    current: 'Τώρα: {file}',
+    waitingForDownloads: 'Περιμένει να τελειώσουν οι λήψεις σας',
+    queuePaused: 'Σε αναμονή: η ουρά λήψεών σας είναι σε παύση',
+    openQueue: 'Άνοιγμα ουράς',
+    analysing: 'Έλεγχος τραγουδιών χωρίς γνωστή πηγή: {done} από {total}',
+    confirmTitle: 'Έναρξη αναβάθμισης;',
+    confirmBody:
+      'Τα τραγούδια αντικαθίστανται χωρίς ερώτηση όταν ένα αντίγραφο περνά κάθε έλεγχο. Κάθε παλιό αρχείο πηγαίνει στον κάδο μουσικής, οπότε μπορείτε να το επαναφέρετε.',
+    counts: {
+      found: 'Βρέθηκαν',
+      waiting: 'Σε αναμονή',
+      upgraded: 'Αναβαθμίστηκαν',
+      failed: 'Έμειναν ως αντίγραφο YouTube',
+      fine: 'Ήδη καλά',
+      missing: 'Εκτός βιβλιοθήκης',
+    },
+    empty: 'Δεν βρέθηκε τίποτα ακόμη',
+    emptyHint:
+      'Πατήστε Έναρξη: το Castify ψάχνει πρώτα τη βιβλιοθήκη και μετά αρχίζει την αναβάθμιση.',
+    stopped: {
+      unreachable:
+        'Σταμάτησε: το Castify δεν έφτασε στο slskd. Ελέγξτε ότι τρέχει και πατήστε Έναρξη.',
+      offline:
+        'Σταμάτησε: το slskd δεν είναι συνδεδεμένο στο δίκτυο Soulseek. Επανασυνδέεται μόνο του· πατήστε ξανά Έναρξη αργότερα.',
+      not_configured:
+        'Σταμάτησε: το slskd δεν έχει ρυθμιστεί. Συμπληρώστε το στις Ρυθμίσεις → Πηγές ήχου και πατήστε Έναρξη.',
+    },
+    failedTitle: 'Έμειναν ως αντίγραφο YouTube',
+    failedHint:
+      'Το Soulseek δεν είχε αρκετά καλό ή σίγουρο αντίγραφο για αυτά τα τραγούδια, οπότε μένουν ως αντίγραφα του YouTube. Δεν δοκιμάζονται ξανά από μόνα τους: πατήστε Δοκιμή ξανά όταν θέλετε να ψάξετε πάλι. Ομαδοποιημένα ανά αιτία, με ό,τι μπορεί να βοηθήσει.',
+    tryAgain: 'Δοκιμή ξανά',
+    tryAgainAll: 'Δοκιμή όλων ξανά',
+    noRetry:
+      'Η Δοκιμή όλων ξανά παραλείπει αυτή την αιτία: μια νέα προσπάθεια μόνη της δεν θα βοηθήσει.',
+    retried: {
+      one: '{count} τραγούδι θα δοκιμαστεί ξανά στην επόμενη εκτέλεση.',
+      other: '{count} τραγούδια θα δοκιμαστούν ξανά στην επόμενη εκτέλεση.',
+    },
+    songs: {
+      one: '{count} τραγούδι',
+      other: '{count} τραγούδια',
+    },
+    showSongs: 'Εμφάνιση τραγουδιών',
+    hideSongs: 'Απόκρυψη τραγουδιών',
+    upgradedTitle: 'Πρόσφατα αναβαθμισμένα',
+    upgradedHint:
+      'Τα παλιά αρχεία είναι στον κάδο μουσικής. Επαναφέρετε ένα εκεί για να αναιρέσετε την αναβάθμισή του.',
+    nowFile: 'τώρα {file}',
+    openTrash: 'Άνοιγμα του κάδου',
+    panelTitle: 'Αναβάθμιση λήψεων από το YouTube',
+    panelHint:
+      'Τα τραγούδια από το YouTube είναι στην πραγματικότητα περίπου 128–160 kbps, ακόμη κι αν αποθηκεύτηκαν ως MP3 320. Αντικαταστήστε τα αυτόματα με πραγματικά αντίγραφα από το Soulseek.',
+    open: 'Άνοιγμα',
+    queueTitle: 'Αναβάθμιση λήψεων από το YouTube σε εξέλιξη',
+    queueLeft: 'Απομένουν {left} από {total}',
+    queueNightly:
+      'Η αναβάθμιση λήψεων από το YouTube τρέχει κάθε βράδυ στις 3:00',
+    reasons: {
+      no_results: 'Κανείς δεν το μοιραζόταν',
+      no_match: 'Κανένα αντίγραφο δεν ταίριαξε',
+      weak_match: 'Μόνο αδύναμες αντιστοιχίες',
+      low_confidence: 'Η αντιστοίχιση δεν ήταν αρκετά κοντά',
+      quality_filtered: 'Κανένα αντίγραφο αρκετά καλό',
+      not_better: 'Κανένα αντίγραφο καλύτερο από το δικό σας',
+      search_failed: 'Η αναζήτηση δεν λειτούργησε',
+      no_tags: 'Χωρίς τίτλο ή καλλιτέχνη',
+      transfer_failed: 'Η λήψη δεν ολοκληρώθηκε',
+      tag_mismatch: 'Λάθος τραγούδι στο αντίγραφο',
+      length_mismatch: 'Διαφορετική διάρκεια',
+      unreadable: 'Μη αναγνώσιμος ήχος',
+      copy_is_transcode: 'Και το αντίγραφο ήταν χαμηλής ποιότητας',
+      trash_off: 'Ο κάδος μουσικής είναι ανενεργός',
+      trash_refused: 'Ο κάδος μουσικής το αρνήθηκε',
+      merge_refused: 'Οι λίστες και τα «μου αρέσει» δεν μετακινήθηκαν',
+      target_exists: 'Το νέο όνομα ήταν πιασμένο',
+      write_failed: 'Το αντίγραφο δεν γράφτηκε',
+      dedupe_missing: 'Έλειπε ένα αρχείο',
+      dedupe_invalid: 'Η αντικατάσταση δεν ήταν έγκυρη',
+      dedupe_replacement_pending: 'Γινόταν άλλη αντικατάσταση',
+      failed: 'Κάτι πήγε στραβά',
+    },
+    hints: {
+      no_results:
+        'Κανείς στο Soulseek δεν μοιραζόταν αυτό το τραγούδι την ώρα της αναζήτησης. Τα σπάνια τραγούδια συχνά δεν υπάρχουν εκεί, και μια νέα δοκιμή αργότερα μπορεί να τα βρει. Ένα μεγαλύτερο Συνολικό χρονικό όριο (Ρυθμίσεις → Πηγές ήχου → Λεπτομερής ρύθμιση ποιότητας και αντιστοίχισης) δίνει περισσότερο χρόνο στις αναζητήσεις.',
+      no_match:
+        'Ήρθαν αντίγραφα, αλλά κανένα δεν ταίριαζε αρκετά σε τίτλο, καλλιτέχνη και διάρκεια. Ελέγξτε τις ετικέτες του τραγουδιού στη βιβλιοθήκη· καμία ρύθμιση δεν το αλλάζει αυτό. Τα αντίγραφα που είναι άλλη εκδοχή (mix, edit, live, remix…) παραλείπονται σκόπιμα, ώστε μια λάθος εκδοχή να μην αντικαταστήσει ποτέ το τραγούδι σας.',
+      weak_match:
+        'Βρέθηκαν μόνο αντίγραφα με ασαφή ονόματα (για παράδειγμα χωρίς καλλιτέχνη στο όνομα αρχείου), οπότε το τραγούδι έμεινε όπως ήταν αντί να ρισκάρει λάθος εκδοχή. Μια νέα δοκιμή αργότερα ίσως βρει αντίγραφο με καλύτερο όνομα.',
+      low_confidence:
+        'Βρέθηκε ένα κοντινό αντίγραφο, αλλά δεν ταίριαζε αρκετά για να είναι ασφαλές (μπορεί να είναι remix ή ζωντανή εκτέλεση). Καμία ρύθμιση δεν το αλλάζει αυτό· μια νέα δοκιμή αργότερα ίσως βρει αντίγραφο με καλύτερο όνομα.',
+      quality_filtered:
+        'Βρέθηκαν αντίγραφα που ταίριαζαν, αλλά κανένα δεν ήταν αρχείο με απώλειες 256 kbps ή περισσότερο εκτός των Μορφών προς αποφυγή (Ρυθμίσεις → Λήψεις και αρχεία). Αντίγραφα χωρίς απώλειες (FLAC) δεν χρησιμοποιούνται εδώ.',
+      not_better:
+        'Κανένα αντίγραφο που βρέθηκε δεν ήταν καλύτερο από την πραγματική ποιότητα του τραγουδιού σας. Η αλλαγή ρυθμίσεων δεν βοηθά.',
+      search_failed:
+        'Το slskd δεν έκανε την αναζήτηση ή τελείωσε ο χρόνος, συχνά όσο το slskd ακόμη συνδέεται στο Soulseek. Δοκιμάστε ξανά· ένα μεγαλύτερο Συνολικό χρονικό όριο (Ρυθμίσεις → Πηγές ήχου → Λεπτομερής ρύθμιση ποιότητας και αντιστοίχισης) μπορεί να βοηθήσει.',
+      no_tags:
+        'Το τραγούδι δεν έχει τίτλο ή καλλιτέχνη για αναζήτηση. Προσθέστε τα στο αρχείο και πατήστε Δοκιμή ξανά σε αυτήν την ομάδα. Η αλλαγή ρυθμίσεων δεν βοηθά.',
+      transfer_failed:
+        'Ο άλλος χρήστης αρνήθηκε τη λήψη ή δεν έφτασε ολόκληρη (άνθρωποι αποσυνδέονται, οι ουρές είναι μεγάλες). Δοκιμάστε αργότερα· ένα μεγαλύτερο Συνολικό χρονικό όριο ή Χρονικό όριο αναμονής (Ρυθμίσεις → Πηγές ήχου → Λεπτομερής ρύθμιση ποιότητας και αντιστοίχισης) μπορεί να βοηθήσει.',
+      tag_mismatch:
+        'Οι ετικέτες του αντιγράφου που κατέβηκε ανέφεραν άλλο τραγούδι, οπότε δεν χρησιμοποιήθηκε. Μια νέα δοκιμή ίσως διαλέξει άλλο αντίγραφο.',
+      length_mismatch:
+        'Το αντίγραφο που κατέβηκε είχε άλλη διάρκεια από το τραγούδι σας (συχνά άλλη εκδοχή), οπότε δεν χρησιμοποιήθηκε. Μια νέα δοκιμή ίσως διαλέξει άλλο αντίγραφο.',
+      unreadable:
+        'Το αντίγραφο που κατέβηκε δεν ήταν αναγνώσιμος ήχος. Μια νέα δοκιμή ίσως διαλέξει άλλο αντίγραφο.',
+      copy_is_transcode:
+        'Το αντίγραφο έγραφε 320 kbps, αλλά ο ήχος του έδειξε ότι κι αυτό φτιάχτηκε από ήχο χαμηλής ποιότητας, οπότε δεν χρησιμοποιήθηκε. Μια νέα δοκιμή ίσως βρει πραγματικό.',
+      trash_off:
+        'Ο κάδος μουσικής ήταν ανενεργός. Ενεργοποιήστε τον στον διακομιστή και πατήστε Δοκιμή ξανά.',
+      trash_refused:
+        'Ο κάδος μουσικής δεν μπορεί να δεχτεί αυτό το τραγούδι: χρειάζεται τίτλο, καλλιτέχνη και άλμπουμ, ή ένα ID. Διορθώστε τις ετικέτες και πατήστε Δοκιμή ξανά.',
+      merge_refused:
+        'Η μεταφορά λιστών, «μου αρέσει» και βαθμολογιών στο νέο αντίγραφο απέτυχε, οπότε το αρχείο σας κρατήθηκε. Πατήστε Δοκιμή ξανά· αν συνεχίζει, εκτελέστε τον Γιατρό.',
+      target_exists:
+        'Υπήρχε ήδη αρχείο με το όνομα του νέου αντιγράφου, οπότε το αρχείο σας κρατήθηκε. Μετακινήστε εκείνο το αρχείο και πατήστε Δοκιμή ξανά.',
+      write_failed:
+        'Το νέο αντίγραφο δεν γράφτηκε (ίσως ο δίσκος είναι γεμάτος ή ο φάκελος μόνο για ανάγνωση). Ελέγξτε τον φάκελο μουσικής και πατήστε Δοκιμή ξανά.',
+      dedupe_missing:
+        'Ένα από τα αρχεία είχε χαθεί τη στιγμή της αντικατάστασης. Πατήστε Δοκιμή ξανά.',
+      dedupe_invalid: 'Η αντικατάσταση δεν ήταν έγκυρη. Πατήστε Δοκιμή ξανά.',
+      dedupe_replacement_pending:
+        'Μια άλλη αντικατάσταση αυτού του τραγουδιού δεν είχε τελειώσει. Πατήστε Δοκιμή ξανά όταν τελειώσει.',
+      failed:
+        'Κάτι απρόσμενο πήγε στραβά. Πατήστε Δοκιμή ξανά· το αρχείο καταγραφής του διακομιστή έχει τις λεπτομέρειες.',
+    },
+    rechecking: 'Επανέλεγχος…',
+    tried:
+      'Δεν υπάρχει αντίγραφο στο slskd, δοκιμάστηκε στις {date} με: {formats} από {kbps} kbps, διάρκεια εντός {seconds} s ή {percent}% (μίξεις {mix}%)',
+    triedNoSettings:
+      'Δεν υπάρχει αντίγραφο στο slskd, δοκιμάστηκε στις {date}. Τότε οι ρυθμίσεις δεν αποθηκεύονταν.',
+    otherSettings: 'Άλλες ρυθμίσεις από τις τωρινές',
+    listCut: 'Εμφανίζονται μόνο τα πρώτα {count} τραγούδια.',
+    recheck: {
+      title: 'Επανέλεγχος τραγουδιών χωρίς αντίγραφο στο slskd',
+      hint: 'Ψάχνει ξανά στο Soulseek τραγούδια που δεν είχαν αρκετά καλό αντίγραφο, με τις ρυθμίσεις σου όπως είναι τώρα. Τίποτα δεν ελέγχεται ξανά μέχρι να πατήσεις το κουμπί.',
+      all: 'Όλα',
+      before: 'Δοκιμασμένα πριν από μια ημερομηνία',
+      different: 'Δοκιμασμένα με άλλες ρυθμίσεις από τις τωρινές',
+      unknown: {
+        one: '{count} τραγούδι δοκιμάστηκε πριν το Castify αποθηκεύει ρυθμίσεις, οπότε δεν περιλαμβάνεται σε αυτή την επιλογή.',
+        other:
+          '{count} τραγούδια δοκιμάστηκαν πριν το Castify αποθηκεύει ρυθμίσεις, οπότε δεν περιλαμβάνονται σε αυτή την επιλογή.',
+      },
+      whatCounts:
+        'Τι μετράει εδώ: οι Μορφές προς αποφυγή και οι ανοχές διάρκειας. Αυτή η εργασία απαιτεί πάντα τουλάχιστον 256 kbps, ό,τι κι αν λέει το ελάχιστο bitrate του slskd.',
+      button: {
+        one: 'Επανέλεγχος {count} τραγουδιού',
+        other: 'Επανέλεγχος {count} τραγουδιών',
+      },
+      dateLabel: 'Δοκιμασμένα πριν από',
+      running: 'Ένας επανέλεγχος εκτελείται.',
+      queued: 'Ένας επανέλεγχος περιμένει τη σειρά του.',
+    },
+    errors: {
+      slskd_off:
+        'Το Soulseek (slskd) είναι ανενεργό ή δεν έχει ρυθμιστεί. Ενεργοποιήστε το στις Ρυθμίσεις → Πηγές ήχου.',
+      trash_off: 'Ο κάδος μουσικής είναι ανενεργός σε αυτόν τον διακομιστή.',
+      library_only:
+        'Η λειτουργία μόνο βιβλιοθήκης είναι ενεργή, οπότε δεν μπορεί να γίνει λήψη.',
+      not_ready: 'Το Castify ακόμη ξεκινά. Δοκιμάστε ξανά σε λίγο.',
+      bad_date: 'Διάλεξε πρώτα μια ημερομηνία.',
+      nothing_to_recheck:
+        'Κανένα τραγούδι δεν ταιριάζει με αυτή την επιλογή, οπότε δεν ξεκίνησε τίποτα.',
+      recheck_running: 'Ένας επανέλεγχος εκτελείται ήδη.',
       failed: 'Κάτι πήγε στραβά.',
     },
   },

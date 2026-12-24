@@ -77,6 +77,8 @@ icon: lucide/users
 
 已配对应用获取相同列表：[`GET /api/v1/playlists`](../api-reference.md#get-apiv1playlists) 会说明每个列表的所有者及是否只读，WebSocket 的 `playlists_changed` 会通知刷新。
 
+也可以通过公开链接把单首歌曲分享给没有账户的人：参见[分享歌曲](song-links.md)。
+
 ### 向普通用户隐藏
 
 管理员可决定其他账户能看到什么。默认全部内容对所有人可见，直到管理员隐藏某首**歌曲**、整张**专辑**或整位**艺人**。隐藏项会从普通用户的音乐库、搜索结果的已在音乐库标记、播放列表歌曲和手机同步内容中移除，管理员不受影响。
@@ -146,12 +148,36 @@ Downtify 可在登录页添加可选的**通过身份提供方继续**按钮，�
 | `DOWNTIFY_OIDC_GROUPS_CLAIM` | 否 | `groups` | 包含组名字符串或列表的 claim，支持 `realm_access.roles` 等点分路径。 |
 | `DOWNTIFY_OIDC_ALLOWED_GROUPS` | 否 | _（空）_ | 逗号分隔的允许登录组；为空时允许任何已认证身份。 |
 | `DOWNTIFY_OIDC_ADMIN_GROUPS` | 否 | _（空）_ | 逗号分隔的管理员组，其成员获得 Downtify 管理员角色，其他人为普通用户。 |
+| `DOWNTIFY_OIDC_ADMIN_CLAIM` | 否 | _（空）_ | 值为 `true` 时使该身份成为 Castify 管理员的声明（支持点分路径）。这样的管理员即使不在 `DOWNTIFY_OIDC_ALLOWED_GROUPS` 中也可以登录。 |
 
 例如，提供方的客户端需要注册回调 `https://music.example.com/api/auth/oidc/callback`，以及 `openid profile email` scope。使用反向代理时，还应配置 [`DOWNTIFY_TRUSTED_PROXIES`](../getting-started/environment-variables.md#mobile-apps-and-sign-in)，或显式设置重定向 URI。
 
 首次成功登录会创建 Downtify 账户。身份以确切的 `issuer` 和 OIDC `sub` 为键，不使用可变的用户名或邮箱。**不会**通过同名用户名或邮箱自动关联已有本地账户；若提供的用户名已被占用，Downtify 会追加稳定后缀。管理员仍可在**设置 → 用户**中管理本地角色；配置的管理员组映射会在每次 OIDC 登录时同步。若映射变化将移除服务器最后一位管理员，Downtify 会拒绝该次登录，直到另有管理员存在。
 
 若要同时关闭网页用户名/密码登录和应用的密码令牌端点，设置 `DOWNTIFY_DISABLE_LOCAL_LOGIN=true`。OIDC 和代码配对仍可使用，不会撤销已有浏览器会话或设备令牌。此设置要求完整 OIDC 配置，与完全移除认证的 `DOWNTIFY_DISABLE_AUTH` 不同。
+
+::: tip Authentik：将超级用户设为管理员
+Authentik 的超级用户身份是用户标志，而不是群组。请添加一个范围映射（**Customization → Property Mappings → Scope Mapping**，范围名称为 `castify`）：
+
+```python
+return {
+    'is_superuser': bool(request.user.is_superuser),
+    'groups': [group.name for group in request.user.ak_groups.all()],
+}
+```
+
+在提供方中选中它（连同默认的 `openid`、`email` 和 `profile` 映射），为提供方启用 `authorization_code` 授权类型，然后设置：
+
+```yaml
+environment:
+  - DOWNTIFY_OIDC_ISSUER=https://auth.example.com/application/o/castify/
+  - DOWNTIFY_OIDC_SCOPES=openid profile email castify
+  - DOWNTIFY_OIDC_ALLOWED_GROUPS=streaming
+  - DOWNTIFY_OIDC_ADMIN_CLAIM=is_superuser
+```
+
+`streaming` 的成员以普通用户身份登录，超级用户以管理员身份登录。
+:::
 
 ## 活动
 

@@ -6,7 +6,7 @@ icon: lucide/wand-sparkles
 
 Eine über die Zeit gewachsene Bibliothek trägt das, was die jeweilige Castify-Version beim Herunterladen eines Titels konnte: das kleinste Cover, das eine Quelle bot, keine Songtexte, Tags ohne Album oder Jahr. **Bibliothek verbessern** sieht sich an, was schon auf der Festplatte liegt, und repariert nur, was zurückliegt — ohne erneutes Herunterladen und ohne etwas von Hand zu ordnen.
 
-Öffne es über **Bibliothek → Bibliothek verbessern**.
+Öffne es über **Wartung → Bibliothek verbessern**.
 
 ::: info Die Standardverbesserungen schreiben nur Tags neu
 Der Standardmodus schreibt **Cover, Songtexte und Tags** neu. Der optionale [Deemix-Ersatz](#deemix-recording-replacement) ist ein separater Scan-Modus, standardmäßig aus. Nutze [Audio ersetzen](replace-audio.md), um manuell eine andere Version zu wählen.
@@ -113,6 +113,8 @@ Das unterscheidet sich von der [Anreicherung vorhandener Ordner](external-librar
 ## Warum Audio nicht ersetzt wird
 
 Gewöhnliche Tag-Verbesserungen ersetzen kein Audio. Der separate Modus unten erfordert exakte Aufnahmemetadaten und eine Veröffentlichungsreferenz; unsichere Versionen bleiben zur manuellen Prüfung.
+
+Von YouTube heruntergeladene Songs haben in Wahrheit etwa 128–160 kbps, auch wenn sie als MP3 320 gespeichert sind: [YouTube-Downloads verbessern](youtube-upgrade.md) ersetzt sie durch echte Kopien von Soulseek.
 
 ## Ersatz von Aufnahmen durch Deemix
 

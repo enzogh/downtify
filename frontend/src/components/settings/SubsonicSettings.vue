@@ -1,176 +1,171 @@
 <template>
-  <!-- Only when the server has a Navidrome set up for Subsonic clients. -->
-  <SettingGroup
-    v-if="state.available"
-    :title="t('subsonic.title')"
-    :description="t('subsonic.hint')"
-  >
-    <div class="flex flex-col gap-4 px-5 py-4">
-      <dl
-        class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6"
+  <SettingGroup :title="t('subsonic.title')" :description="t('subsonic.hint')">
+    <!-- The admin's switches, saved with the rest (the save bar) -->
+    <template v-if="auth.isAdmin.value">
+      <SettingRow
+        :label="t('subsonic.enable')"
+        :description="t('subsonic.enableHint')"
       >
-        <dt class="text-muted">{{ t('subsonic.server') }}</dt>
-        <dd class="flex min-w-0 items-center gap-2">
-          <code class="truncate font-mono text-fg">{{ state.url }}</code>
-          <UiIconButton
-            icon="copy"
-            size="sm"
-            :label="t('subsonic.copy')"
-            @click="copy(state.url)"
-          />
-        </dd>
-        <dt class="text-muted">{{ t('subsonic.username') }}</dt>
-        <dd class="flex min-w-0 items-center gap-2">
-          <code class="truncate font-mono text-fg">{{ state.username }}</code>
-          <UiIconButton
-            icon="copy"
-            size="sm"
-            :label="t('subsonic.copy')"
-            @click="copy(state.username)"
-          />
-        </dd>
-        <template v-if="password">
-          <dt class="text-muted">{{ t('subsonic.password') }}</dt>
-          <dd class="flex min-w-0 items-center gap-2">
-            <code class="truncate font-mono text-accent">{{ password }}</code>
-            <UiIconButton
-              icon="copy"
-              size="sm"
-              :label="t('subsonic.copy')"
-              @click="copy(password)"
-            />
-          </dd>
-        </template>
-      </dl>
-
-      <p
-        v-if="password"
-        class="rounded-control bg-warn/10 px-3 py-2.5 text-[13px] text-pretty text-warn"
-        role="note"
+        <UiSwitch
+          v-model="settings.subsonic_enabled"
+          :aria-label="t('subsonic.enable')"
+        />
+      </SettingRow>
+      <SettingRow
+        :label="t('subsonic.online')"
+        :description="t('subsonic.onlineHint')"
       >
-        {{ t('subsonic.shownOnce') }}
-      </p>
-      <p v-else class="text-sm text-pretty text-muted">
-        {{ state.exists ? t('subsonic.active') : t('subsonic.inactive') }}
-      </p>
+        <UiSwitch
+          v-model="settings.subsonic_online_search"
+          :disabled="!settings.subsonic_enabled"
+          :aria-label="t('subsonic.online')"
+        />
+      </SettingRow>
+    </template>
 
-      <div class="flex flex-wrap gap-2">
-        <UiButton
-          :variant="state.exists ? 'secondary' : 'primary'"
-          :icon="state.exists ? 'retry' : 'plus'"
-          :loading="busy === 'issue'"
-          :disabled="Boolean(busy)"
-          @click="issue"
-        >
-          {{ state.exists ? t('subsonic.newPassword') : t('subsonic.enable') }}
-        </UiButton>
-        <UiButton
-          v-if="state.exists"
-          variant="secondary"
-          icon="trash"
-          :loading="busy === 'remove'"
-          :disabled="Boolean(busy)"
-          @click="remove"
-        >
-          {{ t('subsonic.disable') }}
-        </UiButton>
+    <Transition name="reveal" mode="out-in">
+      <div v-if="!loaded" key="skeleton" class="flex flex-col gap-2 px-5 py-4">
+        <UiSkeleton class="h-4 w-48" />
+        <UiSkeleton class="h-3 w-72" />
       </div>
-
-      <p class="text-[13px] text-pretty text-muted">
-        {{ t('subsonic.clients') }}
+      <p
+        v-else-if="!enabled"
+        key="off"
+        class="px-5 py-4 text-sm text-pretty text-muted"
+      >
+        {{ t('subsonic.off') }}
       </p>
-    </div>
+      <SettingRow
+        v-else
+        key="connect"
+        :label="t('subsonic.connect')"
+        :description="t('subsonic.connectHint')"
+        stacked
+      >
+        <div class="flex w-full flex-col gap-3">
+          <dl class="grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
+            <dt class="text-muted">{{ t('subsonic.server') }}</dt>
+            <dd class="font-mono break-all select-all">{{ origin }}</dd>
+            <dt class="text-muted">{{ t('subsonic.username') }}</dt>
+            <dd class="font-mono break-all select-all">
+              {{ info?.username || auth.user.value?.username }}
+            </dd>
+          </dl>
+          <form
+            class="flex w-full flex-col gap-2 sm:flex-row sm:items-end"
+            @submit.prevent="makePassword"
+          >
+            <UiInput
+              v-model="appName"
+              class="min-w-0 flex-1"
+              :label="t('subsonic.appName')"
+              :placeholder="t('subsonic.appNamePlaceholder')"
+              icon="monitor"
+            />
+            <UiButton type="submit" icon="plus" :loading="making">
+              {{ t('subsonic.make') }}
+            </UiButton>
+          </form>
+          <Transition name="reveal">
+            <div v-if="password" class="flex flex-col gap-2">
+              <p class="text-[13px] text-pretty text-warn" role="status">
+                {{ t('subsonic.passwordOnce') }}
+              </p>
+              <div class="flex w-full flex-col gap-2 sm:flex-row sm:items-end">
+                <UiInput
+                  :model-value="password"
+                  class="min-w-0 flex-1"
+                  :label="t('subsonic.password')"
+                  icon="lock"
+                  mono
+                  readonly
+                />
+                <UiButton icon="copy" @click="copy">
+                  {{ copied ? t('subsonic.copied') : t('subsonic.copy') }}
+                </UiButton>
+              </div>
+            </div>
+          </Transition>
+          <p class="text-[12px] text-pretty text-faint">
+            {{ t('subsonic.listed') }}
+          </p>
+        </div>
+      </SettingRow>
+    </Transition>
   </SettingGroup>
 </template>
 
 <script setup>
-import { onMounted, reactive, ref } from 'vue'
-import SettingGroup from './SettingGroup.vue'
+// Settings > Apps > Subsonic apps: the Subsonic API (/rest) for apps like
+// Symfonium or Feishin (downtify/web/routes/subsonic.py). Anyone signed in
+// makes app passwords for their own account - each one is a paired app,
+// listed and unpaired under Paired apps; an admin turns the API and its
+// YouTube Music search on or off (saved with the save bar).
+import { computed, onMounted, ref } from 'vue'
 import UiButton from '../ui/UiButton.vue'
-import UiIconButton from '../ui/UiIconButton.vue'
+import UiInput from '../ui/UiInput.vue'
+import UiSkeleton from '../ui/UiSkeleton.vue'
+import UiSwitch from '../ui/UiSwitch.vue'
+import SettingGroup from './SettingGroup.vue'
+import SettingRow from './SettingRow.vue'
 import API from '/src/model/api'
+import { useAuth } from '/src/model/auth'
+import { useSettingsManager } from '/src/model/settings'
 import { useUi } from '/src/model/ui'
 import { useI18n } from '/src/i18n'
 
+const emit = defineEmits(['password-made'])
 const { t } = useI18n()
 const ui = useUi()
+const auth = useAuth()
+const { settings } = useSettingsManager()
 
-const state = reactive({
-  available: false,
-  url: '',
-  username: '',
-  exists: false,
-})
-// Shown once, right after it was made: only Navidrome keeps it.
+const info = ref(null)
+const loaded = ref(false)
+const appName = ref('')
 const password = ref('')
-const busy = ref('')
-
-function failed(err) {
-  ui.toast(err?.response?.data?.detail || t('toast.actionFailed'), {
-    kind: 'error',
-  })
-}
+const making = ref(false)
+const copied = ref(false)
+const origin = computed(() => window.location.origin)
+// An admin sees the switch as it stands (saved with the save bar).
+const enabled = computed(() =>
+  auth.isAdmin.value ? settings.subsonic_enabled !== false : info.value?.enabled
+)
 
 async function load() {
   try {
-    const res = await API.getMySubsonic()
-    Object.assign(state, { available: false, ...res.data })
+    const res = await API.subsonicInfo()
+    info.value = res.data
   } catch {
-    state.available = false
+    info.value = null
+  } finally {
+    loaded.value = true
   }
 }
 
-async function issue() {
-  if (state.exists) {
-    const ok = await ui.confirm({
-      title: t('subsonic.newPasswordTitle'),
-      body: t('subsonic.newPasswordBody'),
-      confirmLabel: t('subsonic.newPassword'),
-    })
-    if (!ok) return
-  }
-  busy.value = 'issue'
+async function makePassword() {
+  making.value = true
+  copied.value = false
   try {
-    const res = await API.issueMySubsonic()
+    const res = await API.subsonicPassword(appName.value.trim())
     password.value = res.data.password
-    Object.assign(state, {
-      url: res.data.url,
-      username: res.data.username,
-      exists: true,
+    appName.value = ''
+    emit('password-made')
+  } catch (err) {
+    ui.toast(err?.response?.data?.detail || t('toast.actionFailed'), {
+      kind: 'error',
     })
-  } catch (err) {
-    failed(err)
   } finally {
-    busy.value = ''
+    making.value = false
   }
 }
 
-async function remove() {
-  const ok = await ui.confirm({
-    title: t('subsonic.disableTitle'),
-    body: t('subsonic.disableBody'),
-    confirmLabel: t('subsonic.disable'),
-    danger: true,
-  })
-  if (!ok) return
-  busy.value = 'remove'
+async function copy() {
   try {
-    await API.removeMySubsonic()
-    password.value = ''
-    state.exists = false
-  } catch (err) {
-    failed(err)
-  } finally {
-    busy.value = ''
-  }
-}
-
-async function copy(text) {
-  try {
-    await navigator.clipboard.writeText(text)
-    ui.toast(t('subsonic.copied'), { kind: 'success' })
+    await navigator.clipboard.writeText(password.value)
+    copied.value = true
   } catch {
-    // The text is on screen to copy by hand.
+    // The password stays selectable in the box.
   }
 }
 

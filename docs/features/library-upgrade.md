@@ -6,7 +6,7 @@ icon: lucide/wand-sparkles
 
 A library built up over time carries whatever each Castify version could do when a track was downloaded: the smallest cover a source offered, no lyrics, tags without an album or a year. **Upgrade library** looks at what is already on disk and repairs only what is behind — no re-downloading, and nothing to sort out by hand.
 
-Open it from **Library → Upgrade library**.
+Open it from **Maintenance → Upgrade library**.
 
 ::: info Default upgrades only rewrite tags
 The default mode rewrites **artwork, lyrics and tags**. Optional [Deemix replacement](#deemix-recording-replacement) is a separate scan mode, disabled by default. Use [Replace audio](replace-audio.md) to choose a different version manually.
@@ -117,6 +117,8 @@ This differs from [existing-folder enrichment](external-library.md), which can k
 ## Why audio isn't replaced
 
 Ordinary tag upgrades do not replace audio. The separate mode below requires exact recording metadata and reference publication; uncertain versions remain for manual review.
+
+Songs downloaded from YouTube are really about 128–160 kbps, even when saved as MP3 320: [Upgrade YouTube downloads](youtube-upgrade.md) replaces them with real copies from Soulseek.
 
 ## Deemix recording replacement
 

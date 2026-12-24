@@ -153,7 +153,12 @@ const THEME_SCRIPT = `(function(){try{var m=localStorage.getItem('downtify-theme
 
 export default defineConfig({
   // Leftover zensical sample page, not part of the docs.
-  srcExclude: ['markdown.md'],
+  // The two Russian pages describe features Castify removed.
+  srcExclude: [
+    'markdown.md',
+    'ru/features/podcasts.md',
+    'ru/features/similar.md',
+  ],
   base: BASE,
   lang: LOCALES[SOURCE_LOCALE].lang,
   title: 'Castify',

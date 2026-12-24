@@ -6,7 +6,7 @@ icon: lucide/wand-sparkles
 
 Une bibliothèque constituée au fil du temps porte ce que chaque version de Castify savait faire quand un morceau a été téléchargé : la plus petite pochette qu’une source proposait, pas de paroles, des tags sans album ni année. **Améliorer la bibliothèque** regarde ce qui est déjà sur le disque et ne répare que ce qui est en retard — sans retélécharger, et sans rien à régler à la main.
 
-Ouvrez-la depuis **Bibliothèque → Améliorer la bibliothèque**.
+Ouvrez-la depuis **Maintenance → Améliorer la bibliothèque**.
 
 ::: info Les améliorations par défaut ne réécrivent que les tags
 Le mode par défaut réécrit les **pochettes, paroles et tags**. Le [remplacement par Deemix](#deemix-recording-replacement) facultatif est un mode d’analyse distinct, désactivé par défaut. Utilisez [Remplacer l’audio](replace-audio.md) pour choisir manuellement une autre version.
@@ -113,6 +113,8 @@ Cela diffère de l’[enrichissement des dossiers existants](external-library.md
 ## Pourquoi l’audio n’est pas remplacé
 
 Les améliorations ordinaires de tags ne remplacent pas l’audio. Le mode distinct ci-dessous exige des métadonnées d’enregistrement exactes et une référence de publication ; les versions incertaines restent pour une revue manuelle.
+
+Les morceaux téléchargés depuis YouTube font en réalité environ 128–160 kbps, même enregistrés en MP3 320 : [Améliorer les téléchargements YouTube](youtube-upgrade.md) les remplace par de vraies copies depuis Soulseek.
 
 ## Remplacement des enregistrements par Deemix
 

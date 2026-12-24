@@ -11,6 +11,7 @@ import { useEditTags } from '/src/model/editTags'
 import { useBuyLinks } from '/src/model/buyLinks'
 import { useTrackOrigin } from '/src/model/trackOrigin'
 import { useShareCard } from '/src/model/shareCard'
+import { useSongDetails } from '/src/model/songDetails'
 import { buyTargetForTrack } from '/src/lib/buyLinks'
 import { useVisibility } from '/src/model/visibility'
 import { canReplace } from '/src/lib/replaceAudio'
@@ -39,6 +40,7 @@ export function useTrackActions() {
   const buyLinks = useBuyLinks()
   const trackOrigin = useTrackOrigin()
   const shareCard = useShareCard()
+  const songDetails = useSongDetails()
   const visibility = useVisibility()
   const router = useRouter()
   const { t } = useI18n()
@@ -306,6 +308,13 @@ export function useTrackActions() {
         icon: 'image',
         hidden: hide.includes('share'),
         action: () => shareImage(track),
+      },
+      {
+        // Admins: everything saved about the file, and its Navidrome match.
+        label: t('songDetails.menu'),
+        icon: 'info',
+        hidden: !auth.isAdmin.value || !track.file,
+        action: () => songDetails.open(track),
       },
       {
         label: t('library.saveToDevice'),

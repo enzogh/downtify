@@ -28,7 +28,7 @@ Castify garde une tâche d’arrière-plan qui s’exécute toutes les 60 second
 3. Télécharge les nouveaux morceaux avec le même pipeline qu’un téléchargement manuel
 4. Met à jour le fichier M3U de la playlist (si la génération de M3U est activée)
 
-La première vérification, qui démarre dès que vous ajoutez la surveillance, télécharge tout ce qui est déjà dans la playlist ; les suivantes ne téléchargent que ce qui a été ajouté depuis. Le « déjà téléchargé » est consigné dans une petite base SQLite (`downtify_monitor.db` sous `/data`), et non en consultant le dossier de téléchargements — si bien que déplacer un fichier téléchargé ailleurs sur le disque (dans votre propre organisation de bibliothèque, un autre disque, n’importe où) ne fait **pas** croire à Castify qu’il manque, et il n’est pas retéléchargé à la vérification suivante.
+La première vérification, qui démarre dès que vous ajoutez la surveillance, télécharge tout ce qui est déjà dans la playlist ; les suivantes ne téléchargent que ce qui a été ajouté depuis. Le « déjà téléchargé » est consigné dans une petite base SQLite (`downtify_monitor.db` sous `/data` ; avec PostgreSQL, dans la base PostgreSQL), et non en consultant le dossier de téléchargements — si bien que déplacer un fichier téléchargé ailleurs sur le disque (dans votre propre organisation de bibliothèque, un autre disque, n’importe où) ne fait **pas** croire à Castify qu’il manque, et il n’est pas retéléchargé à la vérification suivante.
 
 Un passage distinct s’exécute toutes les heures et vérifie si le fichier de chaque morceau téléchargé est toujours là. Les fichiers réellement supprimés (par opposition à ceux que vous avez déplacés) sont oubliés à ce moment-là, si bien que le morceau redevient éligible au téléchargement — à la vérification suivante de la surveillance après ce passage horaire, pas instantanément.
 
@@ -65,6 +65,10 @@ Castify reconnaît ces playlists à leur identifiant et :
 Pour garder votre version, copiez ses titres dans une playlist à vous sur Spotify (tout sélectionner, **Ajouter à la playlist**) et surveillez celle-ci : une playlist que vous avez créée est la même pour tout le monde. Les playlists éditoriales comme Today's Top Hits ou « This Is … » sont aussi les mêmes pour tous et ne sont pas signalées.
 
 Ou laissez le [Compagnon Spotify](spotify-companion.md) lire votre propre version : une extension de navigateur facultative qui tourne là où vous êtes connecté à Spotify, si bien que votre connexion Spotify n'arrive jamais jusqu'à Castify.
+
+### Playlists Spotify privées
+
+Spotify ne montre une playlist privée qu'aux personnes connectées qui ont le droit de la voir ; déconnecté, son lien ressemble à celui d'une playlist supprimée. Castify le signale quand vous en collez ou en surveillez une. Rendez la playlist publique dans Spotify (**…** → **Rendre publique**) ou activez le [Compagnon Spotify](spotify-companion.md#private-playlists), qui la lit depuis un navigateur où vous êtes connecté.
 
 Si un mix était déjà surveillé, sa page **Activité et titres** (voir [plus bas](#activity-and-storage-per-watch)) liste les titres qu'il a ajoutés, pour retrouver et supprimer ceux qui n'ont rien à y faire.
 
@@ -149,23 +153,23 @@ La page d’un artiste dans la Bibliothèque (`/library/artist`) a un bouton **S
 
 Une fois la surveillance ajoutée par le serveur, le bouton devient un lien vers **Surveillance**, où vous changez l’intervalle et les options ; un refus (l’artiste est déjà surveillé, par exemple) s’affiche dans la fenêtre. Il n’apparaît pas en [mode bibliothèque seule](library-only.md) ni sur la page **Various Artists**.
 
-## Check intervals
+## Intervalles de vérification
 
-| Label          | Minutes      | Best for                            |
-| -------------- | ------------ | ----------------------------------- |
-| Every 15 min   | 15           | Frequently updated playlists        |
-| Every 30 min   | 30           |                                     |
-| Every hour     | 60 (default) | Most playlists                      |
-| Every 3 hours  | 180          |                                     |
-| Every 6 hours  | 360          |                                     |
-| Every 12 hours | 720          |                                     |
-| Every day      | 1 440        | Slowly changing playlists           |
-| Every 3 days   | 4 320        |                                     |
-| Every week     | 10 080       | Playlists updated weekly            |
-| Every 2 weeks  | 20 160       |                                     |
-| Every month    | 43 200       | Archive or rarely updated playlists |
+| Étiquette | Minutes | Idéal pour |
+|-------|---------|----------|
+| Toutes les 15 min | 15 | Playlists mises à jour fréquemment |
+| Toutes les 30 min | 30 | |
+| Toutes les heures | 60 (par défaut) | La plupart des playlists |
+| Toutes les 3 heures | 180 | |
+| Toutes les 6 heures | 360 | |
+| Toutes les 12 heures | 720 | |
+| Chaque jour | 1 440 | Playlists qui changent lentement |
+| Tous les 3 jours | 4 320 | |
+| Chaque semaine | 10 080 | Playlists mises à jour chaque semaine |
+| Toutes les 2 semaines | 20 160 | |
+| Chaque mois | 43 200 | Archives ou playlists rarement mises à jour |
 
-You can change the interval of an existing playlist at any time from the monitor card without removing and re-adding it.
+Vous pouvez changer l’intervalle d’une playlist existante à tout moment depuis la carte de surveillance, sans la retirer ni la rajouter. Ou pour plusieurs surveillances à la fois : voir [Modifier plusieurs surveillances à la fois](#changing-many-watches-at-once).
 
 ## Gérer les playlists surveillées
 
@@ -187,6 +191,17 @@ Sur chaque ligne :
 - **⋯** — **Activité et titres** (la page de la surveillance), pause/reprise, copier le lien, ouvrir l’original, ou **Arrêter la surveillance** (l’enregistrement est supprimé ; les fichiers téléchargés sont conservés)
 
 **Activité** et **Stockage** sont des colonnes comme les autres : masquez-les ou redimensionnez-les depuis **Colonnes**.
+
+### Modifier plusieurs surveillances à la fois
+
+Cliquez sur **Sélectionner** au-dessus de la liste pour afficher une case sur chaque ligne. Cochez les surveillances (Maj+clic coche toutes celles entre deux clics) ou utilisez **Tout sélectionner (affichés)**, qui tient compte de la recherche et du filtre **Toutes / En pause**. La barre au-dessus de la liste applique une même modification à toutes les cochées :
+
+- **Changer la fréquence en…** — le même intervalle pour toutes
+- **Pause** / **Reprendre**
+- **Vérifier maintenant** — vérifie tout de suite les actives
+- **Arrêter la surveillance** — après confirmation ; les fichiers téléchargés sont conservés
+
+Cela fonctionne de la même façon dans les onglets **Playlists** et **Artistes**. Les surveillances cochées le restent quand la recherche change. **Terminé** (ou **Échap**) quitte la sélection ; changer d’onglet la vide.
 
 ### Modifier une surveillance
 
@@ -228,6 +243,8 @@ Le contrôle **Trier par** au-dessus de la liste ordonne l’onglet courant par 
 | Croissance du stockage | Place prise par les nouveaux titres de la période |
 | Stockage propre | Place des titres qu’aucune autre surveillance n’a |
 | Titres téléchargés | Titres sur le disque que la surveillance a elle-même téléchargés |
+| Progression        | Part de ses titres téléchargés                                   |
+| Titres échoués     | Le plus de titres échoués en premier                             |
 
 Le bouton à côté bascule entre l’ordre croissant et décroissant. Le choix est mémorisé dans le navigateur et ne change que la liste — pas l’ordre de vérification ni le planning.
 
@@ -290,7 +307,7 @@ Si un fichier disparaît vraiment — vous l’avez sorti du dossier de téléch
 
 ## Stockage
 
-L’état du moniteur est stocké dans une base SQLite à `/data/downtify_monitor.db`. La base consigne :
+L’état du moniteur est stocké dans une base SQLite à `/data/downtify_monitor.db`, le backend par défaut. Avec PostgreSQL ([Base de données](../database.md)), les mêmes données sont conservées dans la base PostgreSQL. La base consigne :
 
 - Chaque surveillance (type, identifiant de playlist Spotify ou YouTube Music ou identifiant de chaîne YouTube Music, nom, URL, intervalle, état activé, heure de la dernière vérification). Le fait qu’une surveillance soit Spotify ou YouTube Music se lit dans son URL enregistrée, donc aucune colonne supplémentaire n’est nécessaire.
 - Chaque morceau téléchargé avec succès par surveillance, y compris le nom de fichier sur disque
@@ -299,6 +316,20 @@ L’état du moniteur est stocké dans une base SQLite à `/data/downtify_monito
 - Les morceaux que chaque surveillance n’arrive toujours pas à télécharger (`watch_failures`), jusqu’à ce que l’un réussisse, quitte la playlist ou que la surveillance soit redirigée
 
 Les bases créées avant le Suivi d’artistes sont migrées automatiquement au démarrage ; les lignes existantes continuent de fonctionner comme des surveillances de playlists. Les morceaux enregistrés avant que Castify garde l’historique ci-dessus y sont ajoutés une fois, au premier démarrage, avec un résultat inconnu (**Avant le suivi**) — ceux du premier jour d’une surveillance comptent comme sa première vérification.
+
+## Progression des téléchargements
+
+Chaque onglet de la page Monitor commence par un anneau qui montre où en sont ses surveillances, toutes ensemble, et chaque surveillance en a un plus petit dans sa colonne **Progression** :
+
+- **Vert — Téléchargés** : les titres que la surveillance veut et qui sont dans votre bibliothèque
+- **Jaune — Restants** : les titres pas encore essayés, qui attendent leur tour
+- **Rouge — Échoués** : les titres qu'aucune source n'avait quand ils ont été essayés (YouTube en panne, absents de Soulseek…). La surveillance les retente plus tard d'elle-même ; le nombre rouge ouvre la liste **Toujours manquants** de la file, où vous pouvez les retenter tout de suite
+
+Le pourcentage est arrondi à l'inférieur : **100 %** veut dire qu'il ne reste rien. Pour une surveillance d'artiste, on compte les pistes des sorties qu'elle télécharge (ses types et genres, et les sorties activées) déjà parues : une sortie annoncée compte à partir de son jour de sortie, et les titres que vous aviez avant la surveillance comptent comme téléchargés. Une sortie dont la liste de pistes n'a pas encore été lue ne peut pas être comptée ; l'anneau indique combien il y en a et le total peut encore augmenter — **Vérifier tous les artistes**, dans l'onglet **Recherchés**, les lit sans rien télécharger. Pour une playlist, on compte ses pistes à sa dernière vérification.
+
+**Titres téléchargés plus d'une fois** (un ↻ jaune à côté d'une surveillance) compte les titres qu'une surveillance a téléchargés à nouveau au lieu de les trouver dans la bibliothèque. Quelques-uns, c'est normal (un fichier supprimé puis retéléchargé) ; beaucoup sur une même surveillance laisse penser qu'elle télécharge sans cesse les mêmes titres.
+
+Le filtre **Titres en échec** ne montre que les surveillances qui ont des titres échoués, et **Trier par** peut classer par **Progression** ou **Titres échoués**. Les anneaux se mettent à jour toutes les deux minutes tant que la page est ouverte.
 
 ## Activité et stockage par surveillance
 

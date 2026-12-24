@@ -17,7 +17,7 @@ describe('Italian locale', () => {
     await setLocale('it')
     expect(currentLocale.value).toBe('it')
     expect(t('nav.library')).toBe('Libreria')
-    expect(t('auth.signInTitle')).toBe('Accedi a Downtify')
+    expect(t('auth.signInTitle')).toBe('Accedi a Castify')
     expect(t('settings.language')).toBe('Lingua')
     expect(t('likes.playlist')).toBe('Brani che ti piacciono')
     expect(t('savedLinks.title')).toBe('Link salvati')

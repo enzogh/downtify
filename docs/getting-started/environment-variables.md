@@ -18,7 +18,7 @@ All environment variables are optional. Castify works out of the box without any
 
 ## Database
 
-By default Downtify keeps its data in SQLite files under `DATABASE_DIR`. Set `DATABASE_URL` to use PostgreSQL instead; the [Database](../database.md) page covers setup, migrations and what is stored where.
+By default Downtify keeps its data in SQLite files under `DATABASE_DIR`. Set `DATABASE_URL` to use PostgreSQL instead, or give the connection in parts (`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`), each of which, like `DATABASE_URL`, can also be read from a file with its `_FILE` variant for Docker or Podman secrets; the [Database](../database.md) page covers setup, these variables, migrations and what is stored where.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
@@ -29,7 +29,7 @@ By default Downtify keeps its data in SQLite files under `DATABASE_DIR`. Set `DA
 | `DB_SEARCH_PATH` | _(unset)_ | PostgreSQL schema to use, for a database shared with other applications. A plain identifier only: letters, digits and underscores, not starting with a digit. Unset: the server's default (`public`). |
 | `DATABASE_DIR` | `/data` | Directory for settings, caches and the SQLite files. It is still used with PostgreSQL, for everything that isn't a database table. |
 | `YTDLP_DIR` | `DATABASE_DIR/ytdlp` | Where yt-dlp downloads, converts and tags songs from YouTube and SoundCloud, outside the music folder. `in-progress/` holds unfinished downloads (removed when one fails, and at start-up); a finished song moves through `completed/` into the library. Navidrome never sees a half-done file. Keep it on the same disk as `DOWNLOAD_DIR` and the move is instant; on another disk the song is copied, then renamed into place. |
-| `POSTGRES_PASSWORD` | `downtify` | Docker Compose only (read by the repository's `docker-compose.yml`, not by the server): the password of the `downtify` user in the bundled `postgres` service, which `DATABASE_URL` uses too. Put it in a `.env` file next to the Compose file before the first start. PostgreSQL applies it only when it creates its data volume, so changing it later doesn't change an existing database's password. |
+| `POSTGRES_PASSWORD` | `downtify` | In the repository's `docker-compose.yml`: the password of the `downtify` user in the bundled `postgres` service, which `DATABASE_URL` uses too. Put it in a `.env` file next to the Compose file before the first start. PostgreSQL applies it only when it creates its data volume, so changing it later doesn't change an existing database's password. The server itself only reads it when `POSTGRES_HOST` is set too. |
 
 ```yaml
 environment:
@@ -107,7 +107,7 @@ YouTube periodically challenges automated downloaders. These variables give you 
 |----------|---------|-------------|
 | `DOWNTIFY_FORCE_IPV4` | _(unset)_ | Set to `1` to force yt-dlp to use IPv4 only. Useful when your host has a broken or rate-limited IPv6 address. |
 | `DOWNTIFY_YT_SLEEP_REQUESTS` | _(unset)_ | Seconds yt-dlp waits between its requests to YouTube during a download. Unset, downloads aren't paced — until YouTube answers `429 Too Many Requests` or "Sign in to confirm you're not a bot": that song is retried once with a 1 s pause, and every download stays paced for the next 15 minutes. Set a number to force a pause always (`1` is the old behaviour, about 7 s slower per song), or `0` to never pause. To space out whole downloads instead, use **Admin → Downloads & files → Delay between downloads**. |
-| `DOWNTIFY_YT_PLAYER_CLIENTS` | `ios,android,web_embedded,mweb,web,tv` | Comma-separated list of yt-dlp player clients to try, in order. Castify's default list already favours clients that work without a JavaScript runtime. Override this only if you know a specific client is being blocked. |
+| `DOWNTIFY_YT_PLAYER_CLIENTS` | `tv_samsung,visionos,ios,android,web_embedded,mweb,web,tv` | Comma-separated list of yt-dlp player clients to try, in order. Castify's default list already favours clients that work without a JavaScript runtime. Override this only if you know a specific client is being blocked. |
 | `DOWNTIFY_LIVE_PLAYER_CLIENTS` | `web_embedded,android` | YouTube player clients asked first when a song that isn't downloaded starts playing (comma-separated). Fewer clients answer faster; when they have no audio, every client of `DOWNTIFY_YT_PLAYER_CLIENTS` is asked instead. |
 | `DOWNTIFY_YT_PO_TOKEN` | _(unset)_ | Comma-separated Proof-of-Origin tokens for yt-dlp, each in the form `<client>.<context>+<token>` (e.g. `mweb.gvs+ABC123`). Required only if YouTube starts demanding PO Tokens for the clients you're using. |
 | `DOWNTIFY_POT_PROVIDER_URL` | _(unset)_ | URL of a [bgutil PO Token server](https://github.com/Brainicism/bgutil-ytdlp-pot-provider) (e.g. `http://bgutil:4416`, the `brainicism/bgutil-ytdlp-pot-provider` image). yt-dlp then fetches fresh PO Tokens for every download and stream, which keeps "Sign in to confirm you're not a bot" away on datacenter and VPN IPs without cookies. The plugin ships in the Docker image. |
