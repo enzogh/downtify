@@ -238,12 +238,13 @@ def _subsonic_failed(exc: Exception) -> HTTPException:
 async def sync_subsonic(only: str | None = None) -> None:
     """Bring Subsonic playlists in line (one account, or everyone's)."""
 
-    access = app_state.state.subsonic_access
-    if access is None:
+    # Not named ``access``: that is the service module used just below.
+    subsonic = app_state.state.subsonic_access
+    if subsonic is None:
         return
     try:
         accounts = await asyncio.to_thread(access.subsonic_accounts)
-        await asyncio.to_thread(access.sync, accounts, only=only)
+        await asyncio.to_thread(subsonic.sync, accounts, only=only)
     except Exception:
         logger.opt(exception=True).warning('Subsonic: playlist sync failed')
 

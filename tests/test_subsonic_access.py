@@ -4,6 +4,7 @@ kept in it. Offline: Navidrome is a fake in memory."""
 
 from __future__ import annotations
 
+import asyncio
 from typing import Any, Optional
 
 import pytest
@@ -18,6 +19,9 @@ from downtify.integrations.subsonic_access import (
     sync_all,
     track_ids,
 )
+from downtify.services import access
+from downtify.services import state as app_state
+from downtify.web.routes import accounts as accounts_routes
 
 CONFIG = SubsonicAccessConfig(
     public_url='https://subsonic.example.com',
@@ -261,3 +265,21 @@ def test_config_needs_the_url_and_the_admin_login(monkeypatch):
     assert config is not None
     assert config.public_url == 'https://s.example.com'
     assert config.navidrome_url == 'https://s.example.com'
+
+
+def test_the_sync_reads_every_account_s_playlists(monkeypatch):
+    accounts = {'enzo': {'Rock': ['a.mp3']}}
+    synced = []
+
+    class Recorder:
+        @staticmethod
+        def sync(found, *, only=None):
+            synced.append((found, only))
+
+    monkeypatch.setattr(app_state.state, 'subsonic_access', Recorder())
+    monkeypatch.setattr(access, 'subsonic_accounts', lambda: accounts)
+
+    asyncio.run(accounts_routes.sync_subsonic())
+    asyncio.run(accounts_routes.sync_subsonic('enzo'))
+
+    assert synced == [(accounts, None), (accounts, 'enzo')]
